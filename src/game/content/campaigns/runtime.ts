@@ -55,9 +55,17 @@ export function isQuestActivityComplete(
   );
 }
 
+export function isQuestAvailable(progress: CampaignProgress, questId: string): boolean {
+  const quests = getCampaignQuests();
+  const index = quests.findIndex((quest) => quest.id === questId);
+  if (index < 0 || progress.completedQuestIds.includes(questId)) return false;
+  if (progress.activeQuestId && progress.activeQuestId !== questId) return false;
+  return quests.slice(0, index).every((quest) => progress.completedQuestIds.includes(quest.id));
+}
+
 export function startQuest(progress: CampaignProgress, questId: string): CampaignProgress {
   const quest = getCampaignQuest(questId);
-  if (!quest || progress.completedQuestIds.includes(questId)) return progress;
+  if (!quest || !isQuestAvailable(progress, questId)) return progress;
   return { ...progress, activeQuestId: questId };
 }
 
