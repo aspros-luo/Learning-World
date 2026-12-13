@@ -43,12 +43,32 @@ it("keeps mastery after a non-review mistake but revokes it after a failed delay
  for(const [phase,context] of [["understand","garden"],["apply","market"],["transfer","workshop"],["review","home"]] as const)
   r=recordAttempt(r,createAttempt(exercise(phase,context),"7.2",1000));
  expect(r.objectives["ma-decimal-multiply"]?.status).toBe("mastered");
+ const dueAt=r.objectives["ma-decimal-multiply"]!.dueAt!;
+ const interval=r.objectives["ma-decimal-multiply"]!.intervalDays;
  r=recordAttempt(r,createAttempt(exercise("apply","new-market"),"0",2000));
  expect(r.objectives["ma-decimal-multiply"]?.status).toBe("mastered");
  expect(r.objectives["ma-decimal-multiply"]?.masteredAt).toBe(1000);
- r=recordAttempt(r,createAttempt(exercise("review","later-home"),"0",3000));
+ expect(r.objectives["ma-decimal-multiply"]?.dueAt).toBe(dueAt);
+ expect(r.objectives["ma-decimal-multiply"]?.intervalDays).toBe(interval);
+ r=recordAttempt(r,createAttempt(exercise("review","later-home"),"0",dueAt));
  expect(r.objectives["ma-decimal-multiply"]?.status).toBe("learning");
  expect(r.objectives["ma-decimal-multiply"]?.masteredAt).toBeNull();
 });
-it("schedules delayed reviews and resets interval after an error",()=>{let r=recordAttempt(emptyLearningRecord,createAttempt(exercise("understand","garden"),"7.2",1000));const p=r.objectives["ma-decimal-multiply"]!;expect(isReviewDue(p,1000+86400000)).toBe(true);r=recordAttempt(r,createAttempt(exercise("review","garden"),"0",2000));expect(r.objectives["ma-decimal-multiply"]?.intervalDays).toBe(1);});
+it("grows the interval only after a successful delayed review and resets it after a failed review",()=>{
+ let r=emptyLearningRecord;
+ r=recordAttempt(r,createAttempt(exercise("understand","garden"),"7.2",1000));
+ r=recordAttempt(r,createAttempt(exercise("apply","market"),"7.2",2000));
+ r=recordAttempt(r,createAttempt(exercise("transfer","workshop"),"7.2",3000));
+ const firstDueAt=r.objectives["ma-decimal-multiply"]!.dueAt!;
+ expect(r.objectives["ma-decimal-multiply"]?.intervalDays).toBe(1);
+ expect(isReviewDue(r.objectives["ma-decimal-multiply"]!,firstDueAt-1)).toBe(false);
+ expect(isReviewDue(r.objectives["ma-decimal-multiply"]!,firstDueAt)).toBe(true);
+ r=recordAttempt(r,createAttempt(exercise("review","home"),"7.2",firstDueAt));
+ expect(r.objectives["ma-decimal-multiply"]?.intervalDays).toBe(3);
+ const secondDueAt=r.objectives["ma-decimal-multiply"]!.dueAt!;
+ expect(secondDueAt).toBe(firstDueAt+3*86400000);
+ r=recordAttempt(r,createAttempt(exercise("review","later-home"),"0",secondDueAt));
+ expect(r.objectives["ma-decimal-multiply"]?.intervalDays).toBe(1);
+ expect(r.objectives["ma-decimal-multiply"]?.dueAt).toBe(secondDueAt+86400000);
+});
 });
