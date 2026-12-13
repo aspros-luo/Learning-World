@@ -85,6 +85,7 @@ export const OBSTACLES: Circle[] = [
   ...ROCKS.map((t) => ({ x: t.x, z: t.z, r: 0.7 * t.s })),
   { x: NPCS.chief.x, z: NPCS.chief.z, r: 0.6 },
   { x: NPCS.librarian.x, z: NPCS.librarian.z, r: 0.6 },
+  { x: NPCS.keeper.x, z: NPCS.keeper.z, r: 0.6 },
   { x: WELL.x, z: WELL.z, r: 1.1 },
   { x: LANDMARK.x, z: LANDMARK.z, r: 2.2 },
 ];
