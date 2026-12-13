@@ -37,17 +37,6 @@
       "edition": "2026年6月第1版（2022课标修订版）",
       "verification": "partial",
       "notes": "ISBN 与人教版2026新版五年级上册目录条目匹配；下册尚未确认是否为同一修订版。"
-    },
-    {
-      "id": "fltrp-english-5",
-      "subject": "english",
-      "publisher": "外语教学与研究出版社",
-      "isbn": "9787521372519",
-      "grade": 5,
-      "volume": "unknown",
-      "edition": "待核系列/册次",
-      "verification": "pending",
-      "notes": "尚未可靠匹配ISBN对应教材系列与目录。"
     }
   ],
   "subjects": [
@@ -669,15 +658,53 @@
     {
       "id": "english",
       "title": "英语",
-      "sourceId": "fltrp-english-5",
-      "verification": "pending",
+      "verification": "verified",
       "units": [],
       "pendingWork": [
         "确认ISBN对应教材系列、主编、年级册次和版次",
         "取得目录后拆分主题语境、核心词汇、核心句型、语音/语法功能、听说读写技能",
         "为每个单元建立可观察的交际任务与独立迁移挑战"
       ],
-      "note": "英语目录未确认，知识点暂不臆造。"
+      "note": "英语采用任务驱动的语言能力地图，不绑定出版社、ISBN、课文或单元目录。能力目标需在真实任务中练习，并通过独立迁移挑战验证；教材仅作为可选支线资源。",
+      "sourceMode": "competency",
+      "languageObjectives": [
+        {
+          "id": "en5-vocabulary-in-context",
+          "domain": "vocabulary",
+          "title": "在真实情境中理解并使用常见词汇",
+          "description": "借助物品、动作、图片和上下文理解词义，并在新情境中选用合适词汇。"
+        },
+        {
+          "id": "en5-instruction-comprehension",
+          "domain": "listening",
+          "title": "理解日常指令与任务要求",
+          "description": "听懂或读懂简短指令、步骤、位置和数量要求，并据此采取行动。"
+        },
+        {
+          "id": "en5-sentence-building",
+          "domain": "sentence-building",
+          "title": "组合词汇表达人物、事物与需求",
+          "description": "使用常见词序和基础句型描述、询问、请求与说明。"
+        },
+        {
+          "id": "en5-dialogue",
+          "domain": "dialogue",
+          "title": "在日常场景中完成简短对话",
+          "description": "进行问候、介绍、询问、回应、感谢、求助和确认信息。"
+        },
+        {
+          "id": "en5-reading",
+          "domain": "reading",
+          "title": "理解简短实用文本中的关键信息",
+          "description": "从标识、便条、清单、简短说明和对话中提取信息。"
+        },
+        {
+          "id": "en5-expression",
+          "domain": "expression",
+          "title": "用简单英语表达经历、计划与观点",
+          "description": "围绕熟悉主题组织简短连续表达，并能根据反馈补充或修正信息。"
+        }
+      ]
     }
   ]
 }
