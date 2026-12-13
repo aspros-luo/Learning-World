@@ -18,7 +18,7 @@ export function recordAttempt(record:LearningRecord,attempt:LearningAttempt):Lea
  const attempts=previous.attempts+1, correctAttempts=previous.correctAttempts+(attempt.correct?1:0);
  const successfulPhases=attempt.correct&&!previous.successfulPhases.includes(attempt.phase)?[...previous.successfulPhases,attempt.phase]:previous.successfulPhases;
  const distinctContexts=attempt.correct&&!previous.distinctContexts.includes(attempt.contextKey)?[...previous.distinctContexts,attempt.contextKey]:previous.distinctContexts;
- const phaseCoverage=["understand","apply","transfer"].every(p=>successfulPhases.includes(p));
+ const phaseCoverage=["understand","apply","transfer","review"].every(p=>successfulPhases.includes(p));
  // A correct response alone never grants mastery. Require three distinct phases and contexts.
  const candidateMastery=phaseCoverage&&distinctContexts.length>=3;
  const intervalDays=attempt.correct?Math.max(1,previous.intervalDays===0?1:Math.round(previous.intervalDays*previous.easeFactor)):1;
