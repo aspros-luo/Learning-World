@@ -33,5 +33,5 @@ export function recordAttempt(record:LearningRecord,attempt:LearningAttempt):Lea
 export function isReviewDue(progress:ObjectiveProgress,now=Date.now()):boolean{return progress.dueAt!==null&&progress.dueAt<=now;}
 export function nextExercise(exercises:Exercise[],record:LearningRecord,subject?:Subject):Exercise|undefined {
  const candidates=exercises.filter(e=>!subject||e.subject===subject);
- return candidates.find(e=>e.phase!=="review"&&(!record.objectives[e.objectiveId]||!record.objectives[e.objectiveId]!.successfulPhases.includes(e.phase)))??candidates.find(e=>{const p=record.objectives[e.objectiveId];return e.phase==="review"&&!!p&&p.status!=="mastered"&&isReviewDue(p);});
+ return candidates.find(e=>e.phase!=="review"&&(!record.objectives[e.objectiveId]||!record.objectives[e.objectiveId]!.successfulPhases.includes(e.phase)))??candidates.find(e=>{const p=record.objectives[e.objectiveId];return e.phase==="review"&&!!p&&isReviewDue(p);});
 }
