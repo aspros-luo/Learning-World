@@ -23,9 +23,9 @@
       "isbn": "9787107414862",
       "grade": 5,
       "volume": "first",
-      "edition": "待核版权页",
+      "edition": "2026年6月第1版（待版权页复核）",
       "verification": "partial",
-      "notes": "第三方书目线索指向人教版五年级上册；新旧版目录差异待核。"
+      "notes": "ISBN 与2026新版五年级上册目录条目匹配；目录通过地方教育部门更新通报及公开目录交叉核对，尚未直接核验纸质版权页。"
     },
     {
       "id": "pep-math-5",
@@ -33,10 +33,10 @@
       "publisher": "人民教育出版社",
       "isbn": "9787107389184",
       "grade": 5,
-      "volume": "unknown",
-      "edition": "疑似2026秋新版",
+      "volume": "first",
+      "edition": "2026年6月第1版（2022课标修订版）",
       "verification": "partial",
-      "notes": "检索到新版五年级上册目录线索；上下册与版权页待确认。"
+      "notes": "ISBN 与人教版2026新版五年级上册目录条目匹配；下册尚未确认是否为同一修订版。"
     },
     {
       "id": "fltrp-english-5",
@@ -61,10 +61,11 @@
           "id": "zh5-u1",
           "volume": "first",
           "unit": "第一单元",
-          "title": "借事物表达情感与思考",
+          "title": "第一单元：一花一鸟总关情",
           "sourceItems": [
-            "桂花雨",
+            "白鹭",
             "落花生",
+            "桂花雨",
             "珍珠鸟",
             "制定班级公约",
             "我的心爱之物"
@@ -73,27 +74,27 @@
           "knowledgePoints": [
             {
               "id": "zh5-u1-kp01",
-              "title": "联系生活经验理解文本情感",
+              "title": "从外形、动作和生活习性等细节体会事物特点",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u1-kp02",
-              "title": "抓住事物特点进行细致观察与描写",
+              "title": "理解借物抒情、借物喻理的表达方式",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u1-kp03",
-              "title": "借具体事物表达思想与品质",
+              "title": "体会白描与对比等表达效果",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u1-kp04",
-              "title": "协商制定共同规则",
+              "title": "观察生活并选择典型细节写出心爱之物",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u1-kp05",
-              "title": "选择典型材料写清心爱之物",
+              "title": "围绕共同目标协商制定规则",
               "sourceStatus": "provisional"
             }
           ]
@@ -102,24 +103,24 @@
           "id": "zh5-u2",
           "volume": "first",
           "unit": "第二单元",
-          "title": "阅读策略与人物故事",
+          "title": "第二单元：提高阅读速度",
           "sourceItems": [
-            "冀中的地道战",
+            "搭石",
             "将相和",
             "什么比猎豹的速度更快",
-            "“诺曼底号”遇难记",
-            "“漫画”老师"
+            "冀中的地道战",
+            "漫画老师"
           ],
           "sourceStatus": "provisional",
           "knowledgePoints": [
             {
               "id": "zh5-u2-kp01",
-              "title": "根据阅读目的选择阅读方法",
+              "title": "根据阅读目的选择阅读材料与阅读方法",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u2-kp02",
-              "title": "提高阅读速度并抓取关键信息",
+              "title": "练习集中注意力、连词成句地读和带着问题读",
               "sourceStatus": "provisional"
             },
             {
@@ -129,7 +130,7 @@
             },
             {
               "id": "zh5-u2-kp04",
-              "title": "通过语言动作和事件分析人物",
+              "title": "通过语言动作和事件分析人物品质",
               "sourceStatus": "provisional"
             },
             {
@@ -143,12 +144,14 @@
           "id": "zh5-u3",
           "volume": "first",
           "unit": "第三单元",
-          "title": "民间故事与创造性表达",
+          "title": "第三单元：民间故事",
           "sourceItems": [
             "猎人海力布",
-            "牛郎织女（一）（二）",
+            "牛郎织女（一）",
+            "牛郎织女（二）",
             "讲民间故事",
-            "故事新编"
+            "缩写故事",
+            "快乐读书吧：从前有座山"
           ],
           "sourceStatus": "provisional",
           "knowledgePoints": [
@@ -159,7 +162,7 @@
             },
             {
               "id": "zh5-u3-kp02",
-              "title": "复述故事并保持情节完整连贯",
+              "title": "复述故事并合理组织语言、动作和表情",
               "sourceStatus": "provisional"
             },
             {
@@ -169,7 +172,7 @@
             },
             {
               "id": "zh5-u3-kp04",
-              "title": "根据原故事结构合理改编情节",
+              "title": "抓住主要内容缩写故事并保持情节连贯",
               "sourceStatus": "provisional"
             }
           ]
@@ -178,14 +181,14 @@
           "id": "zh5-u4",
           "volume": "first",
           "unit": "第四单元",
-          "title": "家国情怀与历史表达",
+          "title": "第四单元：家国情怀",
           "sourceItems": [
             "示儿",
             "题临安邸",
             "己亥杂诗",
-            "少年中国说",
+            "少年中国说（节选）",
             "圆明园的毁灭",
-            "梅兰芳蓄须明志",
+            "小岛",
             "二十年后的家乡"
           ],
           "sourceStatus": "provisional",
@@ -202,17 +205,17 @@
             },
             {
               "id": "zh5-u4-kp03",
-              "title": "搜集资料并理解历史事件",
+              "title": "搜集资料并理解历史事件与文本表达",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u4-kp04",
-              "title": "通过具体材料表达家国情怀",
+              "title": "通过具体材料表达家国情怀与责任",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u4-kp05",
-              "title": "展开合理想象描写未来生活",
+              "title": "展开合理想象描写未来生活变化",
               "sourceStatus": "provisional"
             }
           ]
@@ -221,11 +224,13 @@
           "id": "zh5-u5",
           "volume": "first",
           "unit": "第五单元",
-          "title": "说明性文章与观察",
+          "title": "第五单元：说明性文章",
           "sourceItems": [
             "太阳",
-            "松鼠",
-            "介绍一种事物"
+            "金字塔",
+            "介绍一种事物",
+            "鲸（习作例文）",
+            "风向袋的制作（习作例文）"
           ],
           "sourceStatus": "provisional",
           "knowledgePoints": [
@@ -246,7 +251,7 @@
             },
             {
               "id": "zh5-u5-kp04",
-              "title": "按说明顺序介绍事物",
+              "title": "按说明顺序介绍事物并选择合适说明方法",
               "sourceStatus": "provisional"
             }
           ]
@@ -255,11 +260,11 @@
           "id": "zh5-u6",
           "volume": "first",
           "unit": "第六单元",
-          "title": "父母之爱与场景描写",
+          "title": "第六单元：父母之爱",
           "sourceItems": [
             "慈母情深",
             "父爱之舟",
-            "“精彩极了”和“糟糕透了”",
+            "航天员写给孩子的信",
             "父母之爱",
             "我想对您说"
           ],
@@ -277,12 +282,12 @@
             },
             {
               "id": "zh5-u6-kp03",
-              "title": "倾听并表达对亲情问题的看法",
+              "title": "比较不同文本的表达方式与情感",
               "sourceStatus": "provisional"
             },
             {
               "id": "zh5-u6-kp04",
-              "title": "围绕真实感受组织书信内容",
+              "title": "倾听并表达对亲情问题的看法",
               "sourceStatus": "provisional"
             }
           ]
@@ -291,13 +296,14 @@
           "id": "zh5-u7",
           "volume": "first",
           "unit": "第七单元",
-          "title": "四时景物与动态描写",
+          "title": "第七单元：四时景物",
           "sourceItems": [
-            "古诗词三首",
-            "四季之美",
-            "鸟的天堂",
-            "月迹",
-            "即景"
+            "山居秋暝",
+            "枫桥夜泊",
+            "早春呈水部张十八员外",
+            "第一场雪",
+            "白天鹅",
+            "我最喜爱的季节"
           ],
           "sourceStatus": "provisional",
           "knowledgePoints": [
@@ -327,11 +333,11 @@
           "id": "zh5-u8",
           "volume": "first",
           "unit": "第八单元",
-          "title": "读书方法与读书分享",
+          "title": "第八单元：读书",
           "sourceItems": [
             "古人谈读书",
             "忆读书",
-            "我的“长生果”",
+            "走遍天下书为侣",
             "推荐一本书"
           ],
           "sourceStatus": "provisional",
@@ -359,7 +365,7 @@
           ]
         }
       ],
-      "note": "当前为可检索到的统编版五年级上册目录样本，用户ISBN仍需版权页核验；下册待补。"
+      "note": "按用户ISBN 9787107414862 对应的2026年6月第1版五年级上册目录线索重整；篇目与能力目标来自多处公开目录/教案交叉比对，尚未取得出版社版权页/完整官方目录，故仍标记 provisional。下册待核。"
     },
     {
       "id": "math",
