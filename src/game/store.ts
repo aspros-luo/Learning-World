@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
-  checkAnswer, completeChallenge, initialProgress,
+  checkAnswer, completeChallenge, initialProgress, shouldAutoOpenLighthouseBriefing,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
 import { SPAWN } from "./sim/world";
