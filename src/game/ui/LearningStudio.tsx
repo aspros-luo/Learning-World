@@ -256,7 +256,7 @@ export function LearningStudio() {
                   )}
                   {progress && (
                     <p className="mt-3 text-xs text-muted-foreground">
-                      学习证据：{progress.successfulPhases.length}/3 个阶段 · {progress.distinctContexts.length} 个不同情境 · 下次复习：{progress.dueAt ? new Date(progress.dueAt).toLocaleDateString() : "待安排"}
+                      学习证据：{progress.successfulPhases.length}/4 个阶段 · {progress.distinctContexts.length} 个不同情境 · 下次复习：{progress.dueAt ? new Date(progress.dueAt).toLocaleDateString() : "待安排"}
                     </p>
                   )}
                   <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p>
