@@ -7,7 +7,7 @@ import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialo
 import { getCampaignQuest, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -85,8 +85,10 @@ function QuestTracker() {
     : chapterComplete
       ? "晨光村委托已完成，新的区域将在后续章节开放"
       : p.lighthouseBriefed
-        ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
-          ? "去图书馆找图书管理员，领取观察者的笔记"
+        ? !campaignProgress.collectedClueIds.includes("village-observation")
+          ? "去村庄广场边的观察记录牌，收集第一条线索"
+          : !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
+            ? "去图书馆找图书管理员，领取观察者的笔记"
           : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
             ? "去村庄广场找村长，清点远征物资"
             : "回到知识灯塔，联系远方的新伙伴"
@@ -122,10 +124,11 @@ function InteractControl({ touch }: { touch: boolean }) {
   const busy = useGame((s) => !!s.dialog || s.mathOpen || s.celebrate || s.paused || s.help);
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
+  const isBoard = nearby === "observation-board";
   return (
     <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
-      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> 和{NPC_NAME[nearby]}说话</div>}
-      <button className="interact-btn" onClick={interact}>💬 对话<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
+      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isBoard ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
+      <button className="interact-btn" onClick={interact}>{isBoard ? "🔎 查看线索" : "💬 对话"}<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
     </div>
   );
 }
