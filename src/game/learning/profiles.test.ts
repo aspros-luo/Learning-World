@@ -46,6 +46,8 @@ describe("learner profile campaign progress", () => {
   });
 
   it("resets only the active learner campaign progress, not learning evidence", () => {
+    useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
+    useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().startCampaignQuest("ch1-math-number-tools");
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     useProfiles.setState((state) => ({
