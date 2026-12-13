@@ -4,6 +4,7 @@ import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
+import { getCampaignQuest, isFirstChapterComplete } from "../content/campaigns/runtime";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者" } as const;
 
@@ -74,6 +75,15 @@ function QuestTracker() {
   const [open, setOpen] = useState(true);
   const items = checklist(p);
   const done = items.filter((i) => i.done).length;
+  const activeQuest = getCampaignQuest(p.campaignProgress.activeQuestId);
+  const chapterComplete = isFirstChapterComplete(p.campaignProgress);
+  const campaignObjective = activeQuest
+    ? `完成学习委托：${activeQuest.title}`
+    : chapterComplete
+      ? "晨光村委托已完成，新的区域将在后续章节开放"
+      : p.lighthouseBriefed
+        ? "打开学习手册，选择一项学习委托"
+        : objectiveText(p);
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
@@ -84,7 +94,7 @@ function QuestTracker() {
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
         <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(done / items.length) * 100}%` }} />
       </div>
-      <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">👉 {objectiveText(p)}</p>
+      <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">👉 {campaignObjective}</p>
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
         <ul className="mt-2 space-y-1 border-t pt-2">
