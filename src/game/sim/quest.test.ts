@@ -4,6 +4,7 @@ import {
   completeChallenge,
   initialProgress,
   objectiveText,
+  shouldAutoOpenLighthouseBriefing,
   getDialog,
   checklist,
 } from "./quest";
@@ -84,6 +85,13 @@ describe("bridge repair quest rules", () => {
     expect(script.lines[2]).toContain("知识森林");
   });
 
+  it("automatically requests the lighthouse briefing only after crossing the repaired bridge", () => {
+    const repaired = completeChallenge(initialProgress);
+    expect(shouldAutoOpenLighthouseBriefing(repaired)).toBe(false);
+    expect(shouldAutoOpenLighthouseBriefing({ ...repaired, crossedBridge: true })).toBe(true);
+    expect(shouldAutoOpenLighthouseBriefing({ ...repaired, crossedBridge: true, lighthouseBriefed: true })).toBe(false);
+    expect(shouldAutoOpenLighthouseBriefing({ ...repaired, stage: "clue", crossedBridge: true })).toBe(false);
+  });
   it("continues the story after an existing save has crossed the bridge", () => {
     const oldSaveProgress = { ...completeChallenge(initialProgress), crossedBridge: true };
     expect(objectiveText(oldSaveProgress)).toContain("灯塔守望者");
