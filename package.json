@@ -9,6 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "curriculum:check": "vitest run src/game/content/curriculum/coverage.integration.test.ts",
     "test:watch": "vitest"
   },
   "dependencies": {
