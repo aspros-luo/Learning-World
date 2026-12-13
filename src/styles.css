@@ -189,3 +189,11 @@ body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif
 @utility world-label { padding: 2px 10px; border-radius: 999px; background: oklch(1 0 0 / 0.85); font-weight: 800; white-space: nowrap; font-size: 15px; color: oklch(0.3 0.05 50); pointer-events: none; }
 @utility world-label-near { background: oklch(0.66 0.17 45); color: white; }
 @utility world-label-landmark { background: oklch(0.55 0.15 260); color: white; font-size: 20px; }
+
+.poet-entry { position: absolute; right: 1rem; top: 4.5rem; z-index: 12; min-height: 2.8rem; padding: .55rem 1rem; border-radius: 999px; background: oklch(.99 .015 85 / .95); border: 2px solid oklch(.85 .08 70); color: var(--foreground); font-weight: 800; box-shadow: 0 4px 12px oklch(.3 .05 50 / .18); }
+.poet-backdrop { z-index: 40; }
+.poet-panel { width: min( min(900px, 100%), calc(100vw - 2rem)); max-height: min(88vh, 900px); display: flex; flex-direction: column; padding: 1.25rem; }
+.poet-scroll { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: .8rem; padding-right: .2rem; }
+.poet-card { padding: 1rem; border: 1px solid oklch(.85 .08 70); border-radius: 1rem; background: oklch(.97 .03 85 / .78); }
+.poem-lines { text-align: center; font-family: "STKaiti", "KaiTi", serif; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.9; font-weight: 700; color: oklch(.35 .08 45); }
+@media (max-width: 640px) { .poet-entry { top: auto; bottom: 1rem; right: 1rem; } .poet-panel { padding: .9rem; max-height: 92vh; } .poet-card { padding: .8rem; } }
