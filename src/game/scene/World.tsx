@@ -444,12 +444,7 @@ function ObservationBoard() {
         <boxGeometry args={[1.55, 1.05, 0.16]} />
         <meshStandardMaterial color="#c99555" flatShading />
       </mesh>
-      {[-0.42, 0, 0.42].map((x, index) => (
-        <mesh key={x} position={[x, 1.4, 0.095]}>
-          <circleGeometry args={[0.13, 12]} />
-          <meshStandardMaterial color={["#4f7fd6", "#ff8fb1", "#7fe8ff"][index] ?? "#ffffff"} />
-        </mesh>
-      ))}
+      <Html position={[0, 1.4, 0.12]} center distanceFactor={8} zIndexRange={[5, 0]}><div className="text-2xl">🏠 🌼 🔦</div></Html>
       {available && (
         <group ref={marker} position={[0, 2.25, 0]}>
           <mesh>
