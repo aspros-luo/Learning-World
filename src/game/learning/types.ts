@@ -7,7 +7,7 @@ export type AnswerSpec =
  | { kind:"text"; accepted:string[]; caseSensitive?:boolean };
 export interface Exercise {
  id:string; objectiveId:string; subject:Subject; phase:LearningPhase;
- context:string; prompt:string; choices?:{id:string;label:string}[];
+ context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
  answer:AnswerSpec; hint:string; explanation:string;
 }
 export interface LearningAttempt {
