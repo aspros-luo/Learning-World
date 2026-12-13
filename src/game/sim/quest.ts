@@ -304,7 +304,7 @@ export function objectiveText(p: Progress): string {
   if (p.stage === "accepted") return "去图书馆找图书管理员（蓝色屋顶）";
   if (p.stage === "clue") return "解开木板数学题";
   if (!p.crossedBridge) return "走过修好的小桥，去看看知识灯塔";
-  return p.lighthouseBriefed ? "打开学习手册，选择一项学习委托，开始三科探索" : "与知识灯塔的守望者交谈，了解接下来的远征";
+  return p.lighthouseBriefed ? "打开学习手册，选择一项学习委托，开始三科探索" : "与灯塔守望者交谈，了解接下来的远征";
 }
 
 export function checklist(p: Progress): { label: string; done: boolean }[] {
