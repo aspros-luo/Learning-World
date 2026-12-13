@@ -140,8 +140,7 @@ export const useGame = create<GameState>()(
             profileState.briefCampaign();
             set({ lighthouseBriefed: true, dialog: null });
           } else set({ dialog: null });
-        }
-        else if (a === "startMath") {
+        } else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
       },
