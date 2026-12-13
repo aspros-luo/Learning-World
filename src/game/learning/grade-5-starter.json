@@ -332,6 +332,750 @@
       },
       "hint": "对方表达再次见到你的高兴。",
       "explanation": "Good to see you, too! 是自然的回应。"
+    },
+    {
+      "id": "en5-vocabulary-in-context-understand",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "understand",
+      "context": "village-shop",
+      "contextText": "你在商店看到苹果和面包。",
+      "prompt": "Which word means 苹果？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "apple"
+        },
+        {
+          "id": "b",
+          "label": "bridge"
+        },
+        {
+          "id": "c",
+          "label": "window"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "apple 表示苹果。"
+    },
+    {
+      "id": "en5-vocabulary-in-context-apply",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "apply",
+      "context": "forest-trail",
+      "contextText": "森林路牌写着“Turn left at the tree.”",
+      "prompt": "这里的 left 表示哪个方向？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左边"
+        },
+        {
+          "id": "b",
+          "label": "右边"
+        },
+        {
+          "id": "c",
+          "label": "前面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "left 表示左边。"
+    },
+    {
+      "id": "en5-vocabulary-in-context-transfer",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "camp-kitchen",
+      "contextText": "营地清单上写着 water。",
+      "prompt": "water 是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "水"
+        },
+        {
+          "id": "b",
+          "label": "木头"
+        },
+        {
+          "id": "c",
+          "label": "地图"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "water 表示水。"
+    },
+    {
+      "id": "en5-vocabulary-in-context-review",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "review",
+      "context": "harbor-market",
+      "contextText": "港口摊位标着 fresh fish。",
+      "prompt": "fresh 在这里最接近什么意思？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "新鲜的"
+        },
+        {
+          "id": "b",
+          "label": "昂贵的"
+        },
+        {
+          "id": "c",
+          "label": "很远的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "fresh 表示新鲜的。"
+    },
+    {
+      "id": "en5-instruction-comprehension-understand",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "understand",
+      "context": "garden-task",
+      "contextText": "园丁说：“Pick up two red flowers.”",
+      "prompt": "你应该拿起什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两朵红花"
+        },
+        {
+          "id": "b",
+          "label": "两片绿叶"
+        },
+        {
+          "id": "c",
+          "label": "三朵红花"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "two 是两个，red 是红色，flowers 是花。"
+    },
+    {
+      "id": "en5-instruction-comprehension-apply",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "apply",
+      "context": "bridge-site",
+      "contextText": "工匠说：“Put the box under the table.”",
+      "prompt": "箱子应该放在哪里？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "桌子下面"
+        },
+        {
+          "id": "b",
+          "label": "桌子上面"
+        },
+        {
+          "id": "c",
+          "label": "门外"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "under 表示在……下面。"
+    },
+    {
+      "id": "en5-instruction-comprehension-transfer",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "library-route",
+      "contextText": "管理员说：“Go straight and turn right.”",
+      "prompt": "接下来应该怎么走？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "直走再右转"
+        },
+        {
+          "id": "b",
+          "label": "左转再直走"
+        },
+        {
+          "id": "c",
+          "label": "立即停下"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "straight 是直走，right 是右边。"
+    },
+    {
+      "id": "en5-instruction-comprehension-review",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "review",
+      "context": "workshop-safety",
+      "contextText": "老师说：“Don't touch the hot tools.”",
+      "prompt": "这条指令要求你做什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不要碰热工具"
+        },
+        {
+          "id": "b",
+          "label": "把工具带回家"
+        },
+        {
+          "id": "c",
+          "label": "打开工具箱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "Don't 表示否定，touch 是触碰。"
+    },
+    {
+      "id": "en5-sentence-building-understand",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "understand",
+      "context": "village-intro",
+      "contextText": "你向新朋友介绍自己。",
+      "prompt": "哪句话表达“我叫 Alex”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "My name is Alex."
+        },
+        {
+          "id": "b",
+          "label": "I name Alex."
+        },
+        {
+          "id": "c",
+          "label": "Me is Alex."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "My name is… 是介绍姓名的常用句型。"
+    },
+    {
+      "id": "en5-sentence-building-apply",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "apply",
+      "context": "forest-animal",
+      "contextText": "你看到一只鸟。",
+      "prompt": "哪句话表达“这是一只鸟”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "This is a bird."
+        },
+        {
+          "id": "b",
+          "label": "These am bird."
+        },
+        {
+          "id": "c",
+          "label": "It are bird."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "This is… 用于介绍单数事物。"
+    },
+    {
+      "id": "en5-sentence-building-transfer",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "market-need",
+      "contextText": "你想要一个苹果。",
+      "prompt": "哪句话表达“我想要一个苹果”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I'd like an apple."
+        },
+        {
+          "id": "b",
+          "label": "I like an apple yesterday."
+        },
+        {
+          "id": "c",
+          "label": "I am apple."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "I'd like… 是礼貌表达需求的句型。"
+    },
+    {
+      "id": "en5-sentence-building-review",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "review",
+      "context": "team-plan",
+      "contextText": "你和队友明天一起出发。",
+      "prompt": "哪句话表达“我们明天去森林”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "We will go to the forest tomorrow."
+        },
+        {
+          "id": "b",
+          "label": "We goes forest yesterday."
+        },
+        {
+          "id": "c",
+          "label": "We going the forest."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "We will… 表示将来的计划。"
+    },
+    {
+      "id": "en5-dialogue-understand",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "understand",
+      "context": "village-gate",
+      "contextText": "一位新伙伴向你挥手微笑。",
+      "prompt": "“Hello! How are you?” 最合适的回应是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I'm fine, thank you."
+        },
+        {
+          "id": "b",
+          "label": "It's a red bridge."
+        },
+        {
+          "id": "c",
+          "label": "Good night yesterday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "可以回答 I'm fine, thank you.。"
+    },
+    {
+      "id": "en5-dialogue-apply",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "apply",
+      "context": "forest-camp",
+      "contextText": "你在森林营地遇到一位同伴。",
+      "prompt": "选择一句自然的英文问候。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Good morning!"
+        },
+        {
+          "id": "b",
+          "label": "I am a bridge."
+        },
+        {
+          "id": "c",
+          "label": "How many wood?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "Good morning! 是常见的早晨问候语。"
+    },
+    {
+      "id": "en5-dialogue-transfer",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "market-square",
+      "contextText": "你在集市遇到一位新朋友。",
+      "prompt": "回应“Nice to meet you.”",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Nice to meet you, too."
+        },
+        {
+          "id": "b",
+          "label": "I have two apples."
+        },
+        {
+          "id": "c",
+          "label": "It is Monday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "Nice to meet you, too. 表示我也很高兴认识你。"
+    },
+    {
+      "id": "en5-dialogue-review",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "review",
+      "context": "library-door",
+      "contextText": "同学说“Good to see you again!”",
+      "prompt": "你可以怎么回答？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Good to see you, too!"
+        },
+        {
+          "id": "b",
+          "label": "I am reading a blue."
+        },
+        {
+          "id": "c",
+          "label": "How old is the bridge?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "Good to see you, too! 是自然回应。"
+    },
+    {
+      "id": "en5-reading-understand",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "understand",
+      "context": "notice-board",
+      "contextText": "Notice: Library closed on Sunday.",
+      "prompt": "图书馆哪一天不开门？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Sunday"
+        },
+        {
+          "id": "b",
+          "label": "Monday"
+        },
+        {
+          "id": "c",
+          "label": "Friday"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "closed on Sunday 表示周日关闭。"
+    },
+    {
+      "id": "en5-reading-apply",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "apply",
+      "context": "camp-list",
+      "contextText": "List: 2 apples, 3 bottles of water.",
+      "prompt": "清单里有几瓶水？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Three"
+        },
+        {
+          "id": "b",
+          "label": "Two"
+        },
+        {
+          "id": "c",
+          "label": "Five"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "3 bottles of water 表示三瓶水。"
+    },
+    {
+      "id": "en5-reading-transfer",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "quest-note",
+      "contextText": "Note: Meet Tom at the bridge at 9:00.",
+      "prompt": "你应该在哪里见 Tom？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "At the bridge"
+        },
+        {
+          "id": "b",
+          "label": "At the library"
+        },
+        {
+          "id": "c",
+          "label": "At the market"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "at the bridge 表示在桥边。"
+    },
+    {
+      "id": "en5-reading-review",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "review",
+      "context": "weather-sign",
+      "contextText": "Weather: Rainy. Bring an umbrella.",
+      "prompt": "根据提示，你应该带什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "An umbrella"
+        },
+        {
+          "id": "b",
+          "label": "A camera"
+        },
+        {
+          "id": "c",
+          "label": "A book"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "rainy 是下雨的，umbrella 是雨伞。"
+    },
+    {
+      "id": "en5-expression-understand",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "understand",
+      "context": "team-report",
+      "contextText": "你要向队友报告任务进度。",
+      "prompt": "哪句话能清楚表达“我们已经找到钥匙”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "We have found the key."
+        },
+        {
+          "id": "b",
+          "label": "We key find yesterday."
+        },
+        {
+          "id": "c",
+          "label": "The key are blue."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "We have found… 表示已经找到。"
+    },
+    {
+      "id": "en5-expression-apply",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "apply",
+      "context": "trip-plan",
+      "contextText": "你介绍明天的计划。",
+      "prompt": "哪句话表达“明天我将去森林”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I will go to the forest tomorrow."
+        },
+        {
+          "id": "b",
+          "label": "I went forest tomorrow."
+        },
+        {
+          "id": "c",
+          "label": "I am go forest."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "I will go… 表示将来计划。"
+    },
+    {
+      "id": "en5-expression-transfer",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "favorite-place",
+      "contextText": "你介绍自己喜欢的地方。",
+      "prompt": "哪句话表达“我喜欢图书馆，因为那里很安静”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I like the library because it is quiet."
+        },
+        {
+          "id": "b",
+          "label": "I library like quiet because."
+        },
+        {
+          "id": "c",
+          "label": "The library are quiet yesterday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "because 用来说明原因。"
+    },
+    {
+      "id": "en5-expression-review",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "review",
+      "context": "final-presentation",
+      "contextText": "你向大家介绍完成的项目。",
+      "prompt": "哪句话最适合总结团队成果？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "We worked together and built a safe bridge."
+        },
+        {
+          "id": "b",
+          "label": "We together bridge safe yesterday build."
+        },
+        {
+          "id": "c",
+          "label": "Bridge we is build."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看懂情境，再找关键词和句子中的关系。",
+      "explanation": "完整句子要有清楚的主语、谓语和信息关系。"
     }
   ]
 }
