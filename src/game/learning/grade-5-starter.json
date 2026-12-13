@@ -1,0 +1,14 @@
+{
+ "id":"grade-5-starter-learning-pack",
+ "version":1,
+ "grade":5,
+ "exercises":[
+  {"id":"ma5-decimal-multiply-understand","objectiveId":"ma5-u2-kp01","subject":"math","phase":"understand","context":"bridge-materials","contextText":"工匠把一根木条平均分成10份，每份是0.1米。","prompt":"3根这样的木条一共长多少米？","choices":[{"id":"a","label":"0.3米"},{"id":"b","label":"3米"},{"id":"c","label":"30米"}],"answer":{"kind":"choice","accepted":["b"]},"hint":"每根是1米，3根就是3个1米。","explanation":"1米 × 3 = 3米。先确认每根木条的长度，再计算总长度。"},
+  {"id":"ma5-decimal-multiply-apply","objectiveId":"ma5-u2-kp01","subject":"math","phase":"apply","context":"village-market","contextText":"木匠购买木条，每根2.4米，买了3根。","prompt":"一共购买了多少米木条？","answer":{"kind":"number","accepted":[7.2]},"hint":"可以把2.4米看成24个0.1米。","explanation":"2.4 × 3 = 7.2（米）。"},
+  {"id":"ma5-decimal-multiply-transfer","objectiveId":"ma5-u2-kp01","subject":"math","phase":"transfer","context":"forest-workshop","contextText":"森林工坊每件木制品需要0.8米细木条，制作9件需要多少米？","prompt":"请独立计算总长度。","answer":{"kind":"number","accepted":[7.2]},"hint":"想一想小数乘整数的意义。","explanation":"0.8 × 9 = 7.2（米）。这是换了数量和情境后的独立迁移题。"},
+  {"id":"zh5-observation-understand","objectiveId":"zh5-u1-kp01","subject":"chinese","phase":"understand","context":"village-garden","contextText":"你在村庄花园观察一只小鸟。","prompt":"下面哪组信息最能帮助读者具体认识这只小鸟？","choices":[{"id":"a","label":"它很可爱"},{"id":"b","label":"羽毛呈灰褐色，停下时会轻轻摆动尾巴"},{"id":"c","label":"我喜欢它"}],"answer":{"kind":"choice","accepted":["b"]},"hint":"想一想，哪些信息能让读者在脑海中看到小鸟？","explanation":"外形、动作等具体细节能让特点更清楚。"},
+  {"id":"zh5-observation-apply","objectiveId":"zh5-u1-kp01","subject":"chinese","phase":"apply","context":"forest-notebook","contextText":"森林管理员请你记录一只松鼠。","prompt":"写出一个能体现松鼠特点的观察细节。","answer":{"kind":"text","accepted":["松鼠抱着松果啃食","松鼠蓬松的大尾巴"],"caseSensitive":false},"hint":"观察它的外形、动作或生活习性。","explanation":"有效的观察要具体。答案可以不同，后续需要教师/家长或更灵活的语义评价；当前仅接受示例答案。"},
+  {"id":"en5-greeting-understand","objectiveId":"en5-dialogue","subject":"english","phase":"understand","context":"village-gate","contextText":"一位新伙伴向你挥手微笑。","prompt":"“Hello! How are you?” 最合适的回应是什么？","choices":[{"id":"a","label":"I'm fine, thank you."},{"id":"b","label":"It's a red bridge."},{"id":"c","label":"Good night yesterday."}],"answer":{"kind":"choice","accepted":["a"]},"hint":"对方在问候你、询问近况。","explanation":"可以回答“I'm fine, thank you.”，也可以根据真实情况说“I’m great.”。"},
+  {"id":"en5-greeting-apply","objectiveId":"en5-dialogue","subject":"english","phase":"apply","context":"forest-camp","contextText":"你在森林营地遇到一位同伴。","prompt":"选择一句自然的英文问候。","choices":[{"id":"a","label":"Good morning!"},{"id":"b","label":"I am a bridge."},{"id":"c","label":"How many wood?"}],"answer":{"kind":"choice","accepted":["a"]},"hint":"见面时可以根据时间说早上好。","explanation":"Good morning! 是常见的早晨问候语。"}
+ ]
+}
