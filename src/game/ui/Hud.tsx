@@ -128,11 +128,11 @@ function InteractControl({ touch }: { touch: boolean }) {
   const busy = useGame((s) => !!s.dialog || s.mathOpen || s.celebrate || s.paused || s.help);
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
-  const isBoard = nearby === "observation-board";
+  const isWorldClue = nearby === "observation-board" || nearby === "supply-crates" || nearby === "signal-beacon";
   return (
     <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
-      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isBoard ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
-      <button className="interact-btn" onClick={interact}>{isBoard ? "🔎 查看线索" : "💬 对话"}<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
+      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isWorldClue ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
+      <button className="interact-btn" onClick={interact}>{isWorldClue ? "🔎 查看线索" : "💬 对话"}<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
     </div>
   );
 }
