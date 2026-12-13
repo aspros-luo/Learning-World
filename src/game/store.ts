@@ -169,6 +169,7 @@ export const useGame = create<GameState>()(
       setHelp: (help) => set({ help }),
       closeCelebrate: () => set({ celebrate: false }),
       markCrossed: () => {
+        if (get().stage !== "solved") return;
         useProfiles.getState().markCampaignBridgeCrossed();
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
