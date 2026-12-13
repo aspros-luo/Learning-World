@@ -69,7 +69,18 @@ export interface DialogScript {
   choices: { label: string; action: DialogAction }[];
 }
 
-export function getDialog(npc: NpcId, stage: QuestStage): DialogScript {
+export function getDialog(npc: NpcId, stage: QuestStage, firstChapterComplete = false): DialogScript {
+  if (npc === "keeper" && firstChapterComplete) {
+    return {
+      name: "灯塔守望者",
+      lines: [
+        "晨光村的三项学习委托都完成了！你帮助村民重新点亮了知识灯塔。",
+        "你已经学会观察、计算和与伙伴交流，但真正的掌握还需要在不同时间、不同情境中继续练习。",
+        "远处的知识森林已经显现出道路。下一次远征，我们将在那里寻找新的线索！",
+      ],
+      choices: [{ label: "期待下一次远征！", action: "close" }],
+    };
+  }
   if (npc === "keeper") {
     return {
       name: "灯塔守望者",
