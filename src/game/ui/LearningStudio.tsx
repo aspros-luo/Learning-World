@@ -4,7 +4,7 @@ import type { Exercise, Subject } from "../learning/types";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
-  getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, isFirstChapterComplete,
+  getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, isFirstChapterComplete, isQuestAvailable,
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 
@@ -143,16 +143,17 @@ export function LearningStudio() {
                 {campaignQuests.map((quest) => {
                   const completed = campaignProgress.completedQuestIds.includes(quest.id);
                   const active = campaignProgress.activeQuestId === quest.id;
+                  const available = isQuestAvailable(campaignProgress, quest.id);
                   return (
                     <button
                       key={quest.id}
                       className={active ? "btn-primary text-left" : "btn-secondary text-left"}
-                      disabled={completed}
+                      disabled={completed || !available}
                       onClick={() => chooseQuest(quest.id)}
                     >
                       <span className="block text-xs opacity-75">{subjectNames[quest.subject as Subject]}</span>
                       <strong className="block">{quest.title}</strong>
-                      <span className="block text-xs">{completed ? "✓ 已完成" : active ? "进行中" : "开始委托"}</span>
+                      <span className="block text-xs">{completed ? "✓ 已完成" : active ? "进行中" : available ? "开始委托" : "等待前置委托"}</span>
                     </button>
                   );
                 })}
