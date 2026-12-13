@@ -16,14 +16,14 @@ function emptyObjective(objectiveId:string,subject:Subject):ObjectiveProgress {
 export function recordAttempt(record:LearningRecord,attempt:LearningAttempt):LearningRecord {
  const previous=record.objectives[attempt.objectiveId]??emptyObjective(attempt.objectiveId,attempt.subject);
  const attempts=previous.attempts+1, correctAttempts=previous.correctAttempts+(attempt.correct?1:0);
- const successfulPhases=attempt.correct&&!previous.successfulPhases.includes(attempt.phase)?[...previous.successfulPhases,attempt.phase]:previous.successfulPhases;
+ const successfulPhases=attempt.correct&&!previous.successfulPhases.includes(attempt.phase)?[...previous.successfulPhases,attempt.phase]:!attempt.correct&&attempt.phase==="review"?previous.successfulPhases.filter(p=>p!=="review"):previous.successfulPhases;
  const distinctContexts=attempt.correct&&!previous.distinctContexts.includes(attempt.contextKey)?[...previous.distinctContexts,attempt.contextKey]:previous.distinctContexts;
  const phaseCoverage=["understand","apply","transfer","review"].every(p=>successfulPhases.includes(p));
  // A correct response alone never grants mastery. Require three distinct phases and contexts.
- const candidateMastery=phaseCoverage&&distinctContexts.length>=3;
+ const candidateMastery=attempt.correct&&phaseCoverage&&distinctContexts.length>=4;
  const intervalDays=attempt.correct?Math.max(1,previous.intervalDays===0?1:Math.round(previous.intervalDays*previous.easeFactor)):1;
  const easeFactor=attempt.correct?Math.max(1.3,previous.easeFactor+0.1):Math.max(1.3,previous.easeFactor-0.2);
- const masteredAt=candidateMastery?attempt.attemptedAt:previous.masteredAt;
+ const masteredAt=candidateMastery?attempt.attemptedAt:!attempt.correct&&attempt.phase==="review"?null:previous.masteredAt;
  const progress:ObjectiveProgress={...previous,status:candidateMastery?"mastered":attempt.correct?"review":"learning",attempts,correctAttempts,successfulPhases,distinctContexts,intervalDays,easeFactor,dueAt:attempt.attemptedAt+intervalDays*86400000,lastAttemptAt:attempt.attemptedAt,masteredAt};
  return {schemaVersion:1,attempts:[...record.attempts,attempt],objectives:{...record.objectives,[attempt.objectiveId]:progress}};
 }
