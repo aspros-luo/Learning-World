@@ -70,33 +70,35 @@ export function recordAttempt(record: LearningRecord, attempt: LearningAttempt):
     ?? emptyObjective(attempt.objectiveId, attempt.subject);
   const attempts = previous.attempts + 1;
   const correctAttempts = previous.correctAttempts + (attempt.correct ? 1 : 0);
-
+  const isReview = attempt.phase === "review";
+  const failedReview = isReview && !attempt.correct;
   const successfulPhases = attempt.correct && !previous.successfulPhases.includes(attempt.phase)
     ? [...previous.successfulPhases, attempt.phase]
-    : !attempt.correct && attempt.phase === "review"
+    : failedReview
       ? previous.successfulPhases.filter((phase) => phase !== "review")
       : previous.successfulPhases;
-
   const distinctContexts = attempt.correct && !previous.distinctContexts.includes(attempt.contextKey)
     ? [...previous.distinctContexts, attempt.contextKey]
     : previous.distinctContexts;
 
   const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
   const phaseCoverage = requiredPhases.every((phase) => successfulPhases.includes(phase));
-
-  // Mastery requires all four phases and four distinct contexts, never a single correct answer.
   const candidateMastery = attempt.correct && phaseCoverage && distinctContexts.length >= 4;
-  const intervalDays = attempt.correct
-    ? Math.max(1, previous.intervalDays === 0 ? 1 : Math.round(previous.intervalDays * previous.easeFactor))
-    : 1;
-  const easeFactor = attempt.correct
-    ? Math.max(1.3, previous.easeFactor + 0.1)
-    : Math.max(1.3, previous.easeFactor - 0.2);
+  const day = 86_400_000;
 
-  // Ordinary practice mistakes do not erase mastery; a failed due review does.
-  const revokeMastery = !attempt.correct
-    && attempt.phase === "review"
-    && previous.status === "mastered";
+  // Ordinary practice builds evidence; only a successful delayed review grows the interval.
+  const intervalDays = isReview
+    ? failedReview
+      ? 1
+      : Math.max(1, previous.intervalDays === 0 ? 3 : Math.round(previous.intervalDays * (previous.easeFactor + 0.1)))
+    : Math.max(1, previous.intervalDays);
+  const easeFactor = isReview
+    ? failedReview
+      ? Math.max(1.3, previous.easeFactor - 0.2)
+      : Math.max(1.3, previous.easeFactor + 0.1)
+    : previous.easeFactor;
+
+  const revokeMastery = failedReview && previous.status === "mastered";
   const status = candidateMastery
     ? "mastered"
     : revokeMastery
@@ -106,11 +108,18 @@ export function recordAttempt(record: LearningRecord, attempt: LearningAttempt):
         : attempt.correct
           ? "review"
           : "learning";
-  const masteredAt = candidateMastery
-    ? attempt.attemptedAt
-    : revokeMastery
-      ? null
+  const masteredAt = revokeMastery
+    ? null
+    : candidateMastery && previous.status !== "mastered"
+      ? attempt.attemptedAt
       : previous.masteredAt;
+
+  // First review is scheduled after transfer. Later review attempts alone move that schedule.
+  const dueAt = isReview
+    ? attempt.attemptedAt + intervalDays * day
+    : attempt.phase === "transfer" && attempt.correct && previous.dueAt === null
+      ? attempt.attemptedAt + intervalDays * day
+      : previous.dueAt;
 
   const progress: ObjectiveProgress = {
     ...previous,
@@ -121,7 +130,7 @@ export function recordAttempt(record: LearningRecord, attempt: LearningAttempt):
     distinctContexts,
     intervalDays,
     easeFactor,
-    dueAt: attempt.attemptedAt + intervalDays * 86_400_000,
+    dueAt,
     lastAttemptAt: attempt.attemptedAt,
     masteredAt,
   };
