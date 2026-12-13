@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Learning World Grade Curriculum Map",
+  "type": "object",
+  "required": [
+    "id",
+    "grade",
+    "title",
+    "status",
+    "policy",
+    "sources",
+    "subjects"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "grade": {
+      "const": 5
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "mapping-in-progress",
+        "content-review",
+        "ready"
+      ]
+    },
+    "policy": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false
+}
