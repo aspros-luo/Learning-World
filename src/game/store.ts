@@ -4,7 +4,7 @@ import {
   checkAnswer, completeChallenge, initialProgress, shouldAutoOpenLighthouseBriefing,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
-import { SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 
 export const SAVE_KEY = "learning-world-save-v1";
@@ -79,7 +79,18 @@ export const useGame = create<GameState>()(
         useProfiles.getState().collectCampaignClue(clueId);
       },
       resetNonce: 0,
-      start: () => set((s) => ({ started: true, ...(shouldAutoOpenLighthouseBriefing(s) && !s.dialog ? { dialog: { npc: "keeper" as const, line: 0 } } : {}) })),
+      start: () => set((s) => {
+        // Recover when the position was saved but the bridge-crossing flag was not.
+        const crossedBridge = s.crossedBridge || (s.stage === "solved" && s.pos.x > BRIDGE_FAR_BANK_X);
+        const recovered = { ...s, crossedBridge };
+        return {
+          started: true,
+          ...(crossedBridge !== s.crossedBridge ? { crossedBridge } : {}),
+          ...(shouldAutoOpenLighthouseBriefing(recovered) && !s.dialog
+            ? { dialog: { npc: "keeper" as const, line: 0 } }
+            : {}),
+        };
+      }),
       setNearby: (nearby) => set({ nearby }),
       interact: () => {
         const s = get();
