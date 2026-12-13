@@ -12,6 +12,8 @@ const ready = (objectiveId: string): ObjectiveProgress => ({
   easeFactor: 2.5, dueAt: Date.now() + 86400000, lastAttemptAt: Date.now(), masteredAt: null,
 });
 
+const readyProgress = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true };
+
 describe("campaign runtime", () => {
   it("loads the first chapter's subject quests from campaign content", () => {
     expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
@@ -36,12 +38,13 @@ describe("campaign runtime", () => {
   it("loads clue prerequisites from campaign content", () => {
     expect(getCampaignClues().map((clue) => clue.id)).toEqual(["village-observation", "supply-manifest", "distant-message"]);
     expect(getCampaignClue("supply-manifest")?.requiredCompletedQuestIds).toEqual(["ch1-chinese-observation"]);
-    expect(isCampaignClueAvailable(initialCampaignProgress, "village-observation")).toBe(true);
+    expect(isCampaignClueAvailable(initialCampaignProgress, "village-observation")).toBe(false);
+    expect(isCampaignClueAvailable(readyProgress, "village-observation")).toBe(true);
     expect(isCampaignClueAvailable(initialCampaignProgress, "supply-manifest")).toBe(false);
     expect(isCampaignClueAvailable(initialCampaignProgress, "unknown-clue")).toBe(false);
   });
   it("does not request a clue whose dependent commission is already complete", () => {
-    const completed = { ...initialCampaignProgress, completedQuestIds: ["ch1-chinese-observation"] };
+    const completed = { ...readyProgress, completedQuestIds: ["ch1-chinese-observation"] };
     expect(isCampaignClueAvailable(completed, "village-observation")).toBe(false);
     expect(collectCampaignClue(completed, "village-observation")).toBe(completed);
   });
@@ -56,7 +59,7 @@ describe("campaign runtime", () => {
     }
   });
   it("records an exploration clue once and keeps the operation idempotent", () => {
-    const first = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const first = collectCampaignClue(readyProgress, "village-observation");
     const second = collectCampaignClue(first, "village-observation");
     expect(first.collectedClueIds).toEqual(["village-observation"]);
     expect(second).toBe(first);
@@ -64,7 +67,7 @@ describe("campaign runtime", () => {
   it("unlocks commissions in story order and prevents skipping prerequisites", () => {
     const [chinese, math, english] = getCampaignQuests();
     expect(isQuestAvailable(initialCampaignProgress, chinese!.id)).toBe(false);
-    const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const observed = collectCampaignClue(readyProgress, "village-observation");
     expect(isQuestAvailable(observed, chinese!.id)).toBe(true);
     expect(isQuestAvailable(initialCampaignProgress, math!.id)).toBe(false);
     let progress = startQuest(observed, chinese!.id);
@@ -81,7 +84,7 @@ describe("campaign runtime", () => {
   });
 
   it("preserves collected exploration clues when completing a quest", () => {
-    const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const observed = collectCampaignClue(readyProgress, "village-observation");
     const started = startQuest(observed, "ch1-chinese-observation");
     const completed = completeQuest(started, "ch1-chinese-observation");
     expect(completed.activeQuestId).toBeNull();
@@ -113,7 +116,7 @@ describe("campaign runtime", () => {
   });
 
   it("completes the first chapter only after every subject quest is completed", () => {
-    let progress = collectCampaignClue(initialCampaignProgress, "village-observation");
+    let progress = collectCampaignClue(readyProgress, "village-observation");
     for (const [index, quest] of getCampaignQuests().entries()) {
       if (index === 1) progress = collectCampaignClue(progress, "supply-manifest");
       if (index === 2) progress = collectCampaignClue(progress, "distant-message");
