@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
+import { PoetAcademy } from "./PoetAcademy";
 import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员" } as const;
@@ -15,6 +16,7 @@ export function Hud() {
   return (
     <>
       <TopBar />
+      <PoetAcademy />
       <QuestTracker />
       <InteractControl touch={touch} />
       {touch && <Joystick />}
