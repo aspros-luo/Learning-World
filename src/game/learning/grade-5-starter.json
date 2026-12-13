@@ -100,68 +100,6 @@
       "explanation": "外形、动作等具体细节能让特点更清楚。"
     },
     {
-      "id": "en5-greeting-understand",
-      "objectiveId": "en5-dialogue",
-      "subject": "english",
-      "phase": "understand",
-      "context": "village-gate",
-      "contextText": "一位新伙伴向你挥手微笑。",
-      "prompt": "“Hello! How are you?” 最合适的回应是什么？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "I'm fine, thank you."
-        },
-        {
-          "id": "b",
-          "label": "It's a red bridge."
-        },
-        {
-          "id": "c",
-          "label": "Good night yesterday."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "a"
-        ]
-      },
-      "hint": "对方在问候你、询问近况。",
-      "explanation": "可以回答“I'm fine, thank you.”，也可以根据真实情况说“I’m great.”。"
-    },
-    {
-      "id": "en5-greeting-apply",
-      "objectiveId": "en5-dialogue",
-      "subject": "english",
-      "phase": "apply",
-      "context": "forest-camp",
-      "contextText": "你在森林营地遇到一位同伴。",
-      "prompt": "选择一句自然的英文问候。",
-      "choices": [
-        {
-          "id": "a",
-          "label": "Good morning!"
-        },
-        {
-          "id": "b",
-          "label": "I am a bridge."
-        },
-        {
-          "id": "c",
-          "label": "How many wood?"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "a"
-        ]
-      },
-      "hint": "见面时可以根据时间说早上好。",
-      "explanation": "Good morning! 是常见的早晨问候语。"
-    },
-    {
       "id": "zh5-observation-apply",
       "objectiveId": "zh5-u1-kp01",
       "subject": "chinese",
@@ -270,68 +208,6 @@
       },
       "hint": "0.9 × 8。",
       "explanation": "0.9 × 8 = 7.2米。"
-    },
-    {
-      "id": "en5-greeting-transfer",
-      "objectiveId": "en5-dialogue",
-      "subject": "english",
-      "phase": "transfer",
-      "context": "market-square",
-      "contextText": "你在集市遇到一位新朋友。",
-      "prompt": "选择最自然的回应：“Nice to meet you.”",
-      "choices": [
-        {
-          "id": "a",
-          "label": "Nice to meet you, too."
-        },
-        {
-          "id": "b",
-          "label": "I have two apples."
-        },
-        {
-          "id": "c",
-          "label": "It is Monday."
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "a"
-        ]
-      },
-      "hint": "对方说很高兴认识你，你也可以礼貌回应。",
-      "explanation": "Nice to meet you, too. 表示“我也很高兴认识你”。"
-    },
-    {
-      "id": "en5-greeting-review",
-      "objectiveId": "en5-dialogue",
-      "subject": "english",
-      "phase": "review",
-      "context": "library-door",
-      "contextText": "几天后，你在图书馆遇见另一位新同学。",
-      "prompt": "对方说“Good to see you again!” 你可以怎么回答？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "Good to see you, too!"
-        },
-        {
-          "id": "b",
-          "label": "I am reading a blue."
-        },
-        {
-          "id": "c",
-          "label": "How old is the bridge?"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "a"
-        ]
-      },
-      "hint": "对方表达再次见到你的高兴。",
-      "explanation": "Good to see you, too! 是自然的回应。"
     },
     {
       "id": "en5-vocabulary-in-context-understand",
