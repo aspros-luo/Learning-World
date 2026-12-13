@@ -182,7 +182,7 @@ export const useGame = create<GameState>()(
       },
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () => {
-        useProfiles.getState().resetCampaignProgress();
+        useProfiles.getState().resetAllCampaignProgress();
         set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, resetNonce: s.resetNonce + 1 }));
       },
     }),
