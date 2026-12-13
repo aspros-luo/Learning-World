@@ -58,7 +58,7 @@ describe("bridge repair quest rules", () => {
 
 
   it("does not expose campaign handoffs before the lighthouse briefing", () => {
-    const progress = { activeQuestId: null, completedQuestIds: [] };
+    const progress = { activeQuestId: null, completedQuestIds: [], collectedClueIds: [] };
     const script = getDialog("keeper", "solved", progress, false);
     expect(script.choices[0]?.action).toBe("briefed");
   });
