@@ -1,0 +1,677 @@
+{
+  "id": "grade-5-curriculum-map",
+  "grade": 5,
+  "title": "五年级全年课程知识地图",
+  "status": "mapping-in-progress",
+  "policy": {
+    "completionDefinition": "完成五年级主线意味着完成本课程版本映射的全部必修知识点，并通过理解、情境应用、独立迁移和延迟复测；剧情通关与学习掌握度分开记录。",
+    "coverageRule": "每个知识点至少关联一个主线任务；只出现在对白或一次选择题中不算覆盖。",
+    "sourceRule": "目录未核验时标记 provisional 或 pending，不得将推测包装成教材事实。",
+    "masteryCycle": [
+      "接触与理解",
+      "情境应用",
+      "独立挑战",
+      "延迟复习",
+      "掌握确认"
+    ]
+  },
+  "sources": [
+    {
+      "id": "pep-chinese-5",
+      "subject": "chinese",
+      "publisher": "人民教育出版社",
+      "isbn": "9787107414862",
+      "grade": 5,
+      "volume": "first",
+      "edition": "待核版权页",
+      "verification": "partial",
+      "notes": "第三方书目线索指向人教版五年级上册；新旧版目录差异待核。"
+    },
+    {
+      "id": "pep-math-5",
+      "subject": "math",
+      "publisher": "人民教育出版社",
+      "isbn": "9787107389184",
+      "grade": 5,
+      "volume": "unknown",
+      "edition": "疑似2026秋新版",
+      "verification": "partial",
+      "notes": "检索到新版五年级上册目录线索；上下册与版权页待确认。"
+    },
+    {
+      "id": "fltrp-english-5",
+      "subject": "english",
+      "publisher": "外语教学与研究出版社",
+      "isbn": "9787521372519",
+      "grade": 5,
+      "volume": "unknown",
+      "edition": "待核系列/册次",
+      "verification": "pending",
+      "notes": "尚未可靠匹配ISBN对应教材系列与目录。"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "chinese",
+      "title": "语文",
+      "sourceId": "pep-chinese-5",
+      "verification": "partial",
+      "units": [
+        {
+          "id": "zh5-u1",
+          "volume": "first",
+          "unit": "第一单元",
+          "title": "借事物表达情感与思考",
+          "sourceItems": [
+            "桂花雨",
+            "落花生",
+            "珍珠鸟",
+            "制定班级公约",
+            "我的心爱之物"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u1-kp01",
+              "title": "联系生活经验理解文本情感",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u1-kp02",
+              "title": "抓住事物特点进行细致观察与描写",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u1-kp03",
+              "title": "借具体事物表达思想与品质",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u1-kp04",
+              "title": "协商制定共同规则",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u1-kp05",
+              "title": "选择典型材料写清心爱之物",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u2",
+          "volume": "first",
+          "unit": "第二单元",
+          "title": "阅读策略与人物故事",
+          "sourceItems": [
+            "冀中的地道战",
+            "将相和",
+            "什么比猎豹的速度更快",
+            "“诺曼底号”遇难记",
+            "“漫画”老师"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u2-kp01",
+              "title": "根据阅读目的选择阅读方法",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u2-kp02",
+              "title": "提高阅读速度并抓取关键信息",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u2-kp03",
+              "title": "梳理事件顺序、人物关系与因果",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u2-kp04",
+              "title": "通过语言动作和事件分析人物",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u2-kp05",
+              "title": "用典型事例和细节刻画人物",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u3",
+          "volume": "first",
+          "unit": "第三单元",
+          "title": "民间故事与创造性表达",
+          "sourceItems": [
+            "猎人海力布",
+            "牛郎织女（一）（二）",
+            "讲民间故事",
+            "故事新编"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u3-kp01",
+              "title": "把握民间故事情节与人物形象",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u3-kp02",
+              "title": "复述故事并保持情节完整连贯",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u3-kp03",
+              "title": "体会民间故事的想象特点与文化内涵",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u3-kp04",
+              "title": "根据原故事结构合理改编情节",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u4",
+          "volume": "first",
+          "unit": "第四单元",
+          "title": "家国情怀与历史表达",
+          "sourceItems": [
+            "示儿",
+            "题临安邸",
+            "己亥杂诗",
+            "少年中国说",
+            "圆明园的毁灭",
+            "梅兰芳蓄须明志",
+            "二十年后的家乡"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u4-kp01",
+              "title": "诵读古诗并借助注释理解诗意",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u4-kp02",
+              "title": "体会诗文情感、志向与表达方式",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u4-kp03",
+              "title": "搜集资料并理解历史事件",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u4-kp04",
+              "title": "通过具体材料表达家国情怀",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u4-kp05",
+              "title": "展开合理想象描写未来生活",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u5",
+          "volume": "first",
+          "unit": "第五单元",
+          "title": "说明性文章与观察",
+          "sourceItems": [
+            "太阳",
+            "松鼠",
+            "介绍一种事物"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u5-kp01",
+              "title": "提取说明对象的关键特征",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u5-kp02",
+              "title": "辨别列数字、作比较、打比方等说明方法",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u5-kp03",
+              "title": "体会说明文语言准确性",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u5-kp04",
+              "title": "按说明顺序介绍事物",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u6",
+          "volume": "first",
+          "unit": "第六单元",
+          "title": "父母之爱与场景描写",
+          "sourceItems": [
+            "慈母情深",
+            "父爱之舟",
+            "“精彩极了”和“糟糕透了”",
+            "父母之爱",
+            "我想对您说"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u6-kp01",
+              "title": "通过场景和细节体会情感",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u6-kp02",
+              "title": "理解不同表达方式中的父母之爱",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u6-kp03",
+              "title": "倾听并表达对亲情问题的看法",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u6-kp04",
+              "title": "围绕真实感受组织书信内容",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u7",
+          "volume": "first",
+          "unit": "第七单元",
+          "title": "四时景物与动态描写",
+          "sourceItems": [
+            "古诗词三首",
+            "四季之美",
+            "鸟的天堂",
+            "月迹",
+            "即景"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u7-kp01",
+              "title": "借助关键词句想象古诗词画面",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u7-kp02",
+              "title": "按时间或空间顺序观察描写景物",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u7-kp03",
+              "title": "体会静态描写与动态描写",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u7-kp04",
+              "title": "抓住景物变化写出景致特点",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "zh5-u8",
+          "volume": "first",
+          "unit": "第八单元",
+          "title": "读书方法与读书分享",
+          "sourceItems": [
+            "古人谈读书",
+            "忆读书",
+            "我的“长生果”",
+            "推荐一本书"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "zh5-u8-kp01",
+              "title": "理解古人读书方法并联系自身学习",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u8-kp02",
+              "title": "梳理作者读书经历与阅读感受",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u8-kp03",
+              "title": "形成适合自己的阅读方法与习惯",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "zh5-u8-kp04",
+              "title": "有依据地推荐书籍并表达理由",
+              "sourceStatus": "provisional"
+            }
+          ]
+        }
+      ],
+      "note": "当前为可检索到的统编版五年级上册目录样本，用户ISBN仍需版权页核验；下册待补。"
+    },
+    {
+      "id": "math",
+      "title": "数学",
+      "sourceId": "pep-math-5",
+      "verification": "partial",
+      "units": [
+        {
+          "id": "ma5-u1",
+          "volume": "first",
+          "unit": "第一单元",
+          "title": "观察简单组合体",
+          "sourceItems": [
+            "观察简单组合体"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u1-kp01",
+              "title": "从前面、上面、左面观察组合体",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u1-kp02",
+              "title": "根据不同方向的平面图形还原组合体",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u1-kp03",
+              "title": "理解同一视图可能对应不同组合体",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u2",
+          "volume": "first",
+          "unit": "第二单元",
+          "title": "小数乘法",
+          "sourceItems": [
+            "小数乘整数",
+            "小数乘小数",
+            "积的近似数",
+            "运算律推广"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u2-kp01",
+              "title": "小数乘整数的算理与算法",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u2-kp02",
+              "title": "小数乘小数及积的小数位数",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u2-kp03",
+              "title": "积的近似数与估算检验",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u2-kp04",
+              "title": "整数乘法运算律推广到小数",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u2-kp05",
+              "title": "小数乘法解决实际问题",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u3",
+          "volume": "first",
+          "unit": "第三单元",
+          "title": "小数除法",
+          "sourceItems": [
+            "除数是整数的小数除法",
+            "一个数除以小数",
+            "商的近似数",
+            "循环小数",
+            "计算器探索规律"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u3-kp01",
+              "title": "除数是整数的小数除法",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u3-kp02",
+              "title": "一个数除以小数及转化算理",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u3-kp03",
+              "title": "商的近似数与情境取值",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u3-kp04",
+              "title": "循环小数及有限/无限小数初步认识",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u3-kp05",
+              "title": "用计算器探索规律并解释发现",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u4",
+          "volume": "first",
+          "unit": "第四单元",
+          "title": "图形的运动",
+          "sourceItems": [
+            "轴对称",
+            "平移",
+            "旋转",
+            "设计图案"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u4-kp01",
+              "title": "识别轴对称图形并确定对称轴",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u4-kp02",
+              "title": "在方格纸上描述图形平移",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u4-kp03",
+              "title": "认识图形旋转及其特征",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u4-kp04",
+              "title": "组合运动设计图案",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u5",
+          "volume": "first",
+          "unit": "第五单元",
+          "title": "用字母表示数和数量关系",
+          "sourceItems": [
+            "用字母表示数和数量关系",
+            "探秘百数表"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u5-kp01",
+              "title": "用字母表示数及数量关系",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u5-kp02",
+              "title": "用含字母式子表示规律与一般关系",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u5-kp03",
+              "title": "用式子表达并解决实际问题",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u6",
+          "volume": "first",
+          "unit": "第六单元",
+          "title": "多边形的面积",
+          "sourceItems": [
+            "平行四边形",
+            "三角形",
+            "梯形",
+            "组合图形",
+            "格点多边形"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u6-kp01",
+              "title": "推导并应用平行四边形面积公式",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u6-kp02",
+              "title": "推导并应用三角形面积公式",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u6-kp03",
+              "title": "推导并应用梯形面积公式",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u6-kp04",
+              "title": "分解并计算组合图形面积",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u6-kp05",
+              "title": "探究格点多边形面积",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u7",
+          "volume": "first",
+          "unit": "第七单元",
+          "title": "可能性",
+          "sourceItems": [
+            "可能性",
+            "掷一掷"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u7-kp01",
+              "title": "区分确定事件与不确定事件",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u7-kp02",
+              "title": "比较事件发生可能性的大小",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u7-kp03",
+              "title": "通过试验数据分析随机现象",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u7-kp04",
+              "title": "设计并判断公平游戏规则",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-u8",
+          "volume": "first",
+          "unit": "第八单元",
+          "title": "复习与关联",
+          "sourceItems": [
+            "复习与关联"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-u8-kp01",
+              "title": "建立数与运算、代数、图形、概率知识联系",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-u8-kp02",
+              "title": "在陌生情境中选择策略并解释推理",
+              "sourceStatus": "provisional"
+            }
+          ]
+        },
+        {
+          "id": "ma5-practice",
+          "volume": "first",
+          "unit": "综合实践",
+          "title": "有趣的密铺与植树问题",
+          "sourceItems": [
+            "密铺",
+            "植树问题"
+          ],
+          "sourceStatus": "provisional",
+          "knowledgePoints": [
+            {
+              "id": "ma5-practice-kp01",
+              "title": "发现平面图形密铺规律并设计图案",
+              "sourceStatus": "provisional"
+            },
+            {
+              "id": "ma5-practice-kp02",
+              "title": "识别间隔数与植树棵数关系并解决问题",
+              "sourceStatus": "provisional"
+            }
+          ]
+        }
+      ],
+      "note": "按检索到的2024审定/2026秋新版五年级上册目录先建 provisional 条目；不可套用旧版目录，下册待核。"
+    },
+    {
+      "id": "english",
+      "title": "英语",
+      "sourceId": "fltrp-english-5",
+      "verification": "pending",
+      "units": [],
+      "pendingWork": [
+        "确认ISBN对应教材系列、主编、年级册次和版次",
+        "取得目录后拆分主题语境、核心词汇、核心句型、语音/语法功能、听说读写技能",
+        "为每个单元建立可观察的交际任务与独立迁移挑战"
+      ],
+      "note": "英语目录未确认，知识点暂不臆造。"
+    }
+  ]
+}
