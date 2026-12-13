@@ -85,17 +85,17 @@ function QuestTracker() {
     : chapterComplete
       ? "晨光村委托已完成，新的区域将在后续章节开放"
       : p.lighthouseBriefed
-        ? !campaignProgress.collectedClueIds.includes("village-observation")
-          ? "去村庄广场边的观察记录牌，收集第一条线索"
-          : !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
-            ? "去图书馆找图书管理员，领取观察者的笔记"
-            : !campaignProgress.collectedClueIds.includes("supply-manifest")
-              ? "去村庄西侧的远征物资箱，记录物资清单"
-              : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
-                ? "去村长那里，清点远征物资"
-                : !campaignProgress.collectedClueIds.includes("distant-message")
-                  ? "去灯塔旁的信号台，接收远方讯息"
-                  : "回到知识灯塔，联系远方的新伙伴"
+        ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
+          ? !campaignProgress.collectedClueIds.includes("village-observation")
+            ? "去村庄广场边的观察记录牌，收集第一条线索"
+            : "去图书馆找图书管理员，领取观察者的笔记"
+          : !campaignProgress.collectedClueIds.includes("supply-manifest")
+            ? "去村庄西侧的远征物资箱，记录物资清单"
+            : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
+              ? "去村长那里，清点远征物资"
+              : !campaignProgress.collectedClueIds.includes("distant-message")
+                ? "去灯塔旁的信号台，接收远方讯息"
+                : "回到知识灯塔，联系远方的新伙伴"
         : objectiveText(p);
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
