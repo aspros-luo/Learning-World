@@ -13,6 +13,7 @@ export interface Prop { x: number; z: number; s: number; v: number }
 export const NPCS = {
   chief: { x: -1.5, z: 1.8, rot: -0.6 },
   librarian: { x: -9.6, z: -5.4, rot: 0.5 },
+  keeper: { x: 16.2, z: -3, rot: -Math.PI / 2 },
 } as const;
 
 export const HOUSES: House[] = [
