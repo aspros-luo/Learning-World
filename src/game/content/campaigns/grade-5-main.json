@@ -23,6 +23,11 @@
       "notes": "教材目录索引出现对应 ISBN 978-7-107-38918-4、五年级上册；仍需出版社版权页及上下册确认。"
     }
   ],
+  "explorationClues": [
+    { "id": "village-observation", "title": "村庄观察线索", "requiredCompletedQuestIds": [] },
+    { "id": "supply-manifest", "title": "远征物资清单", "requiredCompletedQuestIds": ["ch1-chinese-observation"] },
+    { "id": "distant-message", "title": "远方伙伴讯息", "requiredCompletedQuestIds": ["ch1-math-number-tools"] }
+  ],
   "chapters": [
     {
       "id": "ch1",
