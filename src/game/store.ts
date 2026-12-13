@@ -79,7 +79,7 @@ export const useGame = create<GameState>()(
         useProfiles.getState().collectCampaignClue(clueId);
       },
       resetNonce: 0,
-      start: () => set({ started: true }),
+      start: () => set((s) => ({ started: true, ...(shouldAutoOpenLighthouseBriefing(s) && !s.dialog ? { dialog: { npc: "keeper" as const, line: 0 } } : {}) })),
       setNearby: (nearby) => set({ nearby }),
       interact: () => {
         const s = get();
@@ -140,7 +140,7 @@ export const useGame = create<GameState>()(
       setPaused: (paused) => set({ paused }),
       setHelp: (help) => set({ help }),
       closeCelebrate: () => set({ celebrate: false }),
-      markCrossed: () => set({ crossedBridge: true }),
+      markCrossed: () => set((s) => ({ crossedBridge: true, ...(shouldAutoOpenLighthouseBriefing({ ...s, crossedBridge: true }) && !s.dialog ? { dialog: { npc: "keeper" as const, line: 0 } } : {}) })),
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () => {
         useProfiles.getState().resetCampaignProgress();
