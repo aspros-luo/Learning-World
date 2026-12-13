@@ -24,11 +24,8 @@ export function LearningStudio() {
 
   const learningRequested = useGame((s) => s.learningOpen);
   const consumeLearningRequest = useGame((s) => s.consumeLearningStudioRequest);
-  const campaignProgress = useGame((s) => s.campaignProgress);
   const startCampaignQuest = useGame((s) => s.startCampaignQuest);
   const completeCampaignQuest = useGame((s) => s.completeCampaignQuest);
-  const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
-  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
 
   useEffect(() => {
     if (learningRequested) {
@@ -43,6 +40,9 @@ export function LearningStudio() {
   const add = useProfiles((s) => s.addProfile);
   const submit = useProfiles((s) => s.submit);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
+  const campaignProgress = profile?.campaignProgress ?? { activeQuestId: null, completedQuestIds: [] };
+  const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
 
   const available = useMemo(
     () => exercises.filter((exercise) =>
