@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  collectCampaignClue, completeQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
-  isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
+  collectCampaignClue, completeQuest, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
+  isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { ObjectiveProgress } from "../../learning/types";
 import starterPack from "../../learning/grade-5-starter.json";
@@ -26,6 +26,13 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("loads clue prerequisites from campaign content", () => {
+    expect(getCampaignClues().map((clue) => clue.id)).toEqual(["village-observation", "supply-manifest", "distant-message"]);
+    expect(getCampaignClue("supply-manifest")?.requiredCompletedQuestIds).toEqual(["ch1-chinese-observation"]);
+    expect(isCampaignClueAvailable(initialCampaignProgress, "village-observation")).toBe(true);
+    expect(isCampaignClueAvailable(initialCampaignProgress, "supply-manifest")).toBe(false);
+    expect(isCampaignClueAvailable(initialCampaignProgress, "unknown-clue")).toBe(false);
+  });
   it("records an exploration clue once and keeps the operation idempotent", () => {
     const first = collectCampaignClue(initialCampaignProgress, "village-observation");
     const second = collectCampaignClue(first, "village-observation");
