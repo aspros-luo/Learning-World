@@ -260,15 +260,15 @@ export function LearningStudio() {
                     }} placeholder="写下你的答案" />
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button className="btn-primary" disabled={!answer.trim()} onClick={handleSubmit}>
-                      {feedback === "correct" ? "再试一次" : "提交答案"}
+                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct"} onClick={handleSubmit}>
+                      {feedback === "correct" ? "已记录 ✓" : "提交答案"}
                     </button>
                     <button className="btn-secondary" onClick={() => setShowHint(!showHint)}>{showHint ? "收起提示" : "给我提示"}</button>
                   </div>
                   {showHint && <p className="feedback mt-3">💡 {exercise.hint}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
-                      {feedback === "correct" ? "回答正确！这只是一次学习证据。" : "这次还不正确，看看提示，再试一次。"}
+                      {feedback === "correct" ? "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。" : "这次还不正确，看看提示，再试一次。"}
                       <p className="mt-1 text-sm">{exercise.explanation}</p>
                       {feedback === "correct" && activeQuest && isQuestActivityComplete(
                         activeQuest,
