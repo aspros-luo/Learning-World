@@ -49,9 +49,24 @@ describe("bridge repair quest rules", () => {
     expect(getDialog("librarian", "solved", observed, true).choices[0]?.action).toBe("startChineseQuest");
   });
 
+  it("requires the supply manifest before the math commission", () => {
+    const progress = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation"], collectedClueIds: ["village-observation"] };
+    expect(getDialog("supply-crates", "solved", progress, true).choices[0]?.action).toBe("recordSupplies");
+    expect(getDialog("chief", "solved", progress, true).choices[0]?.action).toBe("close");
+    const supplied = { ...progress, collectedClueIds: ["village-observation", "supply-manifest"] };
+    expect(getDialog("chief", "solved", supplied, true).choices[0]?.action).toBe("startMathQuest");
+  });
+
+  it("requires the distant message before the English commission", () => {
+    const progress = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"], collectedClueIds: ["village-observation", "supply-manifest"] };
+    expect(getDialog("signal-beacon", "solved", progress, true).choices[0]?.action).toBe("recordSignal");
+    expect(getDialog("keeper", "solved", progress, true).choices[0]?.action).toBe("close");
+    const received = { ...progress, collectedClueIds: ["village-observation", "supply-manifest", "distant-message"] };
+    expect(getDialog("keeper", "solved", received, true).choices[0]?.action).toBe("startEnglishQuest");
+  });
   it("hands later commissions from the librarian to the chief and then the keeper", () => {
-    const chineseDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation"], collectedClueIds: ["village-observation"] };
-    const mathDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"], collectedClueIds: ["village-observation"] };
+    const chineseDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation"], collectedClueIds: ["village-observation", "supply-manifest"] };
+    const mathDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"], collectedClueIds: ["village-observation", "supply-manifest", "distant-message"] };
     expect(getDialog("chief", "solved", chineseDone, true).choices[0]?.action).toBe("startMathQuest");
     expect(getDialog("keeper", "solved", mathDone, true).choices[0]?.action).toBe("startEnglishQuest");
   });
