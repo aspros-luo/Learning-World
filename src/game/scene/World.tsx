@@ -357,9 +357,9 @@ function Npc({ id }: { id: CharacterId }) {
   useFrame(({ clock }) => {
     if (marker.current) marker.current.position.y = 2.7 + Math.sin(clock.elapsedTime * 3) * 0.12;
   });
-  const crossedBridge = useGame((s) => s.crossedBridge);
-  const briefed = useGame((s) => s.lighthouseBriefed);
   const campaignProgress = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
+  const crossedBridge = campaignProgress.crossedBridge;
+  const briefed = campaignProgress.lighthouseBriefed;
   const chineseDone = campaignProgress.completedQuestIds.includes("ch1-chinese-observation");
   const mathDone = campaignProgress.completedQuestIds.includes("ch1-math-number-tools");
   const englishDone = campaignProgress.completedQuestIds.includes("ch1-english-first-contact");
@@ -439,8 +439,8 @@ function Npc({ id }: { id: CharacterId }) {
 }
 
 function ObservationBoard() {
-  const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
   const campaignProgress = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
+  const unlocked = campaignProgress.crossedBridge && campaignProgress.lighthouseBriefed;
   const available = unlocked && isCampaignClueAvailable(campaignProgress, "village-observation");
   const nearby = useGame((s) => s.nearby === "observation-board");
   const marker = useRef<THREE.Group>(null);
@@ -477,10 +477,10 @@ function ObservationBoard() {
   );
 }
 function SupplyCrates() {
-  const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
   const nearby = useGame((s) => s.nearby === "supply-crates");
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
+  const unlocked = campaignProgress.crossedBridge && campaignProgress.lighthouseBriefed;
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 1.9 + Math.sin(clock.elapsedTime * 3) * 0.12; });
   const available = unlocked && isCampaignClueAvailable(campaignProgress, "supply-manifest");
@@ -511,10 +511,10 @@ function SupplyCrates() {
 }
 
 function SignalBeacon() {
-  const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
   const nearby = useGame((s) => s.nearby === "signal-beacon");
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
+  const unlocked = campaignProgress.crossedBridge && campaignProgress.lighthouseBriefed;
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 2.2 + Math.sin(clock.elapsedTime * 3) * 0.12; });
   const available = unlocked && isCampaignClueAvailable(campaignProgress, "distant-message");
@@ -539,15 +539,16 @@ function SignalBeacon() {
 }
 function QuestWaypoint() {
   const stage = useGame((s) => s.stage);
-  const crossedBridge = useGame((s) => s.crossedBridge);
-  const lighthouseBriefed = useGame((s) => s.lighthouseBriefed);
   const xp = useGame((s) => s.xp);
   const coins = useGame((s) => s.coins);
   const rewardClaimed = useGame((s) => s.rewardClaimed);
-  const progress = { stage, crossedBridge, lighthouseBriefed, xp, coins, rewardClaimed };
   const campaign = useProfiles((s) =>
     s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
   );
+  const progress = {
+    stage, crossedBridge: campaign.crossedBridge, lighthouseBriefed: campaign.lighthouseBriefed,
+    xp, coins, rewardClaimed,
+  };
   const target = getQuestWaypoint(progress, campaign);
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
