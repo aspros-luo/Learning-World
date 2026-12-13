@@ -49,14 +49,22 @@ export function LearningStudio() {
     if (!activeQuest) return;
     setSubject(activeQuest.subject);
     const objectiveIds = getQuestObjectiveIds(activeQuest);
-    const firstExercise = exercises.find((item) =>
-      item.subject === activeQuest.subject && objectiveIds.includes(item.objectiveId),
+    const record = profile?.record ?? emptyLearningRecord;
+    const pendingObjectiveId = objectiveIds.find((id) =>
+      !record.objectives[id]?.successfulPhases.includes("understand"),
     );
+    const firstExercise = pendingObjectiveId
+      ? exercises.find((item) => item.objectiveId === pendingObjectiveId && item.phase === "understand")
+      : nextExercise(
+          exercises.filter((item) => item.subject === activeQuest.subject && objectiveIds.includes(item.objectiveId)),
+          record,
+          activeQuest.subject,
+        );
     setSelected(firstExercise?.id ?? "");
     setAnswer("");
     setFeedback(null);
     setShowHint(false);
-  }, [activeQuest?.id]);
+  }, [activeQuest?.id, activeId]);
 
   const available = useMemo(
     () => exercises.filter((exercise) =>
