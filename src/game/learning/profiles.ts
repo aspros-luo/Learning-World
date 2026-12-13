@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
+import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
 import {
   briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeQuest, initialCampaignProgress,
@@ -90,7 +90,7 @@ export const useProfiles = create<ProfileState>()(
       submit: (exercise, answer) => {
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
-        if (!profile) return false;
+        if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
         const attempt = createAttempt(exercise, answer);
         set((current) => ({
           profiles: current.profiles.map((item) =>
