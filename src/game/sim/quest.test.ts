@@ -38,6 +38,12 @@ describe("bridge repair quest rules", () => {
     expect(script.choices[0]?.action).toBe("briefed");
   });
 
+  it("gives the lighthouse keeper a chapter-complete epilogue", () => {
+    const script = getDialog("keeper", "solved", true);
+    expect(script.lines[0]).toContain("三项学习委托都完成");
+    expect(script.lines[2]).toContain("知识森林");
+  });
+
   it("continues the story after an existing save has crossed the bridge", () => {
     const oldSaveProgress = { ...completeChallenge(initialProgress), crossedBridge: true };
     expect(objectiveText(oldSaveProgress)).toContain("灯塔守望者");
