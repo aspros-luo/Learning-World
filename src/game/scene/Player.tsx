@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
@@ -94,7 +94,7 @@ export function Player() {
       if (d < best) { best = d; near = id; }
     });
     if (near !== s.nearby) s.setNearby(near);
-    if (repaired && !s.crossedBridge && playerLive.x > STREAM.xMax + 1.2) s.markCrossed();
+    if (repaired && !s.crossedBridge && playerLive.x > BRIDGE_FAR_BANK_X) s.markCrossed();
   });
 
   return (
