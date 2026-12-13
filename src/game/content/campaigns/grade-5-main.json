@@ -91,6 +91,9 @@
           ],
           "activityObjectiveIds": [
             "ma5-u2-kp01"
+          ],
+          "requiredClueIds": [
+            "supply-manifest"
           ]
         },
         {
@@ -111,6 +114,9 @@
           "activityObjectiveIds": [
             "en5-vocabulary-in-context",
             "en5-dialogue"
+          ],
+          "requiredClueIds": [
+            "distant-message"
           ]
         }
       ]
