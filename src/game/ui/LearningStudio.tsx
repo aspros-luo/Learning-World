@@ -140,11 +140,15 @@ export function LearningStudio() {
 
   const changeSubject = (nextSubject: Subject) => {
     setSubject(nextSubject);
-    const nextExercise = exercises.find((item) =>
-      item.subject === nextSubject &&
-      (!activeQuest || activeObjectiveIds.includes(item.objectiveId)),
+    const nextAvailableExercise = nextExercise(
+      exercises.filter((item) =>
+        item.subject === nextSubject
+        && (!activeQuest || activeObjectiveIds.includes(item.objectiveId)),
+      ),
+      profile?.record ?? emptyLearningRecord,
+      nextSubject,
     );
-    setSelected(nextExercise?.id ?? "");
+    setSelected(nextAvailableExercise?.id ?? "");
     resetAnswer();
   };
 
