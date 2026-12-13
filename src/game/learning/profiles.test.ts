@@ -38,6 +38,8 @@ describe("learner profile campaign progress", () => {
       activeProfileId: baseProfile.id,
     });
     expect(v2.profiles[0]?.campaignProgress.collectedClueIds).toEqual([]);
+    expect(v2.profiles[0]?.campaignProgress.crossedBridge).toBe(true);
+    expect(v2.profiles[0]?.campaignProgress.lighthouseBriefed).toBe(true);
     expect(v2.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-chinese-observation"]);
     expect(v2.profiles[0]?.campaignProgress.activeQuestId).toBeNull();
   });
@@ -45,6 +47,10 @@ describe("learner profile campaign progress", () => {
   it("isolates campaign progress when switching learners", () => {
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
     useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().selectProfile(baseProfile.id);
@@ -54,6 +60,8 @@ describe("learner profile campaign progress", () => {
   });
 
   it("resets only the active learner campaign progress, not learning evidence", () => {
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
     useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
