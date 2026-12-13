@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import {
+  completeQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
+  isFirstChapterComplete, isQuestActivityComplete, startQuest,
+} from "./runtime";
+import type { ObjectiveProgress } from "../../learning/types";
+
+const ready = (objectiveId: string): ObjectiveProgress => ({
+  objectiveId, subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
+  successfulPhases: ["understand"], distinctContexts: ["first"], intervalDays: 1,
+  easeFactor: 2.5, dueAt: Date.now() + 86400000, lastAttemptAt: Date.now(), masteredAt: null,
+});
+
+describe("campaign runtime", () => {
+  it("loads the first chapter's subject quests from campaign content", () => {
+    expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
+      "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+    ]);
+  });
+
+  it("starts only a known quest and does not restart completed quests", () => {
+    const started = startQuest(initialCampaignProgress, "ch1-math-number-tools");
+    expect(started.activeQuestId).toBe("ch1-math-number-tools");
+    const completed = completeQuest(started, "ch1-math-number-tools");
+    expect(startQuest(completed, "ch1-math-number-tools")).toBe(completed);
+  });
+
+  it("requires an understand activity for every objective, not mastery", () => {
+    const english = getCampaignQuests().find((quest) => quest.id === "ch1-english-first-contact")!;
+    const ids = getQuestObjectiveIds(english);
+    expect(ids).toHaveLength(2);
+    expect(isQuestActivityComplete(english, { [ids[0]!]: ready(ids[0]!) })).toBe(false);
+    expect(isQuestActivityComplete(english, {
+      [ids[0]!]: ready(ids[0]!), [ids[1]!]: ready(ids[1]!),
+    })).toBe(true);
+  });
+
+  it("completes the first chapter only after every subject quest is completed", () => {
+    let progress = initialCampaignProgress;
+    for (const quest of getCampaignQuests()) {
+      progress = startQuest(progress, quest.id);
+      progress = completeQuest(progress, quest.id);
+    }
+    expect(isFirstChapterComplete(progress)).toBe(true);
+  });
+});
