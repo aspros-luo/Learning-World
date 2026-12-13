@@ -56,6 +56,7 @@ describe("learner profile campaign progress", () => {
     useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
+    useProfiles.getState().collectCampaignClue("supply-manifest");
     useProfiles.getState().startCampaignQuest("ch1-math-number-tools");
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     useProfiles.setState((state) => ({
