@@ -26,6 +26,13 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("does not make the first English answer option a predictable answer key", () => {
+    const positions = starterPack.exercises
+      .filter((exercise) => exercise.subject === "english" && exercise.choices)
+      .map((exercise) => exercise.choices!.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id)));
+    expect(new Set(positions).size).toBe(3);
+  });
+
   it("loads clue prerequisites from campaign content", () => {
     expect(getCampaignClues().map((clue) => clue.id)).toEqual(["village-observation", "supply-manifest", "distant-message"]);
     expect(getCampaignClue("supply-manifest")?.requiredCompletedQuestIds).toEqual(["ch1-chinese-observation"]);
