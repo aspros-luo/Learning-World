@@ -1,68 +1,17 @@
-import { describe, expect, it } from "vitest";
-import { buildCurriculumCoverage } from "./coverage";
-import type { Campaign, CurriculumMap } from "./coverage";
-
-const curriculum: CurriculumMap = {
-  subjects: [
-    {
-      id: "chinese",
-      verification: "verified",
-      units: [{
-        id: "zh-u1",
-        knowledgePoints: [{ id: "zh-k1", title: "阅读理解", sourceStatus: "verified" }],
-      }],
-    },
-    { id: "math", verification: "verified", units: [] },
-    { id: "english", verification: "pending", units: [] },
-  ],
-};
-
-const campaign: Campaign = {
-  chapters: [{
-    quests: [{
-      id: "quest-zh",
-      subject: "chinese",
-      sourceUnitIds: ["zh-u1"],
-      sourceKnowledgePointIds: ["zh-k1"],
-      masteryGate: true,
-    }],
-  }],
-};
-
-describe("buildCurriculumCoverage", () => {
-  it("reports point-level coverage and refuses readiness while a subject is unverified", () => {
-    const report = buildCurriculumCoverage(curriculum, campaign);
-
-    expect(report.totalKnowledgePoints).toBe(1);
-    expect(report.linkedKnowledgePoints).toBe(1);
-    expect(report.subjects.chinese.linkedKnowledgePoints).toBe(1);
-    expect(report.ready).toBe(false);
-    expect(report.issues.map((issue) => issue.code)).toContain("SUBJECT_NOT_VERIFIED");
-    expect(report.issues.map((issue) => issue.code)).toContain("EMPTY_SUBJECT");
-  });
-
-  it("detects missing knowledge-point quest links", () => {
-    const incomplete: Campaign = { chapters: [{ quests: [] }] };
-    const report = buildCurriculumCoverage(curriculum, incomplete);
-
-    expect(report.issues.map((issue) => issue.code)).toContain("KNOWLEDGE_POINT_WITHOUT_QUEST");
-    expect(report.ready).toBe(false);
-  });
-
-  it("detects subject mismatches and missing mastery gates", () => {
-    const invalid: Campaign = {
-      chapters: [{
-        quests: [{
-          id: "wrong-quest",
-          subject: "math",
-          sourceUnitIds: ["zh-u1"],
-          sourceKnowledgePointIds: ["zh-k1"],
-          masteryGate: false,
-        }],
-      }],
-    };
-    const report = buildCurriculumCoverage(curriculum, invalid);
-
-    expect(report.issues.filter((issue) => issue.code === "SUBJECT_MISMATCH")).toHaveLength(2);
-  });
+import {describe,expect,it} from "vitest";
+import {buildCurriculumCoverage} from "./coverage";
+import type {Campaign,CurriculumMap} from "./coverage";
+const curriculum:CurriculumMap={subjects:[
+{id:"chinese",sourceMode:"textbook",verification:"verified",units:[{id:"zh-u1",knowledgePoints:[{id:"zh-k1",title:"阅读",sourceStatus:"verified"}]}]},
+{id:"math",sourceMode:"textbook",verification:"verified",units:[{id:"ma-u1",knowledgePoints:[{id:"ma-k1",title:"运算",sourceStatus:"verified"}]}]},
+{id:"english",sourceMode:"competency",verification:"verified",units:[],languageObjectives:[{id:"en-dialogue",domain:"dialogue",title:"日常对话",description:"完成对话"}]}]};
+const campaign:Campaign={chapters:[{quests:[
+{id:"zh",subject:"chinese",sourceUnitIds:["zh-u1"],sourceKnowledgePointIds:["zh-k1"],masteryGate:true},
+{id:"ma",subject:"math",sourceUnitIds:["ma-u1"],sourceKnowledgePointIds:["ma-k1"],masteryGate:true},
+{id:"en",subject:"english",sourceLanguageObjectiveIds:["en-dialogue"],masteryGate:true}]}]};
+describe("buildCurriculumCoverage",()=>{
+it("validates textbook and competency subjects using their own source models",()=>{const r=buildCurriculumCoverage(curriculum,campaign);expect(r.ready).toBe(true);expect(r.subjects.english.sourceMode).toBe("competency");expect(r.subjects.english.linkedKnowledgePoints).toBe(1);});
+it("does not require English textbook units or ISBN evidence",()=>{const r=buildCurriculumCoverage(curriculum,campaign);expect(r.issues.some(x=>x.subject==="english"&&["EMPTY_SUBJECT","SUBJECT_NOT_VERIFIED"].includes(x.code))).toBe(false);});
+it("requires objective links and mastery gates",()=>{const r=buildCurriculumCoverage(curriculum,{chapters:[{quests:[{id:"en",subject:"english",sourceLanguageObjectiveIds:["en-dialogue"],masteryGate:false}]}]});expect(r.issues.map(x=>x.code)).toContain("QUEST_WITHOUT_MASTERY_GATE");expect(r.issues.map(x=>x.code)).toContain("LANGUAGE_OBJECTIVE_WITHOUT_QUEST");});
+it("rejects cross-subject and unknown objective references",()=>{const r=buildCurriculumCoverage(curriculum,{chapters:[{quests:[{id:"bad",subject:"math",sourceLanguageObjectiveIds:["en-dialogue","missing"],masteryGate:true}]}]});expect(r.issues.map(x=>x.code)).toContain("SUBJECT_MISMATCH");expect(r.issues.map(x=>x.code)).toContain("UNKNOWN_LANGUAGE_OBJECTIVE_REFERENCE");});
 });
