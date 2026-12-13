@@ -11,6 +11,7 @@ export interface CampaignQuestDefinition {
   sourceKnowledgePointIds?: string[];
   sourceLanguageObjectiveIds?: string[];
   activityObjectiveIds?: string[];
+  requiredClueIds?: string[];
   masteryGate?: boolean;
 }
 
@@ -21,11 +22,13 @@ interface CampaignDefinition {
 export interface CampaignProgress {
   activeQuestId: string | null;
   completedQuestIds: string[];
+  collectedClueIds: string[];
 }
 
 export const initialCampaignProgress: CampaignProgress = {
   activeQuestId: null,
   completedQuestIds: [],
+  collectedClueIds: [],
 };
 
 const campaign = campaignData as CampaignDefinition;
@@ -55,11 +58,18 @@ export function isQuestActivityComplete(
   );
 }
 
+export function collectCampaignClue(progress: CampaignProgress, clueId: string): CampaignProgress {
+  if (!clueId || progress.collectedClueIds.includes(clueId)) return progress;
+  return { ...progress, collectedClueIds: [...progress.collectedClueIds, clueId] };
+}
+
 export function isQuestAvailable(progress: CampaignProgress, questId: string): boolean {
   const quests = getCampaignQuests();
   const index = quests.findIndex((quest) => quest.id === questId);
   if (index < 0 || progress.completedQuestIds.includes(questId)) return false;
   if (progress.activeQuestId && progress.activeQuestId !== questId) return false;
+  const requiredClues = quests[index]?.requiredClueIds ?? [];
+  if (!requiredClues.every((clueId) => progress.collectedClueIds.includes(clueId))) return false;
   return quests.slice(0, index).every((quest) => progress.completedQuestIds.includes(quest.id));
 }
 
