@@ -38,6 +38,16 @@ describe("campaign runtime", () => {
     expect(isCampaignClueAvailable(completed, "village-observation")).toBe(false);
     expect(collectCampaignClue(completed, "village-observation")).toBe(completed);
   });
+  it("keeps campaign clue and quest references internally consistent", () => {
+    for (const quest of getCampaignQuests()) {
+      for (const clueId of quest.requiredClueIds ?? []) expect(getCampaignClue(clueId)).toBeDefined();
+    }
+    for (const clue of getCampaignClues()) {
+      for (const questId of clue.requiredCompletedQuestIds) {
+        expect(getCampaignQuests().some((quest) => quest.id === questId)).toBe(true);
+      }
+    }
+  });
   it("records an exploration clue once and keeps the operation idempotent", () => {
     const first = collectCampaignClue(initialCampaignProgress, "village-observation");
     const second = collectCampaignClue(first, "village-observation");
