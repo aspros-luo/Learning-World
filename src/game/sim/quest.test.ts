@@ -35,5 +35,8 @@ describe("bridge repair quest rules", () => {
     const oldSaveProgress = { ...completeChallenge(initialProgress), crossedBridge: true };
     expect(objectiveText(oldSaveProgress)).toContain("灯塔守望者");
     expect(checklist(oldSaveProgress).at(-1)).toEqual({ label: "与灯塔守望者交谈，开启远征", done: false });
+    const briefed = { ...oldSaveProgress, lighthouseBriefed: true };
+    expect(objectiveText(briefed)).toContain("学习手册");
+    expect(checklist(briefed).at(-1)?.done).toBe(true);
   });
 });
