@@ -46,21 +46,25 @@ export function LearningStudio() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
-    if (!activeQuest) return;
-    setSubject(activeQuest.subject);
-    const objectiveIds = getQuestObjectiveIds(activeQuest);
     const record = profile?.record ?? emptyLearningRecord;
-    const pendingObjectiveId = objectiveIds.find((id) =>
-      !record.objectives[id]?.successfulPhases.includes("understand"),
-    );
-    const firstExercise = pendingObjectiveId
-      ? exercises.find((item) => item.objectiveId === pendingObjectiveId && item.phase === "understand")
-      : nextExercise(
-          exercises.filter((item) => item.subject === activeQuest.subject && objectiveIds.includes(item.objectiveId)),
-          record,
-          activeQuest.subject,
-        );
-    setSelected(firstExercise?.id ?? "");
+    if (activeQuest) {
+      setSubject(activeQuest.subject);
+      const objectiveIds = getQuestObjectiveIds(activeQuest);
+      const pendingObjectiveId = objectiveIds.find((id) =>
+        !record.objectives[id]?.successfulPhases.includes("understand"),
+      );
+      const firstExercise = pendingObjectiveId
+        ? exercises.find((item) => item.objectiveId === pendingObjectiveId && item.phase === "understand")
+        : nextExercise(
+            exercises.filter((item) => item.subject === activeQuest.subject && objectiveIds.includes(item.objectiveId)),
+            record,
+            activeQuest.subject,
+          );
+      setSelected(firstExercise?.id ?? "");
+    } else {
+      const next = nextExercise(exercises.filter((item) => item.subject === subject), record, subject);
+      if (next) setSelected(next.id);
+    }
     setAnswer("");
     setFeedback(null);
     setShowHint(false);
