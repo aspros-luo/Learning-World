@@ -3,7 +3,8 @@ import { persist } from "zustand/middleware";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
 import {
-  collectCampaignClue as addCampaignClue, completeQuest, initialCampaignProgress, isQuestAvailable, startQuest, type CampaignProgress,
+  briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeQuest, initialCampaignProgress,
+  isQuestAvailable, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
 export interface LearnerProfile {
@@ -23,6 +24,8 @@ interface ProfileState {
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
+  markCampaignBridgeCrossed: () => void;
+  briefCampaign: () => void;
   resetCampaignProgress: () => void;
   resetActiveProgress: () => void;
 }
@@ -42,9 +45,17 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
   return {
     profiles: (saved.profiles ?? [defaultProfile]).map((profile) => {
+      const legacyProgress = profile.campaignProgress ?? initialCampaignProgress;
+      const collectedClueIds = legacyProgress.collectedClueIds ?? [];
+      const completedQuestIds = legacyProgress.completedQuestIds ?? [];
+      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
       const campaignProgress = {
-        ...(profile.campaignProgress ?? initialCampaignProgress),
-        collectedClueIds: profile.campaignProgress?.collectedClueIds ?? [],
+        ...initialCampaignProgress,
+        ...legacyProgress,
+        crossedBridge: legacyProgress.crossedBridge ?? hasCampaignProgress,
+        lighthouseBriefed: legacyProgress.lighthouseBriefed ?? hasCampaignProgress,
+        completedQuestIds,
+        collectedClueIds,
       };
       const activeQuestId = campaignProgress.activeQuestId;
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...campaignProgress, activeQuestId: null }, activeQuestId)
@@ -103,6 +114,16 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, campaignProgress: addCampaignClue(profile.campaignProgress, clueId) }
           : profile),
       })),
+      markCampaignBridgeCrossed: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: markBridgeCrossed(profile.campaignProgress) }
+          : profile),
+      })),
+      briefCampaign: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: markCampaignBriefed(profile.campaignProgress) }
+          : profile),
+      })),
       resetCampaignProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, campaignProgress: initialCampaignProgress }
@@ -116,7 +137,7 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 3,
+      version: 4,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
