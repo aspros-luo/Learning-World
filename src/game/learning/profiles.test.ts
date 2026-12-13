@@ -51,8 +51,8 @@ describe("learner profile campaign progress", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
         ? { ...profile, record: { ...profile.record, attempts: [{
-            id: "kept", exerciseId: "e", objectiveId: "o", subject: "math",
-            phase: "understand", correct: true, answer: "1", attemptedAt: 1, contextKey: "test",
+            id: "kept", exerciseId: "e", objectiveId: "o", subject: "math" as const,
+            phase: "understand" as const, correct: true, answer: "1", attemptedAt: 1, contextKey: "test",
           }] } }
         : profile),
     }));
