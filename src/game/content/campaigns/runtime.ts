@@ -1,0 +1,74 @@
+import campaignData from "./grade-5-main.json";
+import type { LearningPhase, ObjectiveProgress } from "../../learning/types";
+
+export interface CampaignQuestDefinition {
+  id: string;
+  subject: "chinese" | "math" | "english" | "integrated";
+  title: string;
+  learningGoals: string[];
+  contentStatus: "verified" | "draft" | "pending";
+  sourceUnitIds?: string[];
+  sourceKnowledgePointIds?: string[];
+  sourceLanguageObjectiveIds?: string[];
+  masteryGate?: boolean;
+}
+
+interface CampaignDefinition {
+  chapters: Array<{ id: string; title: string; quests: CampaignQuestDefinition[] }>;
+}
+
+export interface CampaignProgress {
+  activeQuestId: string | null;
+  completedQuestIds: string[];
+}
+
+export const initialCampaignProgress: CampaignProgress = {
+  activeQuestId: null,
+  completedQuestIds: [],
+};
+
+const campaign = campaignData as CampaignDefinition;
+export const firstChapter = campaign.chapters[0];
+
+export function getCampaignQuests(): CampaignQuestDefinition[] {
+  return (firstChapter?.quests ?? []).filter((quest) => quest.subject !== "integrated");
+}
+
+export function getCampaignQuest(id: string | null | undefined): CampaignQuestDefinition | undefined {
+  if (!id) return undefined;
+  return getCampaignQuests().find((quest) => quest.id === id);
+}
+
+export function getQuestObjectiveIds(quest: CampaignQuestDefinition): string[] {
+  return [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
+}
+
+/** Completing a story activity is deliberately separate from proving long-term mastery. */
+export function isQuestActivityComplete(
+  quest: CampaignQuestDefinition,
+  objectives: Record<string, ObjectiveProgress>,
+): boolean {
+  const objectiveIds = getQuestObjectiveIds(quest);
+  return objectiveIds.length > 0 && objectiveIds.every((id) =>
+    objectives[id]?.successfulPhases.includes("understand" as LearningPhase),
+  );
+}
+
+export function startQuest(progress: CampaignProgress, questId: string): CampaignProgress {
+  const quest = getCampaignQuest(questId);
+  if (!quest || progress.completedQuestIds.includes(questId)) return progress;
+  return { ...progress, activeQuestId: questId };
+}
+
+export function completeQuest(progress: CampaignProgress, questId: string): CampaignProgress {
+  if (progress.activeQuestId !== questId || progress.completedQuestIds.includes(questId)) return progress;
+  return {
+    activeQuestId: null,
+    completedQuestIds: [...progress.completedQuestIds, questId],
+  };
+}
+
+export function isFirstChapterComplete(progress: CampaignProgress): boolean {
+  const quests = getCampaignQuests();
+  return quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
+}
