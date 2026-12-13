@@ -47,7 +47,8 @@ export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignP
 }
 
 export function briefCampaign(progress: CampaignProgress): CampaignProgress {
-  return progress.lighthouseBriefed ? progress : { ...progress, lighthouseBriefed: true };
+  if (!progress.crossedBridge || progress.lighthouseBriefed) return progress;
+  return { ...progress, lighthouseBriefed: true };
 }
 
 const campaign = campaignData as CampaignDefinition;
