@@ -94,7 +94,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       name: "图书管理员",
       lines: [
         "守望者说得对，真正的远征要从学会观察开始。",
-        "我整理了一本《晨光村观察笔记》。请留意村庄里的屋顶、花朵和河流，再完成笔记中的理解活动。",
+        "我整理了一本《晨光村观察笔记》，记录了屋顶、花朵和河流中的细节。我们先从这份笔记开始，练习怎样发现并描述重要信息。",
         "准备好记录你的发现了吗？",
       ],
       choices: [{ label: "领取观察委托", action: "startChineseQuest" }],
@@ -140,7 +140,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   if (progress && npc === "librarian" && chineseDone) {
     return {
       name: "图书管理员",
-      lines: ["观察笔记已经归档啦！接下来去找村长清点远征物资。"],
+      lines: [mathDone ? "观察笔记和物资清单都已经归档啦！去知识灯塔找守望者，看看远方传来了什么消息。" : "观察笔记已经归档啦！接下来去找村长清点远征物资。"],
       choices: [{ label: "去找村长", action: "close" }],
     };
   }
