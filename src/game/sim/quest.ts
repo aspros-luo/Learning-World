@@ -293,6 +293,11 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   };
 }
 
+/** Opens the lighthouse handoff as soon as the repaired bridge is crossed. */
+export function shouldAutoOpenLighthouseBriefing(p: Progress): boolean {
+  return p.stage === "solved" && p.crossedBridge && !p.lighthouseBriefed;
+}
+
 export function objectiveText(p: Progress): string {
   if (p.stage === "none") return "和村长聊聊（广场上戴黄帽子的爷爷）";
   if (p.stage === "accepted") return "去图书馆找图书管理员（蓝色屋顶）";
