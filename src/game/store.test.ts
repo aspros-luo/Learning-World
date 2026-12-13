@@ -102,6 +102,25 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState().dialog).toBeNull();
   });
 
+  it("resets the shared world and every learner campaign but preserves learning records", () => {
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
+
+    useGame.setState({ stage: "solved", xp: 80, coins: 30, pos: { x: 20, z: 0, rot: 0 } });
+    useGame.getState().resetSave();
+
+    expect(useGame.getState()).toMatchObject({ stage: "none", xp: 0, coins: 0 });
+    for (const profile of useProfiles.getState().profiles) {
+      expect(profile.campaignProgress).toEqual(initialCampaignProgress);
+    }
+    expect(useProfiles.getState().activeProfileId).toBe(secondId);
+    expect(useProfiles.getState().profiles.every((profile) => profile.record.attempts.length === 0)).toBe(true);
+  });
+
   it("opens the keeper briefing on the live bridge-crossing event", () => {
     useGame.setState({
       stage: "solved",
