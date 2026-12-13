@@ -76,7 +76,8 @@ export interface DialogScript {
 }
 
 export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress, lighthouseBriefed = false): DialogScript {
-  const progress = lighthouseBriefed ? campaignProgress : undefined;
+  const briefed = campaignProgress?.lighthouseBriefed ?? lighthouseBriefed;
+  const progress = briefed ? campaignProgress : undefined;
   const completed = (id: string) => !!progress?.completedQuestIds.includes(id);
   const chineseDone = completed("ch1-chinese-observation");
   const mathDone = completed("ch1-math-number-tools");
