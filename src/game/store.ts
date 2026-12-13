@@ -103,11 +103,15 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
           return;
         }
-        if (a === "recordObservation") {
-          s.collectCampaignClue("village-observation");
+        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal") {
+          const clueByAction = {
+            recordObservation: "village-observation",
+            recordSupplies: "supply-manifest",
+            recordSignal: "distant-message",
+          } as const;
+          s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
-        }
-        else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
+        } else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
         else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, dialog: null });
         else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
