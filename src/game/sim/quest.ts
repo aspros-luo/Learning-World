@@ -3,7 +3,7 @@ export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type NpcId = "chief" | "librarian" | "keeper";
 export type DialogAction = "accept" | "later" | "startMath" | "briefed" | "startChineseQuest" | "startMathQuest" | "startEnglishQuest" | "close";
 
-import { getCampaignQuest, isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+import { isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -71,8 +71,8 @@ export interface DialogScript {
   choices: { label: string; action: DialogAction }[];
 }
 
-export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress): DialogScript {
-  const progress = campaignProgress;
+export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress, lighthouseBriefed = false): DialogScript {
+  const progress = lighthouseBriefed ? campaignProgress : undefined;
   const completed = (id: string) => !!progress?.completedQuestIds.includes(id);
   const chineseDone = completed("ch1-chinese-observation");
   const mathDone = completed("ch1-math-number-tools");
