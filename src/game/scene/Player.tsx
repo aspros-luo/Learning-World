@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { cam, input, playerLive } from "../input";
-import { INTERACT_RANGE, NPCS, STREAM, resolveMove } from "../sim/world";
+import { INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 
 const SPEED = 5.2;
@@ -80,8 +80,9 @@ export function Player() {
     // nearby NPC (only commits on change)
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
-    (Object.keys(NPCS) as NpcId[]).forEach((id) => {
-      const n = NPCS[id];
+    (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
+      if (id === "observation-board" && (!s.crossedBridge || !s.lighthouseBriefed)) return;
+      const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
     });
