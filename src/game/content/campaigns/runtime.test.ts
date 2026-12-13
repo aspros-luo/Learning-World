@@ -26,6 +26,12 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("records an exploration clue once and keeps the operation idempotent", () => {
+    const first = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const second = collectCampaignClue(first, "village-observation");
+    expect(first.collectedClueIds).toEqual(["village-observation"]);
+    expect(second).toBe(first);
+  });
   it("unlocks commissions in story order and prevents skipping prerequisites", () => {
     const [chinese, math, english] = getCampaignQuests();
     expect(isQuestAvailable(initialCampaignProgress, chinese!.id)).toBe(false);
