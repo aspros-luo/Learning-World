@@ -22,6 +22,7 @@ interface ProfileState {
   submit: (exercise: Exercise, answer: string) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
+  resetCampaignProgress: () => void;
   resetActiveProgress: () => void;
 }
 
@@ -73,6 +74,11 @@ export const useProfiles = create<ProfileState>()(
       completeCampaignQuest: (questId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, campaignProgress: completeQuest(profile.campaignProgress, questId) }
+          : profile),
+      })),
+      resetCampaignProgress: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: initialCampaignProgress }
           : profile),
       })),
       resetActiveProgress: () => set((state) => ({
