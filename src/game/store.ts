@@ -27,6 +27,7 @@ interface GameState extends Saved {
   consumeLearningStudioRequest: () => void;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
+  collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
   start: () => void;
   setNearby: (n: NpcId | null) => void;
@@ -71,8 +72,11 @@ export const useGame = create<GameState>()(
         set({ learningOpen: true });
       },
       completeCampaignQuest: (questId) => {
-        const s = get();
         useProfiles.getState().completeCampaignQuest(questId);
+      },
+      collectCampaignClue: (clueId) => {
+        if (!get().lighthouseBriefed) return;
+        useProfiles.getState().collectCampaignClue(clueId);
       },
       resetNonce: 0,
       start: () => set({ started: true }),
@@ -99,7 +103,11 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
           return;
         }
-        if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
+        if (a === "recordObservation") {
+          s.collectCampaignClue("village-observation");
+          set({ dialog: null });
+        }
+        else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
         else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, learningOpen: true, dialog: null });
         else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
