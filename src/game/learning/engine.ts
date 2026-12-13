@@ -23,12 +23,12 @@ export function recordAttempt(record:LearningRecord,attempt:LearningAttempt):Lea
  const candidateMastery=attempt.correct&&phaseCoverage&&distinctContexts.length>=4;
  const intervalDays=attempt.correct?Math.max(1,previous.intervalDays===0?1:Math.round(previous.intervalDays*previous.easeFactor)):1;
  const easeFactor=attempt.correct?Math.max(1.3,previous.easeFactor+0.1):Math.max(1.3,previous.easeFactor-0.2);
- const masteredAt=candidateMastery?attempt.attemptedAt:!attempt.correct&&attempt.phase==="review"?null:previous.masteredAt;
+ const masteredAt=candidateMastery?attempt.attemptedAt:!attempt.correct?null:previous.masteredAt;
  const progress:ObjectiveProgress={...previous,status:candidateMastery?"mastered":attempt.correct?"review":"learning",attempts,correctAttempts,successfulPhases,distinctContexts,intervalDays,easeFactor,dueAt:attempt.attemptedAt+intervalDays*86400000,lastAttemptAt:attempt.attemptedAt,masteredAt};
  return {schemaVersion:1,attempts:[...record.attempts,attempt],objectives:{...record.objectives,[attempt.objectiveId]:progress}};
 }
 export function isReviewDue(progress:ObjectiveProgress,now=Date.now()):boolean{return progress.dueAt!==null&&progress.dueAt<=now;}
 export function nextExercise(exercises:Exercise[],record:LearningRecord,subject?:Subject):Exercise|undefined {
  const candidates=exercises.filter(e=>!subject||e.subject===subject);
- return candidates.find(e=>{const p=record.objectives[e.objectiveId];return !p||!p.successfulPhases.includes(e.phase);})??candidates.find(e=>{const p=record.objectives[e.objectiveId];return !!p&&p.status!=="mastered"&&isReviewDue(p);});
+ return candidates.find(e=>e.phase!=="review"&&(!record.objectives[e.objectiveId]||!record.objectives[e.objectiveId]!.successfulPhases.includes(e.phase)))??candidates.find(e=>{const p=record.objectives[e.objectiveId];return e.phase==="review"&&!!p&&p.status!=="mastered"&&isReviewDue(p);});
 }
