@@ -537,14 +537,13 @@ function SignalBeacon() {
   );
 }
 function QuestWaypoint() {
-  const progress = useGame((s) => ({
-    stage: s.stage,
-    crossedBridge: s.crossedBridge,
-    lighthouseBriefed: s.lighthouseBriefed,
-    xp: s.xp,
-    coins: s.coins,
-    rewardClaimed: s.rewardClaimed,
-  }));
+  const stage = useGame((s) => s.stage);
+  const crossedBridge = useGame((s) => s.crossedBridge);
+  const lighthouseBriefed = useGame((s) => s.lighthouseBriefed);
+  const xp = useGame((s) => s.xp);
+  const coins = useGame((s) => s.coins);
+  const rewardClaimed = useGame((s) => s.rewardClaimed);
+  const progress = { stage, crossedBridge, lighthouseBriefed, xp, coins, rewardClaimed };
   const campaign = useProfiles((s) =>
     s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
   );
