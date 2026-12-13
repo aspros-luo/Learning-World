@@ -107,6 +107,7 @@ export function startQuest(progress: CampaignProgress, questId: string): Campaig
 export function completeQuest(progress: CampaignProgress, questId: string): CampaignProgress {
   if (!getCampaignQuest(questId) || progress.activeQuestId !== questId || progress.completedQuestIds.includes(questId)) return progress;
   return {
+    ...progress,
     activeQuestId: null,
     completedQuestIds: [...progress.completedQuestIds, questId],
   };
