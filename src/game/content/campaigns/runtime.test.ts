@@ -39,11 +39,14 @@ describe("campaign runtime", () => {
     expect(isQuestAvailable(progress, english!.id)).toBe(true);
   });
 
-  it("starts only a known quest and does not restart completed quests", () => {
-    const started = startQuest(initialCampaignProgress, "ch1-math-number-tools");
+  it("starts only an available quest and does not restart completed quests", () => {
+    const first = startQuest(initialCampaignProgress, "ch1-chinese-observation");
+    expect(first.activeQuestId).toBe("ch1-chinese-observation");
+    const completed = completeQuest(first, "ch1-chinese-observation");
+    const started = startQuest(completed, "ch1-math-number-tools");
     expect(started.activeQuestId).toBe("ch1-math-number-tools");
-    const completed = completeQuest(started, "ch1-math-number-tools");
-    expect(startQuest(completed, "ch1-math-number-tools")).toBe(completed);
+    const mathCompleted = completeQuest(started, "ch1-math-number-tools");
+    expect(startQuest(mathCompleted, "ch1-math-number-tools")).toBe(mathCompleted);
   });
 
   it("requires an understand activity for every objective, not mastery", () => {
