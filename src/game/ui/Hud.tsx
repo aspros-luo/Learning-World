@@ -157,10 +157,11 @@ function Joystick() {
 function DialogPanel() {
   const dialog = useGame((s) => s.dialog);
   const stage = useGame((s) => s.stage);
+  const campaignProgress = useGame((s) => s.campaignProgress);
   const next = useGame((s) => s.nextLine);
   const act = useGame((s) => s.dialogAction);
   if (!dialog) return null;
-  const script = getDialog(dialog.npc, stage);
+  const script = getDialog(dialog.npc, stage, isFirstChapterComplete(campaignProgress));
   const last = dialog.line >= script.lines.length - 1;
   const line = script.lines[Math.min(dialog.line, script.lines.length - 1)] ?? "";
   return (
