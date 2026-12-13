@@ -50,7 +50,7 @@ describe("bridge repair quest rules", () => {
 
 
   it("hands the first commission from the keeper to the librarian", () => {
-    const progress = { ...initialCampaignProgress };
+    const progress = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true };
     expect(getDialog("keeper", "solved", progress, true).lines[0]).toContain("第一步是学会观察");
     expect(getDialog("observation-board", "solved", progress, true).choices[0]?.action).toBe("recordObservation");
     expect(getDialog("librarian", "solved", progress, true).choices[0]?.action).toBe("close");
