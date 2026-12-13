@@ -94,7 +94,7 @@ describe("campaign runtime", () => {
   });
 
   it("starts only an available quest and does not restart completed quests", () => {
-    const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const observed = collectCampaignClue(readyProgress, "village-observation");
     const first = startQuest(observed, "ch1-chinese-observation");
     expect(first.activeQuestId).toBe("ch1-chinese-observation");
     const completed = completeQuest(first, "ch1-chinese-observation");
