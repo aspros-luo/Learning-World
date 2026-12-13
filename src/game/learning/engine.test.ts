@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {createAttempt,emptyLearningRecord,evaluateAnswer,isReviewDue,nextExercise,recordAttempt} from "./engine";
+import {createAttempt,emptyLearningRecord,evaluateAnswer,isReviewDue,nextExercise,canAttemptExercise,recordAttempt} from "./engine";
 import type {Exercise} from "./types";
 const exercise=(phase:Exercise["phase"],context:string):Exercise=>({id:`e-${phase}-${context}`,objectiveId:"ma-decimal-multiply",subject:"math",phase,context,prompt:"2.4 × 3 = ?",answer:{kind:"number",accepted:[7.2]},hint:"把2.4看作24个十分之一。",explanation:"24个十分之一乘3是72个十分之一，即7.2。"});
 describe("learning engine",()=>{
