@@ -1,12 +1,15 @@
-import {useMemo,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
 import pack from "../learning/grade-5-starter.json";
 import type {Exercise,Subject} from "../learning/types";
 import {useProfiles} from "../learning/profiles";
+import {useGame} from "../store";
 const exercises=pack.exercises as unknown as Exercise[];
 const subjectNames:Record<Subject,string>={chinese:"语文",math:"数学",english:"英语"};
 const phaseNames={understand:"理解",apply:"情境应用",transfer:"独立迁移",review:"延迟复习"};
 export function LearningStudio(){
  const [open,setOpen]=useState(false),[subject,setSubject]=useState<Subject>("math"),[selected,setSelected]=useState(exercises[0]?.id??""),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<"correct"|"wrong"|null>(null),[showHint,setShowHint]=useState(false),[newName,setNewName]=useState("");
+ const learningRequested=useGame(s=>s.learningOpen),consumeLearningRequest=useGame(s=>s.consumeLearningStudioRequest);
+ useEffect(()=>{if(learningRequested){setOpen(true);consumeLearningRequest();}},[learningRequested,consumeLearningRequest]);
  const profiles=useProfiles(s=>s.profiles),activeId=useProfiles(s=>s.activeProfileId),select=useProfiles(s=>s.selectProfile),add=useProfiles(s=>s.addProfile),submit=useProfiles(s=>s.submit);
  const profile=profiles.find(p=>p.id===activeId)??profiles[0];
  const available=useMemo(()=>exercises.filter(e=>e.subject===subject),[subject]);
