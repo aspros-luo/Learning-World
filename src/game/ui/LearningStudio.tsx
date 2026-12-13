@@ -139,6 +139,9 @@ export function LearningStudio() {
                   {campaignProgress.completedQuestIds.length}/{campaignQuests.length} 项完成
                 </span>
               </div>
+              {!campaignProgress.collectedClueIds.includes("village-observation") && (
+                <p className="mt-2 text-sm text-muted-foreground">先回到村庄广场边的观察记录牌，收集第一条线索，才能领取观察者的笔记。</p>
+              )}
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
                 {campaignQuests.map((quest) => {
                   const completed = campaignProgress.completedQuestIds.includes(quest.id);
