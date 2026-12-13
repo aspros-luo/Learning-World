@@ -5,12 +5,14 @@ import {
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
 import { SPAWN } from "./sim/world";
+import { completeQuest, initialCampaignProgress, startQuest, type CampaignProgress } from "./content/campaigns/runtime";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
 interface Saved extends Progress {
   pos: { x: number; z: number; rot: number };
   wrongAttempts: number;
+  campaignProgress: CampaignProgress;
 }
 
 interface GameState extends Saved {
@@ -24,6 +26,8 @@ interface GameState extends Saved {
   nearby: NpcId | null;
   learningOpen: boolean;
   consumeLearningStudioRequest: () => void;
+  startCampaignQuest: (questId: string) => void;
+  completeCampaignQuest: (questId: string) => void;
   resetNonce: number;
   start: () => void;
   setNearby: (n: NpcId | null) => void;
@@ -45,6 +49,7 @@ const savedDefaults = (): Saved => ({
   ...initialProgress,
   pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   wrongAttempts: 0,
+  campaignProgress: initialCampaignProgress,
 });
 
 export const useGame = create<GameState>()(
@@ -61,6 +66,17 @@ export const useGame = create<GameState>()(
       nearby: null,
       learningOpen: false,
       consumeLearningStudioRequest: () => set({ learningOpen: false }),
+      startCampaignQuest: (questId) => {
+        const s = get();
+        if (!s.lighthouseBriefed) return;
+        const campaignProgress = startQuest(s.campaignProgress, questId);
+        if (campaignProgress !== s.campaignProgress) set({ campaignProgress, learningOpen: true });
+      },
+      completeCampaignQuest: (questId) => {
+        const s = get();
+        const campaignProgress = completeQuest(s.campaignProgress, questId);
+        if (campaignProgress !== s.campaignProgress) set({ campaignProgress });
+      },
       resetNonce: 0,
       start: () => set({ started: true }),
       setNearby: (nearby) => set({ nearby }),
@@ -111,10 +127,19 @@ export const useGame = create<GameState>()(
     }),
     {
       name: SAVE_KEY,
-      version: 1,
+      version: 2,
+      migrate: (persistedState, version) => {
+        const saved = (persistedState ?? {}) as Partial<Saved>;
+        return {
+          ...savedDefaults(),
+          ...saved,
+          campaignProgress: saved.campaignProgress ?? initialCampaignProgress,
+        };
+      },
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
         crossedBridge: s.crossedBridge, lighthouseBriefed: s.lighthouseBriefed, pos: s.pos, wrongAttempts: s.wrongAttempts,
+        campaignProgress: s.campaignProgress,
       }),
     },
   ),
