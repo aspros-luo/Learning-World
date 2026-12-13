@@ -68,6 +68,18 @@ export interface DialogScript {
 }
 
 export function getDialog(npc: NpcId, stage: QuestStage): DialogScript {
+  if (npc === "keeper") {
+    return {
+      name: "灯塔守望者",
+      lines: [
+        "欢迎来到知识灯塔！我一直在等一位勇敢的旅行者。",
+        "修桥让晨光村重新连通了，但这片大陆的知识之光正在变弱。",
+        "接下来的旅程不会只靠解谜前进。你需要观察、阅读、计算，也要学会和伙伴交流。",
+        "村庄里的每一段经历都藏着学习委托。打开学习手册，挑选一项任务开始探索吧！",
+      ],
+      choices: [{ label: "我准备好了！", action: "close" }],
+    };
+  }
   if (npc === "chief") {
     const name = "村长";
     if (stage === "none")
