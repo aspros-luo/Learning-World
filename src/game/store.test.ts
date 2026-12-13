@@ -64,6 +64,26 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState().dialog).toEqual({ npc: "chief", line: 0 });
   });
 
+  it("gives each learner their own lighthouse briefing even when the shared world is already across the bridge", () => {
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useGame.setState({
+      stage: "solved",
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      pos: { x: BRIDGE_FAR_BANK_X + 0.5, z: 0, rot: 0 },
+    });
+
+    useGame.getState().start();
+    expect(useGame.getState().dialog).toEqual({ npc: "keeper", line: 0 });
+    useGame.getState().dialogAction("briefed");
+
+    const second = useProfiles.getState().profiles.find((profile) => profile.id === secondId);
+    const first = useProfiles.getState().profiles.find((profile) => profile.id === "learner-default");
+    expect(second?.campaignProgress).toMatchObject({ crossedBridge: true, lighthouseBriefed: true });
+    expect(first?.campaignProgress).toEqual(initialCampaignProgress);
+  });
+
   it("opens the keeper briefing on the live bridge-crossing event", () => {
     useGame.setState({
       stage: "solved",
