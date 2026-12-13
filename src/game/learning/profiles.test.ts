@@ -49,8 +49,6 @@ describe("learner profile campaign progress", () => {
     const secondId = useProfiles.getState().activeProfileId;
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().briefCampaign();
-    useProfiles.getState().markCampaignBridgeCrossed();
-    useProfiles.getState().briefCampaign();
     useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().selectProfile(baseProfile.id);
