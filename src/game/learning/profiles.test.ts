@@ -33,6 +33,12 @@ describe("learner profile campaign progress", () => {
     expect(migrated.profiles[0]?.campaignProgress).toEqual(initialCampaignProgress);
     expect(migrated.profiles[0]?.record).toEqual(legacyRecord);
     expect(migrated.activeProfileId).toBe(baseProfile.id);
+    const v2 = migrateProfileState({
+      profiles: [{ ...baseProfile, campaignProgress: { activeQuestId: "ch1-math-number-tools", completedQuestIds: ["ch1-chinese-observation"] } }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(v2.profiles[0]?.campaignProgress.collectedClueIds).toEqual([]);
+    expect(v2.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-chinese-observation"]);
   });
 
   it("isolates campaign progress when switching learners", () => {
