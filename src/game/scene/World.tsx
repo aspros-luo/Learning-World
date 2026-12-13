@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
-import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
+import { initialCampaignProgress, isCampaignClueAvailable, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
 import type { CharacterId } from "../sim/quest";
 
@@ -355,7 +355,20 @@ function Npc({ id }: { id: CharacterId }) {
   });
   const crossedBridge = useGame((s) => s.crossedBridge);
   const briefed = useGame((s) => s.lighthouseBriefed);
-  const wantsTalk = stage === "none" ? id === "chief" : stage === "accepted" ? id === "librarian" : stage === "solved" && (id === "keeper" ? crossedBridge : crossedBridge && briefed);
+  const campaignProgress = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
+  const chineseDone = campaignProgress.completedQuestIds.includes("ch1-chinese-observation");
+  const mathDone = campaignProgress.completedQuestIds.includes("ch1-math-number-tools");
+  const englishDone = campaignProgress.completedQuestIds.includes("ch1-english-first-contact");
+  const observationRecorded = campaignProgress.collectedClueIds.includes("village-observation");
+  const suppliesRecorded = campaignProgress.collectedClueIds.includes("supply-manifest");
+  const signalRecorded = campaignProgress.collectedClueIds.includes("distant-message");
+  const wantsTalk = id === "chief" && stage === "none"
+    || id === "librarian" && stage === "accepted"
+    || stage === "solved" && crossedBridge && (
+      id === "keeper" && (!briefed || (mathDone && signalRecorded && !englishDone) || isFirstChapterComplete(campaignProgress))
+      || id === "librarian" && briefed && observationRecorded && !chineseDone
+      || id === "chief" && briefed && chineseDone && suppliesRecorded && !mathDone
+    );
   const isChief = id === "chief";
   const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : "灯塔守望者";
   const robe = isChief ? "#c0553a" : "#7a5bc7";
