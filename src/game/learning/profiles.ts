@@ -26,7 +26,7 @@ interface ProfileState {
   collectCampaignClue: (clueId: string) => void;
   markCampaignBridgeCrossed: () => void;
   briefCampaign: () => void;
-  resetCampaignProgress: () => void;
+  resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
 }
 
@@ -124,10 +124,13 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, campaignProgress: markCampaignBriefed(profile.campaignProgress) }
           : profile),
       })),
-      resetCampaignProgress: () => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, campaignProgress: initialCampaignProgress }
-          : profile),
+      // The world save is shared by all learners, so its campaign reset must be atomic at profile level too.
+      // Learning records are intentionally preserved.
+      resetAllCampaignProgress: () => set((state) => ({
+        profiles: state.profiles.map((profile) => ({
+          ...profile,
+          campaignProgress: initialCampaignProgress,
+        })),
       })),
       resetActiveProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
