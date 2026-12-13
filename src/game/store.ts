@@ -5,14 +5,13 @@ import {
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
 import { SPAWN } from "./sim/world";
-import { completeQuest, initialCampaignProgress, startQuest, type CampaignProgress } from "./content/campaigns/runtime";
+import { useProfiles } from "./learning/profiles";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
 interface Saved extends Progress {
   pos: { x: number; z: number; rot: number };
   wrongAttempts: number;
-  campaignProgress: CampaignProgress;
 }
 
 interface GameState extends Saved {
@@ -49,7 +48,6 @@ const savedDefaults = (): Saved => ({
   ...initialProgress,
   pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   wrongAttempts: 0,
-  campaignProgress: initialCampaignProgress,
 });
 
 export const useGame = create<GameState>()(
@@ -69,13 +67,12 @@ export const useGame = create<GameState>()(
       startCampaignQuest: (questId) => {
         const s = get();
         if (!s.lighthouseBriefed) return;
-        const campaignProgress = startQuest(s.campaignProgress, questId);
-        if (campaignProgress !== s.campaignProgress) set({ campaignProgress, learningOpen: true });
+        useProfiles.getState().startCampaignQuest(questId);
+        set({ learningOpen: true });
       },
       completeCampaignQuest: (questId) => {
         const s = get();
-        const campaignProgress = completeQuest(s.campaignProgress, questId);
-        if (campaignProgress !== s.campaignProgress) set({ campaignProgress });
+        useProfiles.getState().completeCampaignQuest(questId);
       },
       resetNonce: 0,
       start: () => set({ started: true }),
@@ -133,7 +130,6 @@ export const useGame = create<GameState>()(
         return {
           ...savedDefaults(),
           ...saved,
-          campaignProgress: saved.campaignProgress ?? initialCampaignProgress,
         };
       },
       partialize: (s): Saved => ({
