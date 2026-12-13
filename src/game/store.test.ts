@@ -110,15 +110,28 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().briefCampaign();
 
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        record: {
+          ...profile.record,
+          attempts: [{
+            id: `preserved-${profile.id}`, exerciseId: "exercise", objectiveId: "objective",
+            subject: "math" as const, phase: "understand" as const, correct: true,
+            answer: "1", attemptedAt: 1, contextKey: "test",
+          }],
+        },
+      })),
+    }));
     useGame.setState({ stage: "solved", xp: 80, coins: 30, pos: { x: 20, z: 0, rot: 0 } });
     useGame.getState().resetSave();
 
     expect(useGame.getState()).toMatchObject({ stage: "none", xp: 0, coins: 0 });
     for (const profile of useProfiles.getState().profiles) {
       expect(profile.campaignProgress).toEqual(initialCampaignProgress);
+      expect(profile.record.attempts[0]?.id).toBe(`preserved-${profile.id}`);
     }
     expect(useProfiles.getState().activeProfileId).toBe(secondId);
-    expect(useProfiles.getState().profiles.every((profile) => profile.record.attempts.length === 0)).toBe(true);
   });
 
   it("opens the keeper briefing on the live bridge-crossing event", () => {
