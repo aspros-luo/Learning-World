@@ -95,8 +95,8 @@ export const useGame = create<GameState>()(
         } as const;
         if (a in campaignQuestByAction) {
           const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
-          useProfiles.getState().startCampaignQuest(questId);
-          set({ dialog: null, learningOpen: true });
+          s.startCampaignQuest(questId);
+          set({ dialog: null });
           return;
         }
         if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
