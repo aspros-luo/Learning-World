@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import type { Exercise, Subject } from "../learning/types";
+import { canAttemptExercise, emptyLearningRecord } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
@@ -60,13 +61,13 @@ export function LearningStudio() {
   const available = useMemo(
     () => exercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
+      (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)) &&
+      canAttemptExercise(exercise, profile?.record ?? emptyLearningRecord),
     ),
-    [subject, activeQuest?.id, activeObjectiveIds.join("|")],
+    [subject, activeQuest?.id, activeObjectiveIds.join("|"), profile?.record],
   );
   const exercise = available.find((item) => item.id === selected) ?? available[0];
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
-  const reviewBlocked = exercise?.phase === "review" && (!progress?.dueAt || progress.dueAt > Date.now());
   const masteredCount = profile
     ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
     : 0;
@@ -101,7 +102,7 @@ export function LearningStudio() {
   };
 
   const handleSubmit = () => {
-    if (!exercise || !answer.trim() || reviewBlocked) return;
+    if (!exercise || !answer.trim()) return;
     const correct = submit(exercise, answer);
     setFeedback(correct ? "correct" : "wrong");
     if (!correct || !activeQuest || !profile) return;
@@ -237,12 +238,11 @@ export function LearningStudio() {
                     }} placeholder="写下你的答案" />
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button className="btn-primary" disabled={!answer.trim() || reviewBlocked} onClick={handleSubmit}>
+                    <button className="btn-primary" disabled={!answer.trim()} onClick={handleSubmit}>
                       {feedback === "correct" ? "再试一次" : "提交答案"}
                     </button>
                     <button className="btn-secondary" onClick={() => setShowHint(!showHint)}>{showHint ? "收起提示" : "给我提示"}</button>
                   </div>
-                  {reviewBlocked && <p className="feedback mt-3">⏳ 这项目标的延迟复习还没到时间。建议到期后再回来，避免把短时记忆当成长期掌握。</p>}
                   {showHint && <p className="feedback mt-3">💡 {exercise.hint}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
