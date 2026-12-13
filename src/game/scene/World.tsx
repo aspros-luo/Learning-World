@@ -433,6 +433,7 @@ export function World() {
       <Landmark />
       <Npc id="chief" />
       <Npc id="librarian" />
+      <Npc id="keeper" />
     </group>
   );
 }
