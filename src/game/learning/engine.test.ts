@@ -67,7 +67,9 @@ it("grows the interval only after a successful delayed review and resets it afte
  r=recordAttempt(r,createAttempt(exercise("apply","market"),"7.2",2000));
  r=recordAttempt(r,createAttempt(exercise("transfer","workshop"),"7.2",3000));
  const firstDueAt=r.objectives["ma-decimal-multiply"]!.dueAt!;
+ r=recordAttempt(r,createAttempt(exercise("apply","market-again"),"7.2",4000));
  expect(r.objectives["ma-decimal-multiply"]?.intervalDays).toBe(1);
+ expect(r.objectives["ma-decimal-multiply"]?.dueAt).toBe(firstDueAt);
  expect(isReviewDue(r.objectives["ma-decimal-multiply"]!,firstDueAt-1)).toBe(false);
  expect(isReviewDue(r.objectives["ma-decimal-multiply"]!,firstDueAt)).toBe(true);
  r=recordAttempt(r,createAttempt(exercise("review","home"),"7.2",firstDueAt));
