@@ -119,8 +119,10 @@ export const useGame = create<GameState>()(
       closeCelebrate: () => set({ celebrate: false }),
       markCrossed: () => set({ crossedBridge: true }),
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
-      resetSave: () =>
-        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, resetNonce: s.resetNonce + 1 })),
+      resetSave: () => {
+        useProfiles.getState().resetCampaignProgress();
+        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, resetNonce: s.resetNonce + 1 }));
+      },
     }),
     {
       name: SAVE_KEY,
