@@ -1,0 +1,41 @@
+import type { CampaignProgress } from "../content/campaigns/runtime";
+import type { Progress } from "./quest";
+import { BRIDGE, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+
+export interface QuestWaypoint {
+  x: number;
+  z: number;
+  label: string;
+}
+
+/** Resolves the next physical destination from story and per-learner campaign state. */
+export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
+  if (progress.stage === "none") return { ...NPCS.chief, label: "找村长" };
+  if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员" };
+  if (progress.stage === "clue") return null;
+
+  if (!progress.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过小桥" };
+  if (!progress.lighthouseBriefed) return { ...NPCS.keeper, label: "找灯塔守望者" };
+
+  const chineseDone = campaign.completedQuestIds.includes("ch1-chinese-observation");
+  const mathDone = campaign.completedQuestIds.includes("ch1-math-number-tools");
+  const englishDone = campaign.completedQuestIds.includes("ch1-english-first-contact");
+  const clues = campaign.collectedClueIds;
+
+  if (!chineseDone) {
+    return clues.includes("village-observation")
+      ? { ...NPCS.librarian, label: "找图书管理员" }
+      : { ...OBSERVATION_BOARD, label: "收集观察线索" };
+  }
+  if (!mathDone) {
+    return clues.includes("supply-manifest")
+      ? { ...NPCS.chief, label: "找村长清点物资" }
+      : { ...SUPPLY_CRATES, label: "寻找远征物资" };
+  }
+  if (!englishDone) {
+    return clues.includes("distant-message")
+      ? { ...NPCS.keeper, label: "返回灯塔" }
+      : { ...SIGNAL_BEACON, label: "接收远方讯息" };
+  }
+  return null;
+}
