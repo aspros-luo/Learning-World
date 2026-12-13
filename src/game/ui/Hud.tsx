@@ -77,7 +77,7 @@ function QuestTracker() {
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const items = [
-    ...checklist(p),
+    ...checklist({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed }),
     ...getCampaignQuests().map((quest) => ({
       label: `${quest.subject === "chinese" ? "语文" : quest.subject === "math" ? "数学" : "英语"}：${quest.title}`,
       done: campaignProgress.completedQuestIds.includes(quest.id),
@@ -90,7 +90,7 @@ function QuestTracker() {
     ? `完成学习委托：${activeQuest.title}`
     : chapterComplete
       ? "晨光村委托已完成，新的区域将在后续章节开放"
-      : p.lighthouseBriefed
+      : campaignProgress.lighthouseBriefed
         ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
           ? !campaignProgress.collectedClueIds.includes("village-observation")
             ? "去村庄广场边的观察记录牌，收集第一条线索"
@@ -102,7 +102,7 @@ function QuestTracker() {
               : !campaignProgress.collectedClueIds.includes("distant-message")
                 ? "去灯塔旁的信号台，接收远方讯息"
                 : "回到知识灯塔，联系远方的新伙伴"
-        : objectiveText(p);
+        : objectiveText({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed });
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
@@ -177,13 +177,12 @@ function Joystick() {
 function DialogPanel() {
   const dialog = useGame((s) => s.dialog);
   const stage = useGame((s) => s.stage);
-  const lighthouseBriefed = useGame((s) => s.lighthouseBriefed);
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const next = useGame((s) => s.nextLine);
   const act = useGame((s) => s.dialogAction);
   if (!dialog) return null;
-  const script = getDialog(dialog.npc, stage, campaignProgress, lighthouseBriefed);
+  const script = getDialog(dialog.npc, stage, campaignProgress, campaignProgress.lighthouseBriefed);
   const last = dialog.line >= script.lines.length - 1;
   const line = script.lines[Math.min(dialog.line, script.lines.length - 1)] ?? "";
   return (
