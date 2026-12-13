@@ -41,7 +41,7 @@ export function LearningStudio() {
   const add = useProfiles((s) => s.addProfile);
   const submit = useProfiles((s) => s.submit);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
-  const campaignProgress = profile?.campaignProgress ?? { activeQuestId: null, completedQuestIds: [] };
+  const campaignProgress = profile?.campaignProgress ?? { activeQuestId: null, completedQuestIds: [], collectedClueIds: [] };
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
