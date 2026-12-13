@@ -44,6 +44,22 @@ describe("learner profile campaign progress", () => {
     expect(v2.profiles[0]?.campaignProgress.activeQuestId).toBeNull();
   });
 
+  it("rejects an exercise whose learning phase has not been unlocked", () => {
+    const applyExercise = {
+      id: "apply-before-understand",
+      objectiveId: "objective-locked",
+      subject: "math" as const,
+      phase: "apply" as const,
+      context: "market",
+      prompt: "2 + 2 = ?",
+      answer: { kind: "number" as const, accepted: [4] },
+      hint: "想一想。",
+      explanation: "答案是4。",
+    };
+    expect(useProfiles.getState().submit(applyExercise, "4")).toBe(false);
+    expect(useProfiles.getState().profiles[0]?.record.attempts).toHaveLength(0);
+  });
+
   it("isolates campaign progress when switching learners", () => {
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
