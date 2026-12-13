@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
 import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
+import { useProfiles } from "./learning/profiles";
+import { initialCampaignProgress } from "./content/campaigns/runtime";
 
 afterEach(() => {
   useGame.persist.clearStorage();
+  useProfiles.persist.clearStorage();
+  useProfiles.setState({ profiles: [{ id: "learner-default", name: "小小探险家", createdAt: 0, record: { schemaVersion: 1, attempts: [], objectives: {} }, campaignProgress: initialCampaignProgress }], activeProfileId: "learner-default" });
   useGame.setState({
     stage: "none",
     crossedBridge: false,
@@ -27,6 +31,7 @@ describe("bridge-to-lighthouse runtime handoff", () => {
 
     expect(useGame.getState().started).toBe(true);
     expect(useGame.getState().crossedBridge).toBe(true);
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.crossedBridge).toBe(true);
     expect(useGame.getState().dialog).toEqual({ npc: "keeper", line: 0 });
   });
 
