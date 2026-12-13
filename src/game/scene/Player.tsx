@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useGame } from "../store";
+import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
 import { INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
@@ -78,10 +79,15 @@ export function Player() {
     camera.lookAt(look.current);
 
     // nearby NPC (only commits on change)
+    const profilesState = useProfiles.getState();
+    const learner = profilesState.profiles.find((profile) => profile.id === profilesState.activeProfileId);
+    const campaignProgress = learner?.campaignProgress;
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
-      if (id === "observation-board" && (!s.crossedBridge || !s.lighthouseBriefed)) return;
+      if (!s.crossedBridge || !s.lighthouseBriefed) return;
+      if (id === "supply-crates" && !campaignProgress?.completedQuestIds.includes("ch1-chinese-observation")) return;
+      if (id === "signal-beacon" && !campaignProgress?.completedQuestIds.includes("ch1-math-number-tools")) return;
       const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
