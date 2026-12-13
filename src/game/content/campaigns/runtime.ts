@@ -27,16 +27,28 @@ interface CampaignDefinition {
 }
 
 export interface CampaignProgress {
+  crossedBridge: boolean;
+  lighthouseBriefed: boolean;
   activeQuestId: string | null;
   completedQuestIds: string[];
   collectedClueIds: string[];
 }
 
 export const initialCampaignProgress: CampaignProgress = {
+  crossedBridge: false,
+  lighthouseBriefed: false,
   activeQuestId: null,
   completedQuestIds: [],
   collectedClueIds: [],
 };
+
+export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignProgress {
+  return progress.crossedBridge ? progress : { ...progress, crossedBridge: true };
+}
+
+export function briefCampaign(progress: CampaignProgress): CampaignProgress {
+  return progress.lighthouseBriefed ? progress : { ...progress, crossedBridge: true, lighthouseBriefed: true };
+}
 
 const campaign = campaignData as CampaignDefinition;
 export const firstChapter = campaign.chapters[0];
@@ -64,6 +76,7 @@ export function getCampaignClue(id: string): CampaignClueDefinition | undefined 
 
 export function isCampaignClueAvailable(progress: CampaignProgress, clueId: string): boolean {
   const clue = getCampaignClue(clueId);
+  if (!progress.crossedBridge || !progress.lighthouseBriefed) return false;
   if (!clue || progress.collectedClueIds.includes(clueId)) return false;
   const satisfiedByCompletedQuest = getCampaignQuests().some((quest) =>
     quest.requiredClueIds?.includes(clueId) && progress.completedQuestIds.includes(quest.id),
@@ -91,6 +104,7 @@ export function collectCampaignClue(progress: CampaignProgress, clueId: string):
 export function isQuestAvailable(progress: CampaignProgress, questId: string): boolean {
   const quests = getCampaignQuests();
   const index = quests.findIndex((quest) => quest.id === questId);
+  if (!progress.crossedBridge || !progress.lighthouseBriefed) return false;
   if (index < 0 || progress.completedQuestIds.includes(questId)) return false;
   if (progress.activeQuestId && progress.activeQuestId !== questId) return false;
   const requiredClues = quests[index]?.requiredClueIds ?? [];
