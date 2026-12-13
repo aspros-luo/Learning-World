@@ -15,8 +15,15 @@ export interface CampaignQuestDefinition {
   masteryGate?: boolean;
 }
 
+export interface CampaignClueDefinition {
+  id: string;
+  title: string;
+  requiredCompletedQuestIds: string[];
+}
+
 interface CampaignDefinition {
   chapters: Array<{ id: string; title: string; quests: CampaignQuestDefinition[] }>;
+  explorationClues: CampaignClueDefinition[];
 }
 
 export interface CampaignProgress {
@@ -47,6 +54,20 @@ export function getQuestObjectiveIds(quest: CampaignQuestDefinition): string[] {
   return quest.activityObjectiveIds ?? [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
 }
 
+export function getCampaignClues(): CampaignClueDefinition[] {
+  return campaign.explorationClues ?? [];
+}
+
+export function getCampaignClue(id: string): CampaignClueDefinition | undefined {
+  return getCampaignClues().find((clue) => clue.id === id);
+}
+
+export function isCampaignClueAvailable(progress: CampaignProgress, clueId: string): boolean {
+  const clue = getCampaignClue(clueId);
+  return !!clue && !progress.collectedClueIds.includes(clueId)
+    && clue.requiredCompletedQuestIds.every((questId) => progress.completedQuestIds.includes(questId));
+}
+
 /** Completing a story activity is deliberately separate from proving long-term mastery. */
 export function isQuestActivityComplete(
   quest: CampaignQuestDefinition,
@@ -59,7 +80,7 @@ export function isQuestActivityComplete(
 }
 
 export function collectCampaignClue(progress: CampaignProgress, clueId: string): CampaignProgress {
-  if (!clueId || progress.collectedClueIds.includes(clueId)) return progress;
+  if (!isCampaignClueAvailable(progress, clueId)) return progress;
   return { ...progress, collectedClueIds: [...progress.collectedClueIds, clueId] };
 }
 
