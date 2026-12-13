@@ -6,6 +6,7 @@ import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isCampaignClueAvailable, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
+import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
 function makeGrassTexture() {
@@ -533,10 +534,55 @@ function SignalBeacon() {
     </group>
   );
 }
+function QuestWaypoint() {
+  const progress = useGame((s) => ({
+    stage: s.stage,
+    crossedBridge: s.crossedBridge,
+    lighthouseBriefed: s.lighthouseBriefed,
+    xp: s.xp,
+    coins: s.coins,
+    rewardClaimed: s.rewardClaimed,
+  }));
+  const campaign = useProfiles((s) =>
+    s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
+  );
+  const target = getQuestWaypoint(progress, campaign);
+  const marker = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (marker.current) {
+      marker.current.position.y = 1.8 + Math.sin(clock.elapsedTime * 2.5) * 0.18;
+      marker.current.rotation.y = clock.elapsedTime * 0.8;
+    }
+  });
+  if (!target) return null;
+  return (
+    <group position={[target.x, 0, target.z]}>
+      <mesh position={[0, 0.75, 0]}>
+        <cylinderGeometry args={[0.08, 0.22, 1.5, 8]} />
+        <meshBasicMaterial color="#ffd34e" transparent opacity={0.35} depthWrite={false} />
+      </mesh>
+      <mesh position={[0, 0.08, 0]} rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[0.65, 0.9, 32]} />
+        <meshBasicMaterial color="#ffd34e" transparent opacity={0.85} side={THREE.DoubleSide} />
+      </mesh>
+      <group ref={marker} position={[0, 1.8, 0]}>
+        <mesh>
+          <octahedronGeometry args={[0.22, 0]} />
+          <meshStandardMaterial color="#fff0a6" emissive="#ffb300" emissiveIntensity={1.2} />
+        </mesh>
+      </group>
+      <Html position={[0, 2.45, 0]} center distanceFactor={14} zIndexRange={[6, 0]}>
+        <div className="world-label world-label-near whitespace-nowrap">📍 {target.label}</div>
+      </Html>
+    </group>
+  );
+}
+
 export function World() {
   return (
     <group>
       <Ground />
+      <QuestWaypoint />
       <Paths />
       <Stream />
       <Bridge />
