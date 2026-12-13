@@ -10,6 +10,7 @@ export interface QuestWaypoint {
 
 /** Resolves the next physical destination from story and per-learner campaign state. */
 export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
+  if (campaign.activeQuestId) return null;
   if (progress.stage === "none") return { ...NPCS.chief, label: "找村长" };
   if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员" };
   if (progress.stage === "clue") return null;
