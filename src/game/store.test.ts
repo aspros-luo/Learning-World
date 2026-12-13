@@ -1,0 +1,74 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { useGame } from "./store";
+import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
+
+afterEach(() => {
+  useGame.persist.clearStorage();
+  useGame.setState({
+    stage: "none",
+    crossedBridge: false,
+    lighthouseBriefed: false,
+    started: false,
+    dialog: null,
+    pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
+  });
+});
+
+describe("bridge-to-lighthouse runtime handoff", () => {
+  it("recovers the briefing when a saved position is across the bridge", () => {
+    useGame.setState({
+      stage: "solved",
+      crossedBridge: false,
+      lighthouseBriefed: false,
+      pos: { x: BRIDGE_FAR_BANK_X + 0.5, z: 0, rot: 0 },
+    });
+
+    useGame.getState().start();
+
+    expect(useGame.getState().started).toBe(true);
+    expect(useGame.getState().crossedBridge).toBe(true);
+    expect(useGame.getState().dialog).toEqual({ npc: "keeper", line: 0 });
+  });
+
+  it("does not infer a crossing while the saved player is still in the village", () => {
+    useGame.setState({
+      stage: "solved",
+      crossedBridge: false,
+      lighthouseBriefed: false,
+      pos: { x: 0, z: 0, rot: 0 },
+    });
+
+    useGame.getState().start();
+
+    expect(useGame.getState().crossedBridge).toBe(false);
+    expect(useGame.getState().dialog).toBeNull();
+  });
+
+  it("does not replace an already-open conversation during recovery", () => {
+    useGame.setState({
+      stage: "solved",
+      crossedBridge: false,
+      lighthouseBriefed: false,
+      pos: { x: BRIDGE_FAR_BANK_X + 0.5, z: 0, rot: 0 },
+      dialog: { npc: "chief", line: 0 },
+    });
+
+    useGame.getState().start();
+
+    expect(useGame.getState().crossedBridge).toBe(true);
+    expect(useGame.getState().dialog).toEqual({ npc: "chief", line: 0 });
+  });
+
+  it("opens the keeper briefing on the live bridge-crossing event", () => {
+    useGame.setState({
+      stage: "solved",
+      crossedBridge: false,
+      lighthouseBriefed: false,
+    });
+
+    useGame.getState().markCrossed();
+
+    expect(useGame.getState().crossedBridge).toBe(true);
+    expect(useGame.getState().dialog).toEqual({ npc: "keeper", line: 0 });
+  });
+});
