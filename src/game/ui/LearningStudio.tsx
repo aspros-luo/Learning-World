@@ -66,7 +66,7 @@ export function LearningStudio() {
   );
   const exercise = available.find((item) => item.id === selected) ?? available[0];
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
-  const reviewBlocked = exercise?.phase === "review" && !!progress?.dueAt && progress.dueAt > Date.now();
+  const reviewBlocked = exercise?.phase === "review" && (!progress?.dueAt || progress.dueAt > Date.now());
   const masteredCount = profile
     ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
     : 0;
