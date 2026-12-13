@@ -86,12 +86,38 @@ describe("learner profile campaign progress", () => {
       .toMatchObject({ crossedBridge: true, lighthouseBriefed: true });
   });
 
+  it("does not complete a campaign quest before its declared learning activity is evidenced", () => {
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
+    useProfiles.getState().collectCampaignClue("village-observation");
+    useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
+
+    useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-chinese-observation");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.completedQuestIds).toEqual([]);
+
+    const exercise = {
+      id: "chinese-observation-understand",
+      objectiveId: "zh5-u1-kp01",
+      subject: "chinese" as const,
+      phase: "understand" as const,
+      context: "village-observation",
+      prompt: "观察后记录一个发现。",
+      answer: { kind: "number" as const, accepted: [1] },
+      hint: "想一想你看到了什么。",
+      explanation: "这是一次有效的理解活动证据。",
+    };
+    expect(useProfiles.getState().submit(exercise, "1")).toBe(true);
+    useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.completedQuestIds).toContain("ch1-chinese-observation");
+  });
+
   it("resets every learner campaign with the shared world while preserving learning evidence", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().briefCampaign();
     useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
-    useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
         ? { ...profile, record: { ...profile.record, attempts: [{
