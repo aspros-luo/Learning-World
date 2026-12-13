@@ -15,8 +15,8 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
   if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员" };
   if (progress.stage === "clue") return null;
 
-  if (!progress.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过小桥" };
-  if (!progress.lighthouseBriefed) return { ...NPCS.keeper, label: "找灯塔守望者" };
+  if (!campaign.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过小桥" };
+  if (!campaign.lighthouseBriefed) return { ...NPCS.keeper, label: "找灯塔守望者" };
 
   const chineseDone = campaign.completedQuestIds.includes("ch1-chinese-observation");
   const mathDone = campaign.completedQuestIds.includes("ch1-math-number-tools");
