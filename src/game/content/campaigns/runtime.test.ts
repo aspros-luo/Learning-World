@@ -3,8 +3,8 @@ import {
   briefCampaign, collectCampaignClue, completeQuest, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, markCampaignBridgeCrossed,
   isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
-import type { ObjectiveProgress } from "../../learning/types";
-import starterPack from "../../learning/grade-5-starter.json";
+import type { Exercise, ObjectiveProgress } from "../../learning/types";
+import starterPack from "../../learning/grade-5-starter.json";\n\nconst starterExercises = starterPack.exercises as unknown as Exercise[];
 
 const ready = (objectiveId: string): ObjectiveProgress => ({
   objectiveId, subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
@@ -22,7 +22,7 @@ describe("campaign runtime", () => {
   });
 
   it("maps every first-chapter activity objective to at least one starter exercise", () => {
-    const exerciseObjectives = new Set(starterPack.exercises.map((exercise) => exercise.objectiveId));
+    const exerciseObjectives = new Set(starterExercises.map((exercise) => exercise.objectiveId));
     for (const quest of getCampaignQuests()) {
       for (const objectiveId of getQuestObjectiveIds(quest)) expect(exerciseObjectives.has(objectiveId)).toBe(true);
     }
