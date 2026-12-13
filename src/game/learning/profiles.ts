@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
 import {
-  completeQuest, initialCampaignProgress, startQuest, type CampaignProgress,
+  collectCampaignClue as addCampaignClue, completeQuest, initialCampaignProgress, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
 export interface LearnerProfile {
@@ -22,6 +22,7 @@ interface ProfileState {
   submit: (exercise: Exercise, answer: string) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
+  collectCampaignClue: (clueId: string) => void;
   resetCampaignProgress: () => void;
   resetActiveProgress: () => void;
 }
@@ -40,10 +41,16 @@ type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
 export function migrateProfileState(persistedState: unknown): PersistedProfiles {
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
   return {
-    profiles: (saved.profiles ?? [defaultProfile]).map((profile) => ({
-      ...profile,
-      campaignProgress: profile.campaignProgress ?? initialCampaignProgress,
-    })),
+    profiles: (saved.profiles ?? [defaultProfile]).map((profile) => {
+      const campaignProgress = profile.campaignProgress ?? initialCampaignProgress;
+      return {
+        ...profile,
+        campaignProgress: {
+          ...campaignProgress,
+          collectedClueIds: campaignProgress.collectedClueIds ?? [],
+        },
+      };
+    }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
   };
 }
@@ -90,6 +97,11 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, campaignProgress: completeQuest(profile.campaignProgress, questId) }
           : profile),
       })),
+      collectCampaignClue: (clueId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: addCampaignClue(profile.campaignProgress, clueId) }
+          : profile),
+      })),
       resetCampaignProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, campaignProgress: initialCampaignProgress }
@@ -103,7 +115,7 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 2,
+      version: 3,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
