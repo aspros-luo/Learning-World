@@ -21,15 +21,6 @@
       "edition": "疑似2026年修订版五年级上册",
       "verification": "partial",
       "notes": "教材目录索引出现对应 ISBN 978-7-107-38918-4、五年级上册；仍需出版社版权页及上下册确认。"
-    },
-    {
-      "subject": "english",
-      "publisher": "外语教学与研究出版社",
-      "isbn": "9787521372519",
-      "volume": "unknown",
-      "edition": "待核验系列/起点/册次",
-      "verification": "pending",
-      "notes": "暂未找到能将该 ISBN 与具体五年级教材系列及目录可靠对应的书目记录；不可臆定单元主题。"
     }
   ],
   "chapters": [
@@ -98,12 +89,16 @@
           "subject": "english",
           "title": "与新伙伴打招呼",
           "learningGoals": [
-            "在真实交流中理解和使用已学表达"
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
           ],
-          "contentStatus": "pending",
+          "contentStatus": "draft",
           "sourceUnitIds": [],
           "masteryGate": true,
-          "sourceKnowledgePointIds": []
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ]
         }
       ]
     },
@@ -174,12 +169,16 @@
           "subject": "english",
           "title": "森林访客记录",
           "learningGoals": [
-            "运用本册相关词汇与句型描述人物、事物或活动"
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
           ],
-          "contentStatus": "pending",
+          "contentStatus": "draft",
           "sourceUnitIds": [],
           "masteryGate": true,
-          "sourceKnowledgePointIds": []
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ]
         }
       ]
     },
@@ -241,12 +240,16 @@
           "subject": "english",
           "title": "国际交流站",
           "learningGoals": [
-            "在熟悉情境中进行简单交流并完成信息任务"
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
           ],
-          "contentStatus": "pending",
+          "contentStatus": "draft",
           "sourceUnitIds": [],
           "masteryGate": true,
-          "sourceKnowledgePointIds": []
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-dialogue",
+            "en5-reading"
+          ]
         }
       ]
     },
@@ -318,12 +321,16 @@
           "subject": "english",
           "title": "文明访客手册",
           "learningGoals": [
-            "理解本册相关主题语篇并完成情境交流"
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
           ],
-          "contentStatus": "pending",
+          "contentStatus": "draft",
           "sourceUnitIds": [],
           "masteryGate": true,
-          "sourceKnowledgePointIds": []
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-reading",
+            "en5-vocabulary-in-context"
+          ]
         }
       ]
     },
@@ -454,12 +461,17 @@
           "subject": "english",
           "title": "远征成果发布会",
           "learningGoals": [
-            "综合运用本册语言知识完成听说读写任务"
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
           ],
-          "contentStatus": "pending",
+          "contentStatus": "draft",
           "sourceUnitIds": [],
           "masteryGate": true,
-          "sourceKnowledgePointIds": []
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-expression",
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ]
         },
         {
           "id": "ch5-final-mastery",
