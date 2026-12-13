@@ -22,7 +22,7 @@ describe("quest world navigation", () => {
     const campaignBriefed = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true };
     expect(getQuestWaypoint(briefed, campaignBriefed)).toMatchObject(OBSERVATION_BOARD);
 
-    const observed = { ...initialCampaignProgress, collectedClueIds: ["village-observation"] };
+    const observed = { ...campaignBriefed, collectedClueIds: ["village-observation"] };
     expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...observed })).toMatchObject(NPCS.librarian);
 
     const chineseDone = { ...observed, completedQuestIds: ["ch1-chinese-observation"] };
