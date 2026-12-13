@@ -198,6 +198,7 @@ export function LearningStudio() {
 
             <div className="learning-body">
               <aside className="learning-list">
+                <p className="px-3 pb-2 text-xs text-muted-foreground">按“理解 → 情境应用 → 独立迁移 → 到期复习”的顺序逐步解锁。</p>
                 {available.map((item) => (
                   <button key={item.id} className={exercise?.id === item.id ? "learning-item selected" : "learning-item"} onClick={() => {
                     setSelected(item.id);
