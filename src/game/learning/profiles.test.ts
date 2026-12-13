@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { emptyLearningRecord } from "./engine";
+import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { migrateProfileState, useProfiles } from "./profiles";
 import { initialCampaignProgress } from "../content/campaigns/runtime";
 
@@ -58,6 +58,32 @@ describe("learner profile campaign progress", () => {
     };
     expect(useProfiles.getState().submit(applyExercise, "4")).toBe(false);
     expect(useProfiles.getState().profiles[0]?.record.attempts).toHaveLength(0);
+  });
+
+  it("rejects a delayed-review submission before its scheduled due date", () => {
+    const now = Date.now();
+    const makeExercise = (phase: "understand" | "apply" | "transfer" | "review", context: string) => ({
+      id: `review-gate-${phase}`,
+      objectiveId: "review-gate-objective",
+      subject: "math" as const,
+      phase,
+      context,
+      prompt: "1 + 1 = ?",
+      answer: { kind: "number" as const, accepted: [2] },
+      hint: "再算一遍。",
+      explanation: "答案是2。",
+    });
+    let record = emptyLearningRecord;
+    record = recordAttempt(record, createAttempt(makeExercise("understand", "a"), "2", now));
+    record = recordAttempt(record, createAttempt(makeExercise("apply", "b"), "2", now + 1));
+    record = recordAttempt(record, createAttempt(makeExercise("transfer", "c"), "2", now + 2));
+    useProfiles.setState({
+      profiles: [{ ...baseProfile, record }],
+      activeProfileId: baseProfile.id,
+    });
+
+    expect(useProfiles.getState().submit(makeExercise("review", "d"), "2")).toBe(false);
+    expect(useProfiles.getState().profiles[0]?.record.attempts).toHaveLength(3);
   });
 
   it("isolates campaign progress when switching learners", () => {
