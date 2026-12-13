@@ -4,6 +4,7 @@ import {
   completeChallenge,
   initialProgress,
   objectiveText,
+  getDialog,
 } from "./quest";
 
 describe("bridge repair quest rules", () => {
@@ -29,6 +30,12 @@ describe("bridge repair quest rules", () => {
 
   it("describes the initial objective", () => {
     expect(objectiveText(initialProgress)).toContain("村长");
+  });
+
+  it("introduces the lighthouse expedition and records the briefing action", () => {
+    const script = getDialog("keeper", "solved");
+    expect(script.name).toBe("灯塔守望者");
+    expect(script.choices[0]?.action).toBe("briefed");
   });
 
   it("continues the story after an existing save has crossed the bridge", () => {
