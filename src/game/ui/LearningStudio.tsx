@@ -1,38 +1,254 @@
-import {useEffect,useMemo,useState} from "react";
+import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
-import type {Exercise,Subject} from "../learning/types";
-import {useProfiles} from "../learning/profiles";
-import {useGame} from "../store";
-const exercises=pack.exercises as unknown as Exercise[];
-const subjectNames:Record<Subject,string>={chinese:"语文",math:"数学",english:"英语"};
-const phaseNames={understand:"理解",apply:"情境应用",transfer:"独立迁移",review:"延迟复习"};
-export function LearningStudio(){
- const [open,setOpen]=useState(false),[subject,setSubject]=useState<Subject>("math"),[selected,setSelected]=useState(exercises[0]?.id??""),[answer,setAnswer]=useState(""),[feedback,setFeedback]=useState<"correct"|"wrong"|null>(null),[showHint,setShowHint]=useState(false),[newName,setNewName]=useState("");
- const learningRequested=useGame(s=>s.learningOpen),consumeLearningRequest=useGame(s=>s.consumeLearningStudioRequest);
- useEffect(()=>{if(learningRequested){setOpen(true);consumeLearningRequest();}},[learningRequested,consumeLearningRequest]);
- const profiles=useProfiles(s=>s.profiles),activeId=useProfiles(s=>s.activeProfileId),select=useProfiles(s=>s.selectProfile),add=useProfiles(s=>s.addProfile),submit=useProfiles(s=>s.submit);
- const profile=profiles.find(p=>p.id===activeId)??profiles[0];
- const available=useMemo(()=>exercises.filter(e=>e.subject===subject),[subject]);
- const exercise=exercises.find(e=>e.id===selected&&e.subject===subject)??available[0];
- const progress=profile?.record.objectives[exercise?.objectiveId??""];
- const reviewBlocked=exercise?.phase==="review"&&!!progress?.dueAt&&progress.dueAt>Date.now();
- const done=profile?Object.values(profile.record.objectives).filter(p=>p.status==="mastered").length:0;
- const changeSubject=(s:Subject)=>{setSubject(s);setSelected(exercises.find(e=>e.subject===s)?.id??"");setAnswer("");setFeedback(null);setShowHint(false);};
- const close=()=>{setOpen(false);setFeedback(null);setAnswer("");};
- return <>
- <button className="poet-entry learning-entry" onClick={()=>setOpen(true)}>📚 学习手册</button>
- {open&&<div className="modal-backdrop learning-backdrop" role="dialog" aria-modal="true" aria-label="学习手册">
- <article className="panel learning-panel">
- <header className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold tracking-widest text-secondary-foreground">LEARNING STUDIO</p><h2 className="font-display text-3xl text-primary">学习手册</h2><p className="text-sm text-muted-foreground">掌握知识，不靠一次答对。</p></div><button className="icon-btn" onClick={close} aria-label="关闭学习手册">✕</button></header>
- <div className="learning-profile flex flex-wrap items-center gap-2"><label htmlFor="learner-profile">学习者</label><select id="learner-profile" value={activeId} onChange={e=>select(e.target.value)}>{profiles.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select><form className="flex gap-1" onSubmit={e=>{e.preventDefault();add(newName);setNewName("");}}><input aria-label="新学习者名称" value={newName} onChange={e=>setNewName(e.target.value)} placeholder="添加学习者" maxLength={16}/><button className="btn-secondary" type="submit" disabled={!newName.trim()}>添加</button></form><span className="ml-auto text-sm">已掌握目标：{done}</span></div>
- <nav className="flex gap-2">{(["chinese","math","english"] as Subject[]).map(s=><button key={s} className={subject===s?"btn-primary":"btn-secondary"} onClick={()=>changeSubject(s)}>{subjectNames[s]}</button>)}</nav>
- <div className="learning-body"><aside className="learning-list">{available.map(e=><button key={e.id} className={exercise?.id===e.id?"learning-item selected":"learning-item"} onClick={()=>{setSelected(e.id);setAnswer("");setFeedback(null);setShowHint(false);}}><strong>{phaseNames[e.phase]}</strong><span>{e.id}</span></button>)}</aside>
- {exercise&&<section className="learning-exercise"><div className="flex justify-between gap-2"><span className="chip">{phaseNames[exercise.phase]}</span><span className="text-xs text-muted-foreground">{progress?.status==="mastered"?"已掌握":progress?"练习 "+progress.attempts+" 次":"尚未开始"}</span></div><p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p><h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
- {exercise.choices?<div className="mt-4 grid gap-2">{exercise.choices.map(c=><button key={c.id} className={answer===c.id?"btn-primary text-left":"btn-secondary text-left"} onClick={()=>{setAnswer(c.id);setFeedback(null);}}>{c.id.toUpperCase()}. {c.label}</button>)}</div>:<input className="learning-answer mt-4" value={answer} onChange={e=>{setAnswer(e.target.value);setFeedback(null);}} placeholder="写下你的答案"/>}
- <div className="mt-4 flex flex-wrap gap-2"><button className="btn-primary" disabled={!answer.trim()||reviewBlocked} onClick={()=>{const correct=submit(exercise,answer);setFeedback(correct?"correct":"wrong");}}>{feedback==="correct"?"再试一次":"提交答案"}</button><button className="btn-secondary" onClick={()=>setShowHint(!showHint)}>{showHint?"收起提示":"给我提示"}</button></div>
- {reviewBlocked&&<p className="feedback mt-3">⏳ 这项目标的延迟复习还没到时间。建议到期后再回来，避免把短时记忆当成长期掌握。</p>}{showHint&&<p className="feedback mt-3">💡 {exercise.hint}</p>}{feedback&&<div className="feedback mt-3" role="status">{feedback==="correct"?"回答正确！这只是一次学习证据。":"这次还不正确，看看提示，再试一次。"}<p className="mt-1 text-sm">{exercise.explanation}</p></div>}
- {progress&&<p className="mt-3 text-xs text-muted-foreground">学习证据：{progress.successfulPhases.length}/3 个阶段 · {progress.distinctContexts.length} 个不同情境 · 下次复习：{progress.dueAt?new Date(progress.dueAt).toLocaleDateString():"待安排"}</p>}
- <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p></section>}</div>
- </article></div>}
- </>;
+import type { Exercise, Subject } from "../learning/types";
+import { useProfiles } from "../learning/profiles";
+import { useGame } from "../store";
+import {
+  getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, isFirstChapterComplete,
+  isQuestActivityComplete,
+} from "../content/campaigns/runtime";
+
+const exercises = pack.exercises as unknown as Exercise[];
+const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
+const phaseNames = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
+const campaignQuests = getCampaignQuests();
+
+export function LearningStudio() {
+  const [open, setOpen] = useState(false);
+  const [subject, setSubject] = useState<Subject>("math");
+  const [selected, setSelected] = useState(exercises[0]?.id ?? "");
+  const [answer, setAnswer] = useState("");
+  const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
+  const [showHint, setShowHint] = useState(false);
+  const [newName, setNewName] = useState("");
+
+  const learningRequested = useGame((s) => s.learningOpen);
+  const consumeLearningRequest = useGame((s) => s.consumeLearningStudioRequest);
+  const campaignProgress = useGame((s) => s.campaignProgress);
+  const startCampaignQuest = useGame((s) => s.startCampaignQuest);
+  const completeCampaignQuest = useGame((s) => s.completeCampaignQuest);
+  const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
+
+  useEffect(() => {
+    if (learningRequested) {
+      setOpen(true);
+      consumeLearningRequest();
+    }
+  }, [learningRequested, consumeLearningRequest]);
+
+  const profiles = useProfiles((s) => s.profiles);
+  const activeId = useProfiles((s) => s.activeProfileId);
+  const select = useProfiles((s) => s.selectProfile);
+  const add = useProfiles((s) => s.addProfile);
+  const submit = useProfiles((s) => s.submit);
+  const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
+
+  const available = useMemo(
+    () => exercises.filter((exercise) =>
+      exercise.subject === subject &&
+      (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
+    ),
+    [subject, activeQuest?.id, activeObjectiveIds.join("|")],
+  );
+  const exercise = available.find((item) => item.id === selected) ?? available[0];
+  const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
+  const reviewBlocked = exercise?.phase === "review" && !!progress?.dueAt && progress.dueAt > Date.now();
+  const masteredCount = profile
+    ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
+    : 0;
+
+  const resetAnswer = () => {
+    setAnswer("");
+    setFeedback(null);
+    setShowHint(false);
+  };
+
+  const chooseQuest = (questId: string) => {
+    const quest = campaignQuests.find((item) => item.id === questId);
+    if (!quest || quest.subject === "integrated") return;
+    startCampaignQuest(questId);
+    setSubject(quest.subject);
+    const objectiveIds = getQuestObjectiveIds(quest);
+    const firstExercise = exercises.find((item) =>
+      item.subject === quest.subject && objectiveIds.includes(item.objectiveId),
+    );
+    setSelected(firstExercise?.id ?? "");
+    resetAnswer();
+  };
+
+  const changeSubject = (nextSubject: Subject) => {
+    setSubject(nextSubject);
+    const nextExercise = exercises.find((item) =>
+      item.subject === nextSubject &&
+      (!activeQuest || activeObjectiveIds.includes(item.objectiveId)),
+    );
+    setSelected(nextExercise?.id ?? "");
+    resetAnswer();
+  };
+
+  const handleSubmit = () => {
+    if (!exercise || !answer.trim() || reviewBlocked) return;
+    const correct = submit(exercise, answer);
+    setFeedback(correct ? "correct" : "wrong");
+    if (!correct || !activeQuest || !profile) return;
+
+    const latestProfile = useProfiles.getState().profiles.find((item) => item.id === activeId);
+    if (latestProfile && isQuestActivityComplete(activeQuest, latestProfile.record.objectives)) {
+      completeCampaignQuest(activeQuest.id);
+    }
+  };
+
+  const close = () => {
+    setOpen(false);
+    resetAnswer();
+  };
+
+  return (
+    <>
+      <button className="poet-entry learning-entry" onClick={() => setOpen(true)}>📚 学习手册</button>
+      {open && (
+        <div className="modal-backdrop learning-backdrop" role="dialog" aria-modal="true" aria-label="学习手册">
+          <article className="panel learning-panel">
+            <header className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-bold tracking-widest text-secondary-foreground">LEARNING STUDIO</p>
+                <h2 className="font-display text-3xl text-primary">学习手册</h2>
+                <p className="text-sm text-muted-foreground">完成委托可以推进故事；掌握知识仍需要独立验证。</p>
+              </div>
+              <button className="icon-btn" onClick={close} aria-label="关闭学习手册">✕</button>
+            </header>
+
+            <section className="mt-4 rounded-xl border border-border p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <strong>🗺️ 晨光村学习委托</strong>
+                <span className="text-xs text-muted-foreground">
+                  {campaignProgress.completedQuestIds.length}/{campaignQuests.length} 项完成
+                </span>
+              </div>
+              <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                {campaignQuests.map((quest) => {
+                  const completed = campaignProgress.completedQuestIds.includes(quest.id);
+                  const active = campaignProgress.activeQuestId === quest.id;
+                  return (
+                    <button
+                      key={quest.id}
+                      className={active ? "btn-primary text-left" : "btn-secondary text-left"}
+                      disabled={completed}
+                      onClick={() => chooseQuest(quest.id)}
+                    >
+                      <span className="block text-xs opacity-75">{subjectNames[quest.subject as Subject]}</span>
+                      <strong className="block">{quest.title}</strong>
+                      <span className="block text-xs">{completed ? "✓ 已完成" : active ? "进行中" : "开始委托"}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {isFirstChapterComplete(campaignProgress) && (
+                <p className="mt-2 text-sm font-semibold text-success">晨光村的三项学习委托已经完成！第一章学习活动阶段完成。</p>
+              )}
+              {activeQuest && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  当前委托：{activeQuest.title}。完成关联目标的理解活动即可推进剧情；这不代表已经掌握该知识。
+                </p>
+              )}
+            </section>
+
+            <div className="learning-profile mt-3 flex flex-wrap items-center gap-2">
+              <label htmlFor="learner-profile">学习者</label>
+              <select id="learner-profile" value={activeId} onChange={(event) => select(event.target.value)}>
+                {profiles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+              </select>
+              <form className="flex gap-1" onSubmit={(event) => {
+                event.preventDefault();
+                add(newName);
+                setNewName("");
+              }}>
+                <input aria-label="新学习者名称" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder="添加学习者" maxLength={16} />
+                <button className="btn-secondary" type="submit" disabled={!newName.trim()}>添加</button>
+              </form>
+              <span className="ml-auto text-sm">已掌握目标：{masteredCount}</span>
+            </div>
+
+            <nav className="flex gap-2">
+              {(["chinese", "math", "english"] as Subject[]).map((item) => (
+                <button key={item} className={subject === item ? "btn-primary" : "btn-secondary"} onClick={() => changeSubject(item)}>
+                  {subjectNames[item]}
+                </button>
+              ))}
+            </nav>
+
+            <div className="learning-body">
+              <aside className="learning-list">
+                {available.map((item) => (
+                  <button key={item.id} className={exercise?.id === item.id ? "learning-item selected" : "learning-item"} onClick={() => {
+                    setSelected(item.id);
+                    resetAnswer();
+                  }}>
+                    <strong>{phaseNames[item.phase]}</strong>
+                    <span>{item.id}</span>
+                  </button>
+                ))}
+                {available.length === 0 && <p className="p-3 text-sm text-muted-foreground">当前委托的练习内容正在补充中。</p>}
+              </aside>
+
+              {exercise && (
+                <section className="learning-exercise">
+                  <div className="flex justify-between gap-2">
+                    <span className="chip">{phaseNames[exercise.phase]}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {progress?.status === "mastered" ? "已掌握" : progress ? "练习 " + progress.attempts + " 次" : "尚未开始"}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
+                  <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
+                  {exercise.choices ? (
+                    <div className="mt-4 grid gap-2">
+                      {exercise.choices.map((choice) => (
+                        <button key={choice.id} className={answer === choice.id ? "btn-primary text-left" : "btn-secondary text-left"} onClick={() => {
+                          setAnswer(choice.id);
+                          setFeedback(null);
+                        }}>
+                          {choice.id.toUpperCase()}. {choice.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <input className="learning-answer mt-4" value={answer} onChange={(event) => {
+                      setAnswer(event.target.value);
+                      setFeedback(null);
+                    }} placeholder="写下你的答案" />
+                  )}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button className="btn-primary" disabled={!answer.trim() || reviewBlocked} onClick={handleSubmit}>
+                      {feedback === "correct" ? "再试一次" : "提交答案"}
+                    </button>
+                    <button className="btn-secondary" onClick={() => setShowHint(!showHint)}>{showHint ? "收起提示" : "给我提示"}</button>
+                  </div>
+                  {reviewBlocked && <p className="feedback mt-3">⏳ 这项目标的延迟复习还没到时间。建议到期后再回来，避免把短时记忆当成长期掌握。</p>}
+                  {showHint && <p className="feedback mt-3">💡 {exercise.hint}</p>}
+                  {feedback && (
+                    <div className="feedback mt-3" role="status">
+                      {feedback === "correct" ? "回答正确！这只是一次学习证据。" : "这次还不正确，看看提示，再试一次。"}
+                      <p className="mt-1 text-sm">{exercise.explanation}</p>
+                      {feedback === "correct" && activeQuest && isQuestActivityComplete(
+                        activeQuest,
+                        useProfiles.getState().profiles.find((item) => item.id === activeId)?.record.objectives ?? {},
+                      ) && <p className="mt-2 font-bold">委托已完成！故事进度已更新，知识掌握仍会继续独立追踪。</p>}
+                    </div>
+                  )}
+                  {progress && (
+                    <p className="mt-3 text-xs text-muted-foreground">
+                      学习证据：{progress.successfulPhases.length}/3 个阶段 · {progress.distinctContexts.length} 个不同情境 · 下次复习：{progress.dueAt ? new Date(progress.dueAt).toLocaleDateString() : "待安排"}
+                    </p>
+                  )}
+                  <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p>
+                </section>
+              )}
+            </div>
+          </article>
+        </div>
+      )}
+    </>
+  );
 }
