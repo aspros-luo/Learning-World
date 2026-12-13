@@ -108,7 +108,7 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
         }
         else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
-        else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, learningOpen: true, dialog: null });
+        else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, dialog: null });
         else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
