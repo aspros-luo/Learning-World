@@ -5,6 +5,26 @@ const exercise=(phase:Exercise["phase"],context:string):Exercise=>({id:`e-${phas
 describe("learning engine",()=>{
 it("checks numeric, choice and normalized text answers",()=>{expect(evaluateAnswer({kind:"number",accepted:[7.2],tolerance:.01},"7.20")).toBe(true);expect(evaluateAnswer({kind:"choice",accepted:["b"]},"a")).toBe(false);expect(evaluateAnswer({kind:"text",accepted:["Hello"]}," hello ")).toBe(true);});
 it("does not confuse game rewards or one correct answer with mastery",()=>{const a=createAttempt(exercise("understand","garden"),"7.2",1000);const r=recordAttempt(emptyLearningRecord,a);expect(r.objectives["ma-decimal-multiply"]?.status).toBe("review");expect(r.objectives["ma-decimal-multiply"]?.masteredAt).toBeNull();});
+it("unlocks learning phases in order and only unlocks review when due",()=>{
+ const understand=exercise("understand","garden");
+ const apply=exercise("apply","market");
+ const transfer=exercise("transfer","workshop");
+ const review=exercise("review","home");
+ let r=emptyLearningRecord;
+ expect(canAttemptExercise(understand,r,1000)).toBe(true);
+ expect(canAttemptExercise(apply,r,1000)).toBe(false);
+ expect(canAttemptExercise(transfer,r,1000)).toBe(false);
+ expect(canAttemptExercise(review,r,1000)).toBe(false);
+ r=recordAttempt(r,createAttempt(understand,"7.2",1000));
+ expect(canAttemptExercise(apply,r,1000)).toBe(true);
+ expect(canAttemptExercise(transfer,r,1000)).toBe(false);
+ r=recordAttempt(r,createAttempt(apply,"7.2",2000));
+ expect(canAttemptExercise(transfer,r,2000)).toBe(true);
+ expect(canAttemptExercise(review,r,2000)).toBe(false);
+ r=recordAttempt(r,createAttempt(transfer,"7.2",3000));
+ expect(canAttemptExercise(review,r,3000)).toBe(false);
+ expect(canAttemptExercise(review,r,3000+86400000)).toBe(true);
+});
 it("keeps mastered objectives in the queue for their next delayed review",()=>{
  let r=emptyLearningRecord;
  for(const [phase,context] of [["understand","garden"],["apply","market"],["transfer","workshop"],["review","home"]] as const)
