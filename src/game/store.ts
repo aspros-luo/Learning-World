@@ -72,6 +72,7 @@ export const useGame = create<GameState>()(
       dialogAction: (a) => {
         const s = get();
         if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
+        else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, dialog: null });
         else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
@@ -109,7 +110,7 @@ export const useGame = create<GameState>()(
       version: 1,
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
-        crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,
+        crossedBridge: s.crossedBridge, lighthouseBriefed: s.lighthouseBriefed, pos: s.pos, wrongAttempts: s.wrongAttempts,
       }),
     },
   ),
