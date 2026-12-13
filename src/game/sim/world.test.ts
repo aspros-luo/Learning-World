@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SPAWN } from "./world";
+import { INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
     const distance = Math.hypot(OBSERVATION_BOARD.x - SPAWN.x, OBSERVATION_BOARD.z - SPAWN.z);
     expect(distance).toBeLessThan(INTERACT_RANGE);
     expect(INTERACTABLES["observation-board"]).toEqual(OBSERVATION_BOARD);
+    expect(INTERACTABLES["supply-crates"]).toEqual(SUPPLY_CRATES);
+    expect(INTERACTABLES["signal-beacon"]).toEqual(SIGNAL_BEACON);
   });
 
   it("keeps the observation board distinct from the village chief", () => {
@@ -13,6 +15,12 @@ describe("Morninglight Village interactables", () => {
     expect(distance).toBeGreaterThan(INTERACT_RANGE);
   });
 
+  it("places the later clues within the playable world and protects them from walking through", () => {
+    expect(Math.abs(SUPPLY_CRATES.x)).toBeLessThan(30);
+    expect(Math.abs(SIGNAL_BEACON.x)).toBeLessThan(30);
+    expect(OBSTACLES).toContainEqual({ x: SUPPLY_CRATES.x, z: SUPPLY_CRATES.z, r: 0.7 });
+    expect(OBSTACLES).toContainEqual({ x: SIGNAL_BEACON.x, z: SIGNAL_BEACON.z, r: 0.55 });
+  });
   it("includes the observation board in world collision obstacles", () => {
     expect(OBSTACLES).toContainEqual({ x: OBSERVATION_BOARD.x, z: OBSERVATION_BOARD.z, r: 0.45 });
   });
