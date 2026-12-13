@@ -12,6 +12,7 @@ export function LearningStudio(){
  const available=useMemo(()=>exercises.filter(e=>e.subject===subject),[subject]);
  const exercise=exercises.find(e=>e.id===selected&&e.subject===subject)??available[0];
  const progress=profile?.record.objectives[exercise?.objectiveId??""];
+ const reviewBlocked=exercise?.phase==="review"&&!!progress?.dueAt&&progress.dueAt>Date.now();
  const done=profile?Object.values(profile.record.objectives).filter(p=>p.status==="mastered").length:0;
  const changeSubject=(s:Subject)=>{setSubject(s);setSelected(exercises.find(e=>e.subject===s)?.id??"");setAnswer("");setFeedback(null);setShowHint(false);};
  const close=()=>{setOpen(false);setFeedback(null);setAnswer("");};
@@ -25,8 +26,8 @@ export function LearningStudio(){
  <div className="learning-body"><aside className="learning-list">{available.map(e=><button key={e.id} className={exercise?.id===e.id?"learning-item selected":"learning-item"} onClick={()=>{setSelected(e.id);setAnswer("");setFeedback(null);setShowHint(false);}}><strong>{phaseNames[e.phase]}</strong><span>{e.id}</span></button>)}</aside>
  {exercise&&<section className="learning-exercise"><div className="flex justify-between gap-2"><span className="chip">{phaseNames[exercise.phase]}</span><span className="text-xs text-muted-foreground">{progress?.status==="mastered"?"已掌握":progress?"练习 "+progress.attempts+" 次":"尚未开始"}</span></div><p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p><h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
  {exercise.choices?<div className="mt-4 grid gap-2">{exercise.choices.map(c=><button key={c.id} className={answer===c.id?"btn-primary text-left":"btn-secondary text-left"} onClick={()=>{setAnswer(c.id);setFeedback(null);}}>{c.id.toUpperCase()}. {c.label}</button>)}</div>:<input className="learning-answer mt-4" value={answer} onChange={e=>{setAnswer(e.target.value);setFeedback(null);}} placeholder="写下你的答案"/>}
- <div className="mt-4 flex flex-wrap gap-2"><button className="btn-primary" disabled={!answer.trim()} onClick={()=>{const correct=submit(exercise,answer);setFeedback(correct?"correct":"wrong");}}>{feedback==="correct"?"再试一次":"提交答案"}</button><button className="btn-secondary" onClick={()=>setShowHint(!showHint)}>{showHint?"收起提示":"给我提示"}</button></div>
- {showHint&&<p className="feedback mt-3">💡 {exercise.hint}</p>}{feedback&&<div className="feedback mt-3" role="status">{feedback==="correct"?"回答正确！这只是一次学习证据。":"这次还不正确，看看提示，再试一次。"}<p className="mt-1 text-sm">{exercise.explanation}</p></div>}
+ <div className="mt-4 flex flex-wrap gap-2"><button className="btn-primary" disabled={!answer.trim()||reviewBlocked} onClick={()=>{const correct=submit(exercise,answer);setFeedback(correct?"correct":"wrong");}}>{feedback==="correct"?"再试一次":"提交答案"}</button><button className="btn-secondary" onClick={()=>setShowHint(!showHint)}>{showHint?"收起提示":"给我提示"}</button></div>
+ {reviewBlocked&&<p className="feedback mt-3">⏳ 这项目标的延迟复习还没到时间。建议到期后再回来，避免把短时记忆当成长期掌握。</p>}{showHint&&<p className="feedback mt-3">💡 {exercise.hint}</p>}{feedback&&<div className="feedback mt-3" role="status">{feedback==="correct"?"回答正确！这只是一次学习证据。":"这次还不正确，看看提示，再试一次。"}<p className="mt-1 text-sm">{exercise.explanation}</p></div>}
  {progress&&<p className="mt-3 text-xs text-muted-foreground">学习证据：{progress.successfulPhases.length}/3 个阶段 · {progress.distinctContexts.length} 个不同情境 · 下次复习：{progress.dueAt?new Date(progress.dueAt).toLocaleDateString():"待安排"}</p>}
  <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p></section>}</div>
  </article></div>}
