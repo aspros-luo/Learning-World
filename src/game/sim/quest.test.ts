@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import {
+  checkAnswer,
+  completeChallenge,
+  initialProgress,
+  objectiveText,
+} from "./quest";
+
+describe("bridge repair quest rules", () => {
+  it("accepts the correct division result", () => {
+    expect(checkAnswer("4", 0).correct).toBe(true);
+  });
+
+  it("does not accept an incorrect or non-numeric answer", () => {
+    expect(checkAnswer("5", 0).correct).toBe(false);
+    expect(checkAnswer("four", 0).correct).toBe(false);
+  });
+
+  it("grants the reward exactly once", () => {
+    const first = completeChallenge(initialProgress);
+    const second = completeChallenge(first);
+
+    expect(first.xp).toBe(20);
+    expect(first.coins).toBe(10);
+    expect(second.xp).toBe(20);
+    expect(second.coins).toBe(10);
+    expect(second.rewardClaimed).toBe(true);
+  });
+
+  it("describes the initial objective", () => {
+    expect(objectiveText(initialProgress)).toContain("村长");
+  });
+});

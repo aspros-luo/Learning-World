@@ -1,0 +1,116 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import {
+  checkAnswer, completeChallenge, initialProgress,
+  type AnswerResult, type DialogAction, type NpcId, type Progress,
+} from "./sim/quest";
+import { SPAWN } from "./sim/world";
+
+export const SAVE_KEY = "learning-world-save-v1";
+
+interface Saved extends Progress {
+  pos: { x: number; z: number; rot: number };
+  wrongAttempts: number;
+}
+
+interface GameState extends Saved {
+  started: boolean;
+  dialog: { npc: NpcId; line: number } | null;
+  mathOpen: boolean;
+  feedback: AnswerResult | null;
+  celebrate: boolean;
+  paused: boolean;
+  help: boolean;
+  nearby: NpcId | null;
+  resetNonce: number;
+  start: () => void;
+  setNearby: (n: NpcId | null) => void;
+  interact: () => void;
+  nextLine: () => void;
+  dialogAction: (a: DialogAction) => void;
+  submitAnswer: (raw: string) => void;
+  closeMath: () => void;
+  closeTop: () => void;
+  setPaused: (p: boolean) => void;
+  setHelp: (h: boolean) => void;
+  closeCelebrate: () => void;
+  markCrossed: () => void;
+  savePos: (x: number, z: number, rot: number) => void;
+  resetSave: () => void;
+}
+
+const savedDefaults = (): Saved => ({
+  ...initialProgress,
+  pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
+  wrongAttempts: 0,
+});
+
+export const useGame = create<GameState>()(
+  persist(
+    (set, get) => ({
+      ...savedDefaults(),
+      started: false,
+      dialog: null,
+      mathOpen: false,
+      feedback: null,
+      celebrate: false,
+      paused: false,
+      help: false,
+      nearby: null,
+      resetNonce: 0,
+      start: () => set({ started: true }),
+      setNearby: (nearby) => set({ nearby }),
+      interact: () => {
+        const s = get();
+        if (!s.started || s.dialog || s.mathOpen || s.paused || s.celebrate || s.help || !s.nearby) return;
+        set({ dialog: { npc: s.nearby, line: 0 } });
+      },
+      nextLine: () => {
+        const d = get().dialog;
+        if (d) set({ dialog: { ...d, line: d.line + 1 } });
+      },
+      dialogAction: (a) => {
+        const s = get();
+        if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
+        else if (a === "startMath") {
+          set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
+        } else set({ dialog: null });
+      },
+      submitAnswer: (raw) => {
+        const s = get();
+        if (s.stage !== "clue") return;
+        const res = checkAnswer(raw, s.wrongAttempts);
+        if (res.correct) {
+          set({ ...completeChallenge(s), feedback: res, mathOpen: false, celebrate: true });
+        } else {
+          const counts = /^\d/.test(raw.trim());
+          set({ feedback: res, wrongAttempts: counts ? s.wrongAttempts + 1 : s.wrongAttempts });
+        }
+      },
+      closeMath: () => set({ mathOpen: false, feedback: null }),
+      closeTop: () => {
+        const s = get();
+        if (s.celebrate) set({ celebrate: false });
+        else if (s.mathOpen) set({ mathOpen: false, feedback: null });
+        else if (s.dialog) set({ dialog: null });
+        else if (s.help) set({ help: false });
+        else if (s.started) set({ paused: !s.paused });
+      },
+      setPaused: (paused) => set({ paused }),
+      setHelp: (help) => set({ help }),
+      closeCelebrate: () => set({ celebrate: false }),
+      markCrossed: () => set({ crossedBridge: true }),
+      savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
+      resetSave: () =>
+        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, resetNonce: s.resetNonce + 1 })),
+    }),
+    {
+      name: SAVE_KEY,
+      version: 1,
+      partialize: (s): Saved => ({
+        stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
+        crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,
+      }),
+    },
+  ),
+);

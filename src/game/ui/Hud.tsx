@@ -1,0 +1,288 @@
+import { useEffect, useRef, useState } from "react";
+import { useGame } from "../store";
+import { input } from "../input";
+import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
+
+const NPC_NAME = { chief: "村长", librarian: "图书管理员" } as const;
+
+export function Hud() {
+  const started = useGame((s) => s.started);
+  const [touch, setTouch] = useState(false);
+  useEffect(() => {
+    setTouch(window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
+  }, []);
+  if (!started) return <StartScreen />;
+  return (
+    <>
+      <TopBar />
+      <QuestTracker />
+      <InteractControl touch={touch} />
+      {touch && <Joystick />}
+      <DialogPanel />
+      <MathModal />
+      <Celebrate />
+      <PauseMenu />
+      <HelpPanel touch={touch} />
+    </>
+  );
+}
+
+function StartScreen() {
+  const start = useGame((s) => s.start);
+  const stage = useGame((s) => s.stage);
+  return (
+    <div className="absolute inset-0 z-30 grid place-items-center start-bg p-6">
+      <div className="panel max-w-xl text-center">
+        <p className="text-sm font-bold tracking-widest text-secondary-foreground">LEARNING WORLD · 原型学习活动</p>
+        <h1 className="font-display mt-2 text-5xl text-primary sm:text-6xl">奇幻知识大陆</h1>
+        <p className="mt-4 text-lg leading-relaxed text-foreground">
+          晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。
+        </p>
+        <ul className="mt-4 space-y-1 text-base text-muted-foreground">
+          <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
+          <li>平板：左下角摇杆走路，滑动屏幕转视角，点「对话」按钮</li>
+        </ul>
+        <button className="btn-primary mt-6 text-2xl" onClick={start}>
+          {stage === "none" ? "进入奇幻大陆" : "进入奇幻大陆（继续冒险）"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function TopBar() {
+  const xp = useGame((s) => s.xp);
+  const coins = useGame((s) => s.coins);
+  const setHelp = useGame((s) => s.setHelp);
+  const setPaused = useGame((s) => s.setPaused);
+  return (
+    <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+      <div className="chip" aria-label="经验值">⭐ <span data-testid="xp">{xp}</span> XP</div>
+      <div className="chip" aria-label="金币">🪙 <span data-testid="coins">{coins}</span></div>
+      <button className="icon-btn" aria-label="操作说明" onClick={() => setHelp(true)}>?</button>
+      <button className="icon-btn" aria-label="暂停与设置" onClick={() => setPaused(true)}>Ⅱ</button>
+    </div>
+  );
+}
+
+function QuestTracker() {
+  const p = useGame((s) => s);
+  const [open, setOpen] = useState(true);
+  const items = checklist(p);
+  const done = items.filter((i) => i.done).length;
+  const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
+  return (
+    <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
+      <button className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
+        <span className="font-display text-lg text-primary">📜 {QUEST_NAME}</span>
+        <span className="text-sm font-bold text-muted-foreground">{done}/{items.length}</span>
+      </button>
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(done / items.length) * 100}%` }} />
+      </div>
+      <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">👉 {objectiveText(p)}</p>
+      {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
+      {open && (
+        <ul className="mt-2 space-y-1 border-t pt-2">
+          <li className="text-xs font-bold text-muted-foreground">试玩目标</li>
+          {items.map((i) => (
+            <li key={i.label} className={`text-sm ${i.done ? "text-success line-through" : "text-foreground"}`}>
+              {i.done ? "✅" : "⬜"} {i.label}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function InteractControl({ touch }: { touch: boolean }) {
+  const nearby = useGame((s) => s.nearby);
+  const busy = useGame((s) => !!s.dialog || s.mathOpen || s.celebrate || s.paused || s.help);
+  const interact = useGame((s) => s.interact);
+  if (!nearby || busy) return null;
+  return (
+    <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
+      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> 和{NPC_NAME[nearby]}说话</div>}
+      <button className="interact-btn" onClick={interact}>💬 对话<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
+    </div>
+  );
+}
+
+function Joystick() {
+  const base = useRef<HTMLDivElement>(null);
+  const [knob, setKnob] = useState({ x: 0, y: 0 });
+  const id = useRef<number | null>(null);
+  const R = 52;
+  const update = (cx: number, cy: number) => {
+    const el = base.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    let dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+    const m = Math.hypot(dx, dy);
+    if (m > R) { dx = (dx / m) * R; dy = (dy / m) * R; }
+    setKnob({ x: dx, y: dy });
+    input.joyX = dx / R; input.joyY = -dy / R;
+  };
+  const end = () => { id.current = null; setKnob({ x: 0, y: 0 }); input.joyX = 0; input.joyY = 0; };
+  return (
+    <div
+      ref={base}
+      className="joystick absolute bottom-8 left-8 z-10 touch-none"
+      aria-label="移动摇杆"
+      onPointerDown={(e) => { e.stopPropagation(); id.current = e.pointerId; e.currentTarget.setPointerCapture(e.pointerId); update(e.clientX, e.clientY); }}
+      onPointerMove={(e) => { if (id.current === e.pointerId) update(e.clientX, e.clientY); }}
+      onPointerUp={end}
+      onPointerCancel={end}
+    >
+      <div className="joystick-knob" style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }} />
+    </div>
+  );
+}
+
+function DialogPanel() {
+  const dialog = useGame((s) => s.dialog);
+  const stage = useGame((s) => s.stage);
+  const next = useGame((s) => s.nextLine);
+  const act = useGame((s) => s.dialogAction);
+  if (!dialog) return null;
+  const script = getDialog(dialog.npc, stage);
+  const last = dialog.line >= script.lines.length - 1;
+  const line = script.lines[Math.min(dialog.line, script.lines.length - 1)] ?? "";
+  return (
+    <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center p-4" role="dialog" aria-label={`和${script.name}对话`}>
+      <div className="panel w-full max-w-3xl">
+        <div className="flex items-center justify-between">
+          <span className={`npc-tag ${dialog.npc}`}>{script.name}</span>
+          <button className="icon-btn" aria-label="关闭对话" onClick={() => act("close")}>✕</button>
+        </div>
+        <p className="mt-3 min-h-[3.5rem] text-xl leading-relaxed text-foreground">{line}</p>
+        <div className="mt-4 flex flex-wrap justify-end gap-3">
+          {last ? (
+            script.choices.map((c) => (
+              <button key={c.label} className={c.action === "later" || (c.action === "close" && script.choices.length > 1) ? "btn-secondary" : "btn-primary"} onClick={() => act(c.action)}>
+                {c.label}
+              </button>
+            ))
+          ) : (
+            <button className="btn-primary" onClick={next}>继续 ▶</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MathModal() {
+  const open = useGame((s) => s.mathOpen);
+  const feedback = useGame((s) => s.feedback);
+  const submit = useGame((s) => s.submitAnswer);
+  const close = useGame((s) => s.closeMath);
+  const [value, setValue] = useState("");
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (open) { setValue(""); setTimeout(() => ref.current?.focus(), 50); } }, [open]);
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" role="dialog" aria-label="数学挑战">
+      <div className="panel w-full max-w-lg">
+        <div className="flex items-center justify-between">
+          <span className="font-display text-2xl text-primary">🧮 木板数学题</span>
+          <button className="icon-btn" aria-label="关闭挑战" onClick={close}>✕</button>
+        </div>
+        <p className="mt-1 text-xs text-muted-foreground">原型学习活动 · 五年级难度练习</p>
+        <div className="mt-4 rounded-2xl bg-muted p-4 text-xl leading-relaxed text-foreground">{MATH_QUESTION}</div>
+        <div className="mt-3 flex items-center justify-center gap-2 text-3xl" aria-hidden>
+          {Array.from({ length: 4 }, (_, i) => <span key={i}>🪵</span>)}<span className="text-lg text-muted-foreground">…？</span>
+        </div>
+        <form className="mt-4 flex items-center gap-3" onSubmit={(e) => { e.preventDefault(); submit(value); }}>
+          <label htmlFor="answer" className="text-lg font-bold">需要</label>
+          <input
+            id="answer" ref={ref} inputMode="numeric" autoComplete="off" value={value}
+            onChange={(e) => setValue(e.target.value)} aria-label="你的答案"
+            className="answer-input"
+          />
+          <span className="text-lg font-bold">捆</span>
+          <button type="submit" className="btn-primary ml-auto">检查答案</button>
+        </form>
+        {feedback && !feedback.correct && (
+          <p className="feedback mt-4" role="status">💡 {feedback.message}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Celebrate() {
+  const open = useGame((s) => s.celebrate);
+  const close = useGame((s) => s.closeCelebrate);
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" role="dialog" aria-label="任务完成">
+      <div className="panel celebrate w-full max-w-md text-center">
+        <div className="text-6xl">🎉</div>
+        <h2 className="font-display mt-2 text-4xl text-primary">小桥修好啦！</h2>
+        <p className="mt-2 text-lg">答对啦！24 ÷ 6 = 4，需要 4 捆木板。你认真读题、动脑思考，真了不起！</p>
+        <div className="mt-4 flex justify-center gap-3">
+          <span className="chip text-xl">⭐ +{REWARD_XP} XP</span>
+          <span className="chip text-xl">🪙 +{REWARD_COINS} 金币</span>
+        </div>
+        <button className="btn-primary mt-6" onClick={close}>继续冒险</button>
+      </div>
+    </div>
+  );
+}
+
+function PauseMenu() {
+  const open = useGame((s) => s.paused);
+  const setPaused = useGame((s) => s.setPaused);
+  const setHelp = useGame((s) => s.setHelp);
+  const reset = useGame((s) => s.resetSave);
+  const [confirm, setConfirm] = useState(false);
+  useEffect(() => { if (!open) setConfirm(false); }, [open]);
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" role="dialog" aria-label="暂停">
+      <div className="panel w-full max-w-sm text-center">
+        <h2 className="font-display text-3xl text-primary">休息一下</h2>
+        <p className="mt-1 text-sm text-muted-foreground">进度会自动保存在这台设备上</p>
+        <div className="mt-5 flex flex-col gap-3">
+          <button className="btn-primary" onClick={() => setPaused(false)}>继续游戏</button>
+          <button className="btn-secondary" onClick={() => { setPaused(false); setHelp(true); }}>操作说明</button>
+          {confirm ? (
+            <div className="rounded-2xl bg-muted p-3">
+              <p className="text-base">确定要重新开始吗？任务、经验和金币都会清空。</p>
+              <div className="mt-3 flex justify-center gap-2">
+                <button className="btn-danger" onClick={reset}>确定重置</button>
+                <button className="btn-secondary" onClick={() => setConfirm(false)}>取消</button>
+              </div>
+            </div>
+          ) : (
+            <button className="btn-secondary" onClick={() => setConfirm(true)}>重置存档</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HelpPanel({ touch }: { touch: boolean }) {
+  const open = useGame((s) => s.help);
+  const setHelp = useGame((s) => s.setHelp);
+  if (!open) return null;
+  return (
+    <div className="modal-backdrop" role="dialog" aria-label="操作说明">
+      <div className="panel w-full max-w-md">
+        <h2 className="font-display text-3xl text-primary">操作说明</h2>
+        <ul className="mt-3 space-y-2 text-lg">
+          <li><kbd className="kbd">W A S D</kbd> 或方向键：走路</li>
+          <li>按住鼠标拖动：转动视角；滚轮：拉近拉远</li>
+          <li><kbd className="kbd">E</kbd>：和身边的村民说话</li>
+          <li><kbd className="kbd">Esc</kbd>：关闭窗口 / 暂停</li>
+          {touch && <li>触屏：左下摇杆走路，滑动屏幕转视角，点「对话」按钮聊天</li>}
+        </ul>
+        <p className="mt-3 text-sm text-muted-foreground">头顶有 <b className="text-primary">！</b> 的村民有事找你哦。</p>
+        <button className="btn-primary mt-5 w-full" onClick={() => setHelp(false)}>知道啦</button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,158 @@
+// Pure quest rules: no React, no three.js.
+export type QuestStage = "none" | "accepted" | "clue" | "solved";
+export type NpcId = "chief" | "librarian";
+export type DialogAction = "accept" | "later" | "startMath" | "close";
+
+export const CORRECT_ANSWER = 4;
+export const REWARD_XP = 20;
+export const REWARD_COINS = 10;
+export const QUEST_NAME = "修复村庄小桥";
+export const MATH_QUESTION = "修桥需要 24 块木板。每捆有 6 块，需要几捆？";
+
+export interface Progress {
+  stage: QuestStage;
+  xp: number;
+  coins: number;
+  rewardClaimed: boolean;
+  crossedBridge: boolean;
+}
+
+export const initialProgress: Progress = {
+  stage: "none",
+  xp: 0,
+  coins: 0,
+  rewardClaimed: false,
+  crossedBridge: false,
+};
+
+export interface AnswerResult {
+  correct: boolean;
+  message: string;
+}
+
+const HINTS = [
+  "差一点点！没关系，再想想。小提示：可以用除法，24 ÷ 6 = ?",
+  "继续加油！试着数一数：一捆 6 块，6、12、18、24……一共数了几次？",
+  "你已经很接近啦！想一想：6 × ? = 24",
+];
+
+/** attempt = number of wrong tries before this one. */
+export function checkAnswer(raw: string, attempt: number): AnswerResult {
+  const text = raw.trim();
+  if (!/^\d+(\.\d+)?$/.test(text)) {
+    return { correct: false, message: "请输入一个数字哦～比如 1、2、3" };
+  }
+  if (Number(text) === CORRECT_ANSWER) {
+    return { correct: true, message: "答对啦！24 ÷ 6 = 4，需要 4 捆木板！" };
+  }
+  const hint = HINTS[Math.min(attempt, HINTS.length - 1)] ?? HINTS[0] ?? "";
+  return { correct: false, message: hint };
+}
+
+/** Marks the challenge solved and grants the reward exactly once. */
+export function completeChallenge(p: Progress): Progress {
+  if (p.rewardClaimed) return { ...p, stage: "solved" };
+  return {
+    ...p,
+    stage: "solved",
+    xp: p.xp + REWARD_XP,
+    coins: p.coins + REWARD_COINS,
+    rewardClaimed: true,
+  };
+}
+
+export interface DialogScript {
+  name: string;
+  lines: string[];
+  choices: { label: string; action: DialogAction }[];
+}
+
+export function getDialog(npc: NpcId, stage: QuestStage): DialogScript {
+  if (npc === "chief") {
+    const name = "村长";
+    if (stage === "none")
+      return {
+        name,
+        lines: [
+          "你好呀，小旅行者！欢迎来到奇幻知识大陆的晨光村。",
+          "昨晚的暴风雨把村子东边的小桥冲坏了，大家都过不了河。",
+          "你愿意帮我「修复村庄小桥」吗？",
+        ],
+        choices: [
+          { label: "我来帮忙！", action: "accept" },
+          { label: "再想想", action: "later" },
+        ],
+      };
+    if (stage === "accepted")
+      return {
+        name,
+        lines: ["图书管理员知道修桥需要多少材料。", "她就在村子西北边、蓝色屋顶的图书馆门口，快去找她吧！"],
+        choices: [{ label: "好的！", action: "close" }],
+      };
+    if (stage === "clue")
+      return {
+        name,
+        lines: ["算出需要几捆木板了吗？慢慢来，我相信你！"],
+        choices: [
+          { label: "去做题", action: "startMath" },
+          { label: "等一下", action: "close" },
+        ],
+      };
+    return {
+      name,
+      lines: ["太棒了！小桥修好啦，全村都要谢谢你！", "快走过小桥，去河对岸看看知识灯塔吧！"],
+      choices: [{ label: "出发！", action: "close" }],
+    };
+  }
+  const name = "图书管理员";
+  if (stage === "none")
+    return {
+      name,
+      lines: ["欢迎来到图书馆！这里有好多有趣的书。", "对了，村长好像有事找你，他就在村子广场上。"],
+      choices: [{ label: "知道啦", action: "close" }],
+    };
+  if (stage === "accepted")
+    return {
+      name,
+      lines: [
+        "你是来帮忙修桥的吧？我在《村庄建造手册》里找到了线索：",
+        `「${MATH_QUESTION}」`,
+        "读题时找一找：一共要多少块？每捆有多少块？来算一算吧！",
+      ],
+      choices: [{ label: "开始挑战", action: "startMath" }],
+    };
+  if (stage === "clue")
+    return {
+      name,
+      lines: [`再读一遍题目：「${MATH_QUESTION}」`, "准备好再试一次了吗？"],
+      choices: [
+        { label: "开始挑战", action: "startMath" },
+        { label: "等一下", action: "close" },
+      ],
+    };
+  return {
+    name,
+    lines: ["你真是个爱动脑筋的孩子！欢迎常来图书馆看书。"],
+    choices: [{ label: "谢谢！", action: "close" }],
+  };
+}
+
+export function objectiveText(p: Progress): string {
+  if (p.stage === "none") return "和村长聊聊（广场上戴黄帽子的爷爷）";
+  if (p.stage === "accepted") return "去图书馆找图书管理员（蓝色屋顶）";
+  if (p.stage === "clue") return "解开木板数学题";
+  if (!p.crossedBridge) return "走过修好的小桥，去看看知识灯塔";
+  return "试玩完成！你真棒！";
+}
+
+export function checklist(p: Progress): { label: string; done: boolean }[] {
+  const order: QuestStage[] = ["none", "accepted", "clue", "solved"];
+  const i = order.indexOf(p.stage);
+  return [
+    { label: "接受任务「修复村庄小桥」", done: i >= 1 },
+    { label: "从图书管理员那里获得线索", done: i >= 2 },
+    { label: "解开数学题", done: i >= 3 },
+    { label: "修好小桥", done: i >= 3 },
+    { label: "走过小桥", done: p.crossedBridge },
+  ];
+}
