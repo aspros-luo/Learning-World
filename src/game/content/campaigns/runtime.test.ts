@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  collectCampaignClue, completeQuest, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
+  briefCampaign, collectCampaignClue, completeQuest, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, markCampaignBridgeCrossed,
   isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { ObjectiveProgress } from "../../learning/types";
@@ -33,6 +33,18 @@ describe("campaign runtime", () => {
       .filter((exercise) => exercise.subject === "english" && exercise.choices)
       .map((exercise) => exercise.choices!.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id)));
     expect(new Set(positions).size).toBe(3);
+  });
+
+  it("requires each learner to cross the bridge and accept the briefing before clue collection", () => {
+    const crossed = markCampaignBridgeCrossed(initialCampaignProgress);
+    expect(crossed.crossedBridge).toBe(true);
+    expect(crossed.lighthouseBriefed).toBe(false);
+    expect(isCampaignClueAvailable(crossed, "village-observation")).toBe(false);
+    const briefed = briefCampaign(crossed);
+    expect(briefed.crossedBridge).toBe(true);
+    expect(briefed.lighthouseBriefed).toBe(true);
+    expect(isCampaignClueAvailable(briefed, "village-observation")).toBe(true);
+    expect(isCampaignClueAvailable(initialCampaignProgress, "village-observation")).toBe(false);
   });
 
   it("loads clue prerequisites from campaign content", () => {
