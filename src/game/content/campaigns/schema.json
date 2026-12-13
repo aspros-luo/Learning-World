@@ -8,6 +8,7 @@
     "title",
     "status",
     "textbookSources",
+    "explorationClues",
     "chapters"
   ],
   "properties": {
@@ -73,6 +74,23 @@
           },
           "notes": {
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "explorationClues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "requiredCompletedQuestIds"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "requiredCompletedQuestIds": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
           }
         },
         "additionalProperties": false
