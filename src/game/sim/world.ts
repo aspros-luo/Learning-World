@@ -1,6 +1,7 @@
 // Pure world layout + collision: no React, no three.js.
 export const BOUNDS = 30;
 export const STREAM = { xMin: 4.6, xMax: 7.4 };
+export const BRIDGE_FAR_BANK_X = STREAM.xMax + 1.2;
 export const BRIDGE = { xMin: 3.6, xMax: 8.4, zMin: -1.25, zMax: 1.25 };
 export const PLAYER_RADIUS = 0.45;
 export const SPAWN = { x: -4, z: 7, rot: Math.PI };
