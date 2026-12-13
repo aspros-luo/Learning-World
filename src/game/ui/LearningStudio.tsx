@@ -246,9 +246,9 @@ export function LearningStudio() {
                 <button
                   key={item}
                   className={subject === item ? "btn-primary" : "btn-secondary"}
-                  disabled={!!activeQuest && item !== activeQuest.subject}
+                  disabled={!!activeQuestSubject && item !== activeQuestSubject}
                   onClick={() => changeSubject(item)}
-                  title={activeQuest && item !== activeQuest.subject ? "请先完成当前学习委托" : undefined}
+                  title={activeQuestSubject && item !== activeQuestSubject ? "请先完成当前学习委托" : undefined}
                 >
                   {subjectNames[item]}
                 </button>
