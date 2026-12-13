@@ -2,60 +2,181 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Learning World Grade Campaign",
   "type": "object",
-  "required": ["id", "grade", "title", "status", "textbookSources", "chapters"],
+  "required": [
+    "id",
+    "grade",
+    "title",
+    "status",
+    "textbookSources",
+    "chapters"
+  ],
   "properties": {
-    "id": {"type":"string","minLength":1},
-    "grade": {"const":5},
-    "title": {"type":"string","minLength":1},
-    "status": {"enum":["scaffold","content-review","ready"]},
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grade": {
+      "const": 5
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "scaffold",
+        "content-review",
+        "ready"
+      ]
+    },
     "textbookSources": {
-      "type":"array",
-      "items":{
-        "type":"object",
-        "required":["subject","publisher","isbn","verification"],
-        "properties":{
-          "subject":{"enum":["chinese","math","english"]},
-          "publisher":{"type":"string"},
-          "isbn":{"type":"string"},
-          "volume":{"enum":["first","second","both","unknown"]},
-          "edition":{"type":"string"},
-          "verification":{"enum":["verified","partial","pending"]},
-          "notes":{"type":"string"}
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "subject",
+          "publisher",
+          "isbn",
+          "verification"
+        ],
+        "properties": {
+          "subject": {
+            "enum": [
+              "chinese",
+              "math",
+              "english"
+            ]
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "isbn": {
+            "type": "string"
+          },
+          "volume": {
+            "enum": [
+              "first",
+              "second",
+              "both",
+              "unknown"
+            ]
+          },
+          "edition": {
+            "type": "string"
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "partial",
+              "pending"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
         },
-        "additionalProperties":false
+        "additionalProperties": false
       }
     },
-    "chapters":{
-      "type":"array",
-      "items":{
-        "type":"object",
-        "required":["id","title","region","storyGoal","quests","unlock"],
-        "properties":{
-          "id":{"type":"string"},
-          "title":{"type":"string"},
-          "region":{"type":"string"},
-          "storyGoal":{"type":"string"},
-          "unlock":{"type":"object","required":["previousChapter"],"properties":{"previousChapter":{"type":["string","null"]}},"additionalProperties":false},
-          "quests":{
-            "type":"array",
-            "items":{
-              "type":"object",
-              "required":["id","subject","title","learningGoals","contentStatus"],
-              "properties":{
-                "id":{"type":"string"},
-                "subject":{"enum":["chinese","math","english","integrated"]},
-                "title":{"type":"string"},
-                "learningGoals":{"type":"array","items":{"type":"string"}},
-                "contentStatus":{"enum":["verified","draft","pending"]},
-                "sourceUnitIds":{"type":"array","items":{"type":"string"}},
-                "masteryGate":{"type":"boolean"}
+    "chapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "region",
+          "storyGoal",
+          "quests",
+          "unlock"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "storyGoal": {
+            "type": "string"
+          },
+          "unlock": {
+            "type": "object",
+            "required": [
+              "previousChapter"
+            ],
+            "properties": {
+              "previousChapter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "quests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "subject",
+                "title",
+                "learningGoals",
+                "contentStatus"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "subject": {
+                  "enum": [
+                    "chinese",
+                    "math",
+                    "english",
+                    "integrated"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "learningGoals": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "contentStatus": {
+                  "enum": [
+                    "verified",
+                    "draft",
+                    "pending"
+                  ]
+                },
+                "sourceUnitIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "masteryGate": {
+                  "type": "boolean"
+                }
               },
-              "additionalProperties":false
+              "additionalProperties": false
             }
           }
         },
-        "additionalProperties":false
+        "additionalProperties": false
       }
+    },
+    "curriculumMapId": {
+      "type": "string",
+      "minLength": 1
     }
   },
   "additionalProperties": false
