@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
+import { useProfiles } from "../learning/profiles";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
 import type { CharacterId } from "../sim/quest";
 
@@ -420,7 +421,9 @@ function Npc({ id }: { id: CharacterId }) {
 }
 
 function ObservationBoard() {
-  const available = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
+  const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
+  const clueRecorded = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress.collectedClueIds.includes("village-observation") ?? false);
+  const available = unlocked && !clueRecorded;
   const nearby = useGame((s) => s.nearby === "observation-board");
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
