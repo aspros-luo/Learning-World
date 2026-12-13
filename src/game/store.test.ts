@@ -90,6 +90,13 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
   });
 
+  it("does not record a bridge crossing before the bridge is repaired", () => {
+    useGame.setState({ stage: "accepted" });
+    useGame.getState().markCrossed();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.crossedBridge).toBe(false);
+    expect(useGame.getState().dialog).toBeNull();
+  });
+
   it("opens the keeper briefing on the live bridge-crossing event", () => {
     useGame.setState({
       stage: "solved",
