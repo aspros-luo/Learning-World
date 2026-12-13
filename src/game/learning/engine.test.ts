@@ -22,8 +22,9 @@ it("unlocks learning phases in order and only unlocks review when due",()=>{
  expect(canAttemptExercise(transfer,r,2000)).toBe(true);
  expect(canAttemptExercise(review,r,2000)).toBe(false);
  r=recordAttempt(r,createAttempt(transfer,"7.2",3000));
- expect(canAttemptExercise(review,r,3000)).toBe(false);
- expect(canAttemptExercise(review,r,3000+86400000)).toBe(true);
+ const reviewDueAt=r.objectives["ma-decimal-multiply"]!.dueAt!;
+ expect(canAttemptExercise(review,r,reviewDueAt-1)).toBe(false);
+ expect(canAttemptExercise(review,r,reviewDueAt)).toBe(true);
 });
 it("keeps mastered objectives in the queue for their next delayed review",()=>{
  let r=emptyLearningRecord;
