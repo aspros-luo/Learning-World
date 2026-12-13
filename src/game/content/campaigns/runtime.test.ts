@@ -4,7 +4,9 @@ import {
   isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { Exercise, ObjectiveProgress } from "../../learning/types";
-import starterPack from "../../learning/grade-5-starter.json";\n\nconst starterExercises = starterPack.exercises as unknown as Exercise[];
+import starterPack from "../../learning/grade-5-starter.json";
+
+const starterExercises = starterPack.exercises as unknown as Exercise[];
 
 const ready = (objectiveId: string): ObjectiveProgress => ({
   objectiveId, subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
@@ -29,7 +31,7 @@ describe("campaign runtime", () => {
   });
 
   it("does not make the first English answer option a predictable answer key", () => {
-    const positions = starterPack.exercises
+    const positions = starterExercises
       .filter((exercise) => exercise.subject === "english" && exercise.choices)
       .map((exercise) => exercise.choices!.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id)));
     expect(new Set(positions).size).toBe(3);
