@@ -3,10 +3,11 @@ import { isFirstChapterComplete, type CampaignProgress } from "../content/campai
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type CharacterId = "chief" | "librarian" | "keeper";
-export type NpcId = CharacterId | "observation-board";
+export type NpcId = CharacterId | "observation-board" | "supply-crates" | "signal-beacon";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
-  | "startChineseQuest" | "startMathQuest" | "startEnglishQuest" | "recordObservation" | "close";
+  | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
+  | "recordObservation" | "recordSupplies" | "recordSignal" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -81,7 +82,27 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const mathDone = completed("ch1-math-number-tools");
   const englishDone = completed("ch1-english-first-contact");
   const observationRecorded = !!progress?.collectedClueIds.includes("village-observation");
+  const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
+  const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
+  if (npc === "supply-crates") {
+    return suppliesRecorded
+      ? { name: "远征物资箱", lines: ["物资清单已经记录好了。把清单交给村长，核对数量并完成物资清点委托吧！"], choices: [{ label: "去找村长", action: "close" }] }
+      : {
+          name: "远征物资箱",
+          lines: ["木箱里装着木板、绳索和工具。箱盖上夹着一张物资清单，记下它，才能帮村长准确准备远征物资。"],
+          choices: [{ label: "记录物资清单", action: "recordSupplies" }],
+        };
+  }
+  if (npc === "signal-beacon") {
+    return signalRecorded
+      ? { name: "灯塔信号台", lines: ["远方伙伴的讯息已经接收。回到灯塔守望者身边，完成联络委托吧！"], choices: [{ label: "回到守望者身边", action: "close" }] }
+      : {
+          name: "灯塔信号台",
+          lines: ["水晶里传来断断续续的声音：“Hello... Can you hear me?” 这是一条来自远方伙伴的讯息。记录讯息后，回去和守望者一起回复吧！"],
+          choices: [{ label: "记录远方讯息", action: "recordSignal" }],
+        };
+  }
   if (npc === "observation-board") {
     return observationRecorded
       ? {
@@ -127,24 +148,30 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
         };
   }
   if (progress && npc === "chief" && chineseDone && !mathDone) {
-    return {
-      name: "村长",
-      lines: [
-        "你的观察笔记写得真不错！现在我们要为下一段旅程准备物资。",
-        "仓库里有一份物资清单。请帮我读懂数量关系，算清楚需要准备多少材料。",
-      ],
-      choices: [{ label: "领取物资清点委托", action: "startMathQuest" }],
-    };
+    return suppliesRecorded
+      ? {
+          name: "村长",
+          lines: ["太好了，物资清单找到了！现在请帮我核对数量关系，算清楚远征需要准备多少材料。"],
+          choices: [{ label: "领取物资清点委托", action: "startMathQuest" }],
+        }
+      : {
+          name: "村长",
+          lines: ["下一段旅程需要准备物资。请先去村庄西侧的物资箱，找到并记录里面的清单，再回来帮我核对数量。"],
+          choices: [{ label: "去找物资箱", action: "close" }],
+        };
   }
   if (progress && npc === "keeper" && chineseDone && mathDone && !englishDone) {
-    return {
-      name: "灯塔守望者",
-      lines: [
-        "观察记录和物资清单都准备好了！灯塔收到了一位远方伙伴的讯息。",
-        "我们需要用英语读懂问候，并向新伙伴介绍自己。沟通成功后，远征队就能正式出发。",
-      ],
-      choices: [{ label: "领取伙伴联络委托", action: "startEnglishQuest" }],
-    };
+    return signalRecorded
+      ? {
+          name: "灯塔守望者",
+          lines: ["你接收到了远方伙伴的讯息！让我们用英语读懂问候，再向新伙伴介绍自己。"],
+          choices: [{ label: "领取伙伴联络委托", action: "startEnglishQuest" }],
+        }
+      : {
+          name: "灯塔守望者",
+          lines: ["灯塔的水晶似乎收到了远方讯号。请走到灯塔旁的信号台，听听那边传来了什么，再回来告诉我。"],
+          choices: [{ label: "去查看信号台", action: "close" }],
+        };
   }
   if (progress && npc === "keeper" && !chineseDone) {
     return {
@@ -167,22 +194,22 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   if (progress && npc === "librarian" && chineseDone) {
     return {
       name: "图书管理员",
-      lines: [mathDone ? "观察笔记和物资清单都已经归档啦！去知识灯塔找守望者，看看远方传来了什么消息。" : "观察笔记已经归档啦！接下来去找村长清点远征物资。"],
-      choices: [{ label: "去找村长", action: "close" }],
+      lines: [mathDone ? signalRecorded ? "远方讯息已经接收！回到灯塔守望者身边，准备回复伙伴吧。" : "物资已经清点完毕！去灯塔旁的信号台看看，远方似乎传来了消息。" : suppliesRecorded ? "物资清单已经记录好了，去找村长清点远征物资吧。" : "观察笔记已经归档啦！去村庄西侧的物资箱寻找远征清单。"],
+      choices: [{ label: mathDone ? "去查看信号台" : "去找下一条线索", action: "close" }],
     };
   }
   if (progress && npc === "chief" && mathDone) {
     return {
       name: "村长",
-      lines: ["物资清单已经核对完毕！去知识灯塔找守望者，接收远方伙伴的讯息吧。"],
+      lines: [signalRecorded ? "远方讯息已经接收！回到灯塔守望者身边，完成联络委托吧。" : "物资清单已经核对完毕！去灯塔旁的信号台，接收远方伙伴的讯息吧。"],
       choices: [{ label: "出发去灯塔", action: "close" }],
     };
   }
   if (progress && npc === "keeper" && chineseDone && !mathDone) {
     return {
       name: "灯塔守望者",
-      lines: ["下一步要准备远征物资。村长正在广场等你，去帮他核对清单吧！"],
-      choices: [{ label: "去找村长", action: "close" }],
+      lines: [suppliesRecorded ? "物资清单已经找到了。村长正在广场等你，去帮他核对数量吧！" : "下一段旅程需要准备物资。先去村庄西侧的物资箱，找到并记录清单。"],
+      choices: [{ label: suppliesRecorded ? "去找村长" : "去找物资箱", action: "close" }],
     };
   }
   if (npc === "keeper") {
