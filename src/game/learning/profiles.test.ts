@@ -57,6 +57,19 @@ describe("learner profile campaign progress", () => {
     expect(useProfiles.getState().profiles.find((p) => p.id === secondId)?.campaignProgress.activeQuestId).toBe("ch1-chinese-observation");
   });
 
+  it("keeps bridge and briefing milestones isolated between learners", () => {
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
+    useProfiles.getState().selectProfile(baseProfile.id);
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === baseProfile.id)?.campaignProgress)
+      .toEqual(initialCampaignProgress);
+    useProfiles.getState().selectProfile(secondId);
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.campaignProgress)
+      .toMatchObject({ crossedBridge: true, lighthouseBriefed: true });
+  });
+
   it("resets only the active learner campaign progress, not learning evidence", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().briefCampaign();
