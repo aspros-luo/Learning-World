@@ -128,7 +128,7 @@ export const useGame = create<GameState>()(
     {
       name: SAVE_KEY,
       version: 2,
-      migrate: (persistedState, version) => {
+      migrate: (persistedState, _version) => {
         const saved = (persistedState ?? {}) as Partial<Saved>;
         return {
           ...savedDefaults(),
