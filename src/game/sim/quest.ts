@@ -2,10 +2,11 @@ import { isFirstChapterComplete, type CampaignProgress } from "../content/campai
 
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
-export type NpcId = "chief" | "librarian" | "keeper";
+export type CharacterId = "chief" | "librarian" | "keeper";
+export type NpcId = CharacterId | "observation-board";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
-  | "startChineseQuest" | "startMathQuest" | "startEnglishQuest" | "close";
+  | "startChineseQuest" | "startMathQuest" | "startEnglishQuest" | "recordObservation" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -79,7 +80,25 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const chineseDone = completed("ch1-chinese-observation");
   const mathDone = completed("ch1-math-number-tools");
   const englishDone = completed("ch1-english-first-contact");
+  const observationRecorded = !!progress?.collectedClueIds.includes("village-observation");
 
+  if (npc === "observation-board") {
+    return observationRecorded
+      ? {
+          name: "村庄观察记录牌",
+          lines: ["你已经记录了村庄的第一条观察线索！图书管理员可以用这份线索带你整理观察者的笔记。"],
+          choices: [{ label: "去找图书管理员", action: "close" }],
+        }
+      : {
+          name: "村庄观察记录牌",
+          lines: [
+            "木牌上画着三幅小图：蓝色屋顶、河边的花朵，还有远处的知识灯塔。",
+            "仔细观察这些图案，你发现它们分别代表村庄的建筑、自然和重要地点。",
+            "把这条发现记录进远征日志吧！",
+          ],
+          choices: [{ label: "记录观察线索", action: "recordObservation" }],
+        };
+  }
   if (progress && isFirstChapterComplete(progress) && npc === "keeper") {
     return {
       name: "灯塔守望者",
@@ -92,15 +111,20 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     };
   }
   if (progress && npc === "librarian" && !chineseDone) {
-    return {
-      name: "图书管理员",
-      lines: [
-        "守望者说得对，真正的远征要从学会观察开始。",
-        "我整理了一本《晨光村观察笔记》，记录了屋顶、花朵和河流中的细节。我们先从这份笔记开始，练习怎样发现并描述重要信息。",
-        "准备好记录你的发现了吗？",
-      ],
-      choices: [{ label: "领取观察委托", action: "startChineseQuest" }],
-    };
+    return observationRecorded
+      ? {
+          name: "图书管理员",
+          lines: [
+            "你已经找到了村庄的第一条观察线索！观察不是匆匆看一眼，而是发现细节、比较信息，再把发现说清楚。",
+            "我整理了一本《晨光村观察笔记》，让我们把这份线索变成一段清楚、有顺序的记录。",
+          ],
+          choices: [{ label: "领取观察委托", action: "startChineseQuest" }],
+        }
+      : {
+          name: "图书管理员",
+          lines: ["先去村庄广场边的观察记录牌看看吧。收集第一条线索后，再回来领取观察者的笔记。"],
+          choices: [{ label: "我去找观察记录牌", action: "close" }],
+        };
   }
   if (progress && npc === "chief" && chineseDone && !mathDone) {
     return {
@@ -125,16 +149,18 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   if (progress && npc === "keeper" && !chineseDone) {
     return {
       name: "灯塔守望者",
-      lines: [progress.activeQuestId
-        ? "观察者的笔记已经交给你了。先完成当前委托，记录下你的发现吧！"
-        : "远征的第一步是学会观察。图书管理员正在整理晨光村的观察笔记，去图书馆找她领取第一份委托吧！"],
-      choices: [{ label: progress.activeQuestId ? "我会继续完成委托" : "我去找图书管理员", action: "close" }],
+      lines: [!observationRecorded
+        ? "远征的第一步是学会观察。先去村庄广场边的观察记录牌，找到并记录第一条线索。"
+        : progress.activeQuestId
+          ? "观察者的笔记已经交给你了。先完成当前委托，记录下你的发现吧！"
+          : "你已经找到第一条线索了。去图书馆找管理员，把发现整理成观察笔记吧！"],
+      choices: [{ label: !observationRecorded ? "去找观察记录牌" : progress.activeQuestId ? "我会继续完成委托" : "我去找图书管理员", action: "close" }],
     };
   }
   if (progress && npc === "chief" && !chineseDone) {
     return {
       name: "村长",
-      lines: ["先去图书馆完成观察者的笔记吧。等你记录下村庄的发现，我们再一起清点远征物资！"],
+      lines: [observationRecorded ? "先去图书馆把观察线索整理成笔记吧。完成后我们再一起清点远征物资！" : "先去村庄广场边的观察记录牌收集线索，再去图书馆领取观察者的笔记。"],
       choices: [{ label: "知道了", action: "close" }],
     };
   }
