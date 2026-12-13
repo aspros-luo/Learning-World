@@ -140,6 +140,31 @@ export function isReviewDue(progress: ObjectiveProgress, now = Date.now()): bool
   return progress.dueAt !== null && progress.dueAt <= now;
 }
 
+const PHASE_PREREQUISITES: Record<LearningPhase, LearningPhase[]> = {
+  understand: [],
+  apply: ["understand"],
+  transfer: ["understand", "apply"],
+  review: ["understand", "apply", "transfer"],
+};
+
+/** A learner can revisit completed phases, but cannot skip the learning sequence. */
+export function canAttemptExercise(
+  exercise: Exercise,
+  record: LearningRecord,
+  now = Date.now(),
+): boolean {
+  if (exercise.phase === "understand") return true;
+
+  const progress = record.objectives[exercise.objectiveId];
+  if (!progress) return false;
+
+  const prerequisitesMet = PHASE_PREREQUISITES[exercise.phase]
+    .every((phase) => progress.successfulPhases.includes(phase));
+  if (!prerequisitesMet) return false;
+
+  return exercise.phase !== "review" || isReviewDue(progress, now);
+}
+
 export function nextExercise(
   exercises: Exercise[],
   record: LearningRecord,
