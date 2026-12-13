@@ -286,7 +286,7 @@ function PauseMenu() {
           <button className="btn-secondary" onClick={() => { setPaused(false); setHelp(true); }}>操作说明</button>
           {confirm ? (
             <div className="rounded-2xl bg-muted p-3">
-              <p className="text-base">确定要重新开始吗？任务、经验和金币都会清空。</p>
+              <p className="text-base">确定要重置这台设备上的游戏吗？所有学习者的剧情任务、经验和金币都会重置；各自的学科练习记录与掌握证据会保留。</p>
               <div className="mt-3 flex justify-center gap-2">
                 <button className="btn-danger" onClick={reset}>确定重置</button>
                 <button className="btn-secondary" onClick={() => setConfirm(false)}>取消</button>
