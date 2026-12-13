@@ -89,9 +89,13 @@ function QuestTracker() {
           ? "去村庄广场边的观察记录牌，收集第一条线索"
           : !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
             ? "去图书馆找图书管理员，领取观察者的笔记"
-          : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
-            ? "去村庄广场找村长，清点远征物资"
-            : "回到知识灯塔，联系远方的新伙伴"
+            : !campaignProgress.collectedClueIds.includes("supply-manifest")
+              ? "去村庄西侧的远征物资箱，记录物资清单"
+              : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
+                ? "去村长那里，清点远征物资"
+                : !campaignProgress.collectedClueIds.includes("distant-message")
+                  ? "去灯塔旁的信号台，接收远方讯息"
+                  : "回到知识灯塔，联系远方的新伙伴"
         : objectiveText(p);
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
