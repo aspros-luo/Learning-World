@@ -120,14 +120,13 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       choices: [{ label: "领取伙伴联络委托", action: "startEnglishQuest" }],
     };
   }
-  if (progress && npc === "keeper" && !progress.activeQuestId && !chineseDone) {
+  if (progress && npc === "keeper" && !chineseDone) {
     return {
       name: "灯塔守望者",
-      lines: [
-        "远征的第一步是学会观察。图书管理员正在整理晨光村的观察笔记。",
-        "去图书馆找她，完成第一份记录吧！",
-      ],
-      choices: [{ label: "我去找图书管理员", action: "close" }],
+      lines: [progress.activeQuestId
+        ? "观察者的笔记已经交给你了。先完成当前委托，记录下你的发现吧！"
+        : "远征的第一步是学会观察。图书管理员正在整理晨光村的观察笔记，去图书馆找她领取第一份委托吧！"],
+      choices: [{ label: progress.activeQuestId ? "我会继续完成委托" : "我去找图书管理员", action: "close" }],
     };
   }
   if (progress && npc === "chief" && !chineseDone) {
@@ -151,7 +150,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       choices: [{ label: "出发去灯塔", action: "close" }],
     };
   }
-  if (progress && npc === "keeper" && !mathDone) {
+  if (progress && npc === "keeper" && chineseDone && !mathDone) {
     return {
       name: "灯塔守望者",
       lines: ["下一步要准备远征物资。村长正在广场等你，去帮他核对清单吧！"],
