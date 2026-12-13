@@ -7,7 +7,7 @@ import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialo
 import { getCampaignQuest, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
