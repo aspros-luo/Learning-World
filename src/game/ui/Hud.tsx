@@ -4,7 +4,7 @@ import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
-import { getCampaignQuest, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignQuest, getCampaignQuests, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台" } as const;
@@ -76,7 +76,15 @@ function QuestTracker() {
   const [open, setOpen] = useState(true);
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
-  const items = checklist(p);
+  const items = [
+    ...checklist(p),
+    ...(p.lighthouseBriefed
+      ? getCampaignQuests().map((quest) => ({
+          label: `${quest.subject === "chinese" ? "语文" : quest.subject === "math" ? "数学" : "英语"}：${quest.title}`,
+          done: campaignProgress.completedQuestIds.includes(quest.id),
+        }))
+      : []),
+  ];
   const done = items.filter((i) => i.done).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const chapterComplete = isFirstChapterComplete(campaignProgress);
