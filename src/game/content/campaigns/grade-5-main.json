@@ -61,7 +61,9 @@
             "观察细节并用清晰、有顺序的语言表达"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
           "masteryGate": true
         },
         {
@@ -72,7 +74,9 @@
             "用本册已学数与运算知识解决真实数量问题"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "ma5-u2"
+          ],
           "masteryGate": true
         },
         {
@@ -105,7 +109,10 @@
             "提取文本信息、梳理内容关系并表达理解"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "zh5-u2",
+            "zh5-u3"
+          ],
           "masteryGate": true
         },
         {
@@ -116,7 +123,11 @@
             "识别数量关系、表示规律并解释推理过程"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "ma5-u4",
+            "ma5-u5",
+            "ma5-u7"
+          ],
           "masteryGate": true
         },
         {
@@ -149,7 +160,10 @@
             "组织材料，完成有中心、有条理的表达"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "zh5-u5",
+            "zh5-u6"
+          ],
           "masteryGate": true
         },
         {
@@ -160,7 +174,9 @@
             "将实际问题转化为数量关系、图形或数学模型"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "ma5-u6"
+          ],
           "masteryGate": true
         },
         {
@@ -194,7 +210,9 @@
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "li-shen-min-nong-qi-er"
+            "zh5-u4",
+            "zh5-u7",
+            "zh5-u8"
           ],
           "masteryGate": true
         },
@@ -206,7 +224,11 @@
             "收集、整理和解释数据，选择合适方法解决问题"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "ma5-u1",
+            "ma5-u8",
+            "ma5-practice"
+          ],
           "masteryGate": true
         },
         {
@@ -239,7 +261,16 @@
             "综合运用阅读、表达、积累与习作能力"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "zh5-u1",
+            "zh5-u2",
+            "zh5-u3",
+            "zh5-u4",
+            "zh5-u5",
+            "zh5-u6",
+            "zh5-u7",
+            "zh5-u8"
+          ],
           "masteryGate": true
         },
         {
@@ -250,7 +281,17 @@
             "综合运用本学年知识建模、推理、计算并检验结果"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
+          "sourceUnitIds": [
+            "ma5-u1",
+            "ma5-u2",
+            "ma5-u3",
+            "ma5-u4",
+            "ma5-u5",
+            "ma5-u6",
+            "ma5-u7",
+            "ma5-u8",
+            "ma5-practice"
+          ],
           "masteryGate": true
         },
         {
@@ -277,5 +318,6 @@
         }
       ]
     }
-  ]
+  ],
+  "curriculumMapId": "grade-5-curriculum-map"
 }
