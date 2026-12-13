@@ -84,6 +84,12 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(first?.campaignProgress).toEqual(initialCampaignProgress);
   });
 
+  it("does not open the learning studio for an unavailable commission", () => {
+    useGame.getState().startCampaignQuest("ch1-chinese-observation");
+    expect(useGame.getState().learningOpen).toBe(false);
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+  });
+
   it("opens the keeper briefing on the live bridge-crossing event", () => {
     useGame.setState({
       stage: "solved",
