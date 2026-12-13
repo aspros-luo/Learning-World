@@ -52,6 +52,14 @@ Local Adapter              School Sync Adapter
 
 当前不建设微服务、Redis、消息队列、Kubernetes、云端 SaaS、家长中心或复杂 CQRS/Event Sourcing。
 
+## Campaign Runtime 与学习活动边界
+
+- Campaign Runtime 消费版本化 JSON 内容，负责章节、任务可用性、当前活动任务和剧情任务完成记录；不负责评价知识是否掌握。
+- 学习活动目标通过 `activityObjectiveIds` 明确声明，与 `sourceKnowledgePointIds` / `sourceLanguageObjectiveIds` 的课程覆盖映射分开。前者描述当前可玩的活动范围，后者描述课程归属，不能混为一谈。
+- 剧情任务完成只要求关联目标完成一次有效的理解活动；学习掌握仍由学习引擎依据理解、应用、迁移、不同情境和延迟复习独立确认。
+- 任务进度与游戏奖励分别持久化；重复开始或重复完成任务不得重复发放奖励或重复增加完成记录。
+- 当前 runtime 先支持晨光村首章，后续章节在验证任务模型后逐步接入，不提前宣称五章已可玩。
+
 ## 诗人大讲堂内容边界
 
 诗人大讲堂是学习内容场景，不是第四套独立学习引擎。它复用统一的学习流程与进度能力，按“诗人故事 → 诗词朗读与理解 → 文化语境 → 可选跨学科挑战 → 掌握确认”组织课堂。
