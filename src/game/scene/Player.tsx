@@ -86,15 +86,15 @@ export function Player() {
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
-      if (id === "observation-board" && (!s.crossedBridge || !s.lighthouseBriefed || !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation"))) return;
-      if (id === "supply-crates" && (!s.crossedBridge || !s.lighthouseBriefed || !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest"))) return;
-      if (id === "signal-beacon" && (!s.crossedBridge || !s.lighthouseBriefed || !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message"))) return;
+      if (id === "observation-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation")) return;
+      if (id === "supply-crates" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest")) return;
+      if (id === "signal-beacon" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message")) return;
       const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
     });
     if (near !== s.nearby) s.setNearby(near);
-    if (repaired && !s.crossedBridge && playerLive.x > BRIDGE_FAR_BANK_X) s.markCrossed();
+    if (repaired && !campaignProgress?.crossedBridge && playerLive.x > BRIDGE_FAR_BANK_X) s.markCrossed();
   });
 
   return (
