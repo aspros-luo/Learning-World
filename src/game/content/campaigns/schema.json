@@ -173,6 +173,14 @@
                     "minLength": 1
                   },
                   "uniqueItems": true
+                },
+                "sourceLanguageObjectiveIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
                 }
               },
               "additionalProperties": false
