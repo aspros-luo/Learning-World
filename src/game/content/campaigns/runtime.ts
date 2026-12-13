@@ -1,5 +1,5 @@
 import campaignData from "./grade-5-main.json";
-import type { LearningPhase, ObjectiveProgress } from "../../learning/types";
+import type { ObjectiveProgress } from "../../learning/types";
 
 export interface CampaignQuestDefinition {
   id: string;
@@ -10,6 +10,7 @@ export interface CampaignQuestDefinition {
   sourceUnitIds?: string[];
   sourceKnowledgePointIds?: string[];
   sourceLanguageObjectiveIds?: string[];
+  activityObjectiveIds?: string[];
   masteryGate?: boolean;
 }
 
@@ -40,7 +41,7 @@ export function getCampaignQuest(id: string | null | undefined): CampaignQuestDe
 }
 
 export function getQuestObjectiveIds(quest: CampaignQuestDefinition): string[] {
-  return [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
+  return quest.activityObjectiveIds ?? [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
 }
 
 /** Completing a story activity is deliberately separate from proving long-term mastery. */
@@ -50,7 +51,7 @@ export function isQuestActivityComplete(
 ): boolean {
   const objectiveIds = getQuestObjectiveIds(quest);
   return objectiveIds.length > 0 && objectiveIds.every((id) =>
-    objectives[id]?.successfulPhases.includes("understand" as LearningPhase),
+    objectives[id]?.successfulPhases.includes("understand"),
   );
 }
 
