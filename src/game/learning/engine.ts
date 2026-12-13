@@ -184,14 +184,12 @@ export function nextExercise(
   const unfinishedPhase = candidates.find((exercise) => {
     if (exercise.phase === "review") return false;
     const progress = record.objectives[exercise.objectiveId];
-    return !progress || !progress.successfulPhases.includes(exercise.phase);
+    return !progress?.successfulPhases.includes(exercise.phase)
+      && canAttemptExercise(exercise, record);
   });
   if (unfinishedPhase) return unfinishedPhase;
 
-  // Mastered objectives also return for spaced review when their interval expires.
-  return candidates.find((exercise) => {
-    if (exercise.phase !== "review") return false;
-    const progress = record.objectives[exercise.objectiveId];
-    return !!progress && isReviewDue(progress);
-  });
+  return candidates.find((exercise) =>
+    exercise.phase === "review" && canAttemptExercise(exercise, record),
+  );
 }
