@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
 import type { CharacterId } from "../sim/quest";
 
 function makeGrassTexture() {
@@ -463,6 +463,69 @@ function ObservationBoard() {
     </group>
   );
 }
+function SupplyCrates() {
+  const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
+  const nearby = useGame((s) => s.nearby === "supply-crates");
+  const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
+  const completedChinese = !!profile?.campaignProgress.completedQuestIds.includes("ch1-chinese-observation");
+  const recorded = !!profile?.campaignProgress.collectedClueIds.includes("supply-manifest");
+  const marker = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 1.9 + Math.sin(clock.elapsedTime * 3) * 0.12; });
+  const available = unlocked && completedChinese && !recorded;
+  return (
+    <group position={[SUPPLY_CRATES.x, 0, SUPPLY_CRATES.z]} rotation-y={SUPPLY_CRATES.rot}>
+      <mesh position={[-0.42, 0.45, 0]} castShadow>
+        <boxGeometry args={[0.9, 0.85, 0.8]} />
+        <meshStandardMaterial color="#a96e3e" flatShading />
+      </mesh>
+      <mesh position={[0.48, 0.34, -0.08]} rotation-y={0.18} castShadow>
+        <boxGeometry args={[0.75, 0.65, 0.72]} />
+        <meshStandardMaterial color="#bd854c" flatShading />
+      </mesh>
+      {[-0.42, 0.48].map((x) => (
+        <mesh key={x} position={[x, 0.48, 0.42]}>
+          <boxGeometry args={[0.08, 0.82, 0.04]} />
+          <meshStandardMaterial color="#714525" />
+        </mesh>
+      ))}
+      {available && <group ref={marker} position={[0, 1.9, 0]}>
+        <mesh><octahedronGeometry args={[0.15, 0]} /><meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} /></mesh>
+      </group>}
+      <Html position={[0, 2.25, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>远征物资箱</div>
+      </Html>
+    </group>
+  );
+}
+
+function SignalBeacon() {
+  const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
+  const nearby = useGame((s) => s.nearby === "signal-beacon");
+  const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
+  const completedMath = !!profile?.campaignProgress.completedQuestIds.includes("ch1-math-number-tools");
+  const recorded = !!profile?.campaignProgress.collectedClueIds.includes("distant-message");
+  const marker = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 2.2 + Math.sin(clock.elapsedTime * 3) * 0.12; });
+  const available = unlocked && completedMath && !recorded;
+  return (
+    <group position={[SIGNAL_BEACON.x, 0, SIGNAL_BEACON.z]} rotation-y={SIGNAL_BEACON.rot}>
+      <mesh position={[0, 0.8, 0]} castShadow>
+        <cylinderGeometry args={[0.28, 0.42, 1.6, 8]} />
+        <meshStandardMaterial color="#6f8fe0" flatShading />
+      </mesh>
+      <mesh position={[0, 1.85, 0]} castShadow>
+        <octahedronGeometry args={[0.38, 0]} />
+        <meshStandardMaterial color="#9ff0ff" emissive="#4fd8ff" emissiveIntensity={available ? 1.4 : 0.45} flatShading />
+      </mesh>
+      {available && <group ref={marker} position={[0, 2.2, 0]}>
+        <mesh><octahedronGeometry args={[0.14, 0]} /><meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} /></mesh>
+      </group>}
+      <Html position={[0, 2.65, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>灯塔信号台</div>
+      </Html>
+    </group>
+  );
+}
 export function World() {
   return (
     <group>
@@ -477,6 +540,8 @@ export function World() {
       <Well />
       <Landmark />
       <ObservationBoard />
+      <SupplyCrates />
+      <SignalBeacon />
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />
