@@ -30,4 +30,10 @@ describe("bridge repair quest rules", () => {
   it("describes the initial objective", () => {
     expect(objectiveText(initialProgress)).toContain("村长");
   });
+
+  it("continues the story after an existing save has crossed the bridge", () => {
+    const oldSaveProgress = { ...completeChallenge(initialProgress), crossedBridge: true };
+    expect(objectiveText(oldSaveProgress)).toContain("灯塔守望者");
+    expect(checklist(oldSaveProgress).at(-1)).toEqual({ label: "与灯塔守望者交谈，开启远征", done: false });
+  });
 });
