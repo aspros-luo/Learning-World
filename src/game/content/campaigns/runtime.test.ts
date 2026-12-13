@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   completeQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
-  isFirstChapterComplete, isQuestActivityComplete, startQuest,
+  isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { ObjectiveProgress } from "../../learning/types";
 import starterPack from "../../learning/grade-5-starter.json";
@@ -24,6 +24,19 @@ describe("campaign runtime", () => {
     for (const quest of getCampaignQuests()) {
       for (const objectiveId of getQuestObjectiveIds(quest)) expect(exerciseObjectives.has(objectiveId)).toBe(true);
     }
+  });
+
+  it("unlocks commissions in story order and prevents skipping prerequisites", () => {
+    const [chinese, math, english] = getCampaignQuests();
+    expect(isQuestAvailable(initialCampaignProgress, chinese!.id)).toBe(true);
+    expect(isQuestAvailable(initialCampaignProgress, math!.id)).toBe(false);
+    let progress = startQuest(initialCampaignProgress, chinese!.id);
+    progress = completeQuest(progress, chinese!.id);
+    expect(isQuestAvailable(progress, math!.id)).toBe(true);
+    expect(isQuestAvailable(progress, english!.id)).toBe(false);
+    progress = startQuest(progress, math!.id);
+    progress = completeQuest(progress, math!.id);
+    expect(isQuestAvailable(progress, english!.id)).toBe(true);
   });
 
   it("starts only a known quest and does not restart completed quests", () => {
