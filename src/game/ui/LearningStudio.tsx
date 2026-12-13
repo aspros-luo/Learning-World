@@ -44,11 +44,12 @@ export function LearningStudio() {
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeQuestSubject: Subject | null = activeQuest && activeQuest.subject !== "integrated" ? activeQuest.subject : null;
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    if (activeQuest) {
-      setSubject(activeQuest.subject);
+    if (activeQuest && activeQuestSubject) {
+      setSubject(activeQuestSubject);
       const objectiveIds = getQuestObjectiveIds(activeQuest);
       const pendingObjectiveId = objectiveIds.find((id) =>
         !record.objectives[id]?.successfulPhases.includes("understand"),
@@ -56,9 +57,9 @@ export function LearningStudio() {
       const firstExercise = pendingObjectiveId
         ? exercises.find((item) => item.objectiveId === pendingObjectiveId && item.phase === "understand")
         : nextExercise(
-            exercises.filter((item) => item.subject === activeQuest.subject && objectiveIds.includes(item.objectiveId)),
+            exercises.filter((item) => item.subject === activeQuestSubject && objectiveIds.includes(item.objectiveId)),
             record,
-            activeQuest.subject,
+            activeQuestSubject,
           );
       setSelected(firstExercise?.id ?? "");
     } else {
@@ -86,7 +87,7 @@ export function LearningStudio() {
   const recommendedExercise = useMemo(() => {
     // During a multi-objective commission, finish each declared understanding activity
     // before sending the learner deeper into another objective's phases.
-    if (activeQuest) {
+    if (activeQuest && activeQuestSubject) {
       const pendingObjectiveId = activeObjectiveIds.find((id) =>
         !record.objectives[id]?.successfulPhases.includes("understand"),
       );
