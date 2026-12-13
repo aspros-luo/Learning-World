@@ -1,0 +1,64 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { emptyLearningRecord } from "./engine";
+import { migrateProfileState, useProfiles } from "./profiles";
+import { initialCampaignProgress } from "../content/campaigns/runtime";
+
+const baseProfile = {
+  id: "learner-default",
+  name: "小小探险家",
+  createdAt: 0,
+  record: emptyLearningRecord,
+  campaignProgress: initialCampaignProgress,
+};
+
+afterEach(() => {
+  useProfiles.persist.clearStorage();
+  useProfiles.setState({ profiles: [{ ...baseProfile }], activeProfileId: baseProfile.id });
+});
+
+describe("learner profile campaign progress", () => {
+  it("migrates legacy profiles while preserving their learning record", () => {
+    const legacyRecord = {
+      ...emptyLearningRecord,
+      attempts: [{
+        id: "attempt-1", exerciseId: "exercise-1", objectiveId: "objective-1",
+        subject: "math" as const, phase: "understand" as const, correct: true,
+        answer: "4", attemptedAt: 1, contextKey: "bridge",
+      }],
+    };
+    const migrated = migrateProfileState({
+      profiles: [{ ...baseProfile, record: legacyRecord, campaignProgress: undefined }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.campaignProgress).toEqual(initialCampaignProgress);
+    expect(migrated.profiles[0]?.record).toEqual(legacyRecord);
+    expect(migrated.activeProfileId).toBe(baseProfile.id);
+  });
+
+  it("isolates campaign progress when switching learners", () => {
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
+    useProfiles.getState().selectProfile(baseProfile.id);
+    expect(useProfiles.getState().profiles.find((p) => p.id === baseProfile.id)?.campaignProgress).toEqual(initialCampaignProgress);
+    useProfiles.getState().selectProfile(secondId);
+    expect(useProfiles.getState().profiles.find((p) => p.id === secondId)?.campaignProgress.activeQuestId).toBe("ch1-chinese-observation");
+  });
+
+  it("resets only the active learner campaign progress, not learning evidence", () => {
+    useProfiles.getState().startCampaignQuest("ch1-math-number-tools");
+    useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+        ? { ...profile, record: { ...profile.record, attempts: [{
+            id: "kept", exerciseId: "e", objectiveId: "o", subject: "math",
+            phase: "understand", correct: true, answer: "1", attemptedAt: 1, contextKey: "test",
+          }] } }
+        : profile),
+    }));
+    useProfiles.getState().resetCampaignProgress();
+    const profile = useProfiles.getState().profiles.find((p) => p.id === baseProfile.id);
+    expect(profile?.campaignProgress).toEqual(initialCampaignProgress);
+    expect(profile?.record.attempts[0]?.id).toBe("kept");
+  });
+});
