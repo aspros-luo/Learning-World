@@ -133,7 +133,14 @@ export const useGame = create<GameState>()(
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
         } else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
-        else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, dialog: null });
+        else if (a === "briefed" && s.stage === "solved") {
+          const profileState = useProfiles.getState();
+          const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+          if (profile?.campaignProgress.crossedBridge) {
+            profileState.briefCampaign();
+            set({ lighthouseBriefed: true, dialog: null });
+          } else set({ dialog: null });
+        }
         else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
