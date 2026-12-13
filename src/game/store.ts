@@ -6,6 +6,7 @@ import {
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
+import { isQuestAvailable } from "./content/campaigns/runtime";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -68,7 +69,7 @@ export const useGame = create<GameState>()(
       startCampaignQuest: (questId) => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-        if (!profile?.campaignProgress.lighthouseBriefed) return;
+        if (!profile || !isQuestAvailable(profile.campaignProgress, questId)) return;
         profileState.startCampaignQuest(questId);
         set({ learningOpen: true });
       },
