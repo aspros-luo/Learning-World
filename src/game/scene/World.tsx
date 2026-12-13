@@ -67,6 +67,8 @@ function Paths() {
       <PathStrip ax={-18} az={0} bx={STREAM.xMin - 0.8} bz={0} w={2.6} />
       <PathStrip ax={STREAM.xMax + 0.8} az={0} bx={LANDMARK.x - 2} bz={LANDMARK.z + 1} w={2.4} />
       <PathStrip ax={-4} az={0} bx={-10.5} bz={-7} w={2} />
+      <PathStrip ax={-4} az={0} bx={-10} bz={4.5} w={1.8} />
+      <PathStrip ax={17} az={-2} bx={23} bz={-3} w={1.8} />
       <PathStrip ax={-4} az={0} bx={-3} bz={-4} w={1.8} />
       <mesh position={[-4, 0.025, 0.5]} rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[4, 18]} />
