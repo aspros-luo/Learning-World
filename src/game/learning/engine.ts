@@ -24,7 +24,6 @@ export function recordAttempt(record:LearningRecord,attempt:LearningAttempt):Lea
  const intervalDays=attempt.correct?Math.max(1,previous.intervalDays===0?1:Math.round(previous.intervalDays*previous.easeFactor)):1;
  const easeFactor=attempt.correct?Math.max(1.3,previous.easeFactor+0.1):Math.max(1.3,previous.easeFactor-0.2);
  const masteredAt=candidateMastery?attempt.attemptedAt:previous.masteredAt;
- const next:ObjectProgress=undefined as never;
  const progress:ObjectiveProgress={...previous,status:candidateMastery?"mastered":attempt.correct?"review":"learning",attempts,correctAttempts,successfulPhases,distinctContexts,intervalDays,easeFactor,dueAt:attempt.attemptedAt+intervalDays*86400000,lastAttemptAt:attempt.attemptedAt,masteredAt};
  return {schemaVersion:1,attempts:[...record.attempts,attempt],objectives:{...record.objectives,[attempt.objectiveId]:progress}};
 }
