@@ -4,7 +4,8 @@ import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
-import { getCampaignQuest, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignQuest, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { useProfiles } from "../learning/profiles";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者" } as const;
 
@@ -73,10 +74,12 @@ function TopBar() {
 function QuestTracker() {
   const p = useGame((s) => s);
   const [open, setOpen] = useState(true);
+  const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
+  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const items = checklist(p);
   const done = items.filter((i) => i.done).length;
-  const activeQuest = getCampaignQuest(p.campaignProgress.activeQuestId);
-  const chapterComplete = isFirstChapterComplete(p.campaignProgress);
+  const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const chapterComplete = isFirstChapterComplete(campaignProgress);
   const campaignObjective = activeQuest
     ? `完成学习委托：${activeQuest.title}`
     : chapterComplete
@@ -157,7 +160,8 @@ function Joystick() {
 function DialogPanel() {
   const dialog = useGame((s) => s.dialog);
   const stage = useGame((s) => s.stage);
-  const campaignProgress = useGame((s) => s.campaignProgress);
+  const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
+  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const next = useGame((s) => s.nextLine);
   const act = useGame((s) => s.dialogAction);
   if (!dialog) return null;
