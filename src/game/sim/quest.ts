@@ -1,7 +1,7 @@
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type NpcId = "chief" | "librarian" | "keeper";
-export type DialogAction = "accept" | "later" | "startMath" | "close";
+export type DialogAction = "accept" | "later" | "startMath" | "briefed" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -15,6 +15,7 @@ export interface Progress {
   coins: number;
   rewardClaimed: boolean;
   crossedBridge: boolean;
+  lighthouseBriefed: boolean;
 }
 
 export const initialProgress: Progress = {
@@ -23,6 +24,7 @@ export const initialProgress: Progress = {
   coins: 0,
   rewardClaimed: false,
   crossedBridge: false,
+  lighthouseBriefed: false,
 };
 
 export interface AnswerResult {
@@ -77,7 +79,7 @@ export function getDialog(npc: NpcId, stage: QuestStage): DialogScript {
         "接下来的旅程不会只靠解谜前进。你需要观察、阅读、计算，也要学会和伙伴交流。",
         "村庄里的每一段经历都藏着学习委托。打开学习手册，挑选一项任务开始探索吧！",
       ],
-      choices: [{ label: "我准备好了！", action: "close" }],
+      choices: [{ label: "我准备好了！", action: "briefed" }],
     };
   }
   if (npc === "chief") {
@@ -154,7 +156,7 @@ export function objectiveText(p: Progress): string {
   if (p.stage === "accepted") return "去图书馆找图书管理员（蓝色屋顶）";
   if (p.stage === "clue") return "解开木板数学题";
   if (!p.crossedBridge) return "走过修好的小桥，去看看知识灯塔";
-  return "与知识灯塔的守望者交谈，了解接下来的远征";
+  return p.lighthouseBriefed ? "打开学习手册，选择一项学习委托，开始三科探索" : "与知识灯塔的守望者交谈，了解接下来的远征";
 }
 
 export function checklist(p: Progress): { label: string; done: boolean }[] {
@@ -166,6 +168,6 @@ export function checklist(p: Progress): { label: string; done: boolean }[] {
     { label: "解开数学题", done: i >= 3 },
     { label: "修好小桥", done: i >= 3 },
     { label: "走过小桥", done: p.crossedBridge },
-    ...(p.crossedBridge ? [{ label: "与灯塔守望者交谈，开启远征", done: false }] : []),
+    ...(p.crossedBridge ? [{ label: "与灯塔守望者交谈，开启远征", done: p.lighthouseBriefed }] : []),
   ];
 }
