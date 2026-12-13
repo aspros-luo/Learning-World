@@ -5,6 +5,16 @@ const exercise=(phase:Exercise["phase"],context:string):Exercise=>({id:`e-${phas
 describe("learning engine",()=>{
 it("checks numeric, choice and normalized text answers",()=>{expect(evaluateAnswer({kind:"number",accepted:[7.2],tolerance:.01},"7.20")).toBe(true);expect(evaluateAnswer({kind:"choice",accepted:["b"]},"a")).toBe(false);expect(evaluateAnswer({kind:"text",accepted:["Hello"]}," hello ")).toBe(true);});
 it("does not confuse game rewards or one correct answer with mastery",()=>{const a=createAttempt(exercise("understand","garden"),"7.2",1000);const r=recordAttempt(emptyLearningRecord,a);expect(r.objectives["ma-decimal-multiply"]?.status).toBe("review");expect(r.objectives["ma-decimal-multiply"]?.masteredAt).toBeNull();});
+it("keeps mastered objectives in the queue for their next delayed review",()=>{
+ let r=emptyLearningRecord;
+ for(const [phase,context] of [["understand","garden"],["apply","market"],["transfer","workshop"],["review","home"]] as const)
+  r=recordAttempt(r,createAttempt(exercise(phase,context),"7.2",1000));
+ const mastered=r.objectives["ma-decimal-multiply"]!;
+ expect(mastered.status).toBe("mastered");
+ expect(nextExercise([exercise("review","later")],r,"math")).toBeUndefined();
+ const overdue={...r,objectives:{...r.objectives,"ma-decimal-multiply":{...mastered,dueAt:0}}};
+ expect(nextExercise([exercise("review","later")],overdue,"math")?.phase).toBe("review");
+});
 it("requires understanding, application, transfer and distinct contexts",()=>{let r=emptyLearningRecord;for(const [phase,context] of [["understand","garden"],["apply","market"],["transfer","workshop"],["review","home"]] as const)r=recordAttempt(r,createAttempt(exercise(phase,context),"7.2",1000));expect(r.objectives["ma-decimal-multiply"]?.status).toBe("mastered");});
 it("keeps mastery after a non-review mistake but revokes it after a failed delayed review",()=>{
  let r=emptyLearningRecord;
