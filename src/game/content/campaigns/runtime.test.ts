@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  completeQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
+  collectCampaignClue, completeQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress,
   isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { ObjectiveProgress } from "../../learning/types";
@@ -28,9 +28,11 @@ describe("campaign runtime", () => {
 
   it("unlocks commissions in story order and prevents skipping prerequisites", () => {
     const [chinese, math, english] = getCampaignQuests();
-    expect(isQuestAvailable(initialCampaignProgress, chinese!.id)).toBe(true);
+    expect(isQuestAvailable(initialCampaignProgress, chinese!.id)).toBe(false);
+    const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
+    expect(isQuestAvailable(observed, chinese!.id)).toBe(true);
     expect(isQuestAvailable(initialCampaignProgress, math!.id)).toBe(false);
-    let progress = startQuest(initialCampaignProgress, chinese!.id);
+    let progress = startQuest(observed, chinese!.id);
     progress = completeQuest(progress, chinese!.id);
     expect(isQuestAvailable(progress, math!.id)).toBe(true);
     expect(isQuestAvailable(progress, english!.id)).toBe(false);
@@ -40,7 +42,8 @@ describe("campaign runtime", () => {
   });
 
   it("starts only an available quest and does not restart completed quests", () => {
-    const first = startQuest(initialCampaignProgress, "ch1-chinese-observation");
+    const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const first = startQuest(observed, "ch1-chinese-observation");
     expect(first.activeQuestId).toBe("ch1-chinese-observation");
     const completed = completeQuest(first, "ch1-chinese-observation");
     const started = startQuest(completed, "ch1-math-number-tools");
