@@ -160,12 +160,13 @@ function Joystick() {
 function DialogPanel() {
   const dialog = useGame((s) => s.dialog);
   const stage = useGame((s) => s.stage);
+  const lighthouseBriefed = useGame((s) => s.lighthouseBriefed);
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const next = useGame((s) => s.nextLine);
   const act = useGame((s) => s.dialogAction);
   if (!dialog) return null;
-  const script = getDialog(dialog.npc, stage, campaignProgress);
+  const script = getDialog(dialog.npc, stage, campaignProgress, lighthouseBriefed);
   const last = dialog.line >= script.lines.length - 1;
   const line = script.lines[Math.min(dialog.line, script.lines.length - 1)] ?? "";
   return (
