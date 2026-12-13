@@ -34,6 +34,16 @@ export function LearningStudio() {
     }
   }, [learningRequested, consumeLearningRequest]);
 
+
+  const profiles = useProfiles((s) => s.profiles);
+  const activeId = useProfiles((s) => s.activeProfileId);
+  const select = useProfiles((s) => s.selectProfile);
+  const add = useProfiles((s) => s.addProfile);
+  const submit = useProfiles((s) => s.submit);
+  const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
+  const campaignProgress = profile?.campaignProgress ?? { activeQuestId: null, completedQuestIds: [] };
+  const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
     if (!activeQuest) return;
     setSubject(activeQuest.subject);
@@ -46,16 +56,6 @@ export function LearningStudio() {
     setFeedback(null);
     setShowHint(false);
   }, [activeQuest?.id]);
-
-  const profiles = useProfiles((s) => s.profiles);
-  const activeId = useProfiles((s) => s.activeProfileId);
-  const select = useProfiles((s) => s.selectProfile);
-  const add = useProfiles((s) => s.addProfile);
-  const submit = useProfiles((s) => s.submit);
-  const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
-  const campaignProgress = profile?.campaignProgress ?? { activeQuestId: null, completedQuestIds: [] };
-  const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
-  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
 
   const available = useMemo(
     () => exercises.filter((exercise) =>
