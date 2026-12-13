@@ -22,6 +22,8 @@ interface GameState extends Saved {
   paused: boolean;
   help: boolean;
   nearby: NpcId | null;
+  learningOpen: boolean;
+  consumeLearningStudioRequest: () => void;
   resetNonce: number;
   start: () => void;
   setNearby: (n: NpcId | null) => void;
@@ -57,6 +59,8 @@ export const useGame = create<GameState>()(
       paused: false,
       help: false,
       nearby: null,
+      learningOpen: false,
+      consumeLearningStudioRequest: () => set({ learningOpen: false }),
       resetNonce: 0,
       start: () => set({ started: true }),
       setNearby: (nearby) => set({ nearby }),
@@ -72,7 +76,7 @@ export const useGame = create<GameState>()(
       dialogAction: (a) => {
         const s = get();
         if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
-        else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, dialog: null });
+        else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, learningOpen: true, dialog: null });
         else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
@@ -103,7 +107,7 @@ export const useGame = create<GameState>()(
       markCrossed: () => set({ crossedBridge: true }),
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () =>
-        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, resetNonce: s.resetNonce + 1 })),
+        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, resetNonce: s.resetNonce + 1 })),
     }),
     {
       name: SAVE_KEY,
