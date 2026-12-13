@@ -2,7 +2,7 @@ import {useMemo,useState} from "react";
 import pack from "../learning/grade-5-starter.json";
 import type {Exercise,Subject} from "../learning/types";
 import {useProfiles} from "../learning/profiles";
-const exercises=pack.exercises as Exercise[];
+const exercises=pack.exercises as unknown as Exercise[];
 const subjectNames:Record<Subject,string>={chinese:"语文",math:"数学",english:"英语"};
 const phaseNames={understand:"理解",apply:"情境应用",transfer:"独立迁移",review:"延迟复习"};
 export function LearningStudio(){
