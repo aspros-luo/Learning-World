@@ -33,7 +33,10 @@ describe("campaign runtime", () => {
   it("does not make the first English answer option a predictable answer key", () => {
     const positions = starterExercises
       .filter((exercise) => exercise.subject === "english" && exercise.choices)
-      .map((exercise) => exercise.choices!.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id)));
+      .map((exercise) => {
+        const accepted = exercise.answer.kind === "choice" ? exercise.answer.accepted : [];
+        return exercise.choices!.findIndex((choice) => accepted.includes(choice.id));
+      });
     expect(new Set(positions).size).toBe(3);
   });
 
