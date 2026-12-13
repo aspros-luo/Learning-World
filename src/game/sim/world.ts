@@ -16,6 +16,9 @@ export const NPCS = {
   keeper: { x: 16.2, z: -3, rot: -Math.PI / 2 },
 } as const;
 
+export const OBSERVATION_BOARD = { x: -3.6, z: 4.8, rot: 0 };
+export const INTERACTABLES = { ...NPCS, "observation-board": OBSERVATION_BOARD } as const;
+
 export const HOUSES: House[] = [
   { x: -12, z: -9, rot: 0.5, roof: "#4f7fd6", wall: "#f3e6cf", s: 1.35, kind: "library" },
   { x: -3, z: -6.5, rot: 0, roof: "#e0614a", wall: "#f7ecd8", s: 1.1, kind: "chief" },
@@ -49,7 +52,7 @@ function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: numbe
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [NPCS.chief, NPCS.librarian, NPCS.keeper, SPAWN, WELL];
+  const spots = [NPCS.chief, NPCS.librarian, NPCS.keeper, OBSERVATION_BOARD, SPAWN, WELL];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
@@ -86,6 +89,7 @@ export const OBSTACLES: Circle[] = [
   { x: NPCS.chief.x, z: NPCS.chief.z, r: 0.6 },
   { x: NPCS.librarian.x, z: NPCS.librarian.z, r: 0.6 },
   { x: NPCS.keeper.x, z: NPCS.keeper.z, r: 0.6 },
+  { x: OBSERVATION_BOARD.x, z: OBSERVATION_BOARD.z, r: 0.45 },
   { x: WELL.x, z: WELL.z, r: 1.1 },
   { x: LANDMARK.x, z: LANDMARK.z, r: 2.2 },
 ];
