@@ -85,7 +85,11 @@ function QuestTracker() {
     : chapterComplete
       ? "晨光村委托已完成，新的区域将在后续章节开放"
       : p.lighthouseBriefed
-        ? "打开学习手册，选择一项学习委托"
+        ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
+          ? "去图书馆找图书管理员，领取观察者的笔记"
+          : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
+            ? "去村庄广场找村长，清点远征物资"
+            : "回到知识灯塔，联系远方的新伙伴"
         : objectiveText(p);
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
