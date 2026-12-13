@@ -38,6 +38,7 @@ describe("learner profile campaign progress", () => {
   it("isolates campaign progress when switching learners", () => {
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().selectProfile(baseProfile.id);
     expect(useProfiles.getState().profiles.find((p) => p.id === baseProfile.id)?.campaignProgress).toEqual(initialCampaignProgress);
@@ -46,6 +47,7 @@ describe("learner profile campaign progress", () => {
   });
 
   it("resets only the active learner campaign progress, not learning evidence", () => {
+    useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().startCampaignQuest("ch1-math-number-tools");
