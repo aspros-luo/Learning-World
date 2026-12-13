@@ -64,7 +64,11 @@ export function getCampaignClue(id: string): CampaignClueDefinition | undefined 
 
 export function isCampaignClueAvailable(progress: CampaignProgress, clueId: string): boolean {
   const clue = getCampaignClue(clueId);
-  return !!clue && !progress.collectedClueIds.includes(clueId)
+  if (!clue || progress.collectedClueIds.includes(clueId)) return false;
+  const satisfiedByCompletedQuest = getCampaignQuests().some((quest) =>
+    quest.requiredClueIds?.includes(clueId) && progress.completedQuestIds.includes(quest.id),
+  );
+  return !satisfiedByCompletedQuest
     && clue.requiredCompletedQuestIds.every((questId) => progress.completedQuestIds.includes(questId));
 }
 
