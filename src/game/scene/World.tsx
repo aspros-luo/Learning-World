@@ -412,7 +412,7 @@ function Npc({ id }: { id: NpcId }) {
         </group>
       )}
       <Html position={[0, wantsTalk ? 3.4 : 2.6, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
-        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>{isChief ? "村长" : "图书管理员"}</div>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>{displayName}</div>
       </Html>
     </group>
   );
