@@ -5,7 +5,7 @@ import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
