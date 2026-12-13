@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
 import {
-  collectCampaignClue as addCampaignClue, completeQuest, initialCampaignProgress, startQuest, type CampaignProgress,
+  collectCampaignClue as addCampaignClue, completeQuest, initialCampaignProgress, isQuestAvailable, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
 export interface LearnerProfile {
@@ -42,14 +42,15 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
   return {
     profiles: (saved.profiles ?? [defaultProfile]).map((profile) => {
-      const campaignProgress = profile.campaignProgress ?? initialCampaignProgress;
-      return {
-        ...profile,
-        campaignProgress: {
-          ...campaignProgress,
-          collectedClueIds: campaignProgress.collectedClueIds ?? [],
-        },
+      const campaignProgress = {
+        ...(profile.campaignProgress ?? initialCampaignProgress),
+        collectedClueIds: profile.campaignProgress?.collectedClueIds ?? [],
       };
+      const activeQuestId = campaignProgress.activeQuestId;
+      const normalizedProgress = activeQuestId && !isQuestAvailable({ ...campaignProgress, activeQuestId: null }, activeQuestId)
+        ? { ...campaignProgress, activeQuestId: null }
+        : campaignProgress;
+      return { ...profile, campaignProgress: normalizedProgress };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
   };
