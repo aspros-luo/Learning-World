@@ -5,7 +5,7 @@ import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learni
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
-  getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, isFirstChapterComplete, isQuestAvailable,
+  getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete, isQuestAvailable,
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 
@@ -42,7 +42,7 @@ export function LearningStudio() {
   const add = useProfiles((s) => s.addProfile);
   const submit = useProfiles((s) => s.submit);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
-  const campaignProgress = profile?.campaignProgress ?? { activeQuestId: null, completedQuestIds: [], collectedClueIds: [] };
+  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
@@ -73,7 +73,7 @@ export function LearningStudio() {
   const available = useMemo(
     () => exercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)) &&
+      (!activeQuestSubject || activeObjectiveIds.includes(exercise.objectiveId)) &&
       canAttemptExercise(exercise, profile?.record ?? emptyLearningRecord),
     ),
     [subject, activeQuest?.id, activeObjectiveIds.join("|"), profile?.record],
@@ -143,7 +143,7 @@ export function LearningStudio() {
     const nextAvailableExercise = nextExercise(
       exercises.filter((item) =>
         item.subject === nextSubject
-        && (!activeQuest || activeObjectiveIds.includes(item.objectiveId)),
+        && (!activeQuestSubject || activeObjectiveIds.includes(item.objectiveId)),
       ),
       profile?.record ?? emptyLearningRecord,
       nextSubject,
