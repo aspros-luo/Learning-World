@@ -351,8 +351,10 @@ function Npc({ id }: { id: NpcId }) {
   useFrame(({ clock }) => {
     if (marker.current) marker.current.position.y = 2.7 + Math.sin(clock.elapsedTime * 3) * 0.12;
   });
-  const wantsTalk = id === "chief" ? stage === "none" : stage === "accepted";
+  const crossedBridge = useGame((s) => s.crossedBridge);
+  const wantsTalk = id === "chief" ? stage === "none" : id === "librarian" ? stage === "accepted" : stage === "solved" && crossedBridge;
   const isChief = id === "chief";
+  const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : "灯塔守望者";
   const robe = isChief ? "#c0553a" : "#7a5bc7";
   return (
     <group position={[p.x, 0, p.z]} rotation-y={p.rot}>
