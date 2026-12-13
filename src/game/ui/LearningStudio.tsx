@@ -34,6 +34,19 @@ export function LearningStudio() {
     }
   }, [learningRequested, consumeLearningRequest]);
 
+  useEffect(() => {
+    if (!activeQuest) return;
+    setSubject(activeQuest.subject);
+    const objectiveIds = getQuestObjectiveIds(activeQuest);
+    const firstExercise = exercises.find((item) =>
+      item.subject === activeQuest.subject && objectiveIds.includes(item.objectiveId),
+    );
+    setSelected(firstExercise?.id ?? "");
+    setAnswer("");
+    setFeedback(null);
+    setShowHint(false);
+  }, [activeQuest?.id]);
+
   const profiles = useProfiles((s) => s.profiles);
   const activeId = useProfiles((s) => s.activeProfileId);
   const select = useProfiles((s) => s.selectProfile);
