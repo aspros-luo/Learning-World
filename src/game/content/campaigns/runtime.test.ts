@@ -63,7 +63,7 @@ describe("campaign runtime", () => {
   });
 
   it("completes the first chapter only after every subject quest is completed", () => {
-    let progress = initialCampaignProgress;
+    let progress = collectCampaignClue(initialCampaignProgress, "village-observation");
     for (const quest of getCampaignQuests()) {
       progress = startQuest(progress, quest.id);
       progress = completeQuest(progress, quest.id);
