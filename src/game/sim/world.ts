@@ -50,6 +50,7 @@ function rng(seed: number) {
 function onPath(x: number, z: number, pad: number) {
   if (Math.abs(z) < 1.6 + pad && x > -18 && x < 26) return true;
   const paths = [
+    { ax: -4, az: 0, bx: -3.6, bz: 4.8 },
     { ax: -4, az: 0, bx: -10, bz: 4.5 },
     { ax: 17, az: -2, bx: 23, bz: -3 },
   ];
