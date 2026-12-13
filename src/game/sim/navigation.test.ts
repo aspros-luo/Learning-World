@@ -39,6 +39,13 @@ describe("quest world navigation", () => {
     expect(getQuestWaypoint(briefed, complete)).toBeNull();
   });
 
+
+  it("hides the world waypoint while a learner is completing an active commission", () => {
+    const active = { ...initialCampaignProgress, activeQuestId: "ch1-chinese-observation" };
+    const briefed = { ...initialProgress, stage: "solved" as const, crossedBridge: true, lighthouseBriefed: true };
+    expect(getQuestWaypoint(briefed, active)).toBeNull();
+  });
+
   it("does not show a world waypoint while the original math modal is active", () => {
     expect(getQuestWaypoint({ ...initialProgress, stage: "clue" }, initialCampaignProgress)).toBeNull();
   });
