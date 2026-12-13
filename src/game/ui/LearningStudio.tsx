@@ -66,6 +66,13 @@ export function LearningStudio() {
     ),
     [subject, activeQuest?.id, activeObjectiveIds.join("|"), profile?.record],
   );
+  const subjectExercises = exercises.filter((exercise) =>
+    exercise.subject === subject &&
+    (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
+  );
+  const waitingForReview = subjectExercises.length > 0 && subjectExercises.every((item) =>
+    item.phase === "review" || !!profile?.record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase),
+  );
   const exercise = available.find((item) => item.id === selected) ?? available[0];
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
   const masteredCount = profile
@@ -190,7 +197,13 @@ export function LearningStudio() {
 
             <nav className="flex gap-2">
               {(["chinese", "math", "english"] as Subject[]).map((item) => (
-                <button key={item} className={subject === item ? "btn-primary" : "btn-secondary"} onClick={() => changeSubject(item)}>
+                <button
+                  key={item}
+                  className={subject === item ? "btn-primary" : "btn-secondary"}
+                  disabled={!!activeQuest && item !== activeQuest.subject}
+                  onClick={() => changeSubject(item)}
+                  title={activeQuest && item !== activeQuest.subject ? "请先完成当前学习委托" : undefined}
+                >
                   {subjectNames[item]}
                 </button>
               ))}
@@ -208,7 +221,15 @@ export function LearningStudio() {
                     <span>{item.id}</span>
                   </button>
                 ))}
-                {available.length === 0 && <p className="p-3 text-sm text-muted-foreground">当前委托的练习内容正在补充中。</p>}
+                {available.length === 0 && (
+                  <p className="p-3 text-sm text-muted-foreground">
+                    {subjectExercises.length === 0
+                      ? "这部分学习内容还在整理中。"
+                      : waitingForReview
+                        ? "今天的学习阶段已经完成。等到复习时间，再回来巩固这些知识吧！"
+                        : "暂时没有可用练习，请稍后再试。"}
+                  </p>
+                )}
               </aside>
 
               {exercise && (
