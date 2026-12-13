@@ -3,8 +3,8 @@ import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
-import type { NpcId } from "../sim/quest";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
+import type { CharacterId } from "../sim/quest";
 
 function makeGrassTexture() {
   const c = document.createElement("canvas");
@@ -343,7 +343,7 @@ function Landmark() {
   );
 }
 
-function Npc({ id }: { id: NpcId }) {
+function Npc({ id }: { id: CharacterId }) {
   const p = NPCS[id];
   const stage = useGame((s) => s.stage);
   const nearby = useGame((s) => s.nearby === id);
@@ -419,6 +419,47 @@ function Npc({ id }: { id: NpcId }) {
   );
 }
 
+function ObservationBoard() {
+  const available = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
+  const nearby = useGame((s) => s.nearby === "observation-board");
+  const marker = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (marker.current) marker.current.position.y = 2.25 + Math.sin(clock.elapsedTime * 3) * 0.12;
+  });
+  return (
+    <group position={[OBSERVATION_BOARD.x, 0, OBSERVATION_BOARD.z]} rotation-y={OBSERVATION_BOARD.rot}>
+      <mesh position={[-0.62, 0.78, 0]} castShadow>
+        <boxGeometry args={[0.14, 1.55, 0.14]} />
+        <meshStandardMaterial color="#80502d" flatShading />
+      </mesh>
+      <mesh position={[0.62, 0.78, 0]} castShadow>
+        <boxGeometry args={[0.14, 1.55, 0.14]} />
+        <meshStandardMaterial color="#80502d" flatShading />
+      </mesh>
+      <mesh position={[0, 1.38, 0]} castShadow>
+        <boxGeometry args={[1.55, 1.05, 0.16]} />
+        <meshStandardMaterial color="#c99555" flatShading />
+      </mesh>
+      {[-0.42, 0, 0.42].map((x, index) => (
+        <mesh key={x} position={[x, 1.4, 0.095]}>
+          <circleGeometry args={[0.13, 12]} />
+          <meshStandardMaterial color={["#4f7fd6", "#ff8fb1", "#7fe8ff"][index] ?? "#ffffff"} />
+        </mesh>
+      ))}
+      {available && (
+        <group ref={marker} position={[0, 2.25, 0]}>
+          <mesh>
+            <octahedronGeometry args={[0.16, 0]} />
+            <meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} />
+          </mesh>
+        </group>
+      )}
+      <Html position={[0, available ? 2.8 : 2.1, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>观察记录牌</div>
+      </Html>
+    </group>
+  );
+}
 export function World() {
   return (
     <group>
@@ -432,6 +473,7 @@ export function World() {
       <Flowers />
       <Well />
       <Landmark />
+      <ObservationBoard />
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />
