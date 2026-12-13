@@ -85,9 +85,9 @@ export function Player() {
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
-      if (!s.crossedBridge || !s.lighthouseBriefed) return;
-      if (id === "supply-crates" && !campaignProgress?.completedQuestIds.includes("ch1-chinese-observation")) return;
-      if (id === "signal-beacon" && !campaignProgress?.completedQuestIds.includes("ch1-math-number-tools")) return;
+      if (id === "observation-board" && (!s.crossedBridge || !s.lighthouseBriefed)) return;
+      if (id === "supply-crates" && (!s.crossedBridge || !s.lighthouseBriefed || !campaignProgress?.completedQuestIds.includes("ch1-chinese-observation"))) return;
+      if (id === "signal-beacon" && (!s.crossedBridge || !s.lighthouseBriefed || !campaignProgress?.completedQuestIds.includes("ch1-math-number-tools"))) return;
       const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
