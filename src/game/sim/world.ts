@@ -49,7 +49,7 @@ function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: numbe
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [NPCS.chief, NPCS.librarian, SPAWN, WELL];
+  const spots = [NPCS.chief, NPCS.librarian, NPCS.keeper, SPAWN, WELL];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
