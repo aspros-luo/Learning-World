@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
-  checkAnswer, completeChallenge, initialProgress, shouldAutoOpenLighthouseBriefing,
+  checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
@@ -66,31 +66,41 @@ export const useGame = create<GameState>()(
       learningOpen: false,
       consumeLearningStudioRequest: () => set({ learningOpen: false }),
       startCampaignQuest: (questId) => {
-        const s = get();
-        if (!s.lighthouseBriefed) return;
-        useProfiles.getState().startCampaignQuest(questId);
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile?.campaignProgress.lighthouseBriefed) return;
+        profileState.startCampaignQuest(questId);
         set({ learningOpen: true });
       },
       completeCampaignQuest: (questId) => {
         useProfiles.getState().completeCampaignQuest(questId);
       },
       collectCampaignClue: (clueId) => {
-        if (!get().lighthouseBriefed) return;
-        useProfiles.getState().collectCampaignClue(clueId);
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile?.campaignProgress.crossedBridge || !profile.campaignProgress.lighthouseBriefed) return;
+        profileState.collectCampaignClue(clueId);
       },
       resetNonce: 0,
-      start: () => set((s) => {
-        // Recover when the position was saved but the bridge-crossing flag was not.
-        const crossedBridge = s.crossedBridge || (s.stage === "solved" && s.pos.x > BRIDGE_FAR_BANK_X);
-        const recovered = { ...s, crossedBridge };
-        return {
-          started: true,
-          ...(crossedBridge !== s.crossedBridge ? { crossedBridge } : {}),
-          ...(shouldAutoOpenLighthouseBriefing(recovered) && !s.dialog
-            ? { dialog: { npc: "keeper" as const, line: 0 } }
-            : {}),
-        };
-      }),
+      start: () => {
+        const before = get();
+        if (before.stage === "solved" && before.pos.x > BRIDGE_FAR_BANK_X) {
+          useProfiles.getState().markCampaignBridgeCrossed();
+        }
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        const shouldBrief = before.stage === "solved"
+          && before.pos.x > BRIDGE_FAR_BANK_X
+          && !profile?.campaignProgress.lighthouseBriefed;
+        set((s) => {
+          const crossedBridge = s.crossedBridge || (s.stage === "solved" && s.pos.x > BRIDGE_FAR_BANK_X);
+          return {
+            started: true,
+            ...(crossedBridge !== s.crossedBridge ? { crossedBridge } : {}),
+            ...(shouldBrief && !s.dialog ? { dialog: { npc: "keeper" as const, line: 0 } } : {}),
+          };
+        });
+      },
       setNearby: (nearby) => set({ nearby }),
       interact: () => {
         const s = get();
@@ -151,7 +161,17 @@ export const useGame = create<GameState>()(
       setPaused: (paused) => set({ paused }),
       setHelp: (help) => set({ help }),
       closeCelebrate: () => set({ celebrate: false }),
-      markCrossed: () => set((s) => ({ crossedBridge: true, ...(shouldAutoOpenLighthouseBriefing({ ...s, crossedBridge: true }) && !s.dialog ? { dialog: { npc: "keeper" as const, line: 0 } } : {}) })),
+      markCrossed: () => {
+        useProfiles.getState().markCampaignBridgeCrossed();
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        set((s) => ({
+          crossedBridge: true,
+          ...(!profile?.campaignProgress.lighthouseBriefed && s.stage === "solved" && !s.dialog
+            ? { dialog: { npc: "keeper" as const, line: 0 } }
+            : {}),
+        }));
+      },
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () => {
         useProfiles.getState().resetCampaignProgress();
