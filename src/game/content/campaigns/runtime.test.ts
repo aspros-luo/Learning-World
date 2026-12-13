@@ -40,10 +40,14 @@ describe("campaign runtime", () => {
     expect(isQuestAvailable(initialCampaignProgress, math!.id)).toBe(false);
     let progress = startQuest(observed, chinese!.id);
     progress = completeQuest(progress, chinese!.id);
+    expect(isQuestAvailable(progress, math!.id)).toBe(false);
+    progress = collectCampaignClue(progress, "supply-manifest");
     expect(isQuestAvailable(progress, math!.id)).toBe(true);
     expect(isQuestAvailable(progress, english!.id)).toBe(false);
     progress = startQuest(progress, math!.id);
     progress = completeQuest(progress, math!.id);
+    expect(isQuestAvailable(progress, english!.id)).toBe(false);
+    progress = collectCampaignClue(progress, "distant-message");
     expect(isQuestAvailable(progress, english!.id)).toBe(true);
   });
 
@@ -52,7 +56,8 @@ describe("campaign runtime", () => {
     const first = startQuest(observed, "ch1-chinese-observation");
     expect(first.activeQuestId).toBe("ch1-chinese-observation");
     const completed = completeQuest(first, "ch1-chinese-observation");
-    const started = startQuest(completed, "ch1-math-number-tools");
+    const supplied = collectCampaignClue(completed, "supply-manifest");
+    const started = startQuest(supplied, "ch1-math-number-tools");
     expect(started.activeQuestId).toBe("ch1-math-number-tools");
     const mathCompleted = completeQuest(started, "ch1-math-number-tools");
     expect(startQuest(mathCompleted, "ch1-math-number-tools")).toBe(mathCompleted);
@@ -70,7 +75,9 @@ describe("campaign runtime", () => {
 
   it("completes the first chapter only after every subject quest is completed", () => {
     let progress = collectCampaignClue(initialCampaignProgress, "village-observation");
-    for (const quest of getCampaignQuests()) {
+    for (const [index, quest] of getCampaignQuests().entries()) {
+      if (index === 1) progress = collectCampaignClue(progress, "supply-manifest");
+      if (index === 2) progress = collectCampaignClue(progress, "distant-message");
       progress = startQuest(progress, quest.id);
       progress = completeQuest(progress, quest.id);
     }
