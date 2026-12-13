@@ -49,6 +49,15 @@ function rng(seed: number) {
 
 function onPath(x: number, z: number, pad: number) {
   if (Math.abs(z) < 1.6 + pad && x > -18 && x < 26) return true;
+  const paths = [
+    { ax: -4, az: 0, bx: -10, bz: 4.5 },
+    { ax: 17, az: -2, bx: 23, bz: -3 },
+  ];
+  for (const path of paths) {
+    const dx = path.bx - path.ax, dz = path.bz - path.az;
+    const t = Math.max(0, Math.min(1, ((x - path.ax) * dx + (z - path.az) * dz) / (dx * dx + dz * dz)));
+    if (Math.hypot(x - (path.ax + t * dx), z - (path.az + t * dz)) < 1.1 + pad) return true;
+  }
   // plaza -> library diagonal
   const ax = -4, az = 0, bx = -10.5, bz = -7;
   const dx = bx - ax, dz = bz - az;
