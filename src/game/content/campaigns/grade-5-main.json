@@ -64,7 +64,14 @@
           "sourceUnitIds": [
             "zh5-u1"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05"
+          ]
         },
         {
           "id": "ch1-math-number-tools",
@@ -77,7 +84,14 @@
           "sourceUnitIds": [
             "ma5-u2"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u2-kp01",
+            "ma5-u2-kp02",
+            "ma5-u2-kp03",
+            "ma5-u2-kp04",
+            "ma5-u2-kp05"
+          ]
         },
         {
           "id": "ch1-english-first-contact",
@@ -88,7 +102,8 @@
           ],
           "contentStatus": "pending",
           "sourceUnitIds": [],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": []
         }
       ]
     },
@@ -113,7 +128,18 @@
             "zh5-u2",
             "zh5-u3"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u2-kp01",
+            "zh5-u2-kp02",
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05",
+            "zh5-u3-kp01",
+            "zh5-u3-kp02",
+            "zh5-u3-kp03",
+            "zh5-u3-kp04"
+          ]
         },
         {
           "id": "ch2-math-patterns",
@@ -128,7 +154,20 @@
             "ma5-u5",
             "ma5-u7"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u4-kp01",
+            "ma5-u4-kp02",
+            "ma5-u4-kp03",
+            "ma5-u4-kp04",
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03",
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04"
+          ]
         },
         {
           "id": "ch2-english-world",
@@ -139,7 +178,8 @@
           ],
           "contentStatus": "pending",
           "sourceUnitIds": [],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": []
         }
       ]
     },
@@ -164,7 +204,17 @@
             "zh5-u5",
             "zh5-u6"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u5-kp01",
+            "zh5-u5-kp02",
+            "zh5-u5-kp03",
+            "zh5-u5-kp04",
+            "zh5-u6-kp01",
+            "zh5-u6-kp02",
+            "zh5-u6-kp03",
+            "zh5-u6-kp04"
+          ]
         },
         {
           "id": "ch3-math-modeling",
@@ -177,7 +227,14 @@
           "sourceUnitIds": [
             "ma5-u6"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u6-kp01",
+            "ma5-u6-kp02",
+            "ma5-u6-kp03",
+            "ma5-u6-kp04",
+            "ma5-u6-kp05"
+          ]
         },
         {
           "id": "ch3-english-cooperation",
@@ -188,7 +245,8 @@
           ],
           "contentStatus": "pending",
           "sourceUnitIds": [],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": []
         }
       ]
     },
@@ -214,7 +272,22 @@
             "zh5-u7",
             "zh5-u8"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u4-kp01",
+            "zh5-u4-kp02",
+            "zh5-u4-kp03",
+            "zh5-u4-kp04",
+            "zh5-u4-kp05",
+            "zh5-u7-kp01",
+            "zh5-u7-kp02",
+            "zh5-u7-kp03",
+            "zh5-u7-kp04",
+            "zh5-u8-kp01",
+            "zh5-u8-kp02",
+            "zh5-u8-kp03",
+            "zh5-u8-kp04"
+          ]
         },
         {
           "id": "ch4-math-data",
@@ -229,7 +302,16 @@
             "ma5-u8",
             "ma5-practice"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u1-kp01",
+            "ma5-u1-kp02",
+            "ma5-u1-kp03",
+            "ma5-u8-kp01",
+            "ma5-u8-kp02",
+            "ma5-practice-kp01",
+            "ma5-practice-kp02"
+          ]
         },
         {
           "id": "ch4-english-culture",
@@ -240,7 +322,8 @@
           ],
           "contentStatus": "pending",
           "sourceUnitIds": [],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": []
         }
       ]
     },
@@ -271,7 +354,44 @@
             "zh5-u7",
             "zh5-u8"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05",
+            "zh5-u2-kp01",
+            "zh5-u2-kp02",
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05",
+            "zh5-u3-kp01",
+            "zh5-u3-kp02",
+            "zh5-u3-kp03",
+            "zh5-u3-kp04",
+            "zh5-u4-kp01",
+            "zh5-u4-kp02",
+            "zh5-u4-kp03",
+            "zh5-u4-kp04",
+            "zh5-u4-kp05",
+            "zh5-u5-kp01",
+            "zh5-u5-kp02",
+            "zh5-u5-kp03",
+            "zh5-u5-kp04",
+            "zh5-u6-kp01",
+            "zh5-u6-kp02",
+            "zh5-u6-kp03",
+            "zh5-u6-kp04",
+            "zh5-u7-kp01",
+            "zh5-u7-kp02",
+            "zh5-u7-kp03",
+            "zh5-u7-kp04",
+            "zh5-u8-kp01",
+            "zh5-u8-kp02",
+            "zh5-u8-kp03",
+            "zh5-u8-kp04"
+          ]
         },
         {
           "id": "ch5-math-synthesis",
@@ -292,7 +412,42 @@
             "ma5-u8",
             "ma5-practice"
           ],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u1-kp01",
+            "ma5-u1-kp02",
+            "ma5-u1-kp03",
+            "ma5-u2-kp01",
+            "ma5-u2-kp02",
+            "ma5-u2-kp03",
+            "ma5-u2-kp04",
+            "ma5-u2-kp05",
+            "ma5-u3-kp01",
+            "ma5-u3-kp02",
+            "ma5-u3-kp03",
+            "ma5-u3-kp04",
+            "ma5-u3-kp05",
+            "ma5-u4-kp01",
+            "ma5-u4-kp02",
+            "ma5-u4-kp03",
+            "ma5-u4-kp04",
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03",
+            "ma5-u6-kp01",
+            "ma5-u6-kp02",
+            "ma5-u6-kp03",
+            "ma5-u6-kp04",
+            "ma5-u6-kp05",
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04",
+            "ma5-u8-kp01",
+            "ma5-u8-kp02",
+            "ma5-practice-kp01",
+            "ma5-practice-kp02"
+          ]
         },
         {
           "id": "ch5-english-synthesis",
@@ -303,7 +458,8 @@
           ],
           "contentStatus": "pending",
           "sourceUnitIds": [],
-          "masteryGate": true
+          "masteryGate": true,
+          "sourceKnowledgePointIds": []
         },
         {
           "id": "ch5-final-mastery",
