@@ -41,14 +41,17 @@ describe("bridge repair quest rules", () => {
 
 
   it("hands the first commission from the keeper to the librarian", () => {
-    const progress = { activeQuestId: null, completedQuestIds: [] };
+    const progress = { activeQuestId: null, completedQuestIds: [], collectedClueIds: [] };
     expect(getDialog("keeper", "solved", progress, true).lines[0]).toContain("第一步是学会观察");
-    expect(getDialog("librarian", "solved", progress, true).choices[0]?.action).toBe("startChineseQuest");
+    expect(getDialog("observation-board", "solved", progress, true).choices[0]?.action).toBe("recordObservation");
+    expect(getDialog("librarian", "solved", progress, true).choices[0]?.action).toBe("close");
+    const observed = { ...progress, collectedClueIds: ["village-observation"] };
+    expect(getDialog("librarian", "solved", observed, true).choices[0]?.action).toBe("startChineseQuest");
   });
 
   it("hands later commissions from the librarian to the chief and then the keeper", () => {
-    const chineseDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation"] };
-    const mathDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"] };
+    const chineseDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation"], collectedClueIds: ["village-observation"] };
+    const mathDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"], collectedClueIds: ["village-observation"] };
     expect(getDialog("chief", "solved", chineseDone, true).choices[0]?.action).toBe("startMathQuest");
     expect(getDialog("keeper", "solved", mathDone, true).choices[0]?.action).toBe("startEnglishQuest");
   });
@@ -61,7 +64,7 @@ describe("bridge repair quest rules", () => {
   });
 
   it("gives the lighthouse keeper a chapter-complete epilogue", () => {
-    const script = getDialog("keeper", "solved", { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"] }, true);
+    const script = getDialog("keeper", "solved", { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"], collectedClueIds: ["village-observation"] }, true);
     expect(script.lines[0]).toContain("三项学习委托都完成");
     expect(script.lines[2]).toContain("知识森林");
   });
