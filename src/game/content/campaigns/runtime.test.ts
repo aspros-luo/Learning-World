@@ -73,6 +73,16 @@ describe("campaign runtime", () => {
     expect(isQuestAvailable(progress, english!.id)).toBe(true);
   });
 
+  it("preserves collected exploration clues when completing a quest", () => {
+    const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
+    const started = startQuest(observed, "ch1-chinese-observation");
+    const completed = completeQuest(started, "ch1-chinese-observation");
+    expect(completed.activeQuestId).toBeNull();
+    expect(completed.completedQuestIds).toContain("ch1-chinese-observation");
+    expect(completed.collectedClueIds).toEqual(["village-observation"]);
+    expect(isCampaignClueAvailable(completed, "supply-manifest")).toBe(true);
+  });
+
   it("starts only an available quest and does not restart completed quests", () => {
     const observed = collectCampaignClue(initialCampaignProgress, "village-observation");
     const first = startQuest(observed, "ch1-chinese-observation");
