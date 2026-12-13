@@ -39,6 +39,7 @@ describe("learner profile campaign progress", () => {
     });
     expect(v2.profiles[0]?.campaignProgress.collectedClueIds).toEqual([]);
     expect(v2.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-chinese-observation"]);
+    expect(v2.profiles[0]?.campaignProgress.activeQuestId).toBeNull();
   });
 
   it("isolates campaign progress when switching learners", () => {
