@@ -86,15 +86,12 @@ describe("learner profile campaign progress", () => {
       .toMatchObject({ crossedBridge: true, lighthouseBriefed: true });
   });
 
-  it("resets only the active learner campaign progress, not learning evidence", () => {
+  it("resets every learner campaign with the shared world while preserving learning evidence", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().briefCampaign();
     useProfiles.getState().collectCampaignClue("village-observation");
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
     useProfiles.getState().completeCampaignQuest("ch1-chinese-observation");
-    useProfiles.getState().collectCampaignClue("supply-manifest");
-    useProfiles.getState().startCampaignQuest("ch1-math-number-tools");
-    useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
         ? { ...profile, record: { ...profile.record, attempts: [{
@@ -103,9 +100,21 @@ describe("learner profile campaign progress", () => {
           }] } }
         : profile),
     }));
-    useProfiles.getState().resetCampaignProgress();
-    const profile = useProfiles.getState().profiles.find((p) => p.id === baseProfile.id);
-    expect(profile?.campaignProgress).toEqual(initialCampaignProgress);
-    expect(profile?.record.attempts[0]?.id).toBe("kept");
+
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().markCampaignBridgeCrossed();
+    useProfiles.getState().briefCampaign();
+    useProfiles.getState().collectCampaignClue("village-observation");
+
+    useProfiles.getState().resetAllCampaignProgress();
+
+    for (const profile of useProfiles.getState().profiles) {
+      expect(profile.campaignProgress).toEqual(initialCampaignProgress);
+    }
+    const first = useProfiles.getState().profiles.find((profile) => profile.id === baseProfile.id);
+    const second = useProfiles.getState().profiles.find((profile) => profile.id === secondId);
+    expect(first?.record.attempts[0]?.id).toBe("kept");
+    expect(second?.record).toEqual(emptyLearningRecord);
   });
 });
