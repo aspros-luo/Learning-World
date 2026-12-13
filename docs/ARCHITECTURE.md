@@ -54,7 +54,7 @@ Local Adapter              School Sync Adapter
 
 ## Campaign Runtime 与学习活动边界
 
-- Campaign Runtime 消费版本化 JSON 内容，负责章节、任务可用性和剧情任务完成规则；每个学习者档案独立保存当前活动任务与已完成任务，不同孩子互不共享剧情进度。Runtime 不负责评价知识是否掌握。
+- Campaign Runtime 消费版本化 JSON 内容，负责章节、任务可用性和剧情任务完成规则；每个学习者档案独立保存当前活动任务、已完成任务和已收集线索，不同孩子互不共享剧情进度。Runtime 不负责评价知识是否掌握。
 - 学习活动目标通过 `activityObjectiveIds` 明确声明，与 `sourceKnowledgePointIds` / `sourceLanguageObjectiveIds` 的课程覆盖映射分开。前者描述当前可玩的活动范围，后者描述课程归属，不能混为一谈。
 - 剧情任务完成只要求关联目标完成一次有效的理解活动；学习掌握仍由学习引擎依据理解、应用、迁移、不同情境和延迟复习独立确认。
 - 任务进度与游戏奖励分别持久化；重复开始或重复完成任务不得重复发放奖励或重复增加完成记录。
