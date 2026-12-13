@@ -1,9 +1,11 @@
+import { isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type NpcId = "chief" | "librarian" | "keeper";
-export type DialogAction = "accept" | "later" | "startMath" | "briefed" | "startChineseQuest" | "startMathQuest" | "startEnglishQuest" | "close";
-
-import { isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+export type DialogAction =
+  | "accept" | "later" | "startMath" | "briefed"
+  | "startChineseQuest" | "startMathQuest" | "startEnglishQuest" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
