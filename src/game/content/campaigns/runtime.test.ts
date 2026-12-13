@@ -4,6 +4,7 @@ import {
   isFirstChapterComplete, isQuestActivityComplete, startQuest,
 } from "./runtime";
 import type { ObjectiveProgress } from "../../learning/types";
+import starterPack from "../../learning/grade-5-starter.json";
 
 const ready = (objectiveId: string): ObjectiveProgress => ({
   objectiveId, subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
@@ -16,6 +17,13 @@ describe("campaign runtime", () => {
     expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
       "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
     ]);
+  });
+
+  it("maps every first-chapter activity objective to at least one starter exercise", () => {
+    const exerciseObjectives = new Set(starterPack.exercises.map((exercise) => exercise.objectiveId));
+    for (const quest of getCampaignQuests()) {
+      for (const objectiveId of getQuestObjectiveIds(quest)) expect(exerciseObjectives.has(objectiveId)).toBe(true);
+    }
   });
 
   it("starts only a known quest and does not restart completed quests", () => {
