@@ -166,5 +166,6 @@ export function checklist(p: Progress): { label: string; done: boolean }[] {
     { label: "解开数学题", done: i >= 3 },
     { label: "修好小桥", done: i >= 3 },
     { label: "走过小桥", done: p.crossedBridge },
+    ...(p.crossedBridge ? [{ label: "与灯塔守望者交谈，开启远征", done: false }] : []),
   ];
 }
