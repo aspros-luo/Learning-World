@@ -13,36 +13,38 @@ describe("quest world navigation", () => {
   it("guides the player across the bridge and to the lighthouse keeper", () => {
     const repaired = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(repaired, initialCampaignProgress)).toMatchObject({ x: expect.any(Number), z: 0, label: "走过小桥" });
-    expect(getQuestWaypoint({ ...repaired, crossedBridge: true }, initialCampaignProgress)).toMatchObject(NPCS.keeper);
+    const crossed = { ...initialCampaignProgress, crossedBridge: true };
+    expect(getQuestWaypoint(repaired, crossed)).toMatchObject(NPCS.keeper);
   });
 
   it("routes the first chapter through clue sites and their NPC handoffs", () => {
-    const briefed = { ...initialProgress, stage: "solved" as const, crossedBridge: true, lighthouseBriefed: true };
-    expect(getQuestWaypoint(briefed, initialCampaignProgress)).toMatchObject(OBSERVATION_BOARD);
+    const briefed = { ...initialProgress, stage: "solved" as const };
+    const campaignBriefed = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true };
+    expect(getQuestWaypoint(briefed, campaignBriefed)).toMatchObject(OBSERVATION_BOARD);
 
     const observed = { ...initialCampaignProgress, collectedClueIds: ["village-observation"] };
-    expect(getQuestWaypoint(briefed, observed)).toMatchObject(NPCS.librarian);
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...observed })).toMatchObject(NPCS.librarian);
 
     const chineseDone = { ...observed, completedQuestIds: ["ch1-chinese-observation"] };
-    expect(getQuestWaypoint(briefed, chineseDone)).toMatchObject(SUPPLY_CRATES);
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...chineseDone })).toMatchObject(SUPPLY_CRATES);
 
     const supplied = { ...chineseDone, collectedClueIds: ["village-observation", "supply-manifest"] };
-    expect(getQuestWaypoint(briefed, supplied)).toMatchObject(NPCS.chief);
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...supplied })).toMatchObject(NPCS.chief);
 
     const mathDone = { ...supplied, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"] };
-    expect(getQuestWaypoint(briefed, mathDone)).toMatchObject(SIGNAL_BEACON);
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...mathDone })).toMatchObject(SIGNAL_BEACON);
 
     const signalReceived = { ...mathDone, collectedClueIds: [...supplied.collectedClueIds, "distant-message"] };
-    expect(getQuestWaypoint(briefed, signalReceived)).toMatchObject(NPCS.keeper);
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...signalReceived })).toMatchObject(NPCS.keeper);
 
     const complete = { ...signalReceived, completedQuestIds: [...mathDone.completedQuestIds, "ch1-english-first-contact"] };
-    expect(getQuestWaypoint(briefed, complete)).toBeNull();
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...complete })).toBeNull();
   });
 
 
   it("hides the world waypoint while a learner is completing an active commission", () => {
-    const active = { ...initialCampaignProgress, activeQuestId: "ch1-chinese-observation" };
-    const briefed = { ...initialProgress, stage: "solved" as const, crossedBridge: true, lighthouseBriefed: true };
+    const active = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true, activeQuestId: "ch1-chinese-observation" };
+    const briefed = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(briefed, active)).toBeNull();
   });
 
