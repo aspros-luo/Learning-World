@@ -1,6 +1,6 @@
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
-export type NpcId = "chief" | "librarian";
+export type NpcId = "chief" | "librarian" | "keeper";
 export type DialogAction = "accept" | "later" | "startMath" | "close";
 
 export const CORRECT_ANSWER = 4;
