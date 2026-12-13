@@ -5,6 +5,7 @@ import {
   initialProgress,
   objectiveText,
   getDialog,
+  checklist,
 } from "./quest";
 
 describe("bridge repair quest rules", () => {
@@ -38,8 +39,22 @@ describe("bridge repair quest rules", () => {
     expect(script.choices[0]?.action).toBe("briefed");
   });
 
+
+  it("hands the first commission from the keeper to the librarian", () => {
+    const progress = { activeQuestId: null, completedQuestIds: [] };
+    expect(getDialog("keeper", "solved", progress).lines[0]).toContain("第一步是学会观察");
+    expect(getDialog("librarian", "solved", progress).choices[0]?.action).toBe("startChineseQuest");
+  });
+
+  it("hands later commissions from the librarian to the chief and then the keeper", () => {
+    const chineseDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation"] };
+    const mathDone = { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools"] };
+    expect(getDialog("chief", "solved", chineseDone).choices[0]?.action).toBe("startMathQuest");
+    expect(getDialog("keeper", "solved", mathDone).choices[0]?.action).toBe("startEnglishQuest");
+  });
+
   it("gives the lighthouse keeper a chapter-complete epilogue", () => {
-    const script = getDialog("keeper", "solved", true);
+    const script = getDialog("keeper", "solved", { activeQuestId: null, completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"] });
     expect(script.lines[0]).toContain("三项学习委托都完成");
     expect(script.lines[2]).toContain("知识森林");
   });
