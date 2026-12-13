@@ -78,12 +78,10 @@ function QuestTracker() {
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const items = [
     ...checklist(p),
-    ...(p.lighthouseBriefed
-      ? getCampaignQuests().map((quest) => ({
-          label: `${quest.subject === "chinese" ? "语文" : quest.subject === "math" ? "数学" : "英语"}：${quest.title}`,
-          done: campaignProgress.completedQuestIds.includes(quest.id),
-        }))
-      : []),
+    ...getCampaignQuests().map((quest) => ({
+      label: `${quest.subject === "chinese" ? "语文" : quest.subject === "math" ? "数学" : "英语"}：${quest.title}`,
+      done: campaignProgress.completedQuestIds.includes(quest.id),
+    })),
   ];
   const done = items.filter((i) => i.done).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
