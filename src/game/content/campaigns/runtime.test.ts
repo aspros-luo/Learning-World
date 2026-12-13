@@ -33,6 +33,11 @@ describe("campaign runtime", () => {
     expect(isCampaignClueAvailable(initialCampaignProgress, "supply-manifest")).toBe(false);
     expect(isCampaignClueAvailable(initialCampaignProgress, "unknown-clue")).toBe(false);
   });
+  it("does not request a clue whose dependent commission is already complete", () => {
+    const completed = { ...initialCampaignProgress, completedQuestIds: ["ch1-chinese-observation"] };
+    expect(isCampaignClueAvailable(completed, "village-observation")).toBe(false);
+    expect(collectCampaignClue(completed, "village-observation")).toBe(completed);
+  });
   it("records an exploration clue once and keeps the operation idempotent", () => {
     const first = collectCampaignClue(initialCampaignProgress, "village-observation");
     const second = collectCampaignClue(first, "village-observation");
