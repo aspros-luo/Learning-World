@@ -88,6 +88,17 @@ export const useGame = create<GameState>()(
       },
       dialogAction: (a) => {
         const s = get();
+        const campaignQuestByAction = {
+          startChineseQuest: "ch1-chinese-observation",
+          startMathQuest: "ch1-math-number-tools",
+          startEnglishQuest: "ch1-english-first-contact",
+        } as const;
+        if (a in campaignQuestByAction) {
+          const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
+          useProfiles.getState().startCampaignQuest(questId);
+          set({ dialog: null, learningOpen: true });
+          return;
+        }
         if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
         else if (a === "briefed" && s.stage === "solved" && s.crossedBridge) set({ lighthouseBriefed: true, learningOpen: true, dialog: null });
         else if (a === "startMath") {
