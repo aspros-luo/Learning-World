@@ -30,6 +30,13 @@ describe("bridge repair quest rules", () => {
     expect(second.rewardClaimed).toBe(true);
   });
 
+  it("keeps bridge checklist length stable across progression stages", () => {
+    const repaired = completeChallenge(initialProgress);
+    expect(checklist(initialProgress)).toHaveLength(6);
+    expect(checklist({ ...repaired, crossedBridge: true })).toHaveLength(6);
+    expect(checklist({ ...repaired, crossedBridge: true, lighthouseBriefed: true })).toHaveLength(6);
+  });
+
   it("describes the initial objective", () => {
     expect(objectiveText(initialProgress)).toContain("村长");
   });
