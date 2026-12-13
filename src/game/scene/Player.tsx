@@ -6,6 +6,7 @@ import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
 import { INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
+import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
 const SPEED = 5.2;
 const TURN = 12;
@@ -85,9 +86,9 @@ export function Player() {
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
-      if (id === "observation-board" && (!s.crossedBridge || !s.lighthouseBriefed)) return;
-      if (id === "supply-crates" && (!s.crossedBridge || !s.lighthouseBriefed || !campaignProgress?.completedQuestIds.includes("ch1-chinese-observation"))) return;
-      if (id === "signal-beacon" && (!s.crossedBridge || !s.lighthouseBriefed || !campaignProgress?.completedQuestIds.includes("ch1-math-number-tools"))) return;
+      if (id === "observation-board" && (!s.crossedBridge || !s.lighthouseBriefed || !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation"))) return;
+      if (id === "supply-crates" && (!s.crossedBridge || !s.lighthouseBriefed || !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest"))) return;
+      if (id === "signal-beacon" && (!s.crossedBridge || !s.lighthouseBriefed || !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message"))) return;
       const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
