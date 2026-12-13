@@ -219,12 +219,12 @@
       "prompt": "Which word means 苹果？",
       "choices": [
         {
-          "id": "a",
-          "label": "apple"
-        },
-        {
           "id": "b",
           "label": "bridge"
+        },
+        {
+          "id": "a",
+          "label": "apple"
         },
         {
           "id": "c",
@@ -281,16 +281,16 @@
       "prompt": "water 是什么？",
       "choices": [
         {
-          "id": "a",
-          "label": "水"
-        },
-        {
           "id": "b",
           "label": "木头"
         },
         {
           "id": "c",
           "label": "地图"
+        },
+        {
+          "id": "a",
+          "label": "水"
         }
       ],
       "answer": {
@@ -312,12 +312,12 @@
       "prompt": "fresh 在这里最接近什么意思？",
       "choices": [
         {
-          "id": "a",
-          "label": "新鲜的"
-        },
-        {
           "id": "b",
           "label": "昂贵的"
+        },
+        {
+          "id": "a",
+          "label": "新鲜的"
         },
         {
           "id": "c",
@@ -374,16 +374,16 @@
       "prompt": "箱子应该放在哪里？",
       "choices": [
         {
-          "id": "a",
-          "label": "桌子下面"
-        },
-        {
           "id": "b",
           "label": "桌子上面"
         },
         {
           "id": "c",
           "label": "门外"
+        },
+        {
+          "id": "a",
+          "label": "桌子下面"
         }
       ],
       "answer": {
@@ -405,12 +405,12 @@
       "prompt": "接下来应该怎么走？",
       "choices": [
         {
-          "id": "a",
-          "label": "直走再右转"
-        },
-        {
           "id": "b",
           "label": "左转再直走"
+        },
+        {
+          "id": "a",
+          "label": "直走再右转"
         },
         {
           "id": "c",
@@ -467,16 +467,16 @@
       "prompt": "哪句话表达“我叫 Alex”？",
       "choices": [
         {
-          "id": "a",
-          "label": "My name is Alex."
-        },
-        {
           "id": "b",
           "label": "I name Alex."
         },
         {
           "id": "c",
           "label": "Me is Alex."
+        },
+        {
+          "id": "a",
+          "label": "My name is Alex."
         }
       ],
       "answer": {
@@ -498,12 +498,12 @@
       "prompt": "哪句话表达“这是一只鸟”？",
       "choices": [
         {
-          "id": "a",
-          "label": "This is a bird."
-        },
-        {
           "id": "b",
           "label": "These am bird."
+        },
+        {
+          "id": "a",
+          "label": "This is a bird."
         },
         {
           "id": "c",
@@ -560,16 +560,16 @@
       "prompt": "哪句话表达“我们明天去森林”？",
       "choices": [
         {
-          "id": "a",
-          "label": "We will go to the forest tomorrow."
-        },
-        {
           "id": "b",
           "label": "We goes forest yesterday."
         },
         {
           "id": "c",
           "label": "We going the forest."
+        },
+        {
+          "id": "a",
+          "label": "We will go to the forest tomorrow."
         }
       ],
       "answer": {
@@ -591,12 +591,12 @@
       "prompt": "“Hello! How are you?” 最合适的回应是什么？",
       "choices": [
         {
-          "id": "a",
-          "label": "I'm fine, thank you."
-        },
-        {
           "id": "b",
           "label": "It's a red bridge."
+        },
+        {
+          "id": "a",
+          "label": "I'm fine, thank you."
         },
         {
           "id": "c",
@@ -653,16 +653,16 @@
       "prompt": "回应“Nice to meet you.”",
       "choices": [
         {
-          "id": "a",
-          "label": "Nice to meet you, too."
-        },
-        {
           "id": "b",
           "label": "I have two apples."
         },
         {
           "id": "c",
           "label": "It is Monday."
+        },
+        {
+          "id": "a",
+          "label": "Nice to meet you, too."
         }
       ],
       "answer": {
@@ -684,12 +684,12 @@
       "prompt": "你可以怎么回答？",
       "choices": [
         {
-          "id": "a",
-          "label": "Good to see you, too!"
-        },
-        {
           "id": "b",
           "label": "I am reading a blue."
+        },
+        {
+          "id": "a",
+          "label": "Good to see you, too!"
         },
         {
           "id": "c",
@@ -746,16 +746,16 @@
       "prompt": "清单里有几瓶水？",
       "choices": [
         {
-          "id": "a",
-          "label": "Three"
-        },
-        {
           "id": "b",
           "label": "Two"
         },
         {
           "id": "c",
           "label": "Five"
+        },
+        {
+          "id": "a",
+          "label": "Three"
         }
       ],
       "answer": {
@@ -777,12 +777,12 @@
       "prompt": "你应该在哪里见 Tom？",
       "choices": [
         {
-          "id": "a",
-          "label": "At the bridge"
-        },
-        {
           "id": "b",
           "label": "At the library"
+        },
+        {
+          "id": "a",
+          "label": "At the bridge"
         },
         {
           "id": "c",
@@ -839,16 +839,16 @@
       "prompt": "哪句话能清楚表达“我们已经找到钥匙”？",
       "choices": [
         {
-          "id": "a",
-          "label": "We have found the key."
-        },
-        {
           "id": "b",
           "label": "We key find yesterday."
         },
         {
           "id": "c",
           "label": "The key are blue."
+        },
+        {
+          "id": "a",
+          "label": "We have found the key."
         }
       ],
       "answer": {
@@ -870,12 +870,12 @@
       "prompt": "哪句话表达“明天我将去森林”？",
       "choices": [
         {
-          "id": "a",
-          "label": "I will go to the forest tomorrow."
-        },
-        {
           "id": "b",
           "label": "I went forest tomorrow."
+        },
+        {
+          "id": "a",
+          "label": "I will go to the forest tomorrow."
         },
         {
           "id": "c",
@@ -932,16 +932,16 @@
       "prompt": "哪句话最适合总结团队成果？",
       "choices": [
         {
-          "id": "a",
-          "label": "We worked together and built a safe bridge."
-        },
-        {
           "id": "b",
           "label": "We together bridge safe yesterday build."
         },
         {
           "id": "c",
           "label": "Bridge we is build."
+        },
+        {
+          "id": "a",
+          "label": "We worked together and built a safe bridge."
         }
       ],
       "answer": {
