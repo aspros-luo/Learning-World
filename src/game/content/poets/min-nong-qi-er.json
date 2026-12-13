@@ -1,0 +1,79 @@
+{
+  "id": "li-shen-min-nong-qi-er",
+  "title": "悯农（其二）",
+  "subtitle": "从一碗米饭，读懂劳动的重量",
+  "poet": {
+    "name": "李绅",
+    "dynasty": "唐代",
+    "dates": "772—846",
+    "courtesyName": "公垂",
+    "introduction": "李绅，字公垂，唐代诗人，是新乐府诗歌创作的重要参与者。《悯农》二首以朴素的语言关注农事与百姓生活。"
+  },
+  "originalText": [
+    "锄禾日当午，",
+    "汗滴禾下土。",
+    "谁知盘中餐，",
+    "粒粒皆辛苦。"
+  ],
+  "vocabulary": [
+    {
+      "term": "锄禾",
+      "explanation": "给禾苗锄草、松土。"
+    },
+    {
+      "term": "日当午",
+      "explanation": "太阳正当头顶，指中午时分。"
+    },
+    {
+      "term": "餐",
+      "explanation": "饭食。"
+    },
+    {
+      "term": "皆",
+      "explanation": "都、全。"
+    }
+  ],
+  "translation": "盛夏的中午，农民仍在田里劳作，汗水滴进禾苗下的泥土。谁能想到，碗里的每一粒粮食，都凝结着劳动的辛苦？",
+  "appreciation": "前两句把镜头放在烈日下的田间劳动，后两句把视线转向饭桌。诗人没有空泛说教，而是用田间与餐桌的对照，让读者体会粮食来之不易。",
+  "culturalContext": "古代农业生产需要大量人力。播种、除草、收割、脱粒、储存和烹煮，每一步都离不开劳动。理解这首诗时，可以把田间劳动与自己每天的一餐联系起来。",
+  "learningObjectives": [
+    "能正确朗读并背诵诗句。",
+    "能解释“锄禾”“日当午”“皆”等词语。",
+    "能说出诗中田间劳动与盘中粮食之间的联系。",
+    "能用自己的话表达珍惜粮食的理由。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 1,
+      "term": "first",
+      "status": "pending",
+      "note": "常见教材篇目线索；正式发布前需以对应年份的官方教材原页核对册次、单元与文字版本。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [
+    {
+      "label": "香港教育局：中国文言经典名篇赏析（三）",
+      "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/primary/lang/pdp/20241206_PDF.pdf",
+      "purpose": "author-context"
+    },
+    {
+      "label": "古文岛：悯农二首·其二",
+      "url": "https://www.gushiwen.cn/shiwenv_6e878b858e01.aspx",
+      "purpose": "poem-text"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "rice-for-class",
+      "subject": "math",
+      "gradeBand": "3-4",
+      "context": "诗里从田间劳动写到盘中粮食。现在把珍惜粮食带到学校食堂：一个班有 36 位同学，食堂准备了 4 盘同样多的水果，每盘平均分给 9 位同学。",
+      "question": "每位同学能分到几份水果？你会用哪一步乘除关系来检查？",
+      "answer": 1,
+      "explanation": "36 ÷ 4 = 9，说明每盘对应 9 位同学；也可以用 4 × 9 = 36 检查。每个人分到 1 份。注意：这是从“珍惜食物”的主题延伸出的校园分配情境，不是诗句中真实发生的故事。",
+      "learningObjective": "理解平均分与除法，并用乘法进行验算。"
+    }
+  ]
+}
