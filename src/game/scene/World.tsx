@@ -4,6 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
+import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
 import type { CharacterId } from "../sim/quest";
 
@@ -422,8 +423,8 @@ function Npc({ id }: { id: CharacterId }) {
 
 function ObservationBoard() {
   const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
-  const clueRecorded = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress.collectedClueIds.includes("village-observation") ?? false);
-  const available = unlocked && !clueRecorded;
+  const campaignProgress = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
+  const available = unlocked && isCampaignClueAvailable(campaignProgress, "village-observation");
   const nearby = useGame((s) => s.nearby === "observation-board");
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
@@ -467,11 +468,10 @@ function SupplyCrates() {
   const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
   const nearby = useGame((s) => s.nearby === "supply-crates");
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
-  const completedChinese = !!profile?.campaignProgress.completedQuestIds.includes("ch1-chinese-observation");
-  const recorded = !!profile?.campaignProgress.collectedClueIds.includes("supply-manifest");
+  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 1.9 + Math.sin(clock.elapsedTime * 3) * 0.12; });
-  const available = unlocked && completedChinese && !recorded;
+  const available = unlocked && isCampaignClueAvailable(campaignProgress, "supply-manifest");
   return (
     <group position={[SUPPLY_CRATES.x, 0, SUPPLY_CRATES.z]} rotation-y={SUPPLY_CRATES.rot}>
       <mesh position={[-0.42, 0.45, 0]} castShadow>
@@ -502,11 +502,10 @@ function SignalBeacon() {
   const unlocked = useGame((s) => s.crossedBridge && s.lighthouseBriefed);
   const nearby = useGame((s) => s.nearby === "signal-beacon");
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
-  const completedMath = !!profile?.campaignProgress.completedQuestIds.includes("ch1-math-number-tools");
-  const recorded = !!profile?.campaignProgress.collectedClueIds.includes("distant-message");
+  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 2.2 + Math.sin(clock.elapsedTime * 3) * 0.12; });
-  const available = unlocked && completedMath && !recorded;
+  const available = unlocked && isCampaignClueAvailable(campaignProgress, "distant-message");
   return (
     <group position={[SIGNAL_BEACON.x, 0, SIGNAL_BEACON.z]} rotation-y={SIGNAL_BEACON.rot}>
       <mesh position={[0, 0.8, 0]} castShadow>
