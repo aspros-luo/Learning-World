@@ -65,6 +65,9 @@
           ],
           "activityObjectiveIds": [
             "zh5-u1-kp01"
+          ],
+          "requiredClueIds": [
+            "village-observation"
           ]
         },
         {
