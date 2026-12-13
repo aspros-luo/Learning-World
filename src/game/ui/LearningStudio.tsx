@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import type { Exercise, Subject } from "../learning/types";
-import { canAttemptExercise, emptyLearningRecord } from "../learning/engine";
+import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
@@ -70,9 +70,37 @@ export function LearningStudio() {
     exercise.subject === subject &&
     (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
   );
-  const waitingForReview = subjectExercises.length > 0 && subjectExercises.every((item) =>
-    item.phase === "review" || !!profile?.record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase),
+  const record = profile?.record ?? emptyLearningRecord;
+  const recommendedExercise = useMemo(() => {
+    // During a multi-objective commission, finish each declared understanding activity
+    // before sending the learner deeper into another objective's phases.
+    if (activeQuest) {
+      const pendingObjectiveId = activeObjectiveIds.find((id) =>
+        !record.objectives[id]?.successfulPhases.includes("understand"),
+      );
+      if (pendingObjectiveId) {
+        return exercises.find((item) =>
+          item.objectiveId === pendingObjectiveId
+          && item.phase === "understand"
+          && canAttemptExercise(item, record),
+        );
+      }
+    }
+    return nextExercise(subjectExercises, record, subject);
+  }, [subjectExercises, record, activeQuest?.id, activeObjectiveIds.join("|"), subject]);
+  const hasUnfinishedPhase = subjectExercises.some((item) =>
+    item.phase !== "review"
+    && !record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase)
+    && canAttemptExercise(item, record),
   );
+  const hasDueReview = subjectExercises.some((item) =>
+    item.phase === "review" && canAttemptExercise(item, record),
+  );
+  const hasReviewExercises = subjectExercises.some((item) => item.phase === "review");
+  const waitingForReview = subjectExercises.length > 0
+    && !hasUnfinishedPhase
+    && hasReviewExercises
+    && !hasDueReview;
   const exercise = available.find((item) => item.id === selected) ?? available[0];
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
   const masteredCount = profile
@@ -121,6 +149,7 @@ export function LearningStudio() {
   };
 
   const close = () => {
+    if (recommendedExercise) setSelected(recommendedExercise.id);
     setOpen(false);
     resetAnswer();
   };
@@ -209,6 +238,12 @@ export function LearningStudio() {
               ))}
             </nav>
 
+            {waitingForReview && (
+              <p className="mt-3 rounded-xl bg-muted p-3 text-sm text-muted-foreground" role="status">
+                今天的学习阶段已经完成。到期复习出现后再回来巩固；你也可以在下方重做已开放的阶段。
+              </p>
+            )}
+
             <div className="learning-body">
               <aside className="learning-list">
                 <p className="px-3 pb-2 text-xs text-muted-foreground">按“理解 → 情境应用 → 独立迁移 → 到期复习”的顺序逐步解锁。</p>
@@ -218,7 +253,7 @@ export function LearningStudio() {
                     resetAnswer();
                   }}>
                     <strong>{phaseNames[item.phase]}</strong>
-                    <span>{item.id}</span>
+                    <span>{item.id}{record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase) ? " · 已完成（可重做）" : ""}</span>
                   </button>
                 ))}
                 {available.length === 0 && (
@@ -263,6 +298,14 @@ export function LearningStudio() {
                     <button className="btn-primary" disabled={!answer.trim() || feedback === "correct"} onClick={handleSubmit}>
                       {feedback === "correct" ? "已记录 ✓" : "提交答案"}
                     </button>
+                    {feedback === "correct" && recommendedExercise && recommendedExercise.id !== exercise.id && (
+                      <button className="btn-secondary" onClick={() => {
+                        setSelected(recommendedExercise.id);
+                        resetAnswer();
+                      }}>
+                        下一步：{phaseNames[recommendedExercise.phase]} · {recommendedExercise.id}
+                      </button>
+                    )}
                     <button className="btn-secondary" onClick={() => setShowHint(!showHint)}>{showHint ? "收起提示" : "给我提示"}</button>
                   </div>
                   {showHint && <p className="feedback mt-3">💡 {exercise.hint}</p>}
