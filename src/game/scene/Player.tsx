@@ -97,7 +97,7 @@ export function Player() {
     if (
       repaired
       && playerLive.x > BRIDGE_FAR_BANK_X
-      && (!campaignProgress?.crossedBridge || !campaignProgress.lighthouseBriefed)
+      && !campaignProgress?.lighthouseBriefed
       && !s.dialog
     ) s.markCrossed();
   });
