@@ -40,6 +40,7 @@ describe("campaign runtime", () => {
     expect(crossed.crossedBridge).toBe(true);
     expect(crossed.lighthouseBriefed).toBe(false);
     expect(isCampaignClueAvailable(crossed, "village-observation")).toBe(false);
+    expect(briefCampaign(initialCampaignProgress)).toBe(initialCampaignProgress);
     const briefed = briefCampaign(crossed);
     expect(briefed.crossedBridge).toBe(true);
     expect(briefed.lighthouseBriefed).toBe(true);
