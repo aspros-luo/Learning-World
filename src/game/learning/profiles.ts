@@ -34,6 +34,20 @@ const defaultProfile: LearnerProfile = {
   campaignProgress: initialCampaignProgress,
 };
 
+type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
+
+/** Adds campaign progress to legacy learner profiles without touching learning evidence. */
+export function migrateProfileState(persistedState: unknown): PersistedProfiles {
+  const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
+  return {
+    profiles: (saved.profiles ?? [defaultProfile]).map((profile) => ({
+      ...profile,
+      campaignProgress: profile.campaignProgress ?? initialCampaignProgress,
+    })),
+    activeProfileId: saved.activeProfileId ?? defaultProfile.id,
+  };
+}
+
 export const useProfiles = create<ProfileState>()(
   persist(
     (set, get) => ({
@@ -90,16 +104,7 @@ export const useProfiles = create<ProfileState>()(
     {
       name: "learning-world-profiles-v1",
       version: 2,
-      migrate: (persistedState, _version) => {
-        const saved = (persistedState ?? {}) as Partial<Pick<ProfileState, "profiles" | "activeProfileId">>;
-        return {
-          profiles: (saved.profiles ?? [defaultProfile]).map((profile) => ({
-            ...profile,
-            campaignProgress: profile.campaignProgress ?? initialCampaignProgress,
-          })),
-          activeProfileId: saved.activeProfileId ?? defaultProfile.id,
-        };
-      },
+      migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
         activeProfileId: state.activeProfileId,
