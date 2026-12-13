@@ -88,7 +88,7 @@ function QuestTracker() {
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
         <ul className="mt-2 space-y-1 border-t pt-2">
-          <li className="text-xs font-bold text-muted-foreground">试玩目标</li>
+          <li className="text-xs font-bold text-muted-foreground">晨光村远征</li>
           {items.map((i) => (
             <li key={i.label} className={`text-sm ${i.done ? "text-success line-through" : "text-foreground"}`}>
               {i.done ? "✅" : "⬜"} {i.label}
