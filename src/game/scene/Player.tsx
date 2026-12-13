@@ -94,7 +94,12 @@ export function Player() {
       if (d < best) { best = d; near = id; }
     });
     if (near !== s.nearby) s.setNearby(near);
-    if (repaired && !campaignProgress?.crossedBridge && playerLive.x > BRIDGE_FAR_BANK_X) s.markCrossed();
+    if (
+      repaired
+      && playerLive.x > BRIDGE_FAR_BANK_X
+      && (!campaignProgress?.crossedBridge || !campaignProgress.lighthouseBriefed)
+      && !s.dialog
+    ) s.markCrossed();
   });
 
   return (
