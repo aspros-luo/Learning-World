@@ -109,9 +109,10 @@ export const FLOWERS = scatter(99, 160, -0.6, 0.6, false);
 
 export const FOREST_OBSTACLES: Circle[] = [
   ...Object.values(FOREST_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
-  { x: -6.5, z: -3.5, r: 1.4 },
-  { x: -1, z: 1.5, r: 1.2 },
-  { x: -13, z: 7, r: 1.8 },
+  { x: -23, z: -14, r: 1.1 },
+  { x: -17, z: 8, r: 1.2 },
+  { x: -12, z: 14, r: 0.9 },
+  { x: -22, z: 17, r: 1.1 },
 ];
 
 export const OBSTACLES: Circle[] = [
