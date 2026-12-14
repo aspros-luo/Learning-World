@@ -32,7 +32,7 @@ describe("campaign runtime", () => {
     }
   });
 
-  it("maps the chapter-two pilot objectives to all four learning phases", () => {
+  it("maps every chapter-two source objective to four contextual learning phases", () => {
     const chapterQuests = campaignData.chapters.find((chapter) => chapter.id === "ch2")?.quests.filter((quest) => quest.subject !== "integrated") ?? [];
     expect(chapterQuests.map((quest) => quest.id)).toEqual([
       "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
@@ -44,6 +44,7 @@ describe("campaign runtime", () => {
     for (const quest of chapterQuests) {
       expect(quest.contentStatus).toBe("draft");
       const objectiveIds = quest.activityObjectiveIds ?? [];
+      expect(objectiveIds).toEqual([...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])]);
       expect(objectiveIds.length).toBeGreaterThan(0);
       for (const objectiveId of objectiveIds) {
         expect(curriculumObjectiveIds.has(objectiveId)).toBe(true);
