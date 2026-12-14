@@ -93,6 +93,35 @@ describe("bridge repair quest rules", () => {
     expect(script.lines[2]).toContain("知识森林");
   });
 
+  it("hands completed village progress into the forest chapter", () => {
+    const villageComplete = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+    };
+    const keeper = getDialog("keeper", "solved", villageComplete, true);
+    expect(keeper.lines[0]).toContain("晨光村的三项学习委托都完成");
+    expect(keeper.choices[0]?.action).toBe("enterForest");
+  });
+
+  it("offers forest commissions in chapter order and a completion epilogue", () => {
+    const base = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      activeChapterId: "ch2",
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+    };
+    expect(getDialog("forest-archivist", "solved", base, true).choices[0]?.action).toBe("startForestChineseQuest");
+    const chineseDone = { ...base, completedQuestIds: [...base.completedQuestIds, "ch2-chinese-reading"] };
+    expect(getDialog("forest-naturalist", "solved", chineseDone, true).choices[0]?.action).toBe("startForestMathQuest");
+    const mathDone = { ...chineseDone, completedQuestIds: [...chineseDone.completedQuestIds, "ch2-math-patterns"] };
+    expect(getDialog("forest-scout", "solved", mathDone, true).choices[0]?.action).toBe("startForestEnglishQuest");
+    const allDone = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch2-english-world"] };
+    expect(getDialog("forest-scout", "solved", allDone, true).lines[0]).toContain("三项委托全部完成");
+  });
+
   it("automatically requests the lighthouse briefing only after crossing the repaired bridge", () => {
     const repaired = completeChallenge(initialProgress);
     expect(shouldAutoOpenLighthouseBriefing(repaired)).toBe(false);
