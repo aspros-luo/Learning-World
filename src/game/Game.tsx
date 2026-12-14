@@ -36,6 +36,7 @@ function hasWebGL() {
 export default function Game() {
   const [webgl] = useState(hasWebGL);
   const [ready, setReady] = useState(false);
+  const sceneReady = useRef(false);
   const started = useGame((s) => s.started);
 
   useEffect(() => {
@@ -49,10 +50,13 @@ export default function Game() {
     };
     const up = (e: KeyboardEvent) => input.keys.delete(e.code);
     const blur = () => input.keys.clear();
-    const save = () => useGame.getState().savePos(playerLive.x, playerLive.z, playerLive.rot);
+    const save = () => {
+      if (!sceneReady.current) return;
+      useGame.getState().savePos(playerLive.x, playerLive.z, playerLive.rot);
+    };
     let last = "";
     const timer = window.setInterval(() => {
-      if (!useGame.getState().started) return;
+      if (!useGame.getState().started || !sceneReady.current) return;
       const k = `${playerLive.x.toFixed(2)},${playerLive.z.toFixed(2)}`;
       if (k !== last) { last = k; save(); }
     }, 1500);
@@ -75,7 +79,7 @@ export default function Game() {
         started && (
           <RenderBoundary>
             <Suspense fallback={null}>
-              <GameWorld onReady={() => setReady(true)} />
+              <GameWorld onReady={() => { sceneReady.current = true; setReady(true); }} />
             </Suspense>
           </RenderBoundary>
         )
