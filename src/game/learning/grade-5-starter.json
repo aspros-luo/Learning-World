@@ -1696,6 +1696,502 @@
       },
       "hint": "选择能证明承诺得到履行的事例。",
       "explanation": "按约定完成承诺是守信用的典型事例。"
+    },
+    {
+      "id": "zh5-u3-kp01-understand",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "folk-plot",
+      "contextText": "民间故事《会唱歌的石头》中，石头帮助村民找到泉水。",
+      "prompt": "概括情节时首先要抓住什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "故事中关键事件及其前后联系"
+        },
+        {
+          "id": "b",
+          "label": "每一处景物的颜色"
+        },
+        {
+          "id": "c",
+          "label": "作者可能使用的纸张"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "找出故事中推动情节发展的关键事件。",
+      "explanation": "情节由重要事件及其联系构成。"
+    },
+    {
+      "id": "zh5-u3-kp01-apply",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "folk-character",
+      "contextText": "故事里，樵夫面对诱惑仍把宝物交还失主。",
+      "prompt": "这最能体现什么品质？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "贪心"
+        },
+        {
+          "id": "b",
+          "label": "诚实"
+        },
+        {
+          "id": "c",
+          "label": "懒惰"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "人物的选择能表现人物形象。",
+      "explanation": "归还宝物体现诚实守信。"
+    },
+    {
+      "id": "zh5-u3-kp01-transfer",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "folk-conflict",
+      "contextText": "故事中，村民因河水干涸而寻找水源。",
+      "prompt": "这属于故事的什么部分？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "主要矛盾或问题"
+        },
+        {
+          "id": "b",
+          "label": "故事结尾的评价"
+        },
+        {
+          "id": "c",
+          "label": "与情节无关的背景"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "留意故事中人物要解决的困难。",
+      "explanation": "河水干涸是推动故事发展的核心问题。"
+    },
+    {
+      "id": "zh5-u3-kp01-review",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "folk-review",
+      "contextText": "你要判断一个故事是否抓住了主要情节。",
+      "prompt": "最重要的标准是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "保留关键问题、行动和结果"
+        },
+        {
+          "id": "b",
+          "label": "列出所有次要景物"
+        },
+        {
+          "id": "c",
+          "label": "只写人物外貌"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "主要情节要保留故事的骨架。",
+      "explanation": "关键问题、人物行动和结果构成情节主线。"
+    },
+    {
+      "id": "zh5-u3-kp02-understand",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "retell-order",
+      "contextText": "你准备向伙伴复述一个民间故事。",
+      "prompt": "哪种安排更容易让听众听懂？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按起因、经过、结果组织内容"
+        },
+        {
+          "id": "b",
+          "label": "想到哪里说到哪里"
+        },
+        {
+          "id": "c",
+          "label": "只重复故事最后一句"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先搭建故事顺序，再补充细节。",
+      "explanation": "按起因、经过、结果复述，结构更清楚。"
+    },
+    {
+      "id": "zh5-u3-kp02-apply",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "retell-action",
+      "contextText": "你要复述勇士救小鸟的故事。",
+      "prompt": "怎样让情节更生动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说“他做了好事”"
+        },
+        {
+          "id": "b",
+          "label": "补充他怎样爬上树、轻轻托住鸟巢，以及当时说的话"
+        },
+        {
+          "id": "c",
+          "label": "删掉所有动作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "动作、语言和表情能帮助听众想象场景。",
+      "explanation": "恰当加入动作和语言细节，复述会更具体。"
+    },
+    {
+      "id": "zh5-u3-kp02-transfer",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "retell-audience",
+      "contextText": "你要向一年级小朋友复述民间故事。",
+      "prompt": "应该怎样表达？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "使用清楚、易懂的语言，解释必要的新词"
+        },
+        {
+          "id": "b",
+          "label": "加入大量难懂术语"
+        },
+        {
+          "id": "c",
+          "label": "故意打乱情节"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "考虑听众的年龄和已有经验。",
+      "explanation": "复述要照顾听众理解水平，语言清楚自然。"
+    },
+    {
+      "id": "zh5-u3-kp02-review",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "retell-review",
+      "contextText": "故事复述即将结束。",
+      "prompt": "哪项检查最重要？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "是否把每个景物都说了"
+        },
+        {
+          "id": "b",
+          "label": "是否保留关键情节、人物行动和结果"
+        },
+        {
+          "id": "c",
+          "label": "是否使用了最多形容词"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查故事主线是否完整。",
+      "explanation": "复述应准确连贯，细节服务于主要情节。"
+    },
+    {
+      "id": "zh5-u3-kp03-understand",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "imagination",
+      "contextText": "民间故事里，石狮子夜里开口提醒村民防洪。",
+      "prompt": "这体现了什么想象特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "把现实中不会说话的石狮子赋予人的能力"
+        },
+        {
+          "id": "b",
+          "label": "完全照搬真实生活"
+        },
+        {
+          "id": "c",
+          "label": "只记录天气变化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "注意哪些事物被赋予了超常能力。",
+      "explanation": "拟人化和超常情节是民间故事常见的想象方式。"
+    },
+    {
+      "id": "zh5-u3-kp03-apply",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "culture",
+      "contextText": "故事中，村民每年春天一起修渠并祭水。",
+      "prompt": "这最可能反映什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "人们对水资源的重视和共同劳动的传统"
+        },
+        {
+          "id": "b",
+          "label": "现代交通规则"
+        },
+        {
+          "id": "c",
+          "label": "与生活无关的随机动作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从习俗和集体行动理解生活背景。",
+      "explanation": "民间故事常承载劳动、团结和敬畏自然等文化观念。"
+    },
+    {
+      "id": "zh5-u3-kp03-transfer",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "fantasy-reality",
+      "contextText": "故事有神奇宝物，但人物仍要合作、守信才能解决困难。",
+      "prompt": "怎样理解这个故事？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "神奇想象与生活中的价值观可以同时存在"
+        },
+        {
+          "id": "b",
+          "label": "有神奇宝物就没有现实意义"
+        },
+        {
+          "id": "c",
+          "label": "故事只是在介绍宝物价格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "区分奇幻想象与故事传递的价值。",
+      "explanation": "奇幻情节可以承载现实生活中的价值观。"
+    },
+    {
+      "id": "zh5-u3-kp03-review",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "culture-review",
+      "contextText": "读完一个关于团结抗洪的民间故事。",
+      "prompt": "最恰当的文化理解是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "故事表现了邻里互助、共同面对困难的价值"
+        },
+        {
+          "id": "b",
+          "label": "故事说明每个人都应独自行动"
+        },
+        {
+          "id": "c",
+          "label": "故事只在介绍河流名称"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把故事主题与人物共同经历联系起来。",
+      "explanation": "从共同解决困难的情节中理解团结互助的文化内涵。"
+    },
+    {
+      "id": "zh5-u3-kp04-understand",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "summary-core",
+      "contextText": "你要把一篇较长的民间故事缩写成一段话。",
+      "prompt": "最应该保留哪些内容？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "推动故事发展的主要人物、关键事件和结果"
+        },
+        {
+          "id": "b",
+          "label": "所有重复对话和景物描写"
+        },
+        {
+          "id": "c",
+          "label": "每个次要人物的全部经历"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "保留故事主线，删去不影响发展的枝节。",
+      "explanation": "缩写要抓住主要内容，不能丢失关键情节。"
+    },
+    {
+      "id": "zh5-u3-kp04-apply",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "summary-cut",
+      "contextText": "原故事多次描写同一条小路的颜色和形状。",
+      "prompt": "缩写时应该怎样处理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每次都完整保留"
+        },
+        {
+          "id": "b",
+          "label": "合并或删去重复描写"
+        },
+        {
+          "id": "c",
+          "label": "把这些描写放到故事开头重复一次"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "判断细节是否推动情节。",
+      "explanation": "重复且不影响情节的描写可以压缩。"
+    },
+    {
+      "id": "zh5-u3-kp04-transfer",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "summary-link",
+      "contextText": "缩写后两件事之间显得突然。",
+      "prompt": "怎样改善？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "补上必要的连接语，说明事件因果"
+        },
+        {
+          "id": "b",
+          "label": "再删掉所有连接"
+        },
+        {
+          "id": "c",
+          "label": "任意增加新人物"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "简洁不等于省略逻辑。",
+      "explanation": "必要的连接语能保持情节连贯。"
+    },
+    {
+      "id": "zh5-u3-kp04-review",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "summary-review",
+      "contextText": "你准备检查一篇故事缩写稿。",
+      "prompt": "哪项最重要？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "字数是否和原文一样"
+        },
+        {
+          "id": "b",
+          "label": "是否保留主要情节且前后连贯"
+        },
+        {
+          "id": "c",
+          "label": "是否把所有对话改成感叹号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查内容完整和逻辑连续。",
+      "explanation": "好的缩写更短，但故事主线和因果仍完整。"
     }
   ]
 }
