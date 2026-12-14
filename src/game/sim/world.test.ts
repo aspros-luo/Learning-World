@@ -54,4 +54,30 @@ describe("Knowledge Forest interactables", () => {
       expect(position).toEqual({ x, z: 0 });
     }
   });
+
+  it("keeps the later forest NPC routes traversable around the landmark", () => {
+    const routes = [
+      [FOREST_NPCS["forest-archivist"], FOREST_NPCS["forest-naturalist"]],
+      [FOREST_NPCS["forest-naturalist"], FOREST_NPCS["forest-scout"]],
+    ] as const;
+    for (const [start, end] of routes) {
+      let position = { x: start.x, z: start.z };
+      const distance = Math.hypot(end.x - start.x, end.z - start.z);
+      const steps = Math.ceil(distance / 0.5);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = {
+          x: start.x + (end.x - start.x) * ratio,
+          z: start.z + (end.z - start.z) * ratio,
+        };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, FOREST_OBSTACLES);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
+  it("protects the forest clue landmark from walking through it", () => {
+    expect(FOREST_OBSTACLES).toContainEqual({ x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 });
+  });
 });
