@@ -107,10 +107,11 @@ describe("bridge-to-lighthouse runtime handoff", () => {
         },
       })),
     }));
+    const beforeResetNonce = useGame.getState().resetNonce;
     useGame.getState().enterForestExpedition();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
     expect(useGame.getState().pos).toEqual({ x: FOREST_SPAWN.x, z: FOREST_SPAWN.z, rot: FOREST_SPAWN.rot });
-    expect(useGame.getState().resetNonce).toBe(1);
+    expect(useGame.getState().resetNonce).toBe(beforeResetNonce + 1);
   });
 
   it("does not enter the forest when the first chapter is incomplete", () => {
