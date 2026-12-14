@@ -4,10 +4,10 @@ import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, QUEST_NAME, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
-import { getCampaignQuest, getCampaignQuests, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -76,16 +76,20 @@ function QuestTracker() {
   const [open, setOpen] = useState(true);
   const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
+  const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
+  const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
   const items = [
-    ...checklist({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed }),
-    ...getCampaignQuests().map((quest) => ({
+    ...(campaignProgress.activeChapterId === "ch1"
+      ? checklist({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed })
+      : []),
+    ...campaignQuests.map((quest) => ({
       label: `${quest.subject === "chinese" ? "语文" : quest.subject === "math" ? "数学" : "英语"}：${quest.title}`,
       done: campaignProgress.completedQuestIds.includes(quest.id),
     })),
   ];
   const done = items.filter((i) => i.done).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
-  const chapterComplete = isFirstChapterComplete(campaignProgress);
+  const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const campaignObjective = activeQuest
     ? `完成学习委托：${activeQuest.title}`
     : chapterComplete
@@ -107,7 +111,7 @@ function QuestTracker() {
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
       <button className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <span className="font-display text-lg text-primary">📜 {QUEST_NAME}</span>
+        <span className="font-display text-lg text-primary">📜 {chapterTitle}</span>
         <span className="text-sm font-bold text-muted-foreground">{done}/{items.length}</span>
       </button>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
@@ -117,7 +121,7 @@ function QuestTracker() {
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
         <ul className="mt-2 space-y-1 border-t pt-2">
-          <li className="text-xs font-bold text-muted-foreground">晨光村远征</li>
+          <li className="text-xs font-bold text-muted-foreground">{chapterTitle}远征</li>
           {items.map((i) => (
             <li key={i.label} className={`text-sm ${i.done ? "text-success line-through" : "text-foreground"}`}>
               {i.done ? "✅" : "⬜"} {i.label}
