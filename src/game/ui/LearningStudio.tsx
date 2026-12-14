@@ -5,7 +5,7 @@ import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learni
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
-  getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete, isQuestAvailable,
+  getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete, isFirstChapterComplete, isQuestAvailable,
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -13,7 +13,6 @@ import { getQuestWaypoint } from "../sim/navigation";
 const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
 const phaseNames = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
-const campaignQuests = getCampaignQuests();
 
 export function LearningStudio() {
   const [open, setOpen] = useState(false);
@@ -49,6 +48,9 @@ export function LearningStudio() {
   const submit = useProfiles((s) => s.submit);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
+  const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
+  const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
+  const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextWaypoint = getQuestWaypoint({
     stage: gameStage,
     xp: gameXp,
@@ -208,8 +210,8 @@ export function LearningStudio() {
                 <p className="mt-1 text-sm text-foreground">
                   {nextWaypoint
                     ? `下一步：${nextWaypoint.label}。关闭学习手册后，跟随冒险世界中的黄色指引标记前进。`
-                    : isFirstChapterComplete(campaignProgress)
-                      ? "晨光村的学习委托已经全部完成。回到冒险世界，留意灯塔守望者的后续消息。"
+                    : chapterComplete
+                      ? `${chapterTitle}的学习委托已经全部完成。回到冒险世界，跟随下一步指引。`
                       : "学习进度已经记录。关闭学习手册，查看左上角的下一步目标。"}
                 </p>
                 <button className="btn-primary mt-3 w-full" onClick={close}>
@@ -220,12 +222,12 @@ export function LearningStudio() {
 
             <section className="mt-4 rounded-xl border border-border p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>🗺️ 晨光村学习委托</strong>
+                <strong>🗺️ {chapterTitle}学习委托</strong>
                 <span className="text-xs text-muted-foreground">
-                  {campaignProgress.completedQuestIds.length}/{campaignQuests.length} 项完成
+                  {campaignQuests.filter((quest) => campaignProgress.completedQuestIds.includes(quest.id)).length}/{campaignQuests.length} 项完成
                 </span>
               </div>
-              {!campaignProgress.collectedClueIds.includes("village-observation") && (
+              {campaignProgress.activeChapterId === "ch1" && !campaignProgress.collectedClueIds.includes("village-observation") && (
                 <p className="mt-2 text-sm text-muted-foreground">先回到村庄广场边的观察记录牌，收集第一条线索，才能领取观察者的笔记。</p>
               )}
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
@@ -247,7 +249,7 @@ export function LearningStudio() {
                   );
                 })}
               </div>
-              {isFirstChapterComplete(campaignProgress) && (
+              {isFirstChapterComplete(campaignProgress) && campaignProgress.activeChapterId === "ch1" && (
                 <p className="mt-2 text-sm font-semibold text-success">晨光村的三项学习委托已经完成！第一章学习活动阶段完成。</p>
               )}
               {activeQuest && (
