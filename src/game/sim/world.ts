@@ -107,12 +107,23 @@ export const TREES = scatter(7, 64, 0.4, 2.4, true);
 export const ROCKS = scatter(21, 18, 0.2, 2, false);
 export const FLOWERS = scatter(99, 160, -0.6, 0.6, false);
 
+export const FOREST_TREES = [
+  [-23, -14, 1.4], [-18, -10, 1.1], [-13, -15, 1.3], [-7, -15, 1.2],
+  [0, -16, 1.4], [-22, 1, 1.2], [-17, 8, 1.5], [-12, 14, 1.1],
+  [-7, 12, 1.4], [-2, 14, 1.2], [2, -11, 1.1], [-22, 17, 1.3],
+] as const;
+
+export const FOREST_ROCKS = Array.from({ length: 9 }, (_, index) => ({
+  x: -19 + index * 2.3,
+  z: 4 + Math.sin(index * 2) * 1.5,
+  r: 0.45 + (index % 3) * 0.12,
+}));
+
 export const FOREST_OBSTACLES: Circle[] = [
   ...Object.values(FOREST_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
-  { x: -23, z: -14, r: 1.1 },
-  { x: -17, z: 8, r: 1.2 },
-  { x: -12, z: 14, r: 0.9 },
-  { x: -22, z: 17, r: 1.1 },
+  ...FOREST_TREES.map(([x, z, scale]) => ({ x, z, r: 0.72 * scale })),
+  ...FOREST_ROCKS,
+  { x: -1, z: -1, r: 1.8 },
 ];
 
 export const OBSTACLES: Circle[] = [
