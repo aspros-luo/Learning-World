@@ -20,11 +20,18 @@ export const NPCS = {
 export const OBSERVATION_BOARD = { x: -3.6, z: 4.8, rot: 0 };
 export const SUPPLY_CRATES = { x: -10, z: 4.5, rot: 0 };
 export const SIGNAL_BEACON = { x: 23, z: -3, rot: 0 };
+export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
+export const FOREST_NPCS = {
+  "forest-archivist": { x: -10, z: 0, rot: Math.PI / 2 },
+  "forest-naturalist": { x: -3, z: -7, rot: 0 },
+  "forest-scout": { x: 1.5, z: 5, rot: -Math.PI / 2 },
+} as const;
 export const INTERACTABLES = {
   ...NPCS,
   "observation-board": OBSERVATION_BOARD,
   "supply-crates": SUPPLY_CRATES,
   "signal-beacon": SIGNAL_BEACON,
+  ...FOREST_NPCS,
 } as const;
 
 export const HOUSES: House[] = [
@@ -99,6 +106,13 @@ function scatter(seed: number, count: number, pad: number, gap: number, edgeBias
 export const TREES = scatter(7, 64, 0.4, 2.4, true);
 export const ROCKS = scatter(21, 18, 0.2, 2, false);
 export const FLOWERS = scatter(99, 160, -0.6, 0.6, false);
+
+export const FOREST_OBSTACLES: Circle[] = [
+  ...Object.values(FOREST_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
+  { x: -6.5, z: -3.5, r: 1.4 },
+  { x: -1, z: 1.5, r: 1.2 },
+  { x: -13, z: 7, r: 1.8 },
+];
 
 export const OBSTACLES: Circle[] = [
   ...HOUSES.map((h) => ({ x: h.x, z: h.z, r: 2.5 * h.s })),
