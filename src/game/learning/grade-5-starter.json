@@ -952,6 +952,254 @@
       },
       "hint": "先看懂情境，再找关键词和句子中的关系。",
       "explanation": "完整句子要有清楚的主语、谓语和信息关系。"
+    },
+    {
+      "id": "zh5-reading-purpose-understand",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "forest-archive-intent",
+      "contextText": "森林档案员要在一堆资料中找到“桥梁为什么需要维修”的原因。",
+      "prompt": "为了尽快找到原因，哪种阅读方法更合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从第一页开始逐字背诵所有资料"
+        },
+        {
+          "id": "b",
+          "label": "先明确要找的信息，再浏览标题和关键词，重点读相关段落"
+        },
+        {
+          "id": "c",
+          "label": "只看资料最后一行，不管内容是否相关"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先想清楚自己的阅读目的，再决定读什么、怎么读。",
+      "explanation": "带着明确目的浏览标题和关键词，再精读相关内容，能减少无关阅读。"
+    },
+    {
+      "id": "zh5-reading-purpose-apply",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "forest-herb-index",
+      "contextText": "你需要从植物百科中找到“哪种植物适合阴凉处生长”。目录里有植物名称、外形、习性和用途等栏目。",
+      "prompt": "你应该优先查看哪类信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "优先查看植物的生长习性，再精读相关说明"
+        },
+        {
+          "id": "b",
+          "label": "把每种植物的外形描写全部抄一遍"
+        },
+        {
+          "id": "c",
+          "label": "随机翻页，不带着问题阅读"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "问题问的是生长环境，不是外形或用途。",
+      "explanation": "阅读目的决定材料选择和阅读重点；寻找生长环境，应优先定位生长习性。"
+    },
+    {
+      "id": "zh5-reading-purpose-transfer",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "mountain-safety-guide",
+      "contextText": "新的情境：你要从登山手册中确认“遇到雷雨时应该怎么做”。",
+      "prompt": "哪种做法最能体现根据阅读目的选择方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先定位天气与安全章节，再精读雷雨应对步骤"
+        },
+        {
+          "id": "b",
+          "label": "先背诵手册中所有山峰的名字"
+        },
+        {
+          "id": "c",
+          "label": "只看封面就判断应对方法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把阅读目标转化为检索线索，再选择需要精读的部分。",
+      "explanation": "先定位相关章节，再精读操作步骤，是在新情境中运用目的性阅读。"
+    },
+    {
+      "id": "zh5-reading-purpose-review",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "village-library-catalogue",
+      "contextText": "隔了一段时间，你在图书馆要确认一本书是否适合做昆虫观察记录。",
+      "prompt": "你会优先采用哪种阅读策略？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只根据书名判断，不查看内容"
+        },
+        {
+          "id": "b",
+          "label": "先看目录和内容简介，定位昆虫观察相关章节后再阅读"
+        },
+        {
+          "id": "c",
+          "label": "把整本书从头到尾抄写一遍"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先用目录和简介判断材料是否符合目标。",
+      "explanation": "根据阅读目的筛选材料并定位相关章节，体现了目的性阅读策略。"
+    },
+    {
+      "id": "ma5-letter-quantity-understand",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "forest-lantern-plan",
+      "contextText": "每盏森林路灯需要3块发光晶石。要安装的路灯数量还不知道，用字母x表示。",
+      "prompt": "安装x盏路灯，一共需要多少块晶石？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "x + 3"
+        },
+        {
+          "id": "b",
+          "label": "3x"
+        },
+        {
+          "id": "c",
+          "label": "x ÷ 3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "每盏需要3块，x盏就是3个x相加。",
+      "explanation": "3x表示3乘x，也就是x盏路灯每盏3块晶石的总数。"
+    },
+    {
+      "id": "ma5-letter-quantity-apply",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "forest-seed-boxes",
+      "contextText": "每个种子箱装a包种子，管理员准备了4个相同的箱子。",
+      "prompt": "4个箱子一共装多少包种子？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "a + 4"
+        },
+        {
+          "id": "b",
+          "label": "4a"
+        },
+        {
+          "id": "c",
+          "label": "a ÷ 4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把每箱的a包重复4次相加。",
+      "explanation": "a+a+a+a=4a。字母可以表示未知数量，式子表示数量关系。"
+    },
+    {
+      "id": "ma5-letter-quantity-transfer",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "forest-path-stones",
+      "contextText": "修一段小路需要b块石板。探险队要修好7段相同的小路。",
+      "prompt": "用含字母的式子表示需要的石板总数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "b + 7"
+        },
+        {
+          "id": "b",
+          "label": "7b"
+        },
+        {
+          "id": "c",
+          "label": "b - 7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "每段需要b块，7段就是7个b。",
+      "explanation": "7b表示7乘b，字母b表示每段所需石板数量。"
+    },
+    {
+      "id": "ma5-letter-quantity-review",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "forest-supply-pouches",
+      "contextText": "每个补给袋装m颗果子，队伍准备了5个补给袋。",
+      "prompt": "哪个式子表示果子总数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "m + 5"
+        },
+        {
+          "id": "b",
+          "label": "5m"
+        },
+        {
+          "id": "c",
+          "label": "m ÷ 5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "想想5个相同数量的袋子怎样用乘法表示。",
+      "explanation": "5个袋子，每袋m颗，总数是5m。"
     }
   ]
 }
