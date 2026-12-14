@@ -4,7 +4,7 @@ import {
   checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
-import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, FOREST_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { isQuestAvailable } from "./content/campaigns/runtime";
 
@@ -27,6 +27,7 @@ interface GameState extends Saved {
   learningOpen: boolean;
   consumeLearningStudioRequest: () => void;
   startCampaignQuest: (questId: string) => void;
+  enterForestExpedition: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
@@ -66,6 +67,20 @@ export const useGame = create<GameState>()(
       nearby: null,
       learningOpen: false,
       consumeLearningStudioRequest: () => set({ learningOpen: false }),
+      enterForestExpedition: () => {
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile || profile.campaignProgress.activeQuestId || !isFirstChapterComplete(profile.campaignProgress)) return;
+        profileState.activateCampaignChapter("ch2");
+        const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
+        if (updated?.campaignProgress.activeChapterId !== "ch2") return;
+        set((state) => ({
+          pos: { x: FOREST_SPAWN.x, z: FOREST_SPAWN.z, rot: FOREST_SPAWN.rot },
+          nearby: null,
+          dialog: null,
+          resetNonce: state.resetNonce + 1,
+        }));
+      },
       startCampaignQuest: (questId) => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
@@ -114,10 +129,17 @@ export const useGame = create<GameState>()(
       },
       dialogAction: (a) => {
         const s = get();
+        if (a === "enterForest") {
+          s.enterForestExpedition();
+          return;
+        }
         const campaignQuestByAction = {
           startChineseQuest: "ch1-chinese-observation",
           startMathQuest: "ch1-math-number-tools",
           startEnglishQuest: "ch1-english-first-contact",
+          startForestChineseQuest: "ch2-chinese-reading",
+          startForestMathQuest: "ch2-math-patterns",
+          startForestEnglishQuest: "ch2-english-world",
         } as const;
         if (a in campaignQuestByAction) {
           const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
