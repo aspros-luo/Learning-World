@@ -1,6 +1,6 @@
 import { getCampaignQuestsForChapter, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { BRIDGE, FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { BRIDGE, FOREST_NPCS, FOREST_PATTERN_STONE, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 export interface QuestWaypoint {
   x: number;
@@ -17,6 +17,9 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
       !campaign.completedQuestIds.includes(quest.id),
     );
     if (nextQuest?.id === "ch2-chinese-reading") return { ...FOREST_NPCS["forest-archivist"], label: "找森林档案员" };
+    if (nextQuest?.id === "ch2-math-patterns" && !campaign.collectedClueIds.includes("forest-pattern-observation")) {
+      return { ...FOREST_PATTERN_STONE, label: "观察森林规律之石" };
+    }
     if (nextQuest?.id === "ch2-math-patterns") return { ...FOREST_NPCS["forest-naturalist"], label: "找自然观察员" };
     if (nextQuest?.id === "ch2-english-world") return { ...FOREST_NPCS["forest-scout"], label: "找森林向导" };
     return null;
