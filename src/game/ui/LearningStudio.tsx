@@ -211,7 +211,7 @@ export function LearningStudio() {
                   {nextWaypoint
                     ? `下一步：${nextWaypoint.label}。关闭学习手册后，跟随冒险世界中的黄色指引标记前进。`
                     : chapterComplete
-                      ? `${chapterTitle}的学习委托已经全部完成。回到冒险世界，跟随下一步指引。`
+                      ? `${chapterTitle}的学习委托已经全部完成。本次远征进度已保存；更远区域将在后续章节开放。`
                       : "学习进度已经记录。关闭学习手册，查看左上角的下一步目标。"}
                 </p>
                 <button className="btn-primary mt-3 w-full" onClick={close}>
