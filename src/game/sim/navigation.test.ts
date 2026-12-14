@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { completeQuest, initialCampaignProgress, startQuest } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 describe("quest world navigation", () => {
   it("guides a new player to the chief and then to the librarian", () => {
@@ -65,6 +65,22 @@ describe("quest world navigation", () => {
     const active = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true, activeQuestId: "ch1-chinese-observation" };
     const briefed = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(briefed, active)).toBeNull();
+  });
+
+  it("routes chapter two commissions through the three forest guides in order", () => {
+    const ch2 = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch2",
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+    };
+    const solved = { ...initialProgress, stage: "solved" as const };
+    expect(getQuestWaypoint(solved, ch2)).toMatchObject({ ...FOREST_NPCS["forest-archivist"], label: "找森林档案员" });
+    const chineseDone = { ...ch2, completedQuestIds: [...ch2.completedQuestIds, "ch2-chinese-reading"] };
+    expect(getQuestWaypoint(solved, chineseDone)).toMatchObject({ ...FOREST_NPCS["forest-naturalist"], label: "找自然观察员" });
+    const mathDone = { ...chineseDone, completedQuestIds: [...chineseDone.completedQuestIds, "ch2-math-patterns"] };
+    expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...FOREST_NPCS["forest-scout"], label: "找森林向导" });
+    const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch2-english-world"] };
+    expect(getQuestWaypoint(solved, complete)).toBeNull();
   });
 
   it("does not show a world waypoint while the original math modal is active", () => {
