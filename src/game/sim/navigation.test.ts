@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initialCampaignProgress } from "../content/campaigns/runtime";
+import { completeQuest, initialCampaignProgress, startQuest } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
 import { NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
@@ -41,6 +41,25 @@ describe("quest world navigation", () => {
     expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...complete })).toBeNull();
   });
 
+
+  it("reveals the next world destination immediately after a learning commission is completed", () => {
+    const ready = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      collectedClueIds: ["village-observation"],
+    };
+    const active = startQuest(ready, "ch1-chinese-observation");
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, active)).toBeNull();
+
+    const completed = completeQuest(active, "ch1-chinese-observation");
+    expect(completed.activeQuestId).toBeNull();
+    expect(completed.completedQuestIds).toContain("ch1-chinese-observation");
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, completed)).toMatchObject({
+      ...SUPPLY_CRATES,
+      label: "寻找远征物资",
+    });
+  });
 
   it("hides the world waypoint while a learner is completing an active commission", () => {
     const active = { ...initialCampaignProgress, crossedBridge: true, lighthouseBriefed: true, activeQuestId: "ch1-chinese-observation" };
