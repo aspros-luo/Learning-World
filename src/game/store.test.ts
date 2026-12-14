@@ -119,6 +119,23 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState().resetNonce).toBe(beforeResetNonce + 1);
   });
 
+  it("records the forest pattern clue through the campaign interaction action", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          lighthouseBriefed: true,
+          activeChapterId: "ch2",
+          completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading"],
+        },
+      })),
+    }));
+    useGame.getState().dialogAction("recordForestPattern");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.collectedClueIds).toContain("forest-pattern-observation");
+  });
+
   it("starts the forest archivist commission through the shared learning studio", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
