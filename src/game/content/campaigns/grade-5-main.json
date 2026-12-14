@@ -42,6 +42,14 @@
       "requiredCompletedQuestIds": [
         "ch1-math-number-tools"
       ]
+    },
+    {
+      "id": "forest-pattern-observation",
+      "title": "森林规律观察线索",
+      "chapterId": "ch2",
+      "requiredCompletedQuestIds": [
+        "ch2-chinese-reading"
+      ]
     }
   ],
   "chapters": [
@@ -226,6 +234,9 @@
             "ma5-u7-kp02",
             "ma5-u7-kp03",
             "ma5-u7-kp04"
+          ],
+          "requiredClueIds": [
+            "forest-pattern-observation"
           ]
         },
         {
