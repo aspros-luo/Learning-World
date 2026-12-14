@@ -25,7 +25,7 @@ interface GameState extends Saved {
   help: boolean;
   nearby: NpcId | null;
   learningOpen: boolean;
-  consumeLearningStudioRequest: () => void;
+  setLearningOpen: (open: boolean) => void;
   startCampaignQuest: (questId: string) => void;
   enterForestExpedition: () => void;
   completeCampaignQuest: (questId: string) => void;
@@ -66,7 +66,7 @@ export const useGame = create<GameState>()(
       help: false,
       nearby: null,
       learningOpen: false,
-      consumeLearningStudioRequest: () => set({ learningOpen: false }),
+      setLearningOpen: (learningOpen) => set({ learningOpen }),
       enterForestExpedition: () => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
