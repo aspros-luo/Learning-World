@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
-  briefCampaign, collectCampaignClue, completeQuest, getCampaignChapterQuests, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, markCampaignBridgeCrossed,
+  briefCampaign, collectCampaignClue, completeQuest, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, markCampaignBridgeCrossed,
   isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { Exercise, ObjectiveProgress } from "../../learning/types";
 import starterPack from "../../learning/grade-5-starter.json";
 import curriculum from "../curriculum/grade-5.json";
+import campaignData from "./grade-5-main.json";
 
 const starterExercises = starterPack.exercises as unknown as Exercise[];
 
@@ -32,7 +33,7 @@ describe("campaign runtime", () => {
   });
 
   it("maps the chapter-two pilot objectives to all four learning phases", () => {
-    const chapterQuests = getCampaignChapterQuests("ch2");
+    const chapterQuests = campaignData.chapters.find((chapter) => chapter.id === "ch2")?.quests.filter((quest) => quest.subject !== "integrated") ?? [];
     expect(chapterQuests.map((quest) => quest.id)).toEqual([
       "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
     ]);
