@@ -36,13 +36,16 @@ export function Hud() {
 function StartScreen() {
   const start = useGame((s) => s.start);
   const stage = useGame((s) => s.stage);
+  const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
+  const activeChapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
+  const forest = activeChapterId === "ch2";
   return (
     <div className="absolute inset-0 z-30 grid place-items-center start-bg p-6">
       <div className="panel max-w-xl text-center">
         <p className="text-sm font-bold tracking-widest text-secondary-foreground">LEARNING WORLD · 原型学习活动</p>
         <h1 className="font-display mt-2 text-5xl text-primary sm:text-6xl">奇幻知识大陆</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground">
-          晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。
+          {forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
         </p>
         <ul className="mt-4 space-y-1 text-base text-muted-foreground">
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
