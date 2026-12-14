@@ -2812,6 +2812,626 @@
       },
       "hint": "区分含字母项和常数项。",
       "explanation": "5a随a变化，2是固定常数。"
+    },
+    {
+      "id": "ma5-u5-kp03-understand",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "expression-word",
+      "contextText": "每本笔记本x元，买6本并付10元运费。",
+      "prompt": "总价应怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6x+10"
+        },
+        {
+          "id": "b",
+          "label": "x+16"
+        },
+        {
+          "id": "c",
+          "label": "6(x+10)"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先算6本的费用，再加固定运费。",
+      "explanation": "总价为6x+10。"
+    },
+    {
+      "id": "ma5-u5-kp03-apply",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "expression-solve",
+      "contextText": "每盒彩笔a支，老师买了8盒，送出5支。",
+      "prompt": "还剩多少支？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8a-5"
+        },
+        {
+          "id": "b",
+          "label": "8+a-5"
+        },
+        {
+          "id": "c",
+          "label": "a-13"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先表示总支数，再减去送出的数量。",
+      "explanation": "总数8a，剩余8a-5。"
+    },
+    {
+      "id": "ma5-u5-kp03-transfer",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "expression-transfer",
+      "contextText": "步道每段长b米，修了4段后又延长3米。",
+      "prompt": "总长度怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4b+3"
+        },
+        {
+          "id": "b",
+          "label": "b+7"
+        },
+        {
+          "id": "c",
+          "label": "4(b+3)"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分清重复的长度和额外增加的长度。",
+      "explanation": "四段共4b米，再加3米。"
+    },
+    {
+      "id": "ma5-u5-kp03-review",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "expression-review",
+      "contextText": "小队有y瓶水，每人分2瓶。",
+      "prompt": "可以分给多少人？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2y"
+        },
+        {
+          "id": "b",
+          "label": "y÷2"
+        },
+        {
+          "id": "c",
+          "label": "y-2"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "总数量除以每人分到的数量。",
+      "explanation": "y瓶每人2瓶，可分给y÷2人。"
+    },
+    {
+      "id": "ma5-u7-kp01-understand",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "certainty",
+      "contextText": "太阳每天从东方升起，在题目描述的正常情况下。",
+      "prompt": "这属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "一定会发生"
+        },
+        {
+          "id": "b",
+          "label": "可能发生也可能不发生"
+        },
+        {
+          "id": "c",
+          "label": "不可能发生"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "判断事件是否有确定结果。",
+      "explanation": "这是确定事件。"
+    },
+    {
+      "id": "ma5-u7-kp01-apply",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "uncertainty",
+      "contextText": "从装有红、蓝两种球的袋子里不看颜色摸一个球。",
+      "prompt": "摸到红球属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "一定发生"
+        },
+        {
+          "id": "b",
+          "label": "不可能发生"
+        },
+        {
+          "id": "c",
+          "label": "可能发生"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "袋子里两种颜色都有。",
+      "explanation": "结果有多种可能，所以是不确定事件。"
+    },
+    {
+      "id": "ma5-u7-kp01-transfer",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "impossible",
+      "contextText": "袋子里只有蓝球，不看颜色摸一个球。",
+      "prompt": "摸到红球属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "一定发生"
+        },
+        {
+          "id": "b",
+          "label": "不可能发生"
+        },
+        {
+          "id": "c",
+          "label": "可能发生"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查袋中是否存在红球。",
+      "explanation": "袋中没有红球，因此不可能摸到红球。"
+    },
+    {
+      "id": "ma5-u7-kp01-review",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "event-review",
+      "contextText": "在没有天气信息时，判断明天森林里是否下雨。",
+      "prompt": "这属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不确定事件"
+        },
+        {
+          "id": "b",
+          "label": "一定发生"
+        },
+        {
+          "id": "c",
+          "label": "不可能发生"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "未来天气有不同可能。",
+      "explanation": "没有足够信息时，降雨属于不确定事件。"
+    },
+    {
+      "id": "ma5-u7-kp02-understand",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "likelihood-count",
+      "contextText": "袋A有8个球，其中6个红球；袋B有8个球，其中2个红球。",
+      "prompt": "随机摸一个球，哪个袋摸到红球可能性更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "袋A"
+        },
+        {
+          "id": "b",
+          "label": "袋B"
+        },
+        {
+          "id": "c",
+          "label": "一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较红球占总数的比例。",
+      "explanation": "6/8大于2/8，袋A可能性更大。"
+    },
+    {
+      "id": "ma5-u7-kp02-apply",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "likelihood-ratio",
+      "contextText": "转盘甲4份中3份是绿色；转盘乙4份中只有1份绿色。",
+      "prompt": "哪个转盘更容易停在绿色？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "转盘乙"
+        },
+        {
+          "id": "b",
+          "label": "转盘甲"
+        },
+        {
+          "id": "c",
+          "label": "一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "相同总份数时比较有利区域数量。",
+      "explanation": "转盘甲有3份绿色，可能性更大。"
+    },
+    {
+      "id": "ma5-u7-kp02-transfer",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "likelihood-transfer",
+      "contextText": "盒子里有9张卡片，7张写着“前进”，2张写着“休息”。",
+      "prompt": "随机抽取，抽到“前进”的可能性怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "比抽到“休息”小"
+        },
+        {
+          "id": "b",
+          "label": "与抽到“休息”一样"
+        },
+        {
+          "id": "c",
+          "label": "比抽到“休息”大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "有利卡片数量更多。",
+      "explanation": "7张多于2张，抽到前进的可能性更大。"
+    },
+    {
+      "id": "ma5-u7-kp02-review",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "likelihood-review",
+      "contextText": "两个袋子总球数相同，袋甲有5个黄球，袋乙有3个黄球。",
+      "prompt": "摸到黄球哪个更可能？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "袋甲"
+        },
+        {
+          "id": "b",
+          "label": "袋乙"
+        },
+        {
+          "id": "c",
+          "label": "一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较黄球数量占总数的多少。",
+      "explanation": "总数相同，黄球更多的袋甲可能性更大。"
+    },
+    {
+      "id": "ma5-u7-kp03-understand",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "experiment-record",
+      "contextText": "抛硬币20次，正面出现12次。",
+      "prompt": "12次表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这20次试验中正面出现的次数"
+        },
+        {
+          "id": "b",
+          "label": "下一次一定出现正面"
+        },
+        {
+          "id": "c",
+          "label": "硬币正面有12种"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "区分试验记录与对未来的保证。",
+      "explanation": "12是本次试验的实际频数，不保证下一次结果。"
+    },
+    {
+      "id": "ma5-u7-kp03-apply",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "experiment-data",
+      "contextText": "摸球试验记录：红球8次、蓝球2次，共摸10次。",
+      "prompt": "哪项正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "蓝球出现次数更多"
+        },
+        {
+          "id": "b",
+          "label": "红球出现次数更多"
+        },
+        {
+          "id": "c",
+          "label": "红球和蓝球次数相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "直接比较记录的频数。",
+      "explanation": "红球出现8次，多于蓝球的2次。"
+    },
+    {
+      "id": "ma5-u7-kp03-transfer",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "experiment-repeat",
+      "contextText": "你想更可靠地了解转盘停在蓝色区域的频率。",
+      "prompt": "应该怎样做？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只转1次"
+        },
+        {
+          "id": "b",
+          "label": "转多次并记录结果"
+        },
+        {
+          "id": "c",
+          "label": "只凭颜色猜测"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "随机结果有波动，多次试验更有参考价值。",
+      "explanation": "增加试验次数并记录数据，有助于观察稳定趋势。"
+    },
+    {
+      "id": "ma5-u7-kp03-review",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "experiment-review",
+      "contextText": "某事件在100次试验中出现约25次。",
+      "prompt": "可以怎样描述？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这100次中出现频率约为四分之一"
+        },
+        {
+          "id": "b",
+          "label": "下一次必定出现"
+        },
+        {
+          "id": "c",
+          "label": "它永远不会出现"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用频数除以总次数描述试验频率。",
+      "explanation": "25/100=1/4，描述的是这组试验结果。"
+    },
+    {
+      "id": "ma5-u7-kp04-understand",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "understand",
+      "context": "fair-game",
+      "contextText": "抽签游戏中，甲有1张中奖卡，乙有3张中奖卡，总共4张且每张被抽到机会相同。",
+      "prompt": "这套规则公平吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "公平，因为两人机会相同"
+        },
+        {
+          "id": "b",
+          "label": "不公平，乙中奖机会更大"
+        },
+        {
+          "id": "c",
+          "label": "无法比较"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较双方拥有的有利结果数量。",
+      "explanation": "乙有3张中奖卡，甲只有1张，机会不相同。"
+    },
+    {
+      "id": "ma5-u7-kp04-apply",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "fair-redesign",
+      "contextText": "你要让两名玩家抽到红卡的机会相同。",
+      "prompt": "最合理的设计是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "给甲1张红卡，乙3张红卡"
+        },
+        {
+          "id": "b",
+          "label": "给两人相同数量的红卡，且总卡数相同"
+        },
+        {
+          "id": "c",
+          "label": "只让甲抽卡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "公平要求双方机会相同。",
+      "explanation": "对称的卡片配置使双方中奖机会相同。"
+    },
+    {
+      "id": "ma5-u7-kp04-transfer",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "fair-transfer",
+      "contextText": "转盘分成8个相同扇区，玩家A有2个获胜扇区，玩家B有6个。",
+      "prompt": "怎样调整才公平？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "双方各有4个获胜扇区"
+        },
+        {
+          "id": "b",
+          "label": "保持不变"
+        },
+        {
+          "id": "c",
+          "label": "把转盘分成不同大小"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "相同大小扇区中，有利扇区数量要相同。",
+      "explanation": "各4个获胜扇区，双方机会相同。"
+    },
+    {
+      "id": "ma5-u7-kp04-review",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "review",
+      "context": "fair-review",
+      "contextText": "你要判断一个抽签游戏是否公平。",
+      "prompt": "关键是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "谁先抽"
+        },
+        {
+          "id": "b",
+          "label": "每位玩家获得有利结果的机会是否相同"
+        },
+        {
+          "id": "c",
+          "label": "卡片上的字写得是否漂亮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "公平看机会，不看先后或外观。",
+      "explanation": "各方获胜概率相同，规则才公平。"
     }
   ]
 }
