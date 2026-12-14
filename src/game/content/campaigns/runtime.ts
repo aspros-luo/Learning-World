@@ -32,6 +32,7 @@ export interface CampaignProgress {
   activeQuestId: string | null;
   completedQuestIds: string[];
   collectedClueIds: string[];
+  activeChapterId: string;
 }
 
 export const initialCampaignProgress: CampaignProgress = {
@@ -40,6 +41,7 @@ export const initialCampaignProgress: CampaignProgress = {
   activeQuestId: null,
   completedQuestIds: [],
   collectedClueIds: [],
+  activeChapterId: "ch1",
 };
 
 export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignProgress {
@@ -54,13 +56,40 @@ export function briefCampaign(progress: CampaignProgress): CampaignProgress {
 const campaign = campaignData as CampaignDefinition;
 export const firstChapter = campaign.chapters[0];
 
+export function getCampaignQuestsForChapter(chapterId: string): CampaignQuestDefinition[] {
+  const chapter = campaign.chapters.find((item) => item.id === chapterId);
+  return (chapter?.quests ?? []).filter((quest) => quest.subject !== "integrated");
+}
+
 export function getCampaignQuests(): CampaignQuestDefinition[] {
-  return (firstChapter?.quests ?? []).filter((quest) => quest.subject !== "integrated");
+  return getCampaignQuestsForChapter("ch1");
+}
+
+export function getCampaignChapterTitle(chapterId: string): string {
+  return campaign.chapters.find((chapter) => chapter.id === chapterId)?.title ?? "未知区域";
+}
+
+export function isChapterComplete(progress: CampaignProgress, chapterId: string): boolean {
+  const quests = getCampaignQuestsForChapter(chapterId);
+  return quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
+}
+
+export function isChapterUnlocked(progress: CampaignProgress, chapterId: string): boolean {
+  const index = campaign.chapters.findIndex((chapter) => chapter.id === chapterId);
+  if (index < 0) return false;
+  if (index === 0) return true;
+  const previous = campaign.chapters[index - 1];
+  return !!previous && isChapterComplete(progress, previous.id);
+}
+
+export function activateChapter(progress: CampaignProgress, chapterId: string): CampaignProgress {
+  if (!isChapterUnlocked(progress, chapterId) || progress.activeQuestId) return progress;
+  return progress.activeChapterId === chapterId ? progress : { ...progress, activeChapterId: chapterId };
 }
 
 export function getCampaignQuest(id: string | null | undefined): CampaignQuestDefinition | undefined {
   if (!id) return undefined;
-  return getCampaignQuests().find((quest) => quest.id === id);
+  return campaign.chapters.flatMap((chapter) => chapter.quests).find((quest) => quest.id === id);
 }
 
 export function getQuestObjectiveIds(quest: CampaignQuestDefinition): string[] {
@@ -103,10 +132,11 @@ export function collectCampaignClue(progress: CampaignProgress, clueId: string):
 }
 
 export function isQuestAvailable(progress: CampaignProgress, questId: string): boolean {
-  const quests = getCampaignQuests();
+  const quests = getCampaignQuestsForChapter(progress.activeChapterId);
   const index = quests.findIndex((quest) => quest.id === questId);
-  if (!progress.crossedBridge || !progress.lighthouseBriefed) return false;
   if (index < 0 || progress.completedQuestIds.includes(questId)) return false;
+  if (!isChapterUnlocked(progress, progress.activeChapterId)) return false;
+  if (progress.activeChapterId === "ch1" && (!progress.crossedBridge || !progress.lighthouseBriefed)) return false;
   if (progress.activeQuestId && progress.activeQuestId !== questId) return false;
   const requiredClues = quests[index]?.requiredClueIds ?? [];
   if (!requiredClues.every((clueId) => progress.collectedClueIds.includes(clueId))) return false;
@@ -129,6 +159,5 @@ export function completeQuest(progress: CampaignProgress, questId: string): Camp
 }
 
 export function isFirstChapterComplete(progress: CampaignProgress): boolean {
-  const quests = getCampaignQuests();
-  return quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
+  return isChapterComplete(progress, "ch1");
 }
