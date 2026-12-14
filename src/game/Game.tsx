@@ -2,6 +2,8 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode 
 import { Hud } from "./ui/Hud";
 import { useGame } from "./store";
 import { input, playerLive } from "./input";
+import { useProfiles } from "./learning/profiles";
+import { FOREST_SPAWN, SPAWN } from "./sim/world";
 
 const GameWorld = lazy(() => import("./scene/GameWorld"));
 
@@ -37,7 +39,22 @@ export default function Game() {
   const [webgl] = useState(hasWebGL);
   const [ready, setReady] = useState(false);
   const sceneReady = useRef(false);
+  const activeProfileId = useProfiles((state) => state.activeProfileId);
+  const previousProfileId = useRef(activeProfileId);
   const started = useGame((s) => s.started);
+
+  useEffect(() => {
+    if (previousProfileId.current === activeProfileId) return;
+    previousProfileId.current = activeProfileId;
+    const profile = useProfiles.getState().profiles.find((item) => item.id === activeProfileId);
+    const spawn = profile?.campaignProgress.activeChapterId === "ch2" ? FOREST_SPAWN : SPAWN;
+    useGame.setState((state) => ({
+      pos: { x: spawn.x, z: spawn.z, rot: spawn.rot },
+      nearby: null,
+      dialog: null,
+      resetNonce: state.resetNonce + 1,
+    }));
+  }, [activeProfileId]);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
