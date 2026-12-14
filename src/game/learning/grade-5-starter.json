@@ -2192,6 +2192,626 @@
       },
       "hint": "检查内容完整和逻辑连续。",
       "explanation": "好的缩写更短，但故事主线和因果仍完整。"
+    },
+    {
+      "id": "ma5-u4-kp01-understand",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "symmetry-identify",
+      "contextText": "一片叶子的左右两侧沿中线对折能重合。",
+      "prompt": "这条中线是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "对称轴"
+        },
+        {
+          "id": "b",
+          "label": "旋转中心"
+        },
+        {
+          "id": "c",
+          "label": "平移方向"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "能把图形分成两半并完全重合的直线。",
+      "explanation": "这条直线是叶子的对称轴。"
+    },
+    {
+      "id": "ma5-u4-kp01-apply",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "symmetry-grid",
+      "contextText": "方格纸上的蝴蝶左右翅膀关于竖直中线对称。",
+      "prompt": "对称轴应是哪一条？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "水平线"
+        },
+        {
+          "id": "b",
+          "label": "竖直中线"
+        },
+        {
+          "id": "c",
+          "label": "任意斜线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "观察两侧对应点到哪条线的距离相等。",
+      "explanation": "对应点到竖直中线距离相等，所以它是对称轴。"
+    },
+    {
+      "id": "ma5-u4-kp01-transfer",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "symmetry-transfer",
+      "contextText": "你设计营地徽章，希望图案左右对称。",
+      "prompt": "怎样检查？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "沿中线对折，看两边是否重合"
+        },
+        {
+          "id": "b",
+          "label": "把图案旋转一圈"
+        },
+        {
+          "id": "c",
+          "label": "只比较颜色是否相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "对折重合是判断轴对称的直观方法。",
+      "explanation": "对折后两边完全重合，图案才关于该线轴对称。"
+    },
+    {
+      "id": "ma5-u4-kp01-review",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "symmetry-review",
+      "contextText": "一个图形有两条不同的对称轴。",
+      "prompt": "这说明什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "它一定不是轴对称图形"
+        },
+        {
+          "id": "b",
+          "label": "它至少关于这两条直线都能对折重合"
+        },
+        {
+          "id": "c",
+          "label": "它只能旋转不能对折"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "对称轴可以不止一条。",
+      "explanation": "每条对称轴都能使图形两部分重合。"
+    },
+    {
+      "id": "ma5-u4-kp02-understand",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "translation-vector",
+      "contextText": "图案每次向右移动3格、向上移动2格，连续移动两次。",
+      "prompt": "第二次移动后相对原位置怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向右6格、向上4格"
+        },
+        {
+          "id": "b",
+          "label": "向右3格、向下2格"
+        },
+        {
+          "id": "c",
+          "label": "向左6格、向下4格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把相同方向和距离的移动累加。",
+      "explanation": "两次平移合计右6格、上4格。"
+    },
+    {
+      "id": "ma5-u4-kp02-apply",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "translation-grid",
+      "contextText": "方格纸上的点A从(2,1)平移到(5,1)。",
+      "prompt": "点A怎样移动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向上3格"
+        },
+        {
+          "id": "b",
+          "label": "向右3格"
+        },
+        {
+          "id": "c",
+          "label": "向左3格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较横坐标和纵坐标的变化。",
+      "explanation": "横坐标增加3，表示向右平移3格。"
+    },
+    {
+      "id": "ma5-u4-kp02-transfer",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "translation-transfer",
+      "contextText": "你把地图标记向左平移4格、向下平移1格。",
+      "prompt": "哪个描述正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "标记向右4格、向上1格"
+        },
+        {
+          "id": "b",
+          "label": "标记位置不变"
+        },
+        {
+          "id": "c",
+          "label": "标记向左4格、向下1格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "方向与格数要同时准确。",
+      "explanation": "平移描述需要同时说明方向和距离。"
+    },
+    {
+      "id": "ma5-u4-kp02-review",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "translation-review",
+      "contextText": "一个图形在方格纸上进行了平移。",
+      "prompt": "平移前后，图形的形状和大小会怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "保持不变，只改变位置"
+        },
+        {
+          "id": "b",
+          "label": "一定变大"
+        },
+        {
+          "id": "c",
+          "label": "一定旋转成另一个方向"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "平移不改变图形自身形状和大小。",
+      "explanation": "平移只改变位置，不改变形状、大小和朝向。"
+    },
+    {
+      "id": "ma5-u4-kp03-understand",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "rotation-center",
+      "contextText": "风车叶片绕中间的轴转动。",
+      "prompt": "这个固定点叫作什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "对称轴"
+        },
+        {
+          "id": "b",
+          "label": "旋转中心"
+        },
+        {
+          "id": "c",
+          "label": "平移终点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "观察图形围绕哪个固定点转动。",
+      "explanation": "风车围绕中心轴旋转，中心轴所在点是旋转中心。"
+    },
+    {
+      "id": "ma5-u4-kp03-apply",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "rotation-angle",
+      "contextText": "指针从12点方向顺时针转到3点方向。",
+      "prompt": "转过多少度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "90°"
+        },
+        {
+          "id": "b",
+          "label": "180°"
+        },
+        {
+          "id": "c",
+          "label": "270°"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "钟面四个直角方向相隔一个直角。",
+      "explanation": "从12点顺时针到3点是四分之一圈，即90°。"
+    },
+    {
+      "id": "ma5-u4-kp03-transfer",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "rotation-transfer",
+      "contextText": "把箭头绕固定点顺时针旋转半圈。",
+      "prompt": "箭头方向会怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "保持原方向"
+        },
+        {
+          "id": "b",
+          "label": "变成相反方向"
+        },
+        {
+          "id": "c",
+          "label": "只向右平移"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "半圈是180°。",
+      "explanation": "旋转180°后，箭头方向与原来相反。"
+    },
+    {
+      "id": "ma5-u4-kp03-review",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "rotation-review",
+      "contextText": "你要向伙伴说明一次图形旋转。",
+      "prompt": "至少要说明哪些信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "颜色和材料"
+        },
+        {
+          "id": "b",
+          "label": "旋转中心、方向和角度"
+        },
+        {
+          "id": "c",
+          "label": "图形所在页面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "旋转由中心、方向和角度共同确定。",
+      "explanation": "这三个信息能明确描述旋转方式。"
+    },
+    {
+      "id": "ma5-u4-kp04-understand",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "understand",
+      "context": "motion-pattern",
+      "contextText": "一个图案先向右平移2格，再绕点旋转90°。",
+      "prompt": "这属于什么运动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只发生平移"
+        },
+        {
+          "id": "b",
+          "label": "平移和旋转的组合运动"
+        },
+        {
+          "id": "c",
+          "label": "只发生对称"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "看是否连续使用了不同运动方式。",
+      "explanation": "先平移再旋转，是组合运动。"
+    },
+    {
+      "id": "ma5-u4-kp04-apply",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "design-check",
+      "contextText": "设计重复花纹时，每个图案都先向右平移，再旋转相同角度。",
+      "prompt": "怎样保证图案有规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "保持每次运动的方向、距离和角度一致"
+        },
+        {
+          "id": "b",
+          "label": "每次随意改变规则"
+        },
+        {
+          "id": "c",
+          "label": "只改变图案颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "规律来自重复且明确的运动规则。",
+      "explanation": "固定运动规则能形成可预测的图案。"
+    },
+    {
+      "id": "ma5-u4-kp04-transfer",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "motion-transfer",
+      "contextText": "棋子先向上平移3格，再向右平移2格。",
+      "prompt": "最终位置相对起点怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左2格、下3格"
+        },
+        {
+          "id": "b",
+          "label": "上3格、右2格"
+        },
+        {
+          "id": "c",
+          "label": "只向上3格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把两次平移的方向和距离合并。",
+      "explanation": "合计向上3格、向右2格。"
+    },
+    {
+      "id": "ma5-u4-kp04-review",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "review",
+      "context": "motion-review",
+      "contextText": "图案连续出现相同的平移与旋转。",
+      "prompt": "判断规律时应该怎样做？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只看最后一个图案"
+        },
+        {
+          "id": "b",
+          "label": "比较相邻图案之间重复的运动步骤"
+        },
+        {
+          "id": "c",
+          "label": "猜测图案的颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "寻找每次重复的变换规则。",
+      "explanation": "比较相邻图案的运动步骤可以识别组合规律。"
+    },
+    {
+      "id": "ma5-u5-kp02-understand",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "algebra-pattern",
+      "contextText": "数列4、7、10、13……每次增加3。",
+      "prompt": "第n项可以表示为？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3n+1"
+        },
+        {
+          "id": "b",
+          "label": "4n+3"
+        },
+        {
+          "id": "c",
+          "label": "n+3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "第1项是4，之后每增加一项就多3。",
+      "explanation": "第n项为4+3(n-1)=3n+1。"
+    },
+    {
+      "id": "ma5-u5-kp02-apply",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "algebra-general",
+      "contextText": "每个三角形图案用3根木棒，n个互不相连的图案。",
+      "prompt": "一共需要多少根木棒？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "n+3根"
+        },
+        {
+          "id": "b",
+          "label": "3n根"
+        },
+        {
+          "id": "c",
+          "label": "3+n²根"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把每个图案需要的数量重复n次。",
+      "explanation": "总数是3乘n，即3n。"
+    },
+    {
+      "id": "ma5-u5-kp02-transfer",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "algebra-transfer",
+      "contextText": "一张桌子坐4人，n张相同桌子并排且不共享座位。",
+      "prompt": "总人数怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4n"
+        },
+        {
+          "id": "b",
+          "label": "n+4"
+        },
+        {
+          "id": "c",
+          "label": "4÷n"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "每张桌子4人，重复n次。",
+      "explanation": "总人数可以用4n表示。"
+    },
+    {
+      "id": "ma5-u5-kp02-review",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "algebra-review",
+      "contextText": "观察式子5a+2。",
+      "prompt": "a变化时，哪个部分随a一起变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只有2"
+        },
+        {
+          "id": "b",
+          "label": "5a"
+        },
+        {
+          "id": "c",
+          "label": "整个式子都固定不变"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "区分含字母项和常数项。",
+      "explanation": "5a随a变化，2是固定常数。"
     }
   ]
 }
