@@ -122,7 +122,7 @@ describe("campaign runtime", () => {
   });
 
   it("loads clue prerequisites from campaign content", () => {
-    expect(getCampaignClues().map((clue) => clue.id)).toEqual(["village-observation", "supply-manifest", "distant-message"]);
+    expect(getCampaignClues().map((clue) => clue.id)).toEqual(["village-observation", "supply-manifest", "distant-message", "forest-pattern-observation"]);
     expect(getCampaignClue("supply-manifest")?.requiredCompletedQuestIds).toEqual(["ch1-chinese-observation"]);
     expect(isCampaignClueAvailable(initialCampaignProgress, "village-observation")).toBe(false);
     expect(isCampaignClueAvailable(readyProgress, "village-observation")).toBe(true);
