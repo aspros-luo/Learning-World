@@ -21,6 +21,7 @@ export const OBSERVATION_BOARD = { x: -3.6, z: 4.8, rot: 0 };
 export const SUPPLY_CRATES = { x: -10, z: 4.5, rot: 0 };
 export const SIGNAL_BEACON = { x: 23, z: -3, rot: 0 };
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
+export const FOREST_PATTERN_STONE = { x: -1, z: -1, rot: 0 };
 export const FOREST_NPCS = {
   "forest-archivist": { x: -10, z: 0, rot: Math.PI / 2 },
   "forest-naturalist": { x: -3, z: -7, rot: 0 },
@@ -32,6 +33,7 @@ export const INTERACTABLES = {
   "supply-crates": SUPPLY_CRATES,
   "signal-beacon": SIGNAL_BEACON,
   ...FOREST_NPCS,
+  "forest-pattern-stone": FOREST_PATTERN_STONE,
 } as const;
 
 export const HOUSES: House[] = [
@@ -123,7 +125,7 @@ export const FOREST_OBSTACLES: Circle[] = [
   ...Object.values(FOREST_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   ...FOREST_TREES.map(([x, z, scale]) => ({ x, z, r: 0.72 * scale })),
   ...FOREST_ROCKS,
-  { x: -1, z: -1, r: 1.8 },
+  { x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 },
 ];
 
 export const OBSTACLES: Circle[] = [
