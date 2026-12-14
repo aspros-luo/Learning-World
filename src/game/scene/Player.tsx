@@ -34,7 +34,7 @@ export function Player() {
     const g = root.current;
     if (!g) return;
     const s = useGame.getState();
-    const frozen = !s.started || !!s.dialog || s.mathOpen || s.paused || s.celebrate || s.help;
+    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || s.paused || s.celebrate || s.help;
     const repaired = s.stage === "solved";
 
     let ix = 0, iz = 0;
