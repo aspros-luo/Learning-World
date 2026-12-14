@@ -114,6 +114,24 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState().resetNonce).toBe(beforeResetNonce + 1);
   });
 
+  it("starts the forest archivist commission through the shared learning studio", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          lighthouseBriefed: true,
+          activeChapterId: "ch2",
+          completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+        },
+      })),
+    }));
+    useGame.getState().dialogAction("startForestChineseQuest");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch2-chinese-reading");
+    expect(useGame.getState()).toMatchObject({ learningOpen: true, dialog: null });
+  });
+
   it("does not enter the forest when the first chapter is incomplete", () => {
     useGame.getState().enterForestExpedition();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
