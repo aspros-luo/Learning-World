@@ -34,7 +34,7 @@ export function LearningStudio() {
   const rewardClaimed = useGame((s) => s.rewardClaimed);
 
   useEffect(() => {
-    if (learningRequested) setOpen(true);
+    setOpen(learningRequested);
   }, [learningRequested]);
 
 
