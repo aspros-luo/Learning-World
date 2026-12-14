@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, FOREST_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { initialCampaignProgress } from "./content/campaigns/runtime";
 
@@ -93,6 +93,30 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     useGame.getState().startCampaignQuest("ch1-chinese-observation");
     expect(useGame.getState().learningOpen).toBe(false);
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+  });
+
+  it("enters the forest only after the learner has completed all village commissions", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          lighthouseBriefed: true,
+          completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+        },
+      })),
+    }));
+    useGame.getState().enterForestExpedition();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
+    expect(useGame.getState().pos).toEqual({ x: FOREST_SPAWN.x, z: FOREST_SPAWN.z, rot: FOREST_SPAWN.rot });
+    expect(useGame.getState().resetNonce).toBe(1);
+  });
+
+  it("does not enter the forest when the first chapter is incomplete", () => {
+    useGame.getState().enterForestExpedition();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
+    expect(useGame.getState().pos).toEqual({ x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot });
   });
 
   it("does not record a bridge crossing before the bridge is repaired", () => {
