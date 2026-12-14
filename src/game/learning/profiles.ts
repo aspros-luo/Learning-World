@@ -4,7 +4,7 @@ import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt }
 import type { Exercise, LearningRecord } from "./types";
 import {
   activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeQuest, getCampaignQuest,
-  initialCampaignProgress, isQuestActivityComplete, isQuestAvailable,
+  initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
   markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
@@ -60,10 +60,13 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         collectedClueIds,
         activeChapterId: legacyProgress.activeChapterId ?? "ch1",
       };
-      const activeQuestId = campaignProgress.activeQuestId;
-      const normalizedProgress = activeQuestId && !isQuestAvailable({ ...campaignProgress, activeQuestId: null }, activeQuestId)
-        ? { ...campaignProgress, activeQuestId: null }
-        : campaignProgress;
+      const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
+        ? campaignProgress
+        : { ...campaignProgress, activeChapterId: "ch1" };
+      const activeQuestId = safeCampaignProgress.activeQuestId;
+      const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
+        ? { ...safeCampaignProgress, activeQuestId: null }
+        : safeCampaignProgress;
       return { ...profile, campaignProgress: normalizedProgress };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
