@@ -1,6 +1,6 @@
 {
   "id": "grade-5-starter-learning-pack",
-  "version": 2,
+  "version": 3,
   "grade": 5,
   "exercises": [
     {
@@ -1200,6 +1200,502 @@
       },
       "hint": "想想5个相同数量的袋子怎样用乘法表示。",
       "explanation": "5个袋子，每袋m颗，总数是5m。"
+    },
+    {
+      "id": "zh5-u2-kp02-understand",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "focus-read",
+      "contextText": "档案员给出问题：哪种方法能帮助自己不漏掉关键信息？",
+      "prompt": "你应该怎样阅读？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先明确问题，读时圈出关键词并检查是否找到答案"
+        },
+        {
+          "id": "b",
+          "label": "只顾读得很快，不管是否理解"
+        },
+        {
+          "id": "c",
+          "label": "边读边聊天，读完凭印象猜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "带着问题读，注意力就有明确落点。",
+      "explanation": "先确定目标，再用关键词检查理解。"
+    },
+    {
+      "id": "zh5-u2-kp02-apply",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "sentence-grouping",
+      "contextText": "你读到一段连续文字，想提高阅读速度又不丢意思。",
+      "prompt": "哪种方法更合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "逐字停顿，把每个字单独读出来"
+        },
+        {
+          "id": "b",
+          "label": "按意思把词语连成短语和句子来读"
+        },
+        {
+          "id": "c",
+          "label": "跳过所有标点，一口气读完整页"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "试着让眼睛按意思单位移动。",
+      "explanation": "连词成句地读，能减少不必要的停顿。"
+    },
+    {
+      "id": "zh5-u2-kp02-transfer",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "trail-sign",
+      "contextText": "森林路牌写着“沿溪流向北，看到石桥后左转”。",
+      "prompt": "你怎样确认路线？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "抓住“沿溪流向北”“石桥后左转”等关键步骤"
+        },
+        {
+          "id": "b",
+          "label": "只记住“森林”两个字"
+        },
+        {
+          "id": "c",
+          "label": "反复读路牌却不想路线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把指令拆成有顺序的动作。",
+      "explanation": "带着路线问题找关键词，并按顺序理解。"
+    },
+    {
+      "id": "zh5-u2-kp02-review",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "library-review",
+      "contextText": "隔几天后，你要快速找到一本书中关于昆虫翅膀的内容。",
+      "prompt": "最合适的方法是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从第一页逐字读到最后"
+        },
+        {
+          "id": "b",
+          "label": "只看封面颜色"
+        },
+        {
+          "id": "c",
+          "label": "先查目录或关键词，再集中读相关段落"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先定位，再精读。",
+      "explanation": "目的明确时，目录和关键词能帮助快速定位。"
+    },
+    {
+      "id": "zh5-u2-kp03-understand",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "event-order",
+      "contextText": "观察记录：先下雨，接着溪水上涨，后来木桥受损。",
+      "prompt": "哪种整理方式最清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按事情发生的先后排列"
+        },
+        {
+          "id": "b",
+          "label": "按句子长短排列"
+        },
+        {
+          "id": "c",
+          "label": "把结果放在原因前面且不作说明"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "留意“先、接着、后来”等时间线索。",
+      "explanation": "按时间顺序梳理事件，能清楚呈现发展过程。"
+    },
+    {
+      "id": "zh5-u2-kp03-apply",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "cause-effect",
+      "contextText": "档案记载：连续降雨使山路积水，因此队伍改走高地。",
+      "prompt": "改变路线的原因是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "队伍走到高地"
+        },
+        {
+          "id": "b",
+          "label": "山路积水"
+        },
+        {
+          "id": "c",
+          "label": "队伍完成远征"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找出“因此”前面的信息。",
+      "explanation": "“因此”后通常是结果，前面常是原因。"
+    },
+    {
+      "id": "zh5-u2-kp03-transfer",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "character-links",
+      "contextText": "阿禾把地图交给小雨，小雨带队找到营地。",
+      "prompt": "哪项准确描述人物关系与行动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小雨把地图交给阿禾，阿禾找到营地"
+        },
+        {
+          "id": "b",
+          "label": "两人没有发生联系"
+        },
+        {
+          "id": "c",
+          "label": "阿禾提供地图，小雨依据地图带队找到营地"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把人物、动作和结果对应起来。",
+      "explanation": "梳理人物关系要明确谁做了什么，以及产生什么结果。"
+    },
+    {
+      "id": "zh5-u2-kp03-review",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "plot-review",
+      "contextText": "新故事：小鹿迷路，松鼠提供线索，小鹿找到回家的路。",
+      "prompt": "最合理的情节链是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "迷路→获得线索→找到回家路"
+        },
+        {
+          "id": "b",
+          "label": "找到回家路→迷路→获得线索"
+        },
+        {
+          "id": "c",
+          "label": "获得线索→找到回家路→迷路"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按故事发生的先后与因果连接。",
+      "explanation": "情节顺序应符合事件发展和因果关系。"
+    },
+    {
+      "id": "zh5-u2-kp04-understand",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "trait-speech",
+      "contextText": "人物说：“我先把受伤的小鸟送回巢，再去找队伍。”",
+      "prompt": "这句话最能体现什么品质？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "粗心"
+        },
+        {
+          "id": "b",
+          "label": "乐于助人、有责任心"
+        },
+        {
+          "id": "c",
+          "label": "急于表现"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从人物说的话推断其态度。",
+      "explanation": "主动照顾小鸟体现关心他人和责任感。"
+    },
+    {
+      "id": "zh5-u2-kp04-apply",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "trait-action",
+      "contextText": "看到同伴落下，林林停下来等候并帮他背包。",
+      "prompt": "最能说明林林怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "勇敢但鲁莽"
+        },
+        {
+          "id": "b",
+          "label": "不愿合作"
+        },
+        {
+          "id": "c",
+          "label": "体贴、乐于帮助同伴"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "关注人物实际做了什么。",
+      "explanation": "帮助落后的同伴体现体贴与合作精神。"
+    },
+    {
+      "id": "zh5-u2-kp04-transfer",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "trait-cause",
+      "contextText": "队长反复检查绳结，确认安全后才让大家过桥。",
+      "prompt": "可以推断队长具有什么特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "谨慎负责"
+        },
+        {
+          "id": "b",
+          "label": "胆小逃避"
+        },
+        {
+          "id": "c",
+          "label": "只想节省时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把行为和当时的任务联系起来。",
+      "explanation": "检查安全细节说明做事谨慎、有责任感。"
+    },
+    {
+      "id": "zh5-u2-kp04-review",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "trait-review",
+      "contextText": "小安把找到的食物分给大家，自己只留一份。",
+      "prompt": "最恰当的品质判断是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "自私"
+        },
+        {
+          "id": "b",
+          "label": "慷慨、愿意分享"
+        },
+        {
+          "id": "c",
+          "label": "犹豫不决"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用具体行为支持判断。",
+      "explanation": "分享食物体现慷慨，判断应有情节依据。"
+    },
+    {
+      "id": "zh5-u2-kp05-understand",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "detail-character",
+      "contextText": "你要表现爷爷做事认真。",
+      "prompt": "哪种细节最有说服力？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "爷爷是一个认真善良的人"
+        },
+        {
+          "id": "b",
+          "label": "爷爷每天按清单逐项检查工具，发现松动的螺丝就重新拧紧"
+        },
+        {
+          "id": "c",
+          "label": "爷爷住在村子东边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择能让读者看见人物行动的细节。",
+      "explanation": "典型动作细节比直接贴标签更能表现人物品质。"
+    },
+    {
+      "id": "zh5-u2-kp05-apply",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "typical-event",
+      "contextText": "你要写出小队长勇于担当。",
+      "prompt": "哪个事例最典型？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小队长主动留下来修好路标，确认大家都能辨认方向后才离开"
+        },
+        {
+          "id": "b",
+          "label": "小队长今天穿了蓝色外套"
+        },
+        {
+          "id": "c",
+          "label": "小队长喜欢吃苹果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "典型事例应与要表现的品质直接相关。",
+      "explanation": "主动解决团队问题能体现担当。"
+    },
+    {
+      "id": "zh5-u2-kp05-transfer",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "detail-senses",
+      "contextText": "你要描写森林向导细心观察。",
+      "prompt": "哪项细节更具体？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向导很细心"
+        },
+        {
+          "id": "b",
+          "label": "向导观察地面湿痕、折断的枝条，还记录风吹来的方向"
+        },
+        {
+          "id": "c",
+          "label": "向导是一个人"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用可观察的细节替代空泛评价。",
+      "explanation": "多个具体观察行为能让人物特点更鲜明。"
+    },
+    {
+      "id": "zh5-u2-kp05-review",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "writing-review",
+      "contextText": "你要表现伙伴守信用。",
+      "prompt": "哪项材料最合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "伙伴答应天亮前送来地图，第二天按时带着地图赶到集合点"
+        },
+        {
+          "id": "b",
+          "label": "伙伴喜欢绿色"
+        },
+        {
+          "id": "c",
+          "label": "伙伴跑得很快"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择能证明承诺得到履行的事例。",
+      "explanation": "按约定完成承诺是守信用的典型事例。"
     }
   ]
 }
