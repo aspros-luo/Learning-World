@@ -18,6 +18,7 @@ export interface CampaignQuestDefinition {
 export interface CampaignClueDefinition {
   id: string;
   title: string;
+  chapterId?: string;
   requiredCompletedQuestIds: string[];
 }
 
@@ -106,9 +107,11 @@ export function getCampaignClue(id: string): CampaignClueDefinition | undefined 
 
 export function isCampaignClueAvailable(progress: CampaignProgress, clueId: string): boolean {
   const clue = getCampaignClue(clueId);
-  if (!progress.crossedBridge || !progress.lighthouseBriefed) return false;
   if (!clue || progress.collectedClueIds.includes(clueId)) return false;
-  const satisfiedByCompletedQuest = getCampaignQuests().some((quest) =>
+  const chapterId = clue.chapterId ?? "ch1";
+  if (progress.activeChapterId !== chapterId) return false;
+  if (chapterId === "ch1" && (!progress.crossedBridge || !progress.lighthouseBriefed)) return false;
+  const satisfiedByCompletedQuest = getCampaignQuestsForChapter(chapterId).some((quest) =>
     quest.requiredClueIds?.includes(clueId) && progress.completedQuestIds.includes(quest.id),
   );
   return !satisfiedByCompletedQuest
