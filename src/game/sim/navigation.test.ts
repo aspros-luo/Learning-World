@@ -38,7 +38,7 @@ describe("quest world navigation", () => {
     expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...signalReceived })).toMatchObject(NPCS.keeper);
 
     const complete = { ...signalReceived, completedQuestIds: [...mathDone.completedQuestIds, "ch1-english-first-contact"] };
-    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...complete })).toBeNull();
+    expect(getQuestWaypoint(briefed, { ...campaignBriefed, ...complete })).toMatchObject({ ...NPCS.keeper, label: "找灯塔守望者，开启知识森林远征" });
   });
 
 
