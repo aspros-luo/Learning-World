@@ -4,12 +4,12 @@ import { isChapterComplete, isFirstChapterComplete, type CampaignProgress } from
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type CharacterId = "chief" | "librarian" | "keeper";
 export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-scout";
-export type NpcId = CharacterId | ForestNpcId | "observation-board" | "supply-crates" | "signal-beacon";
+export type NpcId = CharacterId | ForestNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
   | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
   | "recordObservation" | "recordSupplies" | "recordSignal"
-  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "enterForest" | "close";
+  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "enterForest" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -88,6 +88,12 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
   const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
+  if (progress && npc === "forest-pattern-stone") {
+    const recorded = !!progress.collectedClueIds.includes("forest-pattern-observation");
+    return recorded
+      ? { name: "森林规律之石", lines: ["你已经记录了石碑上的观察结果。自然观察员正在等待这条线索，准备一起分析数量规律。"], choices: [{ label: "去找自然观察员", action: "close" }] }
+      : { name: "森林规律之石", lines: ["石碑上刻着一组不断变化的图形。你发现：想找出规律，不能只看某一个图形，还要比较相邻图形的变化。", "把这条观察线索记录下来，再交给自然观察员吧！"], choices: [{ label: "记录规律线索", action: "recordForestPattern" }] };
+  }
   if (progress && npc === "forest-archivist") {
     const done = completed("ch2-chinese-reading");
     return done
