@@ -152,6 +152,7 @@ export const useGame = create<GameState>()(
             recordObservation: "village-observation",
             recordSupplies: "supply-manifest",
             recordSignal: "distant-message",
+          recordForestPattern: "forest-pattern-observation",
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
