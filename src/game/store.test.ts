@@ -132,6 +132,13 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState()).toMatchObject({ learningOpen: true, dialog: null });
   });
 
+  it("keeps the learning session active until the learner closes the studio", () => {
+    useGame.getState().setLearningOpen(true);
+    expect(useGame.getState().learningOpen).toBe(true);
+    useGame.getState().setLearningOpen(false);
+    expect(useGame.getState().learningOpen).toBe(false);
+  });
+
   it("does not enter the forest when the first chapter is incomplete", () => {
     useGame.getState().enterForestExpedition();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
