@@ -1,11 +1,9 @@
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { Canvas } from "@react-three/fiber";
-import { Sky } from "@react-three/drei";
-import { World } from "./scene/World";
-import { Player } from "./scene/Player";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Hud } from "./ui/Hud";
 import { useGame } from "./store";
-import { cam, input, playerLive } from "./input";
+import { input, playerLive } from "./input";
+
+const GameWorld = lazy(() => import("./scene/GameWorld"));
 
 class RenderBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
@@ -38,7 +36,7 @@ function hasWebGL() {
 export default function Game() {
   const [webgl] = useState(hasWebGL);
   const [ready, setReady] = useState(false);
-  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const started = useGame((s) => s.started);
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
@@ -74,54 +72,18 @@ export default function Game() {
   return (
     <div className="game-root fixed inset-0 overflow-hidden select-none" data-scene-ready={ready ? "true" : undefined}>
       {webgl ? (
-        <RenderBoundary>
-          <div
-            className="absolute inset-0 touch-none"
-            onPointerDown={(e) => { drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); }}
-            onPointerMove={(e) => {
-              const d = drag.current;
-              if (!d || d.id !== e.pointerId) return;
-              cam.yaw -= (e.clientX - d.x) * 0.006;
-              cam.pitch = Math.min(1.15, Math.max(0.2, cam.pitch + (e.clientY - d.y) * 0.004));
-              d.x = e.clientX; d.y = e.clientY;
-            }}
-            onPointerUp={() => { drag.current = null; }}
-            onPointerCancel={() => { drag.current = null; }}
-            onWheel={(e) => { cam.dist = Math.min(14, Math.max(5, cam.dist + e.deltaY * 0.01)); }}
-          >
-            <Canvas
-              shadows
-              dpr={[1, 1.75]}
-              camera={{ fov: 50, near: 0.1, far: 200, position: [0, 6, 12] }}
-              onCreated={() => requestAnimationFrame(() => setReady(true))}
-            >
-              <color attach="background" args={["#bfe6ff"]} />
-              <fog attach="fog" args={["#cfe9f5", 32, 80]} />
-              <Sky sunPosition={[40, 25, 20]} turbidity={3} rayleigh={0.8} mieCoefficient={0.004} />
-              <hemisphereLight args={["#fff4dd", "#6aa84f", 0.9]} />
-              <ambientLight intensity={0.25} />
-              <directionalLight
-                position={[18, 26, 12]}
-                intensity={2.1}
-                color="#fff1d6"
-                castShadow
-                shadow-mapSize={[2048, 2048]}
-                shadow-camera-left={-34}
-                shadow-camera-right={34}
-                shadow-camera-top={34}
-                shadow-camera-bottom={-34}
-                shadow-bias={-0.0005}
-              />
-              <World />
-              <Player />
-            </Canvas>
-          </div>
-        </RenderBoundary>
+        started && (
+          <RenderBoundary>
+            <Suspense fallback={null}>
+              <GameWorld onReady={() => setReady(true)} />
+            </Suspense>
+          </RenderBoundary>
+        )
       ) : (
         <RenderFallback />
       )}
-      {!ready && webgl && (
-        <div className="absolute inset-0 grid place-items-center bg-background">
+      {started && !ready && webgl && (
+        <div className="absolute inset-0 z-20 grid place-items-center bg-background">
           <p className="font-display text-2xl text-primary animate-pulse">正在搭建奇幻大陆……</p>
         </div>
       )}
