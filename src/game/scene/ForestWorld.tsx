@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { FOREST_NPCS, FOREST_ROCKS, FOREST_TREES } from "../sim/world";
+import { FOREST_NPCS, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_TREES } from "../sim/world";
 import type { ForestNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -111,6 +111,7 @@ export function ForestWorld() {
   const chineseDone = progress.completedQuestIds.includes("ch2-chinese-reading");
   const mathDone = progress.completedQuestIds.includes("ch2-math-patterns");
   const englishDone = progress.completedQuestIds.includes("ch2-english-world");
+  const patternClueRecorded = progress.collectedClueIds.includes("forest-pattern-observation");
   const active = progress.activeQuestId;
   return (
     <group>
@@ -138,7 +139,7 @@ export function ForestWorld() {
           <meshStandardMaterial color={index % 2 ? "#8b9b8d" : "#a6aa9b"} flatShading />
         </mesh>
       ))}
-      <group position={[-1, 0, -1]}>
+      <group position={[FOREST_PATTERN_STONE.x, 0, FOREST_PATTERN_STONE.z]}>
         <mesh position={[0, 0.65, 0]} castShadow>
           <cylinderGeometry args={[1.5, 1.8, 1.3, 8]} />
           <meshStandardMaterial color="#7e8d83" flatShading />
@@ -148,12 +149,18 @@ export function ForestWorld() {
           <meshStandardMaterial color="#9ff0ff" emissive="#4fd8ff" emissiveIntensity={1.3} />
         </mesh>
         <pointLight position={[0, 2, 0]} color="#7fe8ff" intensity={8} distance={10} />
+        {chineseDone && !patternClueRecorded && !active && (
+          <mesh position={[0, 2.35, 0]}>
+            <octahedronGeometry args={[0.16, 0]} />
+            <meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={1.1} />
+          </mesh>
+        )}
         <Html position={[0, 2.5, 0]} center distanceFactor={14}>
           <div className="world-label">森林规律之石</div>
         </Html>
       </group>
       <ForestNpc id="forest-archivist" title="森林档案员" robe="#6b8cbd" available={!chineseDone && !active} />
-      <ForestNpc id="forest-naturalist" title="自然观察员" robe="#548c58" available={chineseDone && !mathDone && !active} />
+      <ForestNpc id="forest-naturalist" title="自然观察员" robe="#548c58" available={chineseDone && patternClueRecorded && !mathDone && !active} />
       <ForestNpc id="forest-scout" title="森林向导" robe="#bd8750" available={mathDone && !englishDone && !active} />
       {isChapterComplete(progress, "ch2") && (
         <Html position={[1.5, 3.2, 5]} center distanceFactor={14}>
