@@ -21,7 +21,7 @@ export const OBSERVATION_BOARD = { x: -3.6, z: 4.8, rot: 0 };
 export const SUPPLY_CRATES = { x: -10, z: 4.5, rot: 0 };
 export const SIGNAL_BEACON = { x: 23, z: -3, rot: 0 };
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
-export const FOREST_PATTERN_STONE = { x: -1, z: -1, rot: 0 };
+export const FOREST_PATTERN_STONE = { x: 5, z: -4, rot: 0 };
 export const FOREST_NPCS = {
   "forest-archivist": { x: -10, z: 0, rot: Math.PI / 2 },
   "forest-naturalist": { x: -3, z: -7, rot: 0 },
