@@ -45,6 +45,17 @@ describe("learner profile campaign progress", () => {
     expect(v2.profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
   });
 
+  it("falls back to chapter one when a saved chapter has not been unlocked", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: { ...initialCampaignProgress, activeChapterId: "ch2" },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
+  });
+
   it("rejects an exercise whose learning phase has not been unlocked", () => {
     const applyExercise = {
       id: "apply-before-understand",
