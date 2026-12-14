@@ -25,7 +25,7 @@ export function LearningStudio() {
   const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
 
   const learningRequested = useGame((s) => s.learningOpen);
-  const consumeLearningRequest = useGame((s) => s.consumeLearningStudioRequest);
+  const setLearningOpen = useGame((s) => s.setLearningOpen);
   const startCampaignQuest = useGame((s) => s.startCampaignQuest);
   const completeCampaignQuest = useGame((s) => s.completeCampaignQuest);
   const gameStage = useGame((s) => s.stage);
@@ -34,11 +34,8 @@ export function LearningStudio() {
   const rewardClaimed = useGame((s) => s.rewardClaimed);
 
   useEffect(() => {
-    if (learningRequested) {
-      setOpen(true);
-      consumeLearningRequest();
-    }
-  }, [learningRequested, consumeLearningRequest]);
+    if (learningRequested) setOpen(true);
+  }, [learningRequested]);
 
 
   const profiles = useProfiles((s) => s.profiles);
@@ -191,13 +188,14 @@ export function LearningStudio() {
   const close = () => {
     if (recommendedExercise) setSelected(recommendedExercise.id);
     setOpen(false);
+    setLearningOpen(false);
     setCompletedQuestTitle(null);
     resetAnswer();
   };
 
   return (
     <>
-      <button className="poet-entry learning-entry" onClick={() => setOpen(true)}>📚 学习手册</button>
+      <button className="poet-entry learning-entry" onClick={() => { setOpen(true); setLearningOpen(true); }}>📚 学习手册</button>
       {open && (
         <div className="modal-backdrop learning-backdrop" role="dialog" aria-modal="true" aria-label="学习手册">
           <article className="panel learning-panel">
