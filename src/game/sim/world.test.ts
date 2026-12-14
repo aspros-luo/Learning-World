@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FOREST_NPCS, FOREST_OBSTACLES, FOREST_SPAWN, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES } from "./world";
+import { FOREST_NPCS, FOREST_OBSTACLES, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -37,6 +37,20 @@ describe("Knowledge Forest interactables", () => {
     for (const npc of Object.values(FOREST_NPCS)) {
       expect(FOREST_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
       expect(npc.x).toBeLessThan(4.6);
+    }
+  });
+  it("uses the same forest tree and rock layout for rendering and collision", () => {
+    for (const [x, z, scale] of FOREST_TREES) {
+      expect(FOREST_OBSTACLES).toContainEqual({ x, z, r: 0.72 * scale });
+    }
+    for (const rock of FOREST_ROCKS) expect(FOREST_OBSTACLES).toContainEqual(rock);
+  });
+
+  it("keeps the first forest route clear from the spawn to the archivist", () => {
+    let position = { x: FOREST_SPAWN.x, z: FOREST_SPAWN.z };
+    for (let x = FOREST_SPAWN.x + 0.5; x <= FOREST_NPCS["forest-archivist"].x; x += 0.5) {
+      position = resolveMove(position.x, position.z, x, 0, true, FOREST_OBSTACLES);
+      expect(position).toEqual({ x, z: 0 });
     }
   });
 });
