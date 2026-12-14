@@ -84,6 +84,13 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("does not require every curriculum source point to finish a chapter-two story commission", () => {
+    const mathQuest = getCampaignQuestsForChapter("ch2").find((quest) => quest.id === "ch2-math-patterns")!;
+    expect(mathQuest.sourceKnowledgePointIds).toHaveLength(11);
+    expect(getQuestObjectiveIds(mathQuest)).toEqual(["ma5-u5-kp01"]);
+    expect(isQuestActivityComplete(mathQuest, { "ma5-u5-kp01": ready("ma5-u5-kp01") })).toBe(true);
+  });
+
   it("balances correct answer positions across all three subjects", () => {
     for (const subject of ["chinese", "math", "english"] as const) {
       const positions = starterExercises
