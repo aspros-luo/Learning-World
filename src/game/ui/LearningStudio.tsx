@@ -8,6 +8,7 @@ import {
   getCampaignQuest, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete, isQuestAvailable,
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
+import { getQuestWaypoint } from "../sim/navigation";
 
 const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
@@ -22,11 +23,16 @@ export function LearningStudio() {
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [newName, setNewName] = useState("");
+  const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
 
   const learningRequested = useGame((s) => s.learningOpen);
   const consumeLearningRequest = useGame((s) => s.consumeLearningStudioRequest);
   const startCampaignQuest = useGame((s) => s.startCampaignQuest);
   const completeCampaignQuest = useGame((s) => s.completeCampaignQuest);
+  const gameStage = useGame((s) => s.stage);
+  const gameXp = useGame((s) => s.xp);
+  const gameCoins = useGame((s) => s.coins);
+  const rewardClaimed = useGame((s) => s.rewardClaimed);
 
   useEffect(() => {
     if (learningRequested) {
@@ -43,6 +49,14 @@ export function LearningStudio() {
   const submit = useProfiles((s) => s.submit);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
+  const nextWaypoint = getQuestWaypoint({
+    stage: gameStage,
+    xp: gameXp,
+    coins: gameCoins,
+    rewardClaimed,
+    crossedBridge: campaignProgress.crossedBridge,
+    lighthouseBriefed: campaignProgress.lighthouseBriefed,
+  }, campaignProgress);
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeQuestSubject: Subject | null = activeQuest && activeQuest.subject !== "integrated" ? activeQuest.subject : null;
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
@@ -161,6 +175,7 @@ export function LearningStudio() {
 
     const latestProfile = useProfiles.getState().profiles.find((item) => item.id === activeId);
     if (latestProfile && isQuestActivityComplete(activeQuest, latestProfile.record.objectives)) {
+      setCompletedQuestTitle(activeQuest.title);
       completeCampaignQuest(activeQuest.id);
     }
   };
@@ -168,6 +183,7 @@ export function LearningStudio() {
   const close = () => {
     if (recommendedExercise) setSelected(recommendedExercise.id);
     setOpen(false);
+    setCompletedQuestTitle(null);
     resetAnswer();
   };
 
@@ -185,6 +201,22 @@ export function LearningStudio() {
               </div>
               <button className="icon-btn" onClick={close} aria-label="关闭学习手册">✕</button>
             </header>
+
+            {completedQuestTitle && (
+              <section className="mt-4 rounded-xl border-2 border-success bg-muted p-4" role="status" aria-live="polite">
+                <p className="text-lg font-bold text-success">🎉 委托已完成：{completedQuestTitle}</p>
+                <p className="mt-1 text-sm text-foreground">
+                  {nextWaypoint
+                    ? `下一步：${nextWaypoint.label}。关闭学习手册后，跟随冒险世界中的黄色指引标记前进。`
+                    : isFirstChapterComplete(campaignProgress)
+                      ? "晨光村的学习委托已经全部完成。回到冒险世界，留意灯塔守望者的后续消息。"
+                      : "学习进度已经记录。关闭学习手册，查看左上角的下一步目标。"}
+                </p>
+                <button className="btn-primary mt-3 w-full" onClick={close}>
+                  返回冒险 · 跟随指引 →
+                </button>
+              </section>
+            )}
 
             <section className="mt-4 rounded-xl border border-border p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
