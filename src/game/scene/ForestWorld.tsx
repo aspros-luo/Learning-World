@@ -5,15 +5,9 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { FOREST_NPCS } from "../sim/world";
+import { FOREST_NPCS, FOREST_ROCKS, FOREST_TREES } from "../sim/world";
 import type { ForestNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
-
-const TREES = [
-  [-23, -14, 1.4], [-18, -10, 1.1], [-13, -15, 1.3], [-7, -15, 1.2],
-  [0, -16, 1.4], [-22, 1, 1.2], [-17, 8, 1.5], [-12, 14, 1.1],
-  [-7, 12, 1.4], [-2, 14, 1.2], [2, -11, 1.1], [-22, 17, 1.3],
-] as const;
 
 function ForestWaypoint() {
   const stage = useGame((state) => state.stage);
@@ -137,10 +131,10 @@ export function ForestWorld() {
         <planeGeometry args={[2, 8]} />
         <meshStandardMaterial color="#d8c18c" roughness={1} />
       </mesh>
-      {TREES.map(([x, z, scale], index) => <ForestTree key={index} x={x} z={z} scale={scale} />)}
-      {Array.from({ length: 9 }, (_, index) => (
-        <mesh key={index} position={[-19 + index * 2.3, 0.35, 4 + Math.sin(index * 2) * 1.5]} castShadow>
-          <dodecahedronGeometry args={[0.45 + (index % 3) * 0.12, 0]} />
+      {FOREST_TREES.map(([x, z, scale], index) => <ForestTree key={index} x={x} z={z} scale={scale} />)}
+      {FOREST_ROCKS.map((rock, index) => (
+        <mesh key={index} position={[rock.x, 0.35, rock.z]} castShadow>
+          <dodecahedronGeometry args={[rock.r, 0]} />
           <meshStandardMaterial color={index % 2 ? "#8b9b8d" : "#a6aa9b"} flatShading />
         </mesh>
       ))}
