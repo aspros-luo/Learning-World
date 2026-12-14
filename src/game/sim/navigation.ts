@@ -48,5 +48,5 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
       ? { ...NPCS.keeper, label: "返回灯塔" }
       : { ...SIGNAL_BEACON, label: "接收远方讯息" };
   }
-  return null;
+  return { ...NPCS.keeper, label: "找灯塔守望者，开启知识森林远征" };
 }
