@@ -58,12 +58,6 @@ export function getCampaignQuests(): CampaignQuestDefinition[] {
   return (firstChapter?.quests ?? []).filter((quest) => quest.subject !== "integrated");
 }
 
-/** Returns subject quests for a specific chapter without changing the active first-chapter flow. */
-export function getCampaignChapterQuests(chapterId: string): CampaignQuestDefinition[] {
-  const chapter = campaign.chapters.find((item) => item.id === chapterId);
-  return (chapter?.quests ?? []).filter((quest) => quest.subject !== "integrated");
-}
-
 export function getCampaignQuest(id: string | null | undefined): CampaignQuestDefinition | undefined {
   if (!id) return undefined;
   return getCampaignQuests().find((quest) => quest.id === id);
