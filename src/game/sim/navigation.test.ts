@@ -76,8 +76,10 @@ describe("quest world navigation", () => {
     const solved = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(solved, ch2)).toMatchObject({ ...FOREST_NPCS["forest-archivist"], label: "找森林档案员" });
     const chineseDone = { ...ch2, completedQuestIds: [...ch2.completedQuestIds, "ch2-chinese-reading"] };
-    expect(getQuestWaypoint(solved, chineseDone)).toMatchObject({ ...FOREST_NPCS["forest-naturalist"], label: "找自然观察员" });
-    const mathDone = { ...chineseDone, completedQuestIds: [...chineseDone.completedQuestIds, "ch2-math-patterns"] };
+    expect(getQuestWaypoint(solved, chineseDone)).toMatchObject({ x: -1, z: -1, label: "观察森林规律之石" });
+    const clueRecorded = { ...chineseDone, collectedClueIds: ["forest-pattern-observation"] };
+    expect(getQuestWaypoint(solved, clueRecorded)).toMatchObject({ ...FOREST_NPCS["forest-naturalist"], label: "找自然观察员" });
+    const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch2-math-patterns"] };
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...FOREST_NPCS["forest-scout"], label: "找森林向导" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch2-english-world"] };
     expect(getQuestWaypoint(solved, complete)).toBeNull();
