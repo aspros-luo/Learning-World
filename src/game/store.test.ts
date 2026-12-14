@@ -14,6 +14,11 @@ afterEach(() => {
     lighthouseBriefed: false,
     started: false,
     dialog: null,
+    learningOpen: false,
+    mathOpen: false,
+    paused: false,
+    help: false,
+    celebrate: false,
     pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   });
 });
