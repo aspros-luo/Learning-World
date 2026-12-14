@@ -5,6 +5,7 @@ import {
 } from "./runtime";
 import type { Exercise, ObjectiveProgress } from "../../learning/types";
 import starterPack from "../../learning/grade-5-starter.json";
+import curriculum from "../curriculum/grade-5.json";
 
 const starterExercises = starterPack.exercises as unknown as Exercise[];
 
@@ -35,11 +36,16 @@ describe("campaign runtime", () => {
     expect(chapterQuests.map((quest) => quest.id)).toEqual([
       "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
     ]);
+    const curriculumObjectiveIds = new Set(curriculum.subjects.flatMap((subject) => [
+      ...subject.units.flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
+      ...(subject.languageObjectives ?? []).map((objective) => objective.id),
+    ]));
     for (const quest of chapterQuests) {
       expect(quest.contentStatus).toBe("draft");
       const objectiveIds = getQuestObjectiveIds(quest);
       expect(objectiveIds.length).toBeGreaterThan(0);
       for (const objectiveId of objectiveIds) {
+        expect(curriculumObjectiveIds.has(objectiveId)).toBe(true);
         const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
         expect(exercises.every((exercise) => exercise.subject === quest.subject)).toBe(true);
         expect(new Set(exercises.map((exercise) => exercise.phase))).toEqual(
