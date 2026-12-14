@@ -147,12 +147,12 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
           return;
         }
-        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal") {
+        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal" || a === "recordForestPattern") {
           const clueByAction = {
             recordObservation: "village-observation",
             recordSupplies: "supply-manifest",
             recordSignal: "distant-message",
-          recordForestPattern: "forest-pattern-observation",
+            recordForestPattern: "forest-pattern-observation",
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
