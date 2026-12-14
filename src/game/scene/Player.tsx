@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { BRIDGE_FAR_BANK_X, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, FOREST_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
@@ -54,7 +54,10 @@ export function Player() {
     const moving = Math.hypot(mx, mz) > 0.05;
 
     if (moving) {
-      const next = resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
+      const activeChapterId = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId)?.campaignProgress.activeChapterId ?? "ch1";
+      const next = activeChapterId === "ch2"
+        ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, FOREST_OBSTACLES)
+        : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
       playerLive.x = next.x; playerLive.z = next.z;
       const target = Math.atan2(mx, mz);
       let d = target - playerLive.rot;
@@ -83,9 +86,12 @@ export function Player() {
     const profilesState = useProfiles.getState();
     const learner = profilesState.profiles.find((profile) => profile.id === profilesState.activeProfileId);
     const campaignProgress = learner?.campaignProgress;
+    const activeChapterId = campaignProgress?.activeChapterId ?? "ch1";
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
+      const forestNpc = id.startsWith("forest-");
+      if ((activeChapterId === "ch2") !== forestNpc) return;
       if (id === "observation-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation")) return;
       if (id === "supply-crates" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest")) return;
       if (id === "signal-beacon" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message")) return;
@@ -95,7 +101,8 @@ export function Player() {
     });
     if (near !== s.nearby) s.setNearby(near);
     if (
-      repaired
+      activeChapterId === "ch1"
+      && repaired
       && playerLive.x > BRIDGE_FAR_BANK_X
       && !campaignProgress?.lighthouseBriefed
       && !s.dialog
