@@ -1,13 +1,15 @@
-import { isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+import { isChapterComplete, isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type CharacterId = "chief" | "librarian" | "keeper";
-export type NpcId = CharacterId | "observation-board" | "supply-crates" | "signal-beacon";
+export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-scout";
+export type NpcId = CharacterId | ForestNpcId | "observation-board" | "supply-crates" | "signal-beacon";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
   | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
-  | "recordObservation" | "recordSupplies" | "recordSignal" | "close";
+  | "recordObservation" | "recordSupplies" | "recordSignal"
+  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "enterForest" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -86,6 +88,28 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
   const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
+  if (progress && npc === "forest-archivist") {
+    const done = completed("ch2-chinese-reading");
+    return done
+      ? { name: "森林档案员", lines: ["阅读档案已经整理完成。你学会了带着问题寻找信息，再把重要内容联系起来。"], choices: [{ label: "继续探索森林", action: "close" }] }
+      : { name: "森林档案员", lines: ["欢迎来到知识森林！这片森林保存着许多自然档案。不要急着从头读到尾，先想清楚要寻找什么，再用目录和关键词定位资料。", "我把一份森林观察档案交给你，请在学习手册中完成理解任务。"], choices: [{ label: "领取阅读委托", action: "startForestChineseQuest" }] };
+  }
+  if (progress && npc === "forest-naturalist") {
+    const done = completed("ch2-math-patterns");
+    return done
+      ? { name: "自然观察员", lines: ["你已经用字母表示了重复数量关系。森林里的规律，往往藏在重复和变化之中。"], choices: [{ label: "继续探索森林", action: "close" }] }
+      : { name: "自然观察员", lines: ["每盏林间灯需要相同数量的晶石，每个种子箱也装着相同数量的种子。数量还不知道时，可以用字母表示，再用乘法表达总量。", "来帮我整理森林补给记录吧！"], choices: [{ label: "领取规律观测委托", action: "startForestMathQuest" }] };
+  }
+  if (progress && npc === "forest-scout") {
+    const done = completed("ch2-english-world");
+    return done
+      ? { name: "森林向导", lines: ["很好！你已经能读懂简单指令，也能用英语组织清楚的句子。森林路线现在安全了。"], choices: [{ label: "完成本次森林远征", action: "close" }] }
+      : { name: "森林向导", lines: ["Hello, explorer! 我需要你读懂路标和任务说明，还要用简单句子告诉队友下一步怎么走。", "完成访客记录后，我们就能一起确认森林深处的路线。"], choices: [{ label: "领取访客记录委托", action: "startForestEnglishQuest" }] };
+  }
+  if (progress && isChapterComplete(progress, "ch2") && npc === "forest-scout") {
+    return { name: "森林向导", lines: ["知识森林的三项委托全部完成！你已经学会带着目的阅读、用字母表示数量关系，并读懂和表达简单指令。真正的掌握仍需要在之后的复习中继续验证。", "更远处的智慧之城尚未开放，等下一次远征再出发吧！"], choices: [{ label: "结束森林远征", action: "close" }] };
+  }
+
   if (npc === "supply-crates") {
     return suppliesRecorded
       ? { name: "远征物资箱", lines: ["物资清单已经记录好了。把清单交给村长，核对数量并完成物资清点委托吧！"], choices: [{ label: "去找村长", action: "close" }] }
@@ -129,7 +153,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
         "你已经学会观察、计算和与伙伴交流，但真正的掌握还需要在不同时间、不同情境中继续练习。",
         "远处的知识森林已经显现出道路。下一次远征，我们将在那里寻找新的线索！",
       ],
-      choices: [{ label: "期待下一次远征！", action: "close" }],
+      choices: [{ label: "出发前往知识森林！", action: "enterForest" }],
     };
   }
   if (progress && npc === "librarian" && !chineseDone) {
