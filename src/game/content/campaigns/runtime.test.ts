@@ -32,6 +32,19 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("keeps starter exercise identifiers and choice answers internally valid", () => {
+    const exerciseIds = starterExercises.map((exercise) => exercise.id);
+    expect(new Set(exerciseIds).size).toBe(exerciseIds.length);
+    for (const exercise of starterExercises) {
+      if (exercise.answer.kind !== "choice") continue;
+      expect(exercise.choices?.length).toBeGreaterThan(1);
+      expect(exercise.answer.accepted.length).toBeGreaterThan(0);
+      for (const answerId of exercise.answer.accepted) {
+        expect(exercise.choices?.some((choice) => choice.id === answerId)).toBe(true);
+      }
+    }
+  });
+
   it("maps every chapter-two source objective to four contextual learning phases", () => {
     const chapterQuests = campaignData.chapters.find((chapter) => chapter.id === "ch2")?.quests.filter((quest) => quest.subject !== "integrated") ?? [];
     expect(chapterQuests.map((quest) => quest.id)).toEqual([
