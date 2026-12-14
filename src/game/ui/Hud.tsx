@@ -7,7 +7,7 @@ import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objective
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -95,7 +95,7 @@ function QuestTracker() {
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextChapterQuest = campaignQuests.find((quest) => !campaignProgress.completedQuestIds.includes(quest.id));
   const forestObjective = nextChapterQuest?.id === "ch2-chinese-reading" ? "去找森林档案员，领取阅读委托"
-    : nextChapterQuest?.id === "ch2-math-patterns" ? "去找自然观察员，整理森林中的数量规律"
+    : nextChapterQuest?.id === "ch2-math-patterns" ? campaignProgress.collectedClueIds.includes("forest-pattern-observation") ? "去找自然观察员，整理森林中的数量规律" : "观察森林规律之石，记录图形变化线索"
       : nextChapterQuest?.id === "ch2-english-world" ? "去找森林向导，完成访客记录"
         : "知识森林的本次远征已完成";
   const campaignObjective = activeQuest
@@ -150,7 +150,7 @@ function InteractControl({ touch }: { touch: boolean }) {
   const busy = useGame((s) => !!s.dialog || s.mathOpen || s.celebrate || s.paused || s.help);
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
-  const isWorldClue = nearby === "observation-board" || nearby === "supply-crates" || nearby === "signal-beacon";
+  const isWorldClue = nearby === "observation-board" || nearby === "supply-crates" || nearby === "signal-beacon" || nearby === "forest-pattern-stone";
   return (
     <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
       {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isWorldClue ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
