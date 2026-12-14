@@ -99,6 +99,26 @@ describe("learner profile campaign progress", () => {
     expect(useProfiles.getState().profiles.find((p) => p.id === secondId)?.campaignProgress.activeQuestId).toBe("ch1-chinese-observation");
   });
 
+  it("keeps active campaign chapter isolated between learners", () => {
+    const firstCompleted = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+    };
+    useProfiles.setState({
+      profiles: [{ ...baseProfile, campaignProgress: firstCompleted }],
+      activeProfileId: baseProfile.id,
+    });
+    useProfiles.getState().activateCampaignChapter("ch2");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
+    useProfiles.getState().addProfile("森林新学员");
+    const secondId = useProfiles.getState().activeProfileId;
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.campaignProgress.activeChapterId).toBe("ch1");
+    useProfiles.getState().selectProfile(baseProfile.id);
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === baseProfile.id)?.campaignProgress.activeChapterId).toBe("ch2");
+  });
+
   it("keeps bridge and briefing milestones isolated between learners", () => {
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
