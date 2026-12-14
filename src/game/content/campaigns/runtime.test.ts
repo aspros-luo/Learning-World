@@ -58,6 +58,17 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("requires understanding evidence for every forest quest objective before story completion", () => {
+    for (const quest of getCampaignQuestsForChapter("ch2")) {
+      const objectiveIds = getQuestObjectiveIds(quest);
+      const evidence = Object.fromEntries(objectiveIds.map((id) => [id, ready(id)]));
+      expect(isQuestActivityComplete(quest, evidence)).toBe(true);
+      const missingOne = { ...evidence };
+      delete missingOne[objectiveIds[0]!];
+      expect(isQuestActivityComplete(quest, missingOne)).toBe(false);
+    }
+  });
+
   it("balances correct answer positions across all three subjects", () => {
     for (const subject of ["chinese", "math", "english"] as const) {
       const positions = starterExercises
