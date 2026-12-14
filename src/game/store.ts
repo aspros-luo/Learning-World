@@ -6,7 +6,7 @@ import {
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, FOREST_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
-import { isQuestAvailable } from "./content/campaigns/runtime";
+import { isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
