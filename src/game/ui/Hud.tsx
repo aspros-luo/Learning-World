@@ -101,7 +101,7 @@ function QuestTracker() {
   const campaignObjective = activeQuest
     ? `完成学习委托：${activeQuest.title}`
     : chapterComplete
-      ? `${chapterTitle}委托已完成`
+      ? campaignProgress.activeChapterId === "ch1" ? "找灯塔守望者，开启知识森林远征" : `${chapterTitle}委托已完成`
       : campaignProgress.activeChapterId === "ch2"
         ? forestObjective
         : campaignProgress.lighthouseBriefed
