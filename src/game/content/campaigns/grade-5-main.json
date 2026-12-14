@@ -24,9 +24,25 @@
     }
   ],
   "explorationClues": [
-    { "id": "village-observation", "title": "村庄观察线索", "requiredCompletedQuestIds": [] },
-    { "id": "supply-manifest", "title": "远征物资清单", "requiredCompletedQuestIds": ["ch1-chinese-observation"] },
-    { "id": "distant-message", "title": "远方伙伴讯息", "requiredCompletedQuestIds": ["ch1-math-number-tools"] }
+    {
+      "id": "village-observation",
+      "title": "村庄观察线索",
+      "requiredCompletedQuestIds": []
+    },
+    {
+      "id": "supply-manifest",
+      "title": "远征物资清单",
+      "requiredCompletedQuestIds": [
+        "ch1-chinese-observation"
+      ]
+    },
+    {
+      "id": "distant-message",
+      "title": "远方伙伴讯息",
+      "requiredCompletedQuestIds": [
+        "ch1-math-number-tools"
+      ]
+    }
   ],
   "chapters": [
     {
@@ -158,6 +174,9 @@
             "zh5-u3-kp02",
             "zh5-u3-kp03",
             "zh5-u3-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u2-kp01"
           ]
         },
         {
@@ -186,6 +205,9 @@
             "ma5-u7-kp02",
             "ma5-u7-kp03",
             "ma5-u7-kp04"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u5-kp01"
           ]
         },
         {
@@ -200,6 +222,10 @@
           "masteryGate": true,
           "sourceKnowledgePointIds": [],
           "sourceLanguageObjectiveIds": [
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ],
+          "activityObjectiveIds": [
             "en5-instruction-comprehension",
             "en5-sentence-building"
           ]
