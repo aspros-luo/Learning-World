@@ -154,7 +154,7 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 4,
+      version: 5,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
