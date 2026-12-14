@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  briefCampaign, collectCampaignClue, completeQuest, getCampaignClue, getCampaignClues, getCampaignQuests, getQuestObjectiveIds, initialCampaignProgress, markCampaignBridgeCrossed,
+  activateChapter, briefCampaign, collectCampaignClue, completeQuest, getCampaignChapterTitle, getCampaignClue, getCampaignClues, getCampaignQuests, getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete, isChapterUnlocked, markCampaignBridgeCrossed,
   isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
 } from "./runtime";
 import type { Exercise, ObjectiveProgress } from "../../learning/types";
@@ -158,6 +158,41 @@ describe("campaign runtime", () => {
     expect(isQuestActivityComplete(english, {
       [ids[0]!]: ready(ids[0]!), [ids[1]!]: ready(ids[1]!),
     })).toBe(true);
+  });
+
+  it("unlocks chapter two only after every chapter-one commission and preserves chapter selection", () => {
+    expect(isChapterUnlocked(initialCampaignProgress, "ch2")).toBe(false);
+    const completed = {
+      ...readyProgress,
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+    };
+    expect(isChapterComplete(completed, "ch1")).toBe(true);
+    expect(isChapterUnlocked(completed, "ch2")).toBe(true);
+    const activated = activateChapter(completed, "ch2");
+    expect(activated.activeChapterId).toBe("ch2");
+    expect(getCampaignChapterTitle("ch2")).toContain("知识森林");
+    expect(getCampaignQuestsForChapter("ch2").map((quest) => quest.id)).toEqual([
+      "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+    ]);
+    expect(isQuestAvailable(activated, "ch2-chinese-reading")).toBe(true);
+    expect(isQuestAvailable(activated, "ch2-math-patterns")).toBe(false);
+    expect(activateChapter(initialCampaignProgress, "ch2")).toBe(initialCampaignProgress);
+  });
+
+  it("unlocks forest commissions in order and keeps them isolated from village clue requirements", () => {
+    const activated = activateChapter({
+      ...readyProgress,
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact"],
+    }, "ch2");
+    let progress = startQuest(activated, "ch2-chinese-reading");
+    progress = completeQuest(progress, "ch2-chinese-reading");
+    expect(isQuestAvailable(progress, "ch2-math-patterns")).toBe(true);
+    progress = startQuest(progress, "ch2-math-patterns");
+    progress = completeQuest(progress, "ch2-math-patterns");
+    expect(isQuestAvailable(progress, "ch2-english-world")).toBe(true);
+    progress = startQuest(progress, "ch2-english-world");
+    progress = completeQuest(progress, "ch2-english-world");
+    expect(isChapterComplete(progress, "ch2")).toBe(true);
   });
 
   it("completes the first chapter only after every subject quest is completed", () => {
