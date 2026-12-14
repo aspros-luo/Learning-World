@@ -58,14 +58,16 @@ describe("campaign runtime", () => {
     }
   });
 
-  it("does not make the first English answer option a predictable answer key", () => {
-    const positions = starterExercises
-      .filter((exercise) => exercise.subject === "english" && exercise.choices)
-      .map((exercise) => {
-        const accepted = exercise.answer.kind === "choice" ? exercise.answer.accepted : [];
-        return exercise.choices!.findIndex((choice) => accepted.includes(choice.id));
-      });
-    expect(new Set(positions).size).toBe(3);
+  it("balances correct answer positions across all three subjects", () => {
+    for (const subject of ["chinese", "math", "english"] as const) {
+      const positions = starterExercises
+        .filter((exercise) => exercise.subject === subject && exercise.choices)
+        .map((exercise) => {
+          const accepted = exercise.answer.kind === "choice" ? exercise.answer.accepted : [];
+          return exercise.choices!.findIndex((choice) => accepted.includes(choice.id));
+        });
+      expect(new Set(positions)).toEqual(new Set([0, 1, 2]));
+    }
   });
 
   it("requires each learner to cross the bridge and accept the briefing before clue collection", () => {
