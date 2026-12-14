@@ -113,7 +113,7 @@ function QuestTracker() {
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
         <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(done / items.length) * 100}%` }} />
       </div>
-      <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">👉 {campaignObjective}</p>
+      <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">➡️ 下一步：{campaignObjective}</p>
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
         <ul className="mt-2 space-y-1 border-t pt-2">
