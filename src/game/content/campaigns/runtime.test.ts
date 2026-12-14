@@ -36,10 +36,12 @@ describe("campaign runtime", () => {
       "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
     ]);
     for (const quest of chapterQuests) {
+      expect(quest.contentStatus).toBe("draft");
       const objectiveIds = getQuestObjectiveIds(quest);
       expect(objectiveIds.length).toBeGreaterThan(0);
       for (const objectiveId of objectiveIds) {
         const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+        expect(exercises.every((exercise) => exercise.subject === quest.subject)).toBe(true);
         expect(new Set(exercises.map((exercise) => exercise.phase))).toEqual(
           new Set(["understand", "apply", "transfer", "review"]),
         );
