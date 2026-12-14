@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FOREST_NPCS, FOREST_OBSTACLES, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+import { FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -31,6 +31,7 @@ describe("Knowledge Forest interactables", () => {
     expect(INTERACTABLES["forest-archivist"]).toEqual(FOREST_NPCS["forest-archivist"]);
     expect(INTERACTABLES["forest-naturalist"]).toEqual(FOREST_NPCS["forest-naturalist"]);
     expect(INTERACTABLES["forest-scout"]).toEqual(FOREST_NPCS["forest-scout"]);
+    expect(INTERACTABLES["forest-pattern-stone"]).toEqual(FOREST_PATTERN_STONE);
   });
 
   it("protects forest guides from being walked through", () => {
