@@ -575,7 +575,7 @@ function QuestWaypoint() {
         </mesh>
       </group>
       <Html position={[0, 2.45, 0]} center distanceFactor={14} zIndexRange={[6, 0]}>
-        <div className="world-label world-label-near whitespace-nowrap">📍 {target.label}</div>
+        <div className="world-label world-label-near whitespace-nowrap">⬇️ 下一步：{target.label}</div>
       </Html>
     </group>
   );
