@@ -132,6 +132,10 @@ export function ForestWorld() {
         <planeGeometry args={[2, 8]} />
         <meshStandardMaterial color="#d8c18c" roughness={1} />
       </mesh>
+      <mesh position={[3, 0.035, -2]} rotation-x={-Math.PI / 2} rotation-z={0.785}>
+        <planeGeometry args={[2, 5.7]} />
+        <meshStandardMaterial color="#d8c18c" roughness={1} />
+      </mesh>
       {FOREST_TREES.map(([x, z, scale], index) => <ForestTree key={index} x={x} z={z} scale={scale} />)}
       {FOREST_ROCKS.map((rock, index) => (
         <mesh key={index} position={[rock.x, 0.35, rock.z]} castShadow>
