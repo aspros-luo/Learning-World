@@ -176,7 +176,15 @@
             "zh5-u3-kp04"
           ],
           "activityObjectiveIds": [
-            "zh5-u2-kp01"
+            "zh5-u2-kp01",
+            "zh5-u2-kp02",
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05",
+            "zh5-u3-kp01",
+            "zh5-u3-kp02",
+            "zh5-u3-kp03",
+            "zh5-u3-kp04"
           ]
         },
         {
@@ -207,7 +215,17 @@
             "ma5-u7-kp04"
           ],
           "activityObjectiveIds": [
-            "ma5-u5-kp01"
+            "ma5-u4-kp01",
+            "ma5-u4-kp02",
+            "ma5-u4-kp03",
+            "ma5-u4-kp04",
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03",
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04"
           ]
         },
         {
