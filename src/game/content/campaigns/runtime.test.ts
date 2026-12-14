@@ -107,6 +107,20 @@ describe("campaign runtime", () => {
     expect(isCampaignClueAvailable(initialCampaignProgress, "village-observation")).toBe(false);
   });
 
+  it("unlocks chapter-two spatial clues only after their prior commission", () => {
+    const forest = {
+      ...readyProgress,
+      activeChapterId: "ch2",
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading"],
+    };
+    expect(isCampaignClueAvailable(forest, "forest-pattern-observation")).toBe(true);
+    const recorded = collectCampaignClue(forest, "forest-pattern-observation");
+    expect(recorded.collectedClueIds).toContain("forest-pattern-observation");
+    expect(isQuestAvailable(recorded, "ch2-math-patterns")).toBe(true);
+    expect(isCampaignClueAvailable(recorded, "forest-pattern-observation")).toBe(false);
+    expect(isCampaignClueAvailable({ ...forest, activeChapterId: "ch1" }, "forest-pattern-observation")).toBe(false);
+  });
+
   it("loads clue prerequisites from campaign content", () => {
     expect(getCampaignClues().map((clue) => clue.id)).toEqual(["village-observation", "supply-manifest", "distant-message"]);
     expect(getCampaignClue("supply-manifest")?.requiredCompletedQuestIds).toEqual(["ch1-chinese-observation"]);
@@ -213,6 +227,8 @@ describe("campaign runtime", () => {
     }, "ch2");
     let progress = startQuest(activated, "ch2-chinese-reading");
     progress = completeQuest(progress, "ch2-chinese-reading");
+    expect(isQuestAvailable(progress, "ch2-math-patterns")).toBe(false);
+    progress = collectCampaignClue(progress, "forest-pattern-observation");
     expect(isQuestAvailable(progress, "ch2-math-patterns")).toBe(true);
     progress = startQuest(progress, "ch2-math-patterns");
     progress = completeQuest(progress, "ch2-math-patterns");
