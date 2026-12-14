@@ -43,7 +43,7 @@ describe("campaign runtime", () => {
     ]));
     for (const quest of chapterQuests) {
       expect(quest.contentStatus).toBe("draft");
-      const objectiveIds = getQuestObjectiveIds(quest);
+      const objectiveIds = quest.activityObjectiveIds ?? [];
       expect(objectiveIds.length).toBeGreaterThan(0);
       for (const objectiveId of objectiveIds) {
         expect(curriculumObjectiveIds.has(objectiveId)).toBe(true);
