@@ -139,8 +139,9 @@ describe("campaign runtime", () => {
       for (const clueId of quest.requiredClueIds ?? []) expect(getCampaignClue(clueId)).toBeDefined();
     }
     for (const clue of getCampaignClues()) {
+      const chapterId = clue.chapterId ?? "ch1";
       for (const questId of clue.requiredCompletedQuestIds) {
-        expect(getCampaignQuests().some((quest) => quest.id === questId)).toBe(true);
+        expect(getCampaignQuestsForChapter(chapterId).some((quest) => quest.id === questId)).toBe(true);
       }
     }
   });
