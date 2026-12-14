@@ -42,6 +42,7 @@ describe("learner profile campaign progress", () => {
     expect(v2.profiles[0]?.campaignProgress.lighthouseBriefed).toBe(true);
     expect(v2.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-chinese-observation"]);
     expect(v2.profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+    expect(v2.profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
   });
 
   it("rejects an exercise whose learning phase has not been unlocked", () => {
