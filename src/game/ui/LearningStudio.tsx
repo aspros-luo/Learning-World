@@ -130,7 +130,7 @@ export function LearningStudio() {
     && !hasUnfinishedPhase
     && hasReviewExercises
     && !hasDueReview;
-  const exercise = available.find((item) => item.id === selected) ?? available[0];
+  const exercise = available.find((item) => item.id === selected) ?? (activeQuest ? recommendedExercise : available[0]);
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
   const masteredCount = profile
     ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
