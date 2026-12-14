@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES } from "./world";
+import { FOREST_NPCS, FOREST_OBSTACLES, FOREST_SPAWN, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -23,5 +23,20 @@ describe("Morninglight Village interactables", () => {
   });
   it("includes the observation board in world collision obstacles", () => {
     expect(OBSTACLES).toContainEqual({ x: OBSERVATION_BOARD.x, z: OBSERVATION_BOARD.z, r: 0.45 });
+  });
+});
+describe("Knowledge Forest interactables", () => {
+  it("keeps the forest spawn within interaction range of the first archivist route", () => {
+    expect(Math.abs(FOREST_SPAWN.x)).toBeLessThan(30);
+    expect(INTERACTABLES["forest-archivist"]).toEqual(FOREST_NPCS["forest-archivist"]);
+    expect(INTERACTABLES["forest-naturalist"]).toEqual(FOREST_NPCS["forest-naturalist"]);
+    expect(INTERACTABLES["forest-scout"]).toEqual(FOREST_NPCS["forest-scout"]);
+  });
+
+  it("protects forest guides from being walked through", () => {
+    for (const npc of Object.values(FOREST_NPCS)) {
+      expect(FOREST_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+      expect(npc.x).toBeLessThan(4.6);
+    }
   });
 });
