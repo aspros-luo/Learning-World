@@ -105,6 +105,19 @@ describe("bridge repair quest rules", () => {
     expect(keeper.choices[0]?.action).toBe("enterForest");
   });
 
+  it("hands the forest pattern clue to the learner between the Chinese and math commissions", () => {
+    const forest = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      activeChapterId: "ch2",
+      completedQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading"],
+    };
+    expect(getDialog("forest-pattern-stone", "solved", forest, true).choices[0]?.action).toBe("recordForestPattern");
+    const recorded = { ...forest, collectedClueIds: ["forest-pattern-observation"] };
+    expect(getDialog("forest-pattern-stone", "solved", recorded, true).choices[0]?.action).toBe("close");
+  });
+
   it("offers forest commissions in chapter order and a completion epilogue", () => {
     const base = {
       ...initialCampaignProgress,
