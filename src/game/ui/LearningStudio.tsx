@@ -87,14 +87,20 @@ export function LearningStudio() {
     setShowHint(false);
   }, [activeQuest?.id, activeId]);
 
-  const available = useMemo(
-    () => exercises.filter((exercise) =>
+  const available = useMemo(() => {
+    const record = profile?.record ?? emptyLearningRecord;
+    const pendingQuestObjectiveId = activeQuestSubject
+      ? activeObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
+      : undefined;
+    return exercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeQuestSubject || activeObjectiveIds.includes(exercise.objectiveId)) &&
-      canAttemptExercise(exercise, profile?.record ?? emptyLearningRecord),
-    ),
-    [subject, activeQuest?.id, activeObjectiveIds.join("|"), profile?.record],
-  );
+      (!activeQuestSubject
+        || (pendingQuestObjectiveId
+          ? exercise.objectiveId === pendingQuestObjectiveId && exercise.phase === "understand"
+          : activeObjectiveIds.includes(exercise.objectiveId))) &&
+      canAttemptExercise(exercise, record),
+    );
+  }, [subject, activeQuest?.id, activeObjectiveIds.join("|"), activeQuestSubject, profile?.record]);
   const subjectExercises = exercises.filter((exercise) =>
     exercise.subject === subject &&
     (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
