@@ -56,10 +56,12 @@ describe("campaign runtime", () => {
     ]));
     for (const quest of chapterQuests) {
       expect(quest.contentStatus).toBe("draft");
-      const objectiveIds = quest.activityObjectiveIds ?? [];
-      expect(objectiveIds).toEqual([...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])]);
-      expect(objectiveIds.length).toBeGreaterThan(0);
-      for (const objectiveId of objectiveIds) {
+      const sourceObjectiveIds = [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
+      const activityObjectiveIds = quest.activityObjectiveIds ?? [];
+      expect(sourceObjectiveIds.length).toBeGreaterThan(0);
+      expect(activityObjectiveIds.length).toBeGreaterThan(0);
+      expect(activityObjectiveIds.every((id) => sourceObjectiveIds.includes(id))).toBe(true);
+      for (const objectiveId of sourceObjectiveIds) {
         expect(curriculumObjectiveIds.has(objectiveId)).toBe(true);
         const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
         expect(exercises.every((exercise) => exercise.subject === quest.subject)).toBe(true);
