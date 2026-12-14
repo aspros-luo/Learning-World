@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
 import {
-  briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeQuest, getCampaignQuest,
+  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeQuest, getCampaignQuest,
   initialCampaignProgress, isQuestActivityComplete, isQuestAvailable,
   markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
@@ -20,6 +20,7 @@ interface ProfileState {
   profiles: LearnerProfile[];
   activeProfileId: string;
   addProfile: (name: string) => void;
+  activateCampaignChapter: (chapterId: string) => void;
   selectProfile: (id: string) => void;
   submit: (exercise: Exercise, answer: string) => boolean;
   startCampaignQuest: (questId: string) => void;
@@ -57,6 +58,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         lighthouseBriefed: legacyProgress.lighthouseBriefed ?? hasCampaignProgress,
         completedQuestIds,
         collectedClueIds,
+        activeChapterId: legacyProgress.activeChapterId ?? "ch1",
       };
       const activeQuestId = campaignProgress.activeQuestId;
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...campaignProgress, activeQuestId: null }, activeQuestId)
@@ -100,6 +102,11 @@ export const useProfiles = create<ProfileState>()(
         }));
         return attempt.correct;
       },
+      activateCampaignChapter: (chapterId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: activateChapter(profile.campaignProgress, chapterId) }
+          : profile),
+      })),
       startCampaignQuest: (questId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, campaignProgress: startQuest(profile.campaignProgress, questId) }
