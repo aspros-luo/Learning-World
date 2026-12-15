@@ -1,0 +1,60 @@
+{
+  "id": "gong-zizhen-ji-hai-za-shi",
+  "gradeBand": "5-6",
+  "objectiveIds": [
+    "zh5-u4-kp02",
+    "zh5-u4-kp04"
+  ],
+  "title": "己亥杂诗",
+  "subtitle": "读懂诗人的愿望与对人才的期待",
+  "poet": {
+    "name": "龚自珍",
+    "dynasty": "清代",
+    "dates": "1792—1841",
+    "introduction": "龚自珍是清代思想家、文学家，诗文常表达对现实的思考和改革愿望。"
+  },
+  "originalText": [
+    "九州生气恃风雷，",
+    "万马齐喑究可哀。",
+    "我劝天公重抖擞，",
+    "不拘一格降人才。"
+  ],
+  "vocabulary": [
+    {
+      "term": "生气",
+      "explanation": "生机、活力。"
+    },
+    {
+      "term": "恃",
+      "explanation": "依靠。"
+    },
+    {
+      "term": "万马齐喑",
+      "explanation": "许多马都沉默无声，比喻沉闷的局面。"
+    },
+    {
+      "term": "不拘一格",
+      "explanation": "不局限于一种规格或方式。"
+    }
+  ],
+  "translation": "要使国家充满生机，需要像风雷一样的变革力量；万马无声的沉闷局面令人悲哀。我劝天公重新振作精神，不要拘泥于一种方式，让更多人才出现。",
+  "appreciation": "前两句写沉闷局面，后两句提出期待。诗人借“风雷”“万马齐喑”等形象表达希望社会焕发生机、人才得到重视的愿望。",
+  "culturalContext": "诗歌中的“风雷”是形象表达，不是天气预报。理解诗意时，要把比喻和诗人的现实关切联系起来。",
+  "learningObjectives": [
+    "理解关键字词和比喻性表达。",
+    "体会诗人对社会活力和人才的期待。",
+    "联系具体材料表达自己的责任感与想法。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 5,
+      "term": "first",
+      "status": "pending",
+      "note": "课程地图暂映射至五年级上册家国情怀单元；需以用户实际教材原页核对。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [],
+  "challenges": []
+}
