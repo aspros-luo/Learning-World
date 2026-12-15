@@ -49,6 +49,7 @@ describe("chapter Boss assessment", () => {
     expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
     expect(getBoss("ch1-storm-guardian-advanced")?.requiredPhase).toBe("transfer");
+    expect(getBoss("ch1-bridge-guardian")?.scenarioDescription).toContain("语文、英语和数学");
   });
 
   it("uses all twelve selected objectives for the Chapter 1 assessment", () => {
