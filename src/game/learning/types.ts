@@ -6,10 +6,17 @@ export type AnswerSpec =
  | { kind:"number"; accepted:number[]; tolerance?:number }
  | { kind:"choice"; accepted:string[] }
  | { kind:"text"; accepted:string[]; caseSensitive?:boolean };
+export interface ResponseRubric {
+  intro: string;
+  criteria: { id: string; label: string }[];
+  exemplar: string;
+}
+
 export interface Exercise {
  id:string; objectiveId:string; subject:Subject; phase:LearningPhase;
  context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
  assessmentDifficulty?:AssessmentDifficulty;
+ responseRubric?: ResponseRubric;
  answer:AnswerSpec; hint:string; explanation:string;
 }
 export interface LearningAttempt {
