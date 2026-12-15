@@ -79,7 +79,7 @@ function Paths() {
       <PathStrip ax={17} az={-2} bx={19} bz={-3} w={1.8} />
       {STORM_ALTAR_ROUTE.slice(0, -1).map((point, index) => {
         const next = STORM_ALTAR_ROUTE[index + 1];
-        return <PathStrip key={`storm-route-${index}`} ax={point.x} az={point.z} bx={next.x} bz={next.z} w={2} />;
+        return next ? <PathStrip key={`storm-route-${index}`} ax={point.x} az={point.z} bx={next.x} bz={next.z} w={2} /> : null;
       })}
       <PathStrip ax={-4} az={0} bx={-3} bz={-4} w={1.8} />
       <mesh position={[-4, 0.025, 0.5]} rotation-x={-Math.PI / 2} receiveShadow>
