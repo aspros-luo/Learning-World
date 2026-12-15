@@ -79,6 +79,34 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.campaignProgress.completedQuestIds).toEqual(expect.arrayContaining(CH1_QUEST_IDS));
   });
 
+  it("auto-completes a transfer lesson when the learner already has the required evidence", () => {
+    let record = emptyLearningRecord;
+    let attemptedAt = 1;
+    for (const objectiveId of ["en5-vocabulary-in-context", "en5-dialogue"]) {
+      for (const phase of ["understand", "apply", "transfer"] as const) {
+        const exercise = {
+          id: `prior-${objectiveId}-${phase}`, objectiveId, subject: "english" as const, phase,
+          context: `prior-${objectiveId}-${phase}`, prompt: "Choose the correct answer.",
+          answer: { kind: "number" as const, accepted: [1] }, hint: "Think again.", explanation: "Correct.",
+        };
+        record = recordAttempt(record, createAttempt(exercise, "1", attemptedAt++));
+      }
+    }
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile, record,
+        campaignProgress: {
+          ...profile.campaignProgress, crossedBridge: true,
+          completedQuestIds: ["ch1-math-number-tools", "ch1-english-first-contact"],
+        },
+      })),
+    }));
+    useProfiles.getState().startCampaignQuest("ch1-english-caravan-reply");
+    const campaign = useProfiles.getState().profiles[0]!.campaignProgress;
+    expect(campaign.activeQuestId).toBeNull();
+    expect(campaign.completedQuestIds).toContain("ch1-english-caravan-reply");
+  });
+
   it("records a Boss victory as the chapter completion milestone", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
@@ -91,7 +119,7 @@ describe("learner profile progress", () => {
     for (const [id, subject] of [
       ["ma5-u2-kp01", "math"], ["ma5-u2-kp05", "math"], ["zh5-u1-kp01", "chinese"],
       ["zh5-u1-kp03", "chinese"], ["en5-vocabulary-in-context", "english"],
-      ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"],
+      ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"], ["zh5-u1-kp02", "chinese"],
     ] as const) useProfiles.getState().recordCorrectBattleAnswer(id, subject);
     expect(useProfiles.getState().profiles[0]?.campaignProgress.bossClearedChapterIds).toContain("ch1");
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(true);
