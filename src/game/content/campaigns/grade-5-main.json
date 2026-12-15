@@ -506,8 +506,7 @@
             "zh5-u8-kp04"
           ],
           "activityObjectiveIds": [
-            "zh5-u4-kp01",
-            "zh5-u5-kp01"
+            "zh5-u1-kp02"
           ]
         },
         {
@@ -566,8 +565,7 @@
             "ma5-practice-kp02"
           ],
           "activityObjectiveIds": [
-            "ma5-u6-kp01",
-            "ma5-u1-kp01"
+            "ma5-u3-kp01"
           ]
         },
         {
@@ -587,7 +585,6 @@
             "en5-sentence-building"
           ],
           "activityObjectiveIds": [
-            "en5-reading",
             "en5-expression"
           ]
         }
