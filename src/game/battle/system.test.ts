@@ -11,6 +11,12 @@ describe("battle progression", () => {
       .toContain("ch1-bridge-guardian");
   });
 
+  it("sprinkles a small forest encounter after the first forest commission", () => {
+    const available = getAvailableBosses(initialBattleProgress, ["ch2-chinese-reading"]).map((boss) => boss.id);
+    expect(available).toContain("ch2-thorn-guardian");
+    expect(available).not.toContain("ch2-forest-warden");
+  });
+
   it("does not allow a boss to start before its assessment prerequisites", () => {
     expect(startBoss(initialBattleProgress, "ch2-forest-warden", ["ch2-chinese-reading"])).toEqual(initialBattleProgress);
     const ready = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
