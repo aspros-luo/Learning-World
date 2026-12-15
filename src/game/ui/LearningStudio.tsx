@@ -60,27 +60,36 @@ export function LearningStudio() {
     lighthouseBriefed: campaignProgress.lighthouseBriefed,
   }, campaignProgress);
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest && activeQuest.subject !== "integrated" ? activeQuest.subject : null;
-  const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    if (learningObjectiveIds.length > 0) {
+    if (activeQuest && activeQuestSubject) {
       setSubject(activeQuestSubject);
-      const objectiveIds = getQuestObjectiveIds(activeQuest);
-      const pendingObjectiveId = objectiveIds.find((id) =>
+      const pendingObjectiveId = activeObjectiveIds.find((id) =>
         !record.objectives[id]?.successfulPhases.includes("understand"),
       );
       const firstExercise = pendingObjectiveId
         ? exercises.find((item) => item.objectiveId === pendingObjectiveId && item.phase === "understand")
         : nextExercise(
-            exercises.filter((item) => item.subject === activeQuestSubject && objectiveIds.includes(item.objectiveId)),
+            exercises.filter((item) => item.subject === activeQuestSubject && activeObjectiveIds.includes(item.objectiveId)),
             record,
             activeQuestSubject,
           );
       setSelected(firstExercise?.id ?? "");
+    } else if (activeBossId) {
+      const nextBossExercise = nextExercise(
+        exercises.filter((item) => activeBossObjectiveIds.includes(item.objectiveId)),
+        record,
+        subject,
+      ) ?? exercises.find((item) => activeBossObjectiveIds.includes(item.objectiveId) && canAttemptExercise(item, record));
+      if (nextBossExercise) {
+        setSubject(nextBossExercise.subject);
+        setSelected(nextBossExercise.id);
+      }
     } else {
       const next = nextExercise(exercises.filter((item) => item.subject === subject), record, subject);
       if (next) setSelected(next.id);
@@ -92,36 +101,35 @@ export function LearningStudio() {
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    const pendingQuestObjectiveId = learningObjectiveIds.length > 0
+    const pendingObjectiveId = learningObjectiveIds.length > 0
       ? learningObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
       : undefined;
     return exercises.filter((exercise) =>
       exercise.subject === subject &&
       (learningObjectiveIds.length === 0
-        || (pendingQuestObjectiveId
-          ? exercise.objectiveId === pendingQuestObjectiveId && exercise.phase === "understand"
+        || (pendingObjectiveId
+          ? exercise.objectiveId === pendingObjectiveId && exercise.phase === "understand"
           : learningObjectiveIds.includes(exercise.objectiveId))) &&
       canAttemptExercise(exercise, record),
     );
-  }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), activeQuestSubject, profile?.record]);
+  }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), profile?.record]);
   const subjectExercises = exercises.filter((exercise) =>
     exercise.subject === subject &&
-    (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
+    (learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)),
   );
   const record = profile?.record ?? emptyLearningRecord;
   const recommendedExercise = useMemo(() => {
-    // During a multi-objective commission, finish each declared understanding activity
-    // before sending the learner deeper into another objective's phases.
-    if (activeQuest && activeQuestSubject) {
+    if (learningObjectiveIds.length > 0) {
       const pendingObjectiveId = learningObjectiveIds.find((id) =>
         !record.objectives[id]?.successfulPhases.includes("understand"),
       );
       if (pendingObjectiveId) {
-        return exercises.find((item) =>
+        const first = exercises.find((item) =>
           item.objectiveId === pendingObjectiveId
           && item.phase === "understand"
           && canAttemptExercise(item, record),
         );
+        if (first) return first;
       }
     }
     return nextExercise(subjectExercises, record, subject);
