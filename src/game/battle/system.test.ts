@@ -115,6 +115,12 @@ describe("chapter Boss assessment", () => {
     }
   });
 
+  it("assigns application to every basic Boss and independent transfer to every advanced Boss", () => {
+    for (const boss of BOSS_CATALOG) {
+      expect(boss.requiredPhase).toBe(boss.difficulty === "advanced" ? "transfer" : "apply");
+    }
+  });
+
   it("keeps later chapter and full-year Boss scopes distinct", () => {
     const ch2QuestIds = getCampaignQuestsForChapter("ch2").map((quest) => quest.id);
     expect(getAvailableBosses(initialBattleProgress, ch2QuestIds.slice(0, -1))).toEqual([]);
