@@ -138,10 +138,12 @@ describe("campaign runtime", () => {
       }
     }
     const sentenceExercise = exercises.find((exercise) => exercise.id === "en5-sentence-building-apply");
-    expect(sentenceExercise?.context).toBe("ch2-forest-position-sentence-apply");
-    expect(sentenceExercise?.answer.kind).toBe("text");
-    expect(sentenceExercise?.choices).toBeUndefined();
-    expect(sentenceExercise?.answer.kind === "text" ? sentenceExercise.answer.accepted : []).toContain("The caravan is near the old tree.");
+    expect(sentenceExercise).toBeDefined();
+    expect(sentenceExercise!.context).toBe("ch2-forest-position-sentence-apply");
+    expect(sentenceExercise!.answer.kind).toBe("text");
+    expect(sentenceExercise!.choices).toBeUndefined();
+    const acceptedSentences = sentenceExercise!.answer.kind === "text" ? sentenceExercise!.answer.accepted : [];
+    expect(acceptedSentences).toContain("The caravan is near the old tree.");
   });
 
   it("requires the declared transfer phase for a transfer lesson", () => {
