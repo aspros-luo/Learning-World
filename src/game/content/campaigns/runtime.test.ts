@@ -168,10 +168,10 @@ describe("campaign runtime", () => {
     expect(isChapterComplete(progress, "ch2")).toBe(false);
 
     const retelling = quests.find((quest) => quest.id === "ch2-folk-story")!;
-    const retellingProgress = Object.fromEntries(getQuestObjectiveIds(retelling).map((objectiveId) => [
+    const retellingProgress: Record<string, ObjectiveProgress> = Object.fromEntries(getQuestObjectiveIds(retelling).map((objectiveId) => [
       objectiveId,
-      { ...ready(objectiveId), subject: "chinese" as const, successfulPhases: ["understand", "apply"] as const,
-        verifiedPhases: ["understand"] as const, selfAssessmentAttempts: 1 },
+      { ...ready(objectiveId), subject: "chinese" as const, successfulPhases: ["understand", "apply"],
+        verifiedPhases: ["understand"], selfAssessmentAttempts: 1 } as ObjectiveProgress,
     ]));
     expect(isQuestActivityComplete(retelling, retellingProgress)).toBe(true);
     expect(retellingProgress["zh5-u3-kp02"]?.verifiedPhases).toEqual(["understand"]);
