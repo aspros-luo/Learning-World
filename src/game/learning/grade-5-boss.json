@@ -691,6 +691,1414 @@
       },
       "hint": "A good reply should answer the question and give clear directions.",
       "explanation": "The first reply gives two clear steps and directly answers the request for a safe route."
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u2-kp01",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u2-kp01",
+      "contextText": "档案员要找出商队最后一次经过溪谷的时间。档案有目录、人物索引和完整日记。",
+      "prompt": "哪种查找方式最有效？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从第一页逐字读完整本日记"
+        },
+        {
+          "id": "b",
+          "label": "先查人物索引和时间记录，再精读相关段落"
+        },
+        {
+          "id": "c",
+          "label": "只看封面插图"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确定要找的信息，再选择最可能包含它的栏目。",
+      "explanation": "人物索引和时间记录最贴近查找目的，定位后再精读能减少无关阅读。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u2-kp01",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u2-kp01",
+      "contextText": "守林人要确认哪种树能在潮湿背阴处生长。资料分为外形、习性和用途。",
+      "prompt": "怎样查找最有针对性？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "优先查看植物习性中的生长环境"
+        },
+        {
+          "id": "b",
+          "label": "把所有植物名称抄一遍"
+        },
+        {
+          "id": "c",
+          "label": "只阅读用途介绍"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "阅读目的决定材料和方法；要找生长环境，就查习性。",
+      "explanation": "选择与问题直接相关的栏目，再核对具体说明，才是有目的的阅读。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u2-kp02",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u2-kp02",
+      "contextText": "你要从一段长记录里找出商队为什么停下。记录中有连续几句描述同一件事。",
+      "prompt": "怎样读能更集中？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每读一个字就停下来"
+        },
+        {
+          "id": "b",
+          "label": "带着“为什么停下”这个问题，按意群读并标记原因"
+        },
+        {
+          "id": "c",
+          "label": "只读最后一个字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先明确问题，再把词语连成意思完整的语组。",
+      "explanation": "带着问题阅读并按意群理解，可以保持注意力和句意连贯。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u2-kp02",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u2-kp02",
+      "contextText": "救援队收到一份路线说明，需要确认集合点是否在古树旁。",
+      "prompt": "哪种方法更合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "快速扫过所有页，不核对地点"
+        },
+        {
+          "id": "b",
+          "label": "围绕集合点关键词定位，再读完整句确认关系"
+        },
+        {
+          "id": "c",
+          "label": "只记住出现次数最多的词"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "关键词能帮助定位，但要读完整句确认信息。",
+      "explanation": "先定位关键词，再结合上下文确认，避免只凭单词误判。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u2-kp03",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u2-kp03",
+      "contextText": "档案记载：先下了三天大雨，接着溪水上涨，后来商队改走山脊小路。",
+      "prompt": "哪项顺序正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先改道，再下雨，最后溪水上涨"
+        },
+        {
+          "id": "b",
+          "label": "先下雨，再涨水，最后改道"
+        },
+        {
+          "id": "c",
+          "label": "先涨水，再改道，最后下雨"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "留意“先、接着、后来”等时间词。",
+      "explanation": "按时间线索整理，事件顺序是降雨、涨水、改道。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u2-kp03",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u2-kp03",
+      "contextText": "守林人说：树桥被风吹断，所以他先带孩子们撤到高地，雨停后才回来修桥。",
+      "prompt": "哪项说明了事件因果？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "撤到高地是因为树桥被风吹断后存在危险"
+        },
+        {
+          "id": "b",
+          "label": "修桥发生在撤离之前"
+        },
+        {
+          "id": "c",
+          "label": "孩子们导致树桥断裂"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "“所以”前后常连接原因和结果。",
+      "explanation": "树桥断裂造成危险，因此守林人先撤离，再在安全后修桥。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u2-kp04",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u2-kp04",
+      "contextText": "商队队员发现同伴掉队，主动停下来等候，还把自己的水分给对方。",
+      "prompt": "最能从行动推断出什么品质？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "自私"
+        },
+        {
+          "id": "b",
+          "label": "关心同伴、有责任感"
+        },
+        {
+          "id": "c",
+          "label": "粗心"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从人物实际做了什么来判断，不要只看外表。",
+      "explanation": "停下来等候并分享饮水，体现了关心他人和责任感。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u2-kp04",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u2-kp04",
+      "contextText": "一位向导发现地图有误，主动承认并带队重新核对路线，没有把责任推给别人。",
+      "prompt": "最恰当的人物评价是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "诚实负责，愿意承担责任"
+        },
+        {
+          "id": "b",
+          "label": "喜欢冒险，不顾后果"
+        },
+        {
+          "id": "c",
+          "label": "不愿与人合作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用人物在关键事件中的选择作为判断依据。",
+      "explanation": "主动承认错误并修正路线，说明他诚实且有责任心。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u2-kp05",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u2-kp05",
+      "contextText": "你要写一段话表现守林人勇敢。",
+      "prompt": "以下哪项最有说服力？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "守林人很勇敢"
+        },
+        {
+          "id": "b",
+          "label": "暴雨中守林人返回危险的桥边，把被困的小鹿引到安全处"
+        },
+        {
+          "id": "c",
+          "label": "守林人穿着绿色外套"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择能表现品质的典型行动，而不是直接贴标签。",
+      "explanation": "返回危险处救助小鹿的行动具体表现了勇敢。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u2-kp05",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u2-kp05",
+      "contextText": "档案要写出商队队长善于担当。",
+      "prompt": "以下哪项细节最典型？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "队长的背包是棕色的"
+        },
+        {
+          "id": "b",
+          "label": "遇到路线争议时，队长先听取队员意见，再带领大家核对地图并承担决策责任"
+        },
+        {
+          "id": "c",
+          "label": "队长每天都带着水壶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "典型事例应直接支撑要表现的品质。",
+      "explanation": "听取意见、核对证据并承担决策责任，能具体表现担当。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u3-kp01",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u3-kp01",
+      "contextText": "守林人讲述：小鹿迷路后，山雀带它找到泉水，最后小鹿回到鹿群。",
+      "prompt": "概括故事时最应抓住什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小鹿、山雀帮助寻找水源并安全回家这一关键情节"
+        },
+        {
+          "id": "b",
+          "label": "森林里所有树木的颜色"
+        },
+        {
+          "id": "c",
+          "label": "讲故事时天气有多热"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "抓住推动故事发展的关键事件。",
+      "explanation": "关键情节构成故事主线，枝节描写不应取代主要事件。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u3-kp01",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u3-kp01",
+      "contextText": "故事里，石匠帮助村民修桥，拒绝独占报酬，最后大家共同建成安全通道。",
+      "prompt": "哪项最能概括人物形象？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "石匠诚实、乐于助人，故事围绕共同修桥展开"
+        },
+        {
+          "id": "b",
+          "label": "石匠喜欢石头的颜色"
+        },
+        {
+          "id": "c",
+          "label": "故事只是在介绍桥的长度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "同时关注人物选择和关键事件。",
+      "explanation": "石匠拒绝独占报酬并帮助村民，体现诚实与互助精神。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u3-kp02",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u3-kp02",
+      "contextText": "你要把守林人的故事讲给刚到森林的救援队听。",
+      "prompt": "怎样安排更容易听懂？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先讲结局，再随意补充人物"
+        },
+        {
+          "id": "b",
+          "label": "按起因、经过、结果组织，并补充关键人物的行动"
+        },
+        {
+          "id": "c",
+          "label": "只讲自己最喜欢的一句话"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "复述要有清楚的情节顺序。",
+      "explanation": "按起因、经过、结果复述，听众更容易理解故事发展。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u3-kp02",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u3-kp02",
+      "contextText": "小队要在篝火旁复述传说，听众没读过原故事。",
+      "prompt": "怎样表达最合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只报出人物名字"
+        },
+        {
+          "id": "b",
+          "label": "先交代人物和起因，再讲关键冲突与结果，适当加入人物语言和动作"
+        },
+        {
+          "id": "c",
+          "label": "把所有细节逐字背下来"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "照顾听众的理解顺序，并用少量关键细节增强画面感。",
+      "explanation": "完整结构加上有代表性的语言动作，能让复述清楚又生动。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u3-kp03",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u3-kp03",
+      "contextText": "传说中，森林里的古树每到月圆就会发光，并向迷路的人指路。",
+      "prompt": "这体现了民间故事的哪种特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "完全按科学实验记录事实"
+        },
+        {
+          "id": "b",
+          "label": "运用奇特想象赋予自然事物神奇能力"
+        },
+        {
+          "id": "c",
+          "label": "只列出树木的种类"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "留意故事中超出日常现实的想象。",
+      "explanation": "古树发光并指路是超常想象，也是民间故事常见表达方式。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u3-kp03",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u3-kp03",
+      "contextText": "传说里，村民每年春天一起修渠，并把第一桶水分享给邻居。",
+      "prompt": "这类情节可能反映什么文化观念？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "劳动互助、共享水源和敬畏自然"
+        },
+        {
+          "id": "b",
+          "label": "个人独占所有资源"
+        },
+        {
+          "id": "c",
+          "label": "不需要与他人合作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从故事中的共同活动理解它承载的价值观。",
+      "explanation": "共同修渠和分享水源体现团结互助、珍惜自然资源的观念。"
+    },
+    {
+      "id": "ch2-boss-basic-zh5-u3-kp04",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-zh5-u3-kp04",
+      "contextText": "原故事反复描写山路颜色、树叶形状，还写了三次相同的寻找过程。",
+      "prompt": "缩写时应该怎样处理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "保留关键人物、主要冲突和结果，删去重复描写"
+        },
+        {
+          "id": "b",
+          "label": "删掉故事结尾"
+        },
+        {
+          "id": "c",
+          "label": "把所有句子原样抄写"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "缩写不是随意删句，要保留故事主线。",
+      "explanation": "保留关键情节和因果，压缩重复枝节，才能保持故事完整。"
+    },
+    {
+      "id": "ch2-boss-advanced-zh5-u3-kp04",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-zh5-u3-kp04",
+      "contextText": "你要把一篇长传说缩成一段发给商队的短讯。",
+      "prompt": "哪种修改更合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "删去人物做出关键选择的情节"
+        },
+        {
+          "id": "b",
+          "label": "保留起因、关键行动和结果，把重复景物描写合并"
+        },
+        {
+          "id": "c",
+          "label": "只留下最后一句话"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查缩写后，读者是否还能理解事情为何发生、如何发展和结果。",
+      "explanation": "保留主线事件并压缩重复描写，能让短文简洁且连贯。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u4-kp01",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u4-kp01",
+      "contextText": "石阵入口的叶形石板沿中间竖线对折后，两边完全重合。",
+      "prompt": "这条竖线是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "对称轴"
+        },
+        {
+          "id": "b",
+          "label": "旋转中心"
+        },
+        {
+          "id": "c",
+          "label": "平移方向"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "对折后两边完全重合的直线就是对称轴。",
+      "explanation": "图形沿这条直线对折后完全重合，因此它是对称轴。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u4-kp01",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u4-kp01",
+      "contextText": "信标上的蝴蝶图案左右两翼对应点到中间直线的距离相等。",
+      "prompt": "怎样判断中间直线是对称轴？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只要线段经过图形就可以"
+        },
+        {
+          "id": "b",
+          "label": "对折后两侧对应部分能完全重合"
+        },
+        {
+          "id": "c",
+          "label": "只要图形颜色相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "判断关键是对应部分能否沿直线对折重合。",
+      "explanation": "对称轴把图形分成可以完全重合的两部分。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u4-kp02",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u4-kp02",
+      "contextText": "地图上标记点A向右移动4格，再向上移动2格。",
+      "prompt": "用方向和格数描述这次平移，应怎样说？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向左4格、向下2格"
+        },
+        {
+          "id": "b",
+          "label": "向右4格、向上2格"
+        },
+        {
+          "id": "c",
+          "label": "向右2格、向上4格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "分别记录水平方向和竖直方向。",
+      "explanation": "移动方向与格数分别是向右4格、向上2格。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u4-kp02",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u4-kp02",
+      "contextText": "信号石从坐标(2,3)平移到(7,3)。",
+      "prompt": "它发生了怎样的平移？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向右平移5格"
+        },
+        {
+          "id": "b",
+          "label": "向上平移5格"
+        },
+        {
+          "id": "c",
+          "label": "向左平移5格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "横坐标增加表示向右移动。",
+      "explanation": "横坐标从2变成7，增加5，因此向右平移5格。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u4-kp03",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u4-kp03",
+      "contextText": "圆形信号盘围绕中央固定钉转动，钉子的位置始终不变。",
+      "prompt": "中央固定钉表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "对称轴"
+        },
+        {
+          "id": "b",
+          "label": "旋转中心"
+        },
+        {
+          "id": "c",
+          "label": "平移距离"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "旋转时保持不动的固定点是旋转中心。",
+      "explanation": "图形围绕中央固定钉转动，因此固定钉所在点是旋转中心。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u4-kp03",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u4-kp03",
+      "contextText": "箭头从正上方顺时针转到正右方。",
+      "prompt": "箭头旋转了多少度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "90°"
+        },
+        {
+          "id": "b",
+          "label": "180°"
+        },
+        {
+          "id": "c",
+          "label": "270°"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从正上方顺时针到正右方是四分之一圈。",
+      "explanation": "一周是360°，四分之一圈是90°。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u4-kp04",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u4-kp04",
+      "contextText": "石阵图案先向右平移3格，再绕中心顺时针旋转90°。",
+      "prompt": "它使用了哪种图形运动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只有平移"
+        },
+        {
+          "id": "b",
+          "label": "只有轴对称"
+        },
+        {
+          "id": "c",
+          "label": "平移和旋转的组合运动"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "留意题目中连续出现的两种运动。",
+      "explanation": "先平移再旋转，属于组合图形运动。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u4-kp04",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u4-kp04",
+      "contextText": "设计信号花纹时，每一片叶形先绕中心旋转半圈，再整体向上移动2格。",
+      "prompt": "怎样描述这个设计？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "旋转与平移组合"
+        },
+        {
+          "id": "b",
+          "label": "只有平移"
+        },
+        {
+          "id": "c",
+          "label": "只有旋转"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分别识别局部旋转和整体移动。",
+      "explanation": "图形先旋转再平移，使用了两种运动方式。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u5-kp01",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u5-kp01",
+      "contextText": "每盏森林灯需要4块晶石，安装x盏灯。",
+      "prompt": "一共需要多少块晶石？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "x+4"
+        },
+        {
+          "id": "b",
+          "label": "4x"
+        },
+        {
+          "id": "c",
+          "label": "x÷4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "每盏4块，x盏就是4个x相加。",
+      "explanation": "4+4+…（x个4）可以写成4x。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u5-kp01",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u5-kp01",
+      "contextText": "每个补给箱装a包种子，准备了6个箱子，另有3包备用。",
+      "prompt": "总共有多少包种子？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6a+3"
+        },
+        {
+          "id": "b",
+          "label": "a+6+3"
+        },
+        {
+          "id": "c",
+          "label": "6(a+3)"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先表示6个箱子的总量，再加备用数量。",
+      "explanation": "6个箱子共6a包，再加3包备用，总量是6a+3。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u5-kp02",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u5-kp02",
+      "contextText": "第1座树灯需要3块晶石，此后每增加一座树灯，就多需要2块晶石。",
+      "prompt": "第n座树灯所需晶石数可以表示为？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3n"
+        },
+        {
+          "id": "b",
+          "label": "2n+1"
+        },
+        {
+          "id": "c",
+          "label": "3+2n"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "第1项是3，之后每项增加2。",
+      "explanation": "第n项为3+2(n-1)=2n+1。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u5-kp02",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u5-kp02",
+      "contextText": "信号阵列第1层有5颗晶石，每增加一层就多3颗。",
+      "prompt": "第n层晶石数怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5n+3"
+        },
+        {
+          "id": "b",
+          "label": "3n+2"
+        },
+        {
+          "id": "c",
+          "label": "5+3(n-1)"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "首项5，之后增加n-1次，每次3颗。",
+      "explanation": "第n层是5+3(n-1)，也可化简为3n+2。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u5-kp03",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u5-kp03",
+      "contextText": "每只探测器需要2节电池，森林小队安装x只探测器，另准备5节备用电池。",
+      "prompt": "电池总数应怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2x+5"
+        },
+        {
+          "id": "b",
+          "label": "2+x+5"
+        },
+        {
+          "id": "c",
+          "label": "x÷2+5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先算探测器所需电池，再加备用电池。",
+      "explanation": "探测器需要2x节，再加5节备用，总数为2x+5。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u5-kp03",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u5-kp03",
+      "contextText": "每张地图售价m元，买4张地图，另付6元运输费。",
+      "prompt": "总费用怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4+m+6"
+        },
+        {
+          "id": "b",
+          "label": "4(m+6)"
+        },
+        {
+          "id": "c",
+          "label": "4m+6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "数量乘单价，再加固定费用。",
+      "explanation": "4张地图共4m元，加6元运输费，总费用为4m+6。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u7-kp01",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u7-kp01",
+      "contextText": "森林袋中只有蓝色石子，随机取出一颗。",
+      "prompt": "取出蓝色石子属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不可能事件"
+        },
+        {
+          "id": "b",
+          "label": "确定事件"
+        },
+        {
+          "id": "c",
+          "label": "不确定事件"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "袋中只有蓝色石子，结果没有其他可能。",
+      "explanation": "无论怎样取，都会取到蓝色石子，因此是确定事件。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u7-kp01",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u7-kp01",
+      "contextText": "信号盒里只有红色和绿色两种晶石，不看颜色随机取一颗。",
+      "prompt": "取到红色晶石属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "确定事件"
+        },
+        {
+          "id": "b",
+          "label": "不可能事件"
+        },
+        {
+          "id": "c",
+          "label": "不确定事件"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "结果可能是红色，也可能是绿色。",
+      "explanation": "有两种可能结果，事先无法确定具体取到哪种，因此是不确定事件。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u7-kp02",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u7-kp02",
+      "contextText": "袋甲有8颗晶石，其中6颗是蓝色；袋乙有8颗，其中3颗是蓝色。",
+      "prompt": "随机取一颗，哪个袋取到蓝色晶石的可能性更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "袋甲"
+        },
+        {
+          "id": "b",
+          "label": "袋乙"
+        },
+        {
+          "id": "c",
+          "label": "一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较蓝色晶石数量，两个袋子的总数相同。",
+      "explanation": "袋甲有6颗蓝色，袋乙有3颗蓝色，总数相同，袋甲可能性更大。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u7-kp02",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u7-kp02",
+      "contextText": "两个转盘面积相同。甲有4个相等区域，其中3个是绿色；乙只有1个绿色区域。",
+      "prompt": "哪个转盘更容易停在绿色？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "乙"
+        },
+        {
+          "id": "b",
+          "label": "甲"
+        },
+        {
+          "id": "c",
+          "label": "一样大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较相同大小区域中绿色所占份数。",
+      "explanation": "甲有3/4是绿色，乙有1/4是绿色，所以甲更容易停在绿色。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u7-kp03",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u7-kp03",
+      "contextText": "自然观察员重复掷信号骰子20次，记录到6点出现4次。",
+      "prompt": "这里的4次表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "下一次一定出现6点"
+        },
+        {
+          "id": "b",
+          "label": "这20次试验中实际出现6点的次数"
+        },
+        {
+          "id": "c",
+          "label": "以后每20次都会出现4次"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "试验数据记录已经发生的结果，不保证未来。",
+      "explanation": "4次是本次试验中6点出现的实际频数。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u7-kp03",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u7-kp03",
+      "contextText": "小队试验摸球30次，红球出现18次，蓝球出现12次。",
+      "prompt": "可以得出哪项结论？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "下一次一定摸到红球"
+        },
+        {
+          "id": "b",
+          "label": "这次试验中红球出现次数比蓝球多，但不能保证下一次结果"
+        },
+        {
+          "id": "c",
+          "label": "红球永远比蓝球更容易出现"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "区分本次频数与下一次的确定结果。",
+      "explanation": "本次试验红球18次多于蓝球12次，但随机试验的下一次结果仍不确定。"
+    },
+    {
+      "id": "ch2-boss-basic-ma5-u7-kp04",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-ma5-u7-kp04",
+      "contextText": "两名玩家各抽一张卡。甲有3张中奖卡，乙只有1张中奖卡，其余都是空白卡。",
+      "prompt": "这套规则公平吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "公平，卡片总数一样就行"
+        },
+        {
+          "id": "b",
+          "label": "不公平，两人的中奖机会不同"
+        },
+        {
+          "id": "c",
+          "label": "公平，因为每人都能抽一次"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "公平要比较双方获得有利结果的机会。",
+      "explanation": "甲乙中奖卡数量不同，中奖机会不相同，因此规则不公平。"
+    },
+    {
+      "id": "ch2-boss-advanced-ma5-u7-kp04",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-ma5-u7-kp04",
+      "contextText": "甲盒有4张卡，其中2张红卡；乙盒有6张卡，其中3张红卡。",
+      "prompt": "随机抽一张，谁抽到红卡的可能性更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "甲盒"
+        },
+        {
+          "id": "b",
+          "label": "乙盒"
+        },
+        {
+          "id": "c",
+          "label": "两盒机会相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "比较红卡占总数的比例，不只比较红卡数量。",
+      "explanation": "甲盒红卡比例为2/4=1/2，乙盒为3/6=1/2，两盒机会相同。"
+    },
+    {
+      "id": "ch2-boss-basic-en5-instruction-comprehension",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-en5-instruction-comprehension",
+      "contextText": "救援队收到指令：“Take three blue stones to the old tree.”",
+      "prompt": "你应该拿什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "三块蓝色石头，送到老树旁"
+        },
+        {
+          "id": "b",
+          "label": "两块红色石头，送到河边"
+        },
+        {
+          "id": "c",
+          "label": "三片绿色树叶，送到营地"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把指令拆成数量、颜色、物品和地点。",
+      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。"
+    },
+    {
+      "id": "ch2-boss-advanced-en5-instruction-comprehension",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-en5-instruction-comprehension",
+      "contextText": "队长发来消息：“Go past the tall pine, then turn left at the stream.”",
+      "prompt": "正确的行动顺序是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先过溪，再向右转"
+        },
+        {
+          "id": "b",
+          "label": "经过高大的松树，再到溪边左转"
+        },
+        {
+          "id": "c",
+          "label": "停在松树前，不再前进"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "按 then 前后的顺序执行路线指令。",
+      "explanation": "先经过高松树，再在溪边左转，顺序和方向都要理解准确。"
+    },
+    {
+      "id": "ch2-boss-basic-en5-sentence-building",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "forest-warden-basic-en5-sentence-building",
+      "contextText": "你要告诉救援队：“商队在古树旁。”",
+      "prompt": "哪句话表达正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "The caravan is near the old tree."
+        },
+        {
+          "id": "b",
+          "label": "The caravan are old tree."
+        },
+        {
+          "id": "c",
+          "label": "Caravan near is tree old."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "描述位置可用主语 + is + near + 地点。",
+      "explanation": "The caravan is near the old tree. 表示商队在古树附近。"
+    },
+    {
+      "id": "ch2-boss-advanced-en5-sentence-building",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "forest-warden-advanced-en5-sentence-building",
+      "contextText": "你要向远方伙伴说明：“我们需要两张地图。”",
+      "prompt": "哪句话最自然？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "We needs two map."
+        },
+        {
+          "id": "b",
+          "label": "We need two maps."
+        },
+        {
+          "id": "c",
+          "label": "We two maps need is."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "We 后用 need；two 后面的可数名词用复数。",
+      "explanation": "We need two maps. 语序、主谓搭配和名词复数都正确。"
     }
   ]
 }
