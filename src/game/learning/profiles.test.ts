@@ -47,15 +47,17 @@ describe("learner profile progress", () => {
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-math-number-tools");
 
-    const makeExercise = (objectiveId: string, context: string) => ({
-      id: `understand-${objectiveId}`, objectiveId, subject: "math" as const,
-      phase: "understand" as const, context, prompt: "计算并检查。",
+    const makeExercise = (objectiveId: string, phase: "understand" | "apply", context: string) => ({
+      id: `${phase}-${objectiveId}-${context}`, objectiveId, subject: "math" as const,
+      phase, context, prompt: "计算并检查。",
       answer: { kind: "number" as const, accepted: [1] }, hint: "想一想。", explanation: "检查结果。",
     });
-    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "bridge"), "1")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "understand", "bridge"), "1")).toBe(true);
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-math-number-tools");
-    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "workshop"), "1")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "apply", "market"), "1")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "understand", "workshop"), "1")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "apply", "fair"), "1")).toBe(true);
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.completedQuestIds).toContain("ch1-math-number-tools");

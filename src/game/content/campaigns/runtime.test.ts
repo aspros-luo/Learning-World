@@ -13,7 +13,7 @@ import campaignData from "./grade-5-main.json";
 const exercises = starterPack.exercises as unknown as Exercise[];
 const ready = (objectiveId: string): ObjectiveProgress => ({
   objectiveId, subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
-  successfulPhases: ["understand"], distinctContexts: ["first"], intervalDays: 1,
+  successfulPhases: ["understand", "apply"], distinctContexts: ["first"], intervalDays: 1,
   easeFactor: 2.5, dueAt: Date.now() + 86400000, lastAttemptAt: Date.now(), masteredAt: null,
 });
 
@@ -69,7 +69,8 @@ describe("campaign runtime", () => {
   it("requires understanding evidence for every declared activity objective, not mastery", () => {
     const quest = getCampaignQuests().find((item) => item.id === "ch1-math-number-tools")!;
     const ids = getQuestObjectiveIds(quest);
-    expect(isQuestActivityComplete(quest, { [ids[0]!]: ready(ids[0]!) })).toBe(false);
+    const understandOnly = (objectiveId: string): ObjectiveProgress => ({ ...ready(objectiveId), successfulPhases: ["understand"] });
+    expect(isQuestActivityComplete(quest, Object.fromEntries(ids.map((id) => [id, understandOnly(id)])))).toBe(false);
     expect(isQuestActivityComplete(quest, Object.fromEntries(ids.map((id) => [id, ready(id)])))).toBe(true);
   });
 
