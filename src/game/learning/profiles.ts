@@ -172,7 +172,9 @@ export const useProfiles = create<ProfileState>()(
       })),
       startBoss: (bossId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
+          ? profile.campaignProgress.activeQuestId
+            ? profile
+            : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),
       })),
       recordCorrectBattleAnswer: () => set((state) => ({
@@ -193,7 +195,7 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 5,
+      version: 6,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
