@@ -119,7 +119,7 @@ export function Player() {
       activeChapterId === "ch1"
       && repaired
       && playerLive.x > BRIDGE_FAR_BANK_X
-      && !campaignProgress?.lighthouseBriefed
+      && !campaignProgress?.crossedBridge
       && !s.dialog
     ) s.markCrossed();
   });
