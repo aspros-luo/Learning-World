@@ -161,9 +161,9 @@ function inWater(x: number, z: number, repaired: boolean) {
   return true;
 }
 
-function blocked(x: number, z: number, repaired: boolean, obstacles: Circle[]) {
+function blocked(x: number, z: number, repaired: boolean, obstacles: Circle[], waterEnabled: boolean) {
   if (Math.abs(x) > BOUNDS - PLAYER_RADIUS || Math.abs(z) > BOUNDS - PLAYER_RADIUS) return true;
-  if (inWater(x, z, repaired)) return true;
+  if (waterEnabled && inWater(x, z, repaired)) return true;
   for (const o of obstacles) if (Math.hypot(x - o.x, z - o.z) < o.r + PLAYER_RADIUS) return true;
   return false;
 }
