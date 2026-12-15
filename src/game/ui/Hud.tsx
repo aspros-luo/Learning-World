@@ -168,7 +168,7 @@ function QuestTracker() {
 
 function InteractControl({ touch }: { touch: boolean }) {
   const nearby = useGame((s) => s.nearby);
-  const busy = useGame((s) => !!s.dialog || s.mathOpen || s.learningOpen || s.celebrate || s.paused || s.help);
+  const busy = useGame((s) => !!s.dialog || s.mathOpen || s.learningOpen || s.poetAcademyOpen || s.celebrate || s.paused || s.help);
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
   const isWorldClue = nearby === "observation-board" || nearby === "supply-crates" || nearby === "signal-beacon" || nearby === "forest-pattern-stone" || nearby === "city-blueprint-board" || nearby === "heritage-inscription";
