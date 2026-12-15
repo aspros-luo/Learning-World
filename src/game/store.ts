@@ -149,7 +149,7 @@ export const useGame = create<GameState>()(
       startCampaignQuest: (questId) => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-        if (!profile || !isQuestAvailable(profile.campaignProgress, questId)) return;
+        if (!profile || profile.battleProgress.activeBossId || !isQuestAvailable(profile.campaignProgress, questId)) return;
         profileState.startCampaignQuest(questId);
         set({ learningOpen: true });
       },
