@@ -217,8 +217,11 @@ export function LearningStudio() {
           setCompletedQuestTitle("击败守护者！战斗胜利");
         }
       } else {
+        const shieldWasActive = (useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress.shieldCharges ?? 0) > 0;
         recordIncorrectBattleAnswer();
-        setBattleFeedback("这次没有命中，连击暂时中断。生命和能量不会扣除，再想一想！");
+        setBattleFeedback(shieldWasActive
+          ? "🛡️ 知识护盾抵消了失误，连击保持！再试一次。"
+          : "这次没有命中，连击暂时中断。生命和能量不会扣除，再想一想！");
       }
     }
     if (!correct || !activeQuest || !profile) return;
@@ -384,7 +387,7 @@ export function LearningStudio() {
                       {battlePhase && <p className="mt-1 text-xs font-semibold text-secondary-foreground">{battlePhase.title}：{battlePhase.description}</p>}
                       <div className="mt-2 flex items-center justify-between text-xs">
                         <span>⚡ {battleProgress.combo} 连击</span>
-                        <span>能量 {battleProgress.energy}/100</span>
+                        <span>能量 {battleProgress.energy}/100 · 护盾 {battleProgress.shieldCharges}</span>
                         <span>目标 {battleProgress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</span>
                       </div>
                       <div className="mt-2 grid grid-cols-3 gap-1">
@@ -395,7 +398,9 @@ export function LearningStudio() {
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
                               const result = useBattleSkill(id);
-                              if (result.used) setBattleFeedback("✨ " + skill.title + "造成 " + result.damage + " 点伤害！");
+                              if (result.used) setBattleFeedback(id === "knowledgeShield"
+                                ? "🛡️ 知识护盾已生成：下次答错不会中断连击。"
+                                : "✨ " + skill.title + "造成 " + result.damage + " 点伤害！");
                               const latest = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
                               if (latest && !latest.activeBossId && latest.defeatedBossIds.includes(activeBoss.id)) {
                                 setCompletedQuestTitle("击败守护者！战斗胜利");
