@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -52,6 +52,32 @@ describe("Morninglight Village interactables", () => {
       for (let step = 1; step <= steps; step++) {
         const ratio = step / steps;
         const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
+  it("keeps the market-to-Boss route clear around the station landmark", () => {
+    const first = STORM_ALTAR_ROUTE[0];
+    const second = STORM_ALTAR_ROUTE[1];
+    const length = Math.hypot(second.x - first.x, second.z - first.z);
+    let position = {
+      x: first.x + (second.x - first.x) / length * 1.3,
+      z: first.z + (second.z - first.z) / length * 1.3,
+    };
+    for (let segment = 1; segment < STORM_ALTAR_ROUTE.length; segment++) {
+      const targetPoint = STORM_ALTAR_ROUTE[segment];
+      const distance = Math.hypot(targetPoint.x - position.x, targetPoint.z - position.z);
+      const steps = Math.ceil(distance / 0.35);
+      const start = { ...position };
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = {
+          x: start.x + (targetPoint.x - start.x) * ratio,
+          z: start.z + (targetPoint.z - start.z) * ratio,
+        };
         position = resolveMove(position.x, position.z, target.x, target.z, true, OBSTACLES, false);
         expect(position.x).toBeCloseTo(target.x);
         expect(position.z).toBeCloseTo(target.z);
