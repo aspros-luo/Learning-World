@@ -181,7 +181,7 @@ export function HeritageWorld() {
       <InscriptionStone available={chineseDone && !inscriptionRecorded && !active} />
       <HeritageNpc id="heritage-poet" title="诗文讲习师" robe="#8a6c9f" available={!chineseDone && !active} />
       <HeritageNpc id="heritage-surveyor" title="遗迹测绘员" robe="#668c83" available={chineseDone && inscriptionRecorded && !mathDone && !active} />
-      <HeritageNpc id="heritage-guide" title="文明遗迹向导" robe="#b77b4f" available={mathDone && !englishDone && !active} />
+      <HeritageNpc id="heritage-guide" title="文明遗迹向导" robe="#b77b4f" available={(mathDone && !englishDone && !active) || isChapterComplete(progress, "ch4")} />
       {isChapterComplete(progress, "ch4") && (
         <Html position={[12, 3.2, 0]} center distanceFactor={14}>
           <div className="world-label world-label-near">✓ 诗与文明远征完成</div>
