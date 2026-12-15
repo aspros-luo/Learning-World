@@ -78,6 +78,7 @@ export const useGame = create<GameState>()(
   poetAcademyOpen: false,
       finalTrialOpen: false,
       setLearningOpen: (learningOpen) => set({ learningOpen }),
+      setPoetAcademyOpen: (poetAcademyOpen) => set({ poetAcademyOpen }),
       startFinalTrial: () => {
         const state = useProfiles.getState();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
