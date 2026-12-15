@@ -116,11 +116,7 @@ export function LearningStudio() {
       const next = nextExercise(exercises.filter((item) => item.subject === subject && learningObjectiveIds.includes(item.objectiveId)), record, subject);
       if (next) setSelected(next.id);
     }
-    setAnswer("");
-    setFeedback(null);
-    setBattleFeedback(null);
-    setShowHint(false);
-  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|"), profile?.record]);
+  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|")]);
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
@@ -177,6 +173,16 @@ export function LearningStudio() {
     && hasReviewExercises
     && !hasDueReview;
   const exercise = available.find((item) => item.id === selected) ?? (activeQuest ? recommendedExercise : available[0]);
+  useEffect(() => {
+    setAnswer("");
+    setFeedback(null);
+    setShowHint(false);
+  }, [exercise?.id, activeId]);
+
+  useEffect(() => {
+    if (activeQuest?.id || activeBossId) setBattleFeedback(null);
+  }, [activeQuest?.id, activeBossId, activeId]);
+
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
   const masteredCount = profile
     ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
