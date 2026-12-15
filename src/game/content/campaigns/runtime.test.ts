@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   activateChapter, briefCampaign, collectCampaignClue, completeQuest, getCampaignChapterTitle, getCampaignClue, getCampaignClues, getCampaignQuests, getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete, isChapterUnlocked, markCampaignBridgeCrossed,
-  isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest,
+  isCampaignClueAvailable, isFirstChapterComplete, isQuestActivityComplete, isQuestAvailable, startQuest, completeFinalTrial,
 } from "./runtime";
 import type { Exercise, ObjectiveProgress } from "../../learning/types";
 import starterPack from "../../learning/grade-5-starter.json";
@@ -332,6 +332,40 @@ describe("campaign runtime", () => {
     progress = completeQuest(progress, "ch4-english-culture");
     expect(isChapterComplete(progress, "ch4")).toBe(true);
     expect(isChapterUnlocked(progress, "ch5")).toBe(true);
+  });
+
+  it("requires the three final commissions and the integrated trial before chapter five completes", () => {
+    const progress = {
+      ...readyProgress,
+      activeChapterId: "ch5",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
+        "ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis",
+      ],
+    };
+    expect(isChapterUnlocked(progress, "ch5")).toBe(true);
+    expect(isChapterComplete(progress, "ch5")).toBe(false);
+    expect(completeFinalTrial({ ...progress, completedQuestIds: progress.completedQuestIds.filter((id) => id !== "ch5-math-synthesis") }))
+      .toEqual({ ...progress, completedQuestIds: progress.completedQuestIds.filter((id) => id !== "ch5-math-synthesis") });
+    const completed = completeFinalTrial(progress);
+    expect(completed.finalTrialCompleted).toBe(true);
+    expect(isChapterComplete(completed, "ch5")).toBe(true);
+    expect(completeFinalTrial(completed)).toBe(completed);
+  });
+
+  it("maps every final-trial activity objective to four-phase starter exercises", () => {
+    const quests = getCampaignQuestsForChapter("ch5");
+    const exerciseObjectives = new Set(starterExercises.map((exercise) => exercise.objectiveId));
+    const activityIds = quests.flatMap((quest) => getQuestObjectiveIds(quest));
+    expect(activityIds).toHaveLength(6);
+    for (const objectiveId of activityIds) {
+      const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(exerciseObjectives.has(objectiveId), objectiveId).toBe(true);
+      expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+    }
   });
 
   it("provides four distinct phases for every chapter-four source objective", () => {
