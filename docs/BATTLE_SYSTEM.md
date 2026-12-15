@@ -64,7 +64,7 @@ Boss 是每章的最后一节课，也是章节综合考核。它不是独立于
 - `src/game/learning/profiles.ts`：按学习者保存 Boss 进度，并在胜利后写入章节通关状态。
 - `src/game/ui/LearningStudio.tsx`：把有效学习证据转换为 Boss 命中，展示题目、反馈与技能。
 - `src/game/ui/Hud.tsx`：显示 Boss 入口、基础/进阶选择、战斗状态和奖励；本章 Boss 可挑战时自动展开。
-- `src/game/scene/World.tsx`：呈现第一章苏醒的风暴核心、集市开放和庆典装饰。
+- `src/game/scene/BossAvatar.tsx`：统一呈现当前章节的 Boss；第一章 Boss 位于风暴核心区域。`src/game/scene/World.tsx` 负责集市开放和庆典装饰。
 
 Boss 读取 Campaign 中的课程目标，不在战斗代码中复制知识点清单，也不负责改变学习掌握规则。
 
