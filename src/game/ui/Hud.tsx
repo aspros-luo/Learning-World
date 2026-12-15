@@ -114,7 +114,9 @@ function QuestTracker() {
         ? forestObjective
         : campaignProgress.activeChapterId === "ch3"
           ? cityObjective
-          : campaignProgress.lighthouseBriefed
+          : campaignProgress.activeChapterId === "ch4"
+            ? heritageObjective
+            : campaignProgress.lighthouseBriefed
           ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
             ? !campaignProgress.collectedClueIds.includes("village-observation")
               ? "去村庄广场边的观察记录牌，收集第一条线索"
