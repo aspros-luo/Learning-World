@@ -159,6 +159,10 @@ describe("chapter Boss assessment", () => {
     expect(getAvailableBosses(initialBattleProgress, ch2QuestIds.slice(0, -1))).toEqual([]);
     expect(getAvailableBosses(initialBattleProgress, ch2QuestIds)
       .map((boss) => boss.id)).toEqual(["ch2-forest-warden", "ch2-forest-warden-advanced"]);
+    expect(startBoss(initialBattleProgress, "ch2-forest-warden", ch2QuestIds.slice(0, -1)))
+      .toEqual(initialBattleProgress);
+    expect(startBoss(initialBattleProgress, "ch2-forest-warden", ch2QuestIds))
+      .toMatchObject({ activeBossId: "ch2-forest-warden" });
     expect(getBossObjectiveIds("grade5-final-guardian")).toHaveLength(74);
     expect(getBossObjectiveIds("grade5-final-guardian-advanced")).toHaveLength(74);
   });
