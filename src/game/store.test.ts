@@ -6,7 +6,7 @@ import { initialCampaignProgress, isFirstChapterComplete } from "./content/campa
 import { initialBattleProgress } from "./battle/system";
 import { emptyLearningRecord } from "./learning/engine";
 
-const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
+const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
 
 afterEach(() => {
   useGame.persist.clearStorage();
