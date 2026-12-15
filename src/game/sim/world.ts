@@ -78,6 +78,8 @@ export const STORM_ALTAR_ROUTE = [
   { x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z + 2 },
   STORM_ALTAR_APPROACH,
 ] as const;
+export const CARAVAN_ARRIVAL = { x: 22.5, z: 10.8 };
+
 export const MARKET_STALLS = [
   { x: 19.2, z: 6.2, r: 1.15 },
   { x: 23.2, z: 6.2, r: 1.15 },
@@ -120,7 +122,7 @@ function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: numbe
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [...Object.values(NPCS), SPAWN, WELL, WORKSHOP, RECORDS_STATION, STORM_ALTAR, ...MARKET_STALLS];
+  const spots = [...Object.values(NPCS), SPAWN, WELL, WORKSHOP, RECORDS_STATION, STORM_ALTAR, CARAVAN_ARRIVAL, ...MARKET_STALLS];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
