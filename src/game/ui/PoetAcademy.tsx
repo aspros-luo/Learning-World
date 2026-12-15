@@ -4,7 +4,8 @@ import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 
 export function PoetAcademy() {
-  const [open, setOpen] = useState(false);
+  const open = useGame((state) => state.poetAcademyOpen);
+  const setOpen = useGame((state) => state.setPoetAcademyOpen);
   const [showChallenge, setShowChallenge] = useState(false);
   const [selectedId, setSelectedId] = useState("");
   const activeChapterId = useProfiles((state) =>
