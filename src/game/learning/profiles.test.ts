@@ -62,6 +62,15 @@ describe("learner profile progress", () => {
     const before = useProfiles.getState().profiles[0]!.record.attempts.length;
     expect(useProfiles.getState().submit(makeExercise("apply", true), "勇士救鸟。", true)).toBe(false);
     expect(useProfiles.getState().profiles[0]!.record.attempts).toHaveLength(before);
+
+    const retelling = "勇士听见小鸟在树上呼救，便爬上树轻轻托住鸟巢，把它放回稳固的树枝上。小鸟安稳下来，勇士确认它安全后才离开。";
+    expect(retelling.length).toBeGreaterThanOrEqual(30);
+    expect(useProfiles.getState().submit(makeExercise("apply", true), retelling, true)).toBe(true);
+    const progress = useProfiles.getState().profiles[0]!.record.objectives["ma5-u2-kp01"]!;
+    expect(progress.selfAssessmentAttempts).toBe(1);
+    expect(progress.successfulPhases).toContain("apply");
+    expect(progress.verifiedPhases).not.toContain("apply");
+    expect(progress.status).not.toBe("mastered");
   });
 
   it("does not skip the first mainline lesson after crossing the bridge", () => {
