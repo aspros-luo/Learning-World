@@ -192,7 +192,10 @@ export function LearningStudio() {
     const nextAvailableExercise = activeQuest && pendingStep
       ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, currentRecord))
       : nextExercise(
-          exercises.filter((item) => item.subject === nextSubject && (!activeQuestSubject || activeObjectiveIds.includes(item.objectiveId))),
+          exercises.filter((item) => item.subject === nextSubject
+            && learningObjectiveIds.includes(item.objectiveId)
+            && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
+            && (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))),
           currentRecord,
           nextSubject,
         );
