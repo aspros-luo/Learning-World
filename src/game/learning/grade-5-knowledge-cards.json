@@ -581,9 +581,9 @@
       "objectiveId": "en5-reading",
       "subject": "english",
       "title": "理解简短实用文本中的关键信息",
-      "summary": "closed on Sunday 表示周日关闭。",
-      "remember": "先定位句子中的 closed on...；closed 表示关闭。",
-      "example": "List: 2 apples, 3 bottles of water. 3 bottles of water 表示三瓶水。"
+      "summary": "在标识、便条、清单、时间表和简短对话中，先定位人物、地点、时间、数量和行动，再结合顺序词与否定信息判断应该怎样安排。",
+      "remember": "先找 who / where / when / what；再留意 first、then、before、after、closed、opens 等词；最后把分散的信息合起来检查计划是否可行。",
+      "example": "Meet at the East Gate at 8:50. Bus 2 leaves at 9:20. The museum closes at 11:30. 需要同时读出集合地点、时间、交通方式和开放时间。"
     },
     {
       "objectiveId": "en5-expression",
