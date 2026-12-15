@@ -41,6 +41,7 @@ export function LearningStudio() {
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [knowledgeCardOpen, setKnowledgeCardOpen] = useState(false);
+  const [selectedHandbookObjectiveId, setSelectedHandbookObjectiveId] = useState<string | null>(null);
   const [newName, setNewName] = useState("");
   const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
 
@@ -154,6 +155,16 @@ export function LearningStudio() {
     (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
     (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
+  const handbookCards = useMemo(() => knowledgeCards.filter((card) =>
+    !activeQuest && !activeBossId && card.subject === subject && handbookObjectiveIds.includes(card.objectiveId),
+  ), [subject, activeQuest?.id, activeBossId, handbookObjectiveIds.join("|")]);
+  const selectedHandbookCard = handbookCards.find((card) => card.objectiveId === selectedHandbookObjectiveId)
+    ?? handbookCards[0];
+  useEffect(() => {
+    if (activeQuest || activeBossId) return;
+    const nextObjectiveId = selectedHandbookCard?.objectiveId ?? null;
+    if (selectedHandbookObjectiveId !== nextObjectiveId) setSelectedHandbookObjectiveId(nextObjectiveId);
+  }, [activeQuest?.id, activeBossId, selectedHandbookCard?.objectiveId, selectedHandbookObjectiveId]);
   const record = profile?.record ?? emptyLearningRecord;
   const recommendedExercise = useMemo(() => {
     if (activeQuest && activeQuestSubject) {
@@ -186,7 +197,9 @@ export function LearningStudio() {
     && !hasUnfinishedPhase
     && hasReviewExercises
     && !hasDueReview;
-  const exercise = available.find((item) => item.id === selected) ?? (activeQuest ? recommendedExercise : available[0]);
+  const exercise = activeQuest || activeBossId
+    ? available.find((item) => item.id === selected) ?? (activeQuest ? recommendedExercise : available[0])
+    : available.find((item) => item.objectiveId === selectedHandbookObjectiveId);
   const isMainlineFirstTeaching = !!activeQuest && exercise?.phase === "understand";
   useEffect(() => {
     setAnswer("");
@@ -200,7 +213,9 @@ export function LearningStudio() {
   }, [activeQuest?.id, activeBossId, activeId]);
 
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
-  const knowledgeCard = exercise ? knowledgeCards.find((card) => card.objectiveId === exercise.objectiveId) : undefined;
+  const knowledgeCard = activeQuest || activeBossId
+    ? exercise ? knowledgeCards.find((card) => card.objectiveId === exercise.objectiveId) : undefined
+    : selectedHandbookCard;
   const masteredCount = profile
     ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
     : 0;
@@ -383,7 +398,7 @@ export function LearningStudio() {
             {!completedQuestTitle && <div className="learning-body">
               <aside className="learning-list">
                 <p className="px-3 pb-2 text-xs text-muted-foreground">按“理解 → 情境应用 → 独立迁移 → 到期复习”的顺序逐步解锁。</p>
-                {available.map((item) => (
+                {activeQuest || activeBossId ? available.map((item) => (
                   <button key={item.id} className={exercise?.id === item.id ? "learning-item selected" : "learning-item"} onClick={() => {
                     setSelected(item.id);
                     resetAnswer();
@@ -391,15 +406,36 @@ export function LearningStudio() {
                     <strong>{phaseNames[item.phase]}</strong>
                     <span>{item.id}{record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase) ? " · 已完成（可重做）" : ""}</span>
                   </button>
-                ))}
-                {available.length === 0 && (
+                )) : handbookCards.map((card) => {
+                  const objectiveProgress = record.objectives[card.objectiveId];
+                  const nextExerciseForCard = available.find((item) => item.objectiveId === card.objectiveId);
+                  return (
+                    <button
+                      key={card.objectiveId}
+                      className={selectedHandbookCard?.objectiveId === card.objectiveId ? "learning-item selected" : "learning-item"}
+                      onClick={() => {
+                        setSelectedHandbookObjectiveId(card.objectiveId);
+                        setSelected(nextExerciseForCard?.id ?? "");
+                        setKnowledgeCardOpen(false);
+                        resetAnswer();
+                      }}
+                    >
+                      <strong>{card.title}</strong>
+                      <span>{nextExerciseForCard ? `可练习：${phaseNames[nextExerciseForCard.phase]}` : objectiveProgress?.status === "mastered" ? "已掌握 · 随时查阅" : "知识卡片 · 暂无到期练习"}</span>
+                    </button>
+                  );
+                })}
+                {(activeQuest || activeBossId) && available.length === 0 && (
                   <p className="p-3 text-sm text-muted-foreground">
                     {subjectExercises.length === 0
-                      ? "完成相关主线课程后，已学知识会收录在这里，方便随时查阅和巩固。"
+                      ? "当前主线目标暂时没有可用练习，请检查课程配置。"
                       : waitingForReview
                         ? "今天的学习阶段已经完成。等到复习时间，再回来巩固这些知识吧！"
                         : "暂时没有可用练习，请稍后再试。"}
                   </p>
+                )}
+                {!activeQuest && !activeBossId && handbookCards.length === 0 && (
+                  <p className="p-3 text-sm text-muted-foreground">完成相关主线课程后，已学知识会收录在这里，方便随时查阅和巩固。</p>
                 )}
               </aside>
 
@@ -528,6 +564,16 @@ export function LearningStudio() {
                     </p>
                   )}
                   <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p>
+                </section>
+              )}
+              {!exercise && !activeQuest && !activeBossId && knowledgeCard && (
+                <section className="learning-exercise">
+                  <span className="chip">知识卡片</span>
+                  <h3 className="mt-3 text-xl font-bold">{knowledgeCard.title}</h3>
+                  <p className="mt-3 text-sm">{knowledgeCard.summary}</p>
+                  <p className="mt-3 text-sm"><strong>记住：</strong>{knowledgeCard.remember}</p>
+                  <p className="mt-3 text-sm text-muted-foreground"><strong>例子：</strong>{knowledgeCard.example}</p>
+                  <p className="mt-4 rounded-xl bg-muted p-3 text-sm text-muted-foreground">这个知识点当前没有到期练习。你可以随时查阅，复习练习开放后再回来巩固。</p>
                 </section>
               )}
             </div>}
