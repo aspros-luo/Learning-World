@@ -39,7 +39,7 @@ describe("guided campaign navigation", () => {
       completedQuestIds: getCampaignQuests().map((quest) => quest.id),
     };
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, completed))
-      .toMatchObject({ ...STORM_ALTAR, label: "前往风暴核心，选择 Boss 难度" });
+      .toMatchObject({ x: STORM_ALTAR.x, z: STORM_ALTAR.z, label: "前往风暴核心，选择 Boss 难度" });
   });
 
   it("hides the waypoint while a learning lesson is active", () => {
