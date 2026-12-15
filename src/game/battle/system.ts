@@ -10,9 +10,9 @@ export interface BossDefinition {
   title: string;
   subtitle: string;
   tier: BossTier;
-  difficulty?: BossDifficulty;
-  /** Advanced assessments require independent-transfer exercises. */
-  requiredPhase?: LearningPhase;
+  difficulty: BossDifficulty;
+  /** Basic uses application; advanced requires independent transfer. */
+  requiredPhase: LearningPhase;
   /** Main-line commissions that must be completed before this assessment appears. */
   requiredQuestIds: string[];
   maxHealth: number;
@@ -61,7 +61,7 @@ export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; description: 
 export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-bridge-guardian", chapterId: "ch1", title: "暴雨守卫", subtitle: "晨光村综合课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic",
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply",
     requiredQuestIds: ["ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
     maxHealth: 110, rewardXp: 80, rewardCoins: 35, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8,
   },
@@ -73,7 +73,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch2-archive-search", "ch2-forest-symmetry", "ch2-english-visitor-message", "ch2-trail-investigation", "ch2-signal-pattern-design", "ch2-folk-story", "ch2-seed-supply-model", "ch2-story-memory", "ch2-chance-trial"],
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch2-archive-search", "ch2-forest-symmetry", "ch2-english-visitor-message", "ch2-trail-investigation", "ch2-signal-pattern-design", "ch2-folk-story", "ch2-seed-supply-model", "ch2-story-memory", "ch2-chance-trial"],
     maxHealth: 115, rewardXp: 90, rewardCoins: 35, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 11,
   },
   {
@@ -83,7 +83,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
     maxHealth: 125, rewardXp: 95, rewardCoins: 36, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 7,
   },
   {
@@ -93,7 +93,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch4-poem-archive", "ch4-ruins-view", "ch4-history-record", "ch4-visitor-guide", "ch4-future-vision", "ch4-seasonal-landscape", "ch4-knowledge-network", "ch4-dynamic-landscape", "ch4-tiling-garden", "ch4-reading-habits", "ch4-book-recommendation"],
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch4-poem-archive", "ch4-ruins-view", "ch4-history-record", "ch4-visitor-guide", "ch4-future-vision", "ch4-seasonal-landscape", "ch4-knowledge-network", "ch4-dynamic-landscape", "ch4-tiling-garden", "ch4-reading-habits", "ch4-book-recommendation"],
     maxHealth: 150, rewardXp: 115, rewardCoins: 45, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 11,
   },
   {
@@ -103,7 +103,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合课堂 · 基础挑战",
-    tier: "final", difficulty: "basic", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
+    tier: "final", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
     maxHealth: 260, rewardXp: 250, rewardCoins: 120, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 37,
     assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
   },
