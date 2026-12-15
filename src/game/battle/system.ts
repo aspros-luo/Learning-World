@@ -62,13 +62,13 @@ export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-bridge-guardian", chapterId: "ch1", title: "暴雨守卫", subtitle: "晨光村综合课堂 · 基础挑战",
     tier: "chapter", difficulty: "basic", requiredPhase: "apply",
-    requiredQuestIds: ["ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
+    requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
     maxHealth: 110, rewardXp: 80, rewardCoins: 35, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8,
   },
   {
     id: "ch1-storm-guardian-advanced", chapterId: "ch1", title: "风暴回响者", subtitle: "晨光村综合课堂 · 进阶挑战（12项独立迁移）",
     tier: "chapter", difficulty: "advanced",
-    requiredQuestIds: ["ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
+    requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
     maxHealth: 180, rewardXp: 160, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
   },
   {
