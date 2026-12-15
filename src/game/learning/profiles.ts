@@ -76,7 +76,12 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
-      return { ...profile, campaignProgress: normalizedProgress, battleProgress: { ...initialBattleProgress, ...(profile.battleProgress ?? {}) } };
+      return { ...profile, campaignProgress: normalizedProgress, battleProgress: {
+          ...initialBattleProgress,
+          ...(profile.battleProgress ?? {}),
+          completedObjectiveIds: profile.battleProgress?.completedObjectiveIds ?? [],
+          coveredSubjects: profile.battleProgress?.coveredSubjects ?? [],
+        } };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
   };
@@ -195,7 +200,7 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 6,
+      version: 7,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
