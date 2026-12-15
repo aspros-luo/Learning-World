@@ -34,6 +34,7 @@ export interface CampaignProgress {
   completedQuestIds: string[];
   collectedClueIds: string[];
   activeChapterId: string;
+  finalTrialCompleted: boolean;
 }
 
 export const initialCampaignProgress: CampaignProgress = {
@@ -43,6 +44,7 @@ export const initialCampaignProgress: CampaignProgress = {
   completedQuestIds: [],
   collectedClueIds: [],
   activeChapterId: "ch1",
+  finalTrialCompleted: false,
 };
 
 export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignProgress {
@@ -72,7 +74,16 @@ export function getCampaignChapterTitle(chapterId: string): string {
 
 export function isChapterComplete(progress: CampaignProgress, chapterId: string): boolean {
   const quests = getCampaignQuestsForChapter(chapterId);
-  return quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
+  const questsComplete = quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
+  return chapterId === "ch5" ? questsComplete && progress.finalTrialCompleted : questsComplete;
+}
+
+export function completeFinalTrial(progress: CampaignProgress): CampaignProgress {
+  const finalQuests = getCampaignQuestsForChapter("ch5");
+  const allFinalQuestsComplete = finalQuests.length > 0
+    && finalQuests.every((quest) => progress.completedQuestIds.includes(quest.id));
+  if (progress.activeChapterId !== "ch5" || progress.finalTrialCompleted || !allFinalQuestsComplete) return progress;
+  return { ...progress, finalTrialCompleted: true };
 }
 
 export function isChapterUnlocked(progress: CampaignProgress, chapterId: string): boolean {
