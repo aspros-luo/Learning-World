@@ -191,8 +191,13 @@ export function LearningStudio() {
     const correct = submit(exercise, answer);
     setFeedback(correct ? "correct" : "wrong");
     if (activeBossId) {
-      if (correct) recordCorrectBattleAnswer();
-      else recordIncorrectBattleAnswer();
+      if (correct) {
+        recordCorrectBattleAnswer();
+        const latestBattle = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
+        if (latestBattle && !latestBattle.activeBossId && latestBattle.defeatedBossIds.includes(activeBossId)) {
+          setCompletedQuestTitle("击败守护者！战斗胜利");
+        }
+      } else recordIncorrectBattleAnswer();
     }
     if (!correct || !activeQuest || !profile) return;
 
@@ -228,7 +233,7 @@ export function LearningStudio() {
 
             {completedQuestTitle && (
               <section className="mt-4 rounded-xl border-2 border-success bg-muted p-4" role="status" aria-live="polite">
-                <p className="text-lg font-bold text-success">🎉 委托已完成：{completedQuestTitle}</p>
+                <p className="text-lg font-bold text-success">🎉 挑战进度：{completedQuestTitle}</p>
                 <p className="mt-1 text-sm text-foreground">
                   {nextWaypoint
                     ? `下一步：${nextWaypoint.label}。关闭学习手册后，跟随冒险世界中的黄色指引标记前进。`
