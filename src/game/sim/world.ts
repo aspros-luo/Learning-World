@@ -101,7 +101,10 @@ function onPath(x: number, z: number, pad: number) {
     { ax: 16.2, az: -3, bx: 14.8, bz: 3 },
     { ax: 14.8, az: 3, bx: 13.2, bz: -4.2 },
     { ax: 17, az: -2, bx: 19, bz: -3 },
-    ...STORM_ALTAR_ROUTE.slice(0, -1).map((point, index) => ({ ax: point.x, az: point.z, bx: STORM_ALTAR_ROUTE[index + 1].x, bz: STORM_ALTAR_ROUTE[index + 1].z })),
+    ...STORM_ALTAR_ROUTE.slice(0, -1).flatMap((point, index) => {
+      const next = STORM_ALTAR_ROUTE[index + 1];
+      return next ? [{ ax: point.x, az: point.z, bx: next.x, bz: next.z }] : [];
+    }),
   ];
   for (const path of paths) {
     const dx = path.bx - path.ax, dz = path.bz - path.az;
