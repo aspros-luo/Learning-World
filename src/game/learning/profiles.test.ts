@@ -3,6 +3,7 @@ import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { migrateProfileState, useProfiles } from "./profiles";
 import { initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { initialBattleProgress } from "../battle/system";
+import type { Exercise } from "./types";
 
 const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
 const baseProfile = {
@@ -49,7 +50,7 @@ describe("learner profile progress", () => {
   });
 
   it("does not accept a short self-reviewed story response even when every rubric box is checked", () => {
-    const makeExercise = (phase: "understand" | "apply", rubric = false) => ({
+    const makeExercise = (phase: "understand" | "apply", rubric = false): Exercise => ({
       id: `writing-${phase}`, objectiveId: "ma5-u2-kp01", subject: "math" as const, phase,
       context: `writing-${phase}`, prompt: "写下你的故事。",
       answer: rubric ? { kind: "text" as const, accepted: [] } : { kind: "number" as const, accepted: [1] },
