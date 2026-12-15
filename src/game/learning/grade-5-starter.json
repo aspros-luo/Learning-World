@@ -3006,7 +3006,7 @@
       "phase": "transfer",
       "context": "impossible",
       "contextText": "袋子里只有蓝球，不看颜色摸一个球。",
-      "prompt": "摸到红球属于哪类事件？",
+      "prompt": "袋中只有蓝球，摸出红球属于哪类事件？",
       "choices": [
         {
           "id": "a",
@@ -3037,7 +3037,7 @@
       "phase": "review",
       "context": "event-review",
       "contextText": "在没有天气信息时，判断明天森林里是否下雨。",
-      "prompt": "这属于哪类事件？",
+      "prompt": "明天森林下雨属于哪类事件？",
       "choices": [
         {
           "id": "b",
@@ -4687,7 +4687,7 @@
       "phase": "review",
       "context": "city-market-square",
       "contextText": "广场一角由长方形（9米×6米）和三角形（底9米、高2米）拼成。",
-      "prompt": "总面积是多少平方米？",
+      "prompt": "扣除三角形花池后，剩下可铺地的面积是多少平方米？",
       "answer": {
         "kind": "number",
         "accepted": [
