@@ -89,7 +89,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch3-city-colossus-advanced", chapterId: "ch3", title: "城市核心机神", subtitle: "智慧之城章节课堂 · 进阶挑战",
     tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
-    maxHealth: 180, rewardXp: 160, rewardCoins: 70, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12,, requiredPhase: "transfer"
+    maxHealth: 180, rewardXp: 160, rewardCoins: 70, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
   },
   {
     id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节课堂 · 基础挑战",
@@ -99,7 +99,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch4-echo-keeper-advanced", chapterId: "ch4", title: "文明回响巨像", subtitle: "诗与文明章节课堂 · 进阶挑战",
     tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch4-poem-archive", "ch4-ruins-view", "ch4-history-record", "ch4-visitor-guide", "ch4-future-vision", "ch4-seasonal-landscape", "ch4-knowledge-network", "ch4-dynamic-landscape", "ch4-tiling-garden", "ch4-reading-habits", "ch4-book-recommendation"],
-    maxHealth: 210, rewardXp: 180, rewardCoins: 80, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18,, requiredPhase: "transfer"
+    maxHealth: 210, rewardXp: 180, rewardCoins: 80, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
   },
   {
     id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合课堂 · 基础挑战",
