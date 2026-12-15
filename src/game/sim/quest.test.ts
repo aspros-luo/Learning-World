@@ -158,6 +158,31 @@ describe("bridge repair quest rules", () => {
     expect(getDialog("city-ambassador", "solved", mathDone, true).choices[0]?.action).toBe("startCityEnglishQuest");
   });
 
+  it("hands the completed city expedition into the heritage ruins", () => {
+    const cityComplete = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch3",
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+      ],
+    };
+    expect(getDialog("city-ambassador", "solved", cityComplete, true).choices[0]?.action).toBe("enterHeritage");
+    const heritage = { ...cityComplete, activeChapterId: "ch4" };
+    expect(getDialog("heritage-poet", "solved", heritage, true).choices[0]?.action).toBe("startHeritageChineseQuest");
+    const chineseDone = { ...heritage, completedQuestIds: [...heritage.completedQuestIds, "ch4-poetry-academy"] };
+    expect(getDialog("heritage-inscription", "solved", chineseDone, true).choices[0]?.action).toBe("recordHeritageInscription");
+    const clueRecorded = { ...chineseDone, collectedClueIds: ["heritage-inscription-observation"] };
+    expect(getDialog("heritage-surveyor", "solved", clueRecorded, true).choices[0]?.action).toBe("startHeritageMathQuest");
+    const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch4-math-data"] };
+    expect(getDialog("heritage-guide", "solved", mathDone, true).choices[0]?.action).toBe("startHeritageEnglishQuest");
+    const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch4-english-culture"] };
+    expect(getDialog("heritage-guide", "solved", complete, true).choices[0]?.action).toBe("enterFinalTrial");
+  });
+
   it("automatically requests the lighthouse briefing only after crossing the repaired bridge", () => {
     const repaired = completeChallenge(initialProgress);
     expect(shouldAutoOpenLighthouseBriefing(repaired)).toBe(false);
