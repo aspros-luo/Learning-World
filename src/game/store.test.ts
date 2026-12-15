@@ -170,6 +170,13 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState().paused).toBe(false);
   });
 
+  it("closes the poetry academy before toggling pause", () => {
+    useGame.getState().setPoetAcademyOpen(true);
+    useGame.getState().closeTop();
+    expect(useGame.getState().poetAcademyOpen).toBe(false);
+    expect(useGame.getState().paused).toBe(false);
+  });
+
   it("does not enter the forest when the first chapter is incomplete", () => {
     useGame.getState().enterForestExpedition();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
