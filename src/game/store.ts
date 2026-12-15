@@ -277,6 +277,7 @@ export const useGame = create<GameState>()(
         if (s.celebrate) set({ celebrate: false });
         else if (s.mathOpen) set({ mathOpen: false, feedback: null });
         else if (s.learningOpen) set({ learningOpen: false });
+        else if (s.poetAcademyOpen) set({ poetAcademyOpen: false });
         else if (s.dialog) set({ dialog: null });
         else if (s.finalTrialOpen) set({ finalTrialOpen: false });
         else if (s.help) set({ help: false });
