@@ -140,6 +140,7 @@ describe("campaign runtime", () => {
     const sentenceExercise = exercises.find((exercise) => exercise.id === "en5-sentence-building-apply");
     expect(sentenceExercise?.context).toBe("ch2-forest-position-sentence-apply");
     expect(sentenceExercise?.answer.kind).toBe("text");
+    expect(sentenceExercise?.choices).toBeUndefined();
     expect(sentenceExercise?.answer.kind === "text" ? sentenceExercise.answer.accepted : []).toContain("The caravan is near the old tree.");
   });
 
