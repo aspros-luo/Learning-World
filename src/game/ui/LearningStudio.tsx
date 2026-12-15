@@ -395,6 +395,7 @@ export function LearningStudio() {
                           <button
                             key={id}
                             className="btn-secondary px-1 py-2 text-xs"
+                            title={skill.title + "：" + skill.description + "；消耗 " + skill.cost + " 能量"}
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
                               const result = useBattleSkill(id);
