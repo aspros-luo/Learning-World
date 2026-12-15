@@ -67,8 +67,8 @@ export const HOUSES: House[] = [
   { x: -18, z: -4, rot: 1.9, roof: "#c8628f", wall: "#f3e4cc", s: 0.9 },
 ];
 export const WELL = { x: -6, z: 2.5 };
-export const WORKSHOP = { x: 8.7, z: 5.5, r: 1.15 };
-export const RECORDS_STATION = { x: 10.5, z: -7.5, r: 0.95 };
+export const WORKSHOP = { x: 8.7, z: 5.5, r: 1.5 };
+export const RECORDS_STATION = { x: 10.5, z: -7.5, r: 1.05 };
 export const LANDMARK = { x: 19, z: -3 };
 export const STORM_ALTAR = { x: 26, z: -8, r: 1.35 };
 export const STORM_ALTAR_APPROACH = { x: STORM_ALTAR.x - STORM_ALTAR.r - PLAYER_RADIUS - 0.4, z: STORM_ALTAR.z };
