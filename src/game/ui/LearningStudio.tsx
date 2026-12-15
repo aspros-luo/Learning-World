@@ -288,7 +288,11 @@ export function LearningStudio() {
                   <p className="mt-2 text-xs text-muted-foreground">按「{activeQuestPhases.map((phase) => phaseNames[phase]).join(" → ")}」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做其他阶段的巩固与延迟复习。</p>
                 </div>
               ) : battleActive && activeBoss ? (
-                <p className="mt-2 text-sm text-muted-foreground">正在挑战「{activeBoss.title}」。本次答题会同时推进 Boss 战斗与知识复习。</p>
+                <div className="mt-2 text-sm text-muted-foreground">
+                  <p>正在挑战「{activeBoss.title}」。本次答题会同时推进 Boss 战斗与知识复习。</p>
+                  {activeBoss.scenarioDescription && <p className="mt-1">{activeBoss.scenarioDescription}</p>}
+                  {activeBoss.requiredPhase === "transfer" && <p className="mt-1 font-semibold">进阶挑战只接受独立迁移题。</p>}
+                </div>
               ) : nextCampaignQuest ? (
                 <p className="mt-2 text-sm text-muted-foreground">下一节主线课是「{nextCampaignQuest.title}」。关闭手册，跟随黄色指引找到委托人；学习手册不会发布或替代主线任务。</p>
               ) : chapterComplete ? (
