@@ -255,7 +255,8 @@ export function LearningStudio() {
   const handleSubmit = () => {
     if (!exercise || !answer.trim()) return;
     const rubricComplete = exercise.responseRubric
-      ? exercise.responseRubric.criteria.every((criterion) => rubricChecks.includes(criterion.id))
+      ? answer.trim().length >= exercise.responseRubric.minimumCharacters
+        && exercise.responseRubric.criteria.every((criterion) => rubricChecks.includes(criterion.id))
       : undefined;
     const correct = submit(exercise, answer, rubricComplete);
     setFeedback(correct ? "correct" : "wrong");
@@ -574,7 +575,7 @@ export function LearningStudio() {
                     }} placeholder="写下你的答案" />
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct" || (!!exercise.responseRubric && exercise.responseRubric.criteria.some((criterion) => !rubricChecks.includes(criterion.id)))} onClick={handleSubmit}>
+                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct" || (!!exercise.responseRubric && (answer.trim().length < exercise.responseRubric.minimumCharacters || exercise.responseRubric.criteria.some((criterion) => !rubricChecks.includes(criterion.id))))} onClick={handleSubmit}>
                       {feedback === "correct" ? "已记录 ✓" : "提交答案"}
                     </button>
                     {feedback === "correct" && recommendedExercise && recommendedExercise.id !== exercise.id && (
@@ -591,7 +592,7 @@ export function LearningStudio() {
                   {battleFeedback && <p className="feedback mt-3" role="status">{battleFeedback}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
-                      {feedback === "correct" ? (exercise.responseRubric ? "表达任务已完成自检。清单帮助你检查结构与细节，但不代表系统已经自动判断了全文质量；可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? "先补充内容，并逐项对照清单检查；如果某项不符合，就修改后再提交。" : "这次还不正确，看看提示，再试一次。"}
+                      {feedback === "correct" ? (exercise.responseRubric ? "表达任务已完成自检。清单帮助你检查结构与细节，但不代表系统已经自动判断了全文质量；可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? `先补充内容（至少 ${exercise.responseRubric.minimumCharacters} 个字符），并逐项对照清单检查；如果某项不符合，就修改后再提交。` : "这次还不正确，看看提示，再试一次。"}
                       <p className="mt-1 text-sm">{exercise.explanation}</p>
                       {feedback === "correct" && activeQuest && isQuestActivityComplete(
                         activeQuest,
