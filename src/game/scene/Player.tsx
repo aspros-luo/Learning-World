@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { BRIDGE_FAR_BANK_X, FOREST_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
