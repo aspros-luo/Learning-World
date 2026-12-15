@@ -38,6 +38,21 @@ describe("Grade 5 curriculum integration", () => {
     }
   });
 
+  it("hands off the four signal fragments in chapter order", () => {
+    const chapter1 = campaign.chapters.find((chapter) => chapter.id === "ch1")!;
+    const chapter3 = campaign.chapters.find((chapter) => chapter.id === "ch3")!;
+    const chapter4 = campaign.chapters.find((chapter) => chapter.id === "ch4")!;
+    const chapter5 = campaign.chapters.find((chapter) => chapter.id === "ch5")!;
+    expect(chapter1.quests.at(-1)?.dialogue.completed).toContain("第一枚信号铭片");
+    expect(chapter1.storyGoal).toContain("第一枚信号铭片");
+    expect(chapter2.quests.at(-1)?.dialogue.completed).toContain("第二枚信号铭片");
+    expect(chapter2.storyGoal).toContain("第二枚信号铭片");
+    expect(chapter3.storyGoal).toContain("第二枚信号铭片");
+    expect(chapter3.quests.at(-1)?.dialogue.completed).toContain("第三枚信号铭片");
+    expect(chapter4.storyGoal).toContain("第四枚信号铭片");
+    expect(chapter5.storyGoal).toContain("四枚信号铭片");
+  });
+
   it("keeps the Forest Guardian's two difficulties tied to the complete Chapter 2 scope", () => {
     expect(chapter2.quests).toHaveLength(9);
     expect(chapter2ObjectiveIds).toHaveLength(22);
