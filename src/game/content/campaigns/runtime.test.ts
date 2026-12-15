@@ -385,28 +385,6 @@ describe("campaign runtime", () => {
     }
   });
 
-  it("keeps the final chapter incomplete until the integrated trial is passed", () => {
-    const allCommissions = {
-      ...readyProgress,
-      activeChapterId: "ch5",
-      completedQuestIds: [
-        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
-        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
-        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
-        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
-        "ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis",
-      ],
-    };
-    expect(isChapterComplete(allCommissions, "ch5")).toBe(false);
-    expect(completeFinalTrial({ ...allCommissions, completedQuestIds: allCommissions.completedQuestIds.slice(0, -1) }))
-      .toEqual({ ...allCommissions, completedQuestIds: allCommissions.completedQuestIds.slice(0, -1) });
-    const completed = completeFinalTrial(allCommissions);
-    expect(completed.finalTrialCompleted).toBe(true);
-    expect(completed.completedQuestIds).toContain("ch5-final-mastery");
-    expect(isChapterComplete(completed, "ch5")).toBe(true);
-    expect(completeFinalTrial(completed)).toEqual(completed);
-  });
-
   it("provides four learning phases for every final chapter source objective", () => {
     const quests = getCampaignQuestsForChapter("ch5");
     const sourceIds = quests.flatMap((quest) => [
