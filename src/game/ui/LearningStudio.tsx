@@ -3,7 +3,7 @@ import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
-import type { Exercise, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
+import type { Exercise, KnowledgeCard, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
