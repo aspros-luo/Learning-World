@@ -86,7 +86,7 @@ describe("village campaign flow", () => {
         ...profile,
         campaignProgress: {
           ...profile.campaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
-          completedQuestIds: [...CH1_QUEST_IDS, "ch2-chinese-reading"],
+          completedQuestIds: [...CH1_QUEST_IDS, "ch2-archive-search"],
         },
       })),
     }));
