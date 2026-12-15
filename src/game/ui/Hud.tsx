@@ -122,6 +122,7 @@ function BattlePanel() {
               <p className="text-xs font-bold text-muted-foreground">⚔️ 正在挑战</p>
               <h2 className="font-display text-lg text-primary">{activeBoss.title}</h2>
               <p className="text-xs text-muted-foreground">{activeBoss.subtitle}</p>
+              {activeBoss.requiredPhase === "transfer" && <p className="mt-1 text-xs text-secondary-foreground">进阶挑战：所有题目都要求把已学知识迁移到新情境中。</p>}
               {battlePhase && <p className="text-xs font-semibold text-secondary-foreground">{battlePhase.title}</p>}
             </div>
             <span className="chip">{activeBoss.tier === "final" ? "全年综合 Boss" : "章节 Boss"}</span>
