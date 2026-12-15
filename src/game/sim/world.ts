@@ -30,7 +30,7 @@ export const CITY_NPCS = {
   "city-ambassador": { x: 12, z: 0, rot: -Math.PI / 2 },
 } as const;
 export const CITY_BLUEPRINT_BOARD = { x: -2, z: -4, rot: 0 };
-export const CITY_RELAY = { x: 6, z: 8, r: 1.3 };
+export const CITY_RELAY = { x: 6, z: 8, r: 1.6 };
 export const HERITAGE_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
 export const HERITAGE_NPCS = {
   "heritage-poet": { x: -10, z: 0, rot: Math.PI / 2 },
