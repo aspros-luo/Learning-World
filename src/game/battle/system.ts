@@ -50,9 +50,9 @@ export interface BattleFeedback {
 export type BattleSkillId = "arcStrike" | "knowledgeShield" | "finalBurst";
 
 export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; cost: number; damage: number }> = {
-  arcStrike: { title: "闪电连击", cost: 20, damage: 24 },
-  knowledgeShield: { title: "知识护盾", cost: 30, damage: 0 },
-  finalBurst: { title: "终结一击", cost: 50, damage: 48 },
+  arcStrike: { title: "闪电连击", description: "造成 24 点伤害", cost: 20, damage: 24 },
+  knowledgeShield: { title: "知识护盾", description: "抵消下一次答错造成的连击中断", cost: 30, damage: 0 },
+  finalBurst: { title: "终结一击", description: "造成 48 点伤害", cost: 50, damage: 48 },
 };
 
 export const BOSS_CATALOG: BossDefinition[] = [
