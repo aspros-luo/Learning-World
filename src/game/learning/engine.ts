@@ -58,6 +58,8 @@ function emptyObjective(objectiveId: string, subject: Subject): ObjectiveProgres
     correctAttempts: 0,
     successfulPhases: [],
     distinctContexts: [],
+    verifiedPhases: [],
+    selfAssessmentAttempts: 0,
     intervalDays: 0,
     easeFactor: 2.5,
     dueAt: null,
@@ -70,7 +72,12 @@ export function recordAttempt(record: LearningRecord, attempt: LearningAttempt):
   const previous = record.objectives[attempt.objectiveId]
     ?? emptyObjective(attempt.objectiveId, attempt.subject);
   const attempts = previous.attempts + 1;
-  const correctAttempts = previous.correctAttempts + (attempt.correct ? 1 : 0);
+  const isSelfReview = attempt.assessmentMode === "self-review";
+  const correctAttempts = previous.correctAttempts + (attempt.correct && !isSelfReview ? 1 : 0);
+  const selfAssessmentAttempts = (previous.selfAssessmentAttempts ?? 0) + (isSelfReview ? 1 : 0);
+  const verifiedPhases = attempt.correct && !isSelfReview && !previous.verifiedPhases?.includes(attempt.phase)
+    ? [...(previous.verifiedPhases ?? []), attempt.phase]
+    : previous.verifiedPhases ?? [];
   const isReview = attempt.phase === "review";
   const failedReview = isReview && !attempt.correct;
   const successfulPhases = attempt.correct && !previous.successfulPhases.includes(attempt.phase)
@@ -78,13 +85,14 @@ export function recordAttempt(record: LearningRecord, attempt: LearningAttempt):
     : failedReview
       ? previous.successfulPhases.filter((phase) => phase !== "review")
       : previous.successfulPhases;
-  const distinctContexts = attempt.correct && !previous.distinctContexts.includes(attempt.contextKey)
+  const distinctContexts = attempt.correct && !isSelfReview && !previous.distinctContexts.includes(attempt.contextKey)
     ? [...previous.distinctContexts, attempt.contextKey]
     : previous.distinctContexts;
 
   const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
   const phaseCoverage = requiredPhases.every((phase) => successfulPhases.includes(phase));
-  const candidateMastery = attempt.correct && phaseCoverage && distinctContexts.length >= 4;
+  const verifiedPhaseCoverage = requiredPhases.every((phase) => verifiedPhases.includes(phase));
+  const candidateMastery = attempt.correct && !isSelfReview && phaseCoverage && verifiedPhaseCoverage && distinctContexts.length >= 4;
   const day = 86_400_000;
 
   // Ordinary practice builds evidence; only a successful delayed review grows the interval.
@@ -129,6 +137,8 @@ export function recordAttempt(record: LearningRecord, attempt: LearningAttempt):
     correctAttempts,
     successfulPhases,
     distinctContexts,
+    verifiedPhases,
+    selfAssessmentAttempts,
     intervalDays,
     easeFactor,
     dueAt,
