@@ -1,0 +1,68 @@
+{
+  "id": "han-yu-zao-chun-cheng-shui-bu",
+  "gradeBand": "5-6",
+  "objectiveIds": [
+    "zh5-u7-kp01",
+    "zh5-u7-kp02",
+    "zh5-u7-kp04"
+  ],
+  "title": "早春呈水部张十八员外",
+  "subtitle": "从远看与近看之间发现早春的细微变化",
+  "poet": {
+    "name": "韩愈",
+    "dynasty": "唐代",
+    "dates": "768—824",
+    "courtesyName": "退之",
+    "introduction": "韩愈是唐代文学家、思想家。此诗通过细腻观察写出早春景色的清新可爱。"
+  },
+  "originalText": [
+    "天街小雨润如酥，",
+    "草色遥看近却无。",
+    "最是一年春好处，",
+    "绝胜烟柳满皇都。"
+  ],
+  "vocabulary": [
+    {
+      "term": "天街",
+      "explanation": "京城街道。"
+    },
+    {
+      "term": "润如酥",
+      "explanation": "细雨滋润柔和，如酥一般。"
+    },
+    {
+      "term": "遥看",
+      "explanation": "从远处看。"
+    },
+    {
+      "term": "绝胜",
+      "explanation": "远远胜过。"
+    }
+  ],
+  "translation": "京城街道上细雨绵绵，滋润着万物。远远望去，草地似乎泛出淡淡的绿色，走近却不容易看清。这正是一年中早春最美的时候，远胜过暮春时满城浓密的烟柳。",
+  "appreciation": "“遥看近却无”写出早春草色若有若无的特点。诗人通过远近视角的变化，表现初春景物细微而新鲜的变化。",
+  "culturalContext": "观察早春时，可以固定观察地点，分别记录远看和近看的差别；也可以隔几天观察一次，比较草木颜色和形态的变化。",
+  "learningObjectives": [
+    "借助关键词想象早春画面。",
+    "按观察视角和时间顺序记录景物。",
+    "抓住景物细微变化写出季节特点。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 5,
+      "term": "first",
+      "status": "pending",
+      "note": "课程地图暂映射至五年级上册四时景物单元；需以用户实际教材原页核对。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [
+    {
+      "label": "古文岛：早春呈水部张十八员外",
+      "url": "https://www.gushiwen.cn/shiwenv_7e09f12b287c.aspx",
+      "purpose": "poem-text"
+    }
+  ],
+  "challenges": []
+}

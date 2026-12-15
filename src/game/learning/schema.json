@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Learning World Exercise Pack",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "grade",
+    "exercises"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "grade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "objectiveId",
+          "subject",
+          "phase",
+          "context",
+          "contextText",
+          "prompt",
+          "answer",
+          "hint",
+          "explanation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "objectiveId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "enum": [
+              "chinese",
+              "math",
+              "english"
+            ]
+          },
+          "phase": {
+            "enum": [
+              "understand",
+              "apply",
+              "transfer",
+              "review"
+            ]
+          },
+          "context": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contextText": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "answer": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "accepted"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "number"
+                  },
+                  "accepted": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  },
+                  "tolerance": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "accepted"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "choice"
+                  },
+                  "accepted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "accepted"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "text"
+                  },
+                  "accepted": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1
+                  },
+                  "caseSensitive": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          },
+          "hint": {
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

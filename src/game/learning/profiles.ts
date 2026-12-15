@@ -1,0 +1,175 @@
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
+import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
+import type { Exercise, LearningRecord } from "./types";
+import {
+  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest,
+  initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
+  markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
+} from "../content/campaigns/runtime";
+
+export interface LearnerProfile {
+  id: string;
+  name: string;
+  createdAt: number;
+  record: LearningRecord;
+  campaignProgress: CampaignProgress;
+}
+
+interface ProfileState {
+  profiles: LearnerProfile[];
+  activeProfileId: string;
+  addProfile: (name: string) => void;
+  activateCampaignChapter: (chapterId: string) => void;
+  selectProfile: (id: string) => void;
+  submit: (exercise: Exercise, answer: string) => boolean;
+  startCampaignQuest: (questId: string) => void;
+  completeCampaignQuest: (questId: string) => void;
+  completeFinalTrial: () => void;
+  collectCampaignClue: (clueId: string) => void;
+  markCampaignBridgeCrossed: () => void;
+  briefCampaign: () => void;
+  resetAllCampaignProgress: () => void;
+  resetActiveProgress: () => void;
+}
+
+const defaultProfile: LearnerProfile = {
+  id: "learner-default",
+  name: "小小探险家",
+  createdAt: 0,
+  record: emptyLearningRecord,
+  campaignProgress: initialCampaignProgress,
+};
+
+type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
+
+/** Adds campaign progress to legacy learner profiles without touching learning evidence. */
+export function migrateProfileState(persistedState: unknown): PersistedProfiles {
+  const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
+  return {
+    profiles: (saved.profiles ?? [defaultProfile]).map((profile) => {
+      const legacyProgress = profile.campaignProgress ?? initialCampaignProgress;
+      const collectedClueIds = legacyProgress.collectedClueIds ?? [];
+      const completedQuestIds = legacyProgress.completedQuestIds ?? [];
+      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
+      const campaignProgress = {
+        ...initialCampaignProgress,
+        ...legacyProgress,
+        crossedBridge: legacyProgress.crossedBridge ?? hasCampaignProgress,
+        lighthouseBriefed: legacyProgress.lighthouseBriefed ?? hasCampaignProgress,
+        completedQuestIds,
+        collectedClueIds,
+        activeChapterId: legacyProgress.activeChapterId ?? "ch1",
+        finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
+      };
+      const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
+        ? campaignProgress
+        : { ...campaignProgress, activeChapterId: "ch1" };
+      const activeQuestId = safeCampaignProgress.activeQuestId;
+      const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
+        ? { ...safeCampaignProgress, activeQuestId: null }
+        : safeCampaignProgress;
+      return { ...profile, campaignProgress: normalizedProgress };
+    }),
+    activeProfileId: saved.activeProfileId ?? defaultProfile.id,
+  };
+}
+
+export const useProfiles = create<ProfileState>()(
+  persist(
+    (set, get) => ({
+      profiles: [defaultProfile],
+      activeProfileId: defaultProfile.id,
+      addProfile: (raw) => {
+        const name = raw.trim();
+        if (!name) return;
+        const id = "learner-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+        set((state) => ({
+          profiles: [...state.profiles, {
+            id, name, createdAt: Date.now(), record: emptyLearningRecord,
+            campaignProgress: initialCampaignProgress,
+          }],
+          activeProfileId: id,
+        }));
+      },
+      selectProfile: (id) => set((state) =>
+        state.profiles.some((profile) => profile.id === id) ? { activeProfileId: id } : {},
+      ),
+      submit: (exercise, answer) => {
+        const state = get();
+        const profile = state.profiles.find((item) => item.id === state.activeProfileId);
+        if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
+        const attempt = createAttempt(exercise, answer);
+        set((current) => ({
+          profiles: current.profiles.map((item) =>
+            item.id === profile.id ? { ...item, record: recordAttempt(item.record, attempt) } : item,
+          ),
+        }));
+        return attempt.correct;
+      },
+      activateCampaignChapter: (chapterId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: activateChapter(profile.campaignProgress, chapterId) }
+          : profile),
+      })),
+      startCampaignQuest: (questId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: startQuest(profile.campaignProgress, questId) }
+          : profile),
+      })),
+      completeCampaignQuest: (questId) => set((state) => {
+        const quest = getCampaignQuest(questId);
+        if (!quest) return state;
+        return {
+          profiles: state.profiles.map((profile) => {
+            if (profile.id !== state.activeProfileId
+              || !isQuestActivityComplete(quest, profile.record.objectives)) return profile;
+            return { ...profile, campaignProgress: completeQuest(profile.campaignProgress, questId) };
+          }),
+        };
+      }),
+      completeFinalTrial: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: markFinalTrialComplete(profile.campaignProgress) }
+          : profile),
+      })),
+      collectCampaignClue: (clueId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: addCampaignClue(profile.campaignProgress, clueId) }
+          : profile),
+      })),
+      markCampaignBridgeCrossed: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: markBridgeCrossed(profile.campaignProgress) }
+          : profile),
+      })),
+      briefCampaign: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: markCampaignBriefed(profile.campaignProgress) }
+          : profile),
+      })),
+      // The world save is shared by all learners, so its campaign reset must stay consistent across profiles too.
+      // Learning records are intentionally preserved.
+      resetAllCampaignProgress: () => set((state) => ({
+        profiles: state.profiles.map((profile) => ({
+          ...profile,
+          campaignProgress: initialCampaignProgress,
+        })),
+      })),
+      resetActiveProgress: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, record: emptyLearningRecord }
+          : profile),
+      })),
+    }),
+    {
+      name: "learning-world-profiles-v1",
+      version: 5,
+      migrate: (persistedState, _version) => migrateProfileState(persistedState),
+      partialize: (state) => ({
+        profiles: state.profiles,
+        activeProfileId: state.activeProfileId,
+      }),
+    },
+  ),
+);

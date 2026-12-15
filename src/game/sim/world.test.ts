@@ -1,0 +1,220 @@
+import { describe, expect, it } from "vitest";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+
+describe("Morninglight Village interactables", () => {
+  it("places the observation board within reach of the village spawn", () => {
+    const distance = Math.hypot(OBSERVATION_BOARD.x - SPAWN.x, OBSERVATION_BOARD.z - SPAWN.z);
+    expect(distance).toBeLessThan(INTERACT_RANGE);
+    expect(INTERACTABLES["observation-board"]).toEqual(OBSERVATION_BOARD);
+    expect(INTERACTABLES["supply-crates"]).toEqual(SUPPLY_CRATES);
+    expect(INTERACTABLES["signal-beacon"]).toEqual(SIGNAL_BEACON);
+  });
+
+  it("keeps the observation board distinct from the village chief", () => {
+    const distance = Math.hypot(OBSERVATION_BOARD.x - NPCS.chief.x, OBSERVATION_BOARD.z - NPCS.chief.z);
+    expect(distance).toBeGreaterThan(INTERACT_RANGE);
+  });
+
+  it("places the later clues within the playable world and protects them from walking through", () => {
+    expect(Math.abs(SUPPLY_CRATES.x)).toBeLessThan(30);
+    expect(Math.abs(SIGNAL_BEACON.x)).toBeLessThan(30);
+    expect(OBSTACLES).toContainEqual({ x: SUPPLY_CRATES.x, z: SUPPLY_CRATES.z, r: 0.7 });
+    expect(OBSTACLES).toContainEqual({ x: SIGNAL_BEACON.x, z: SIGNAL_BEACON.z, r: 0.55 });
+  });
+  it("includes the observation board in world collision obstacles", () => {
+    expect(OBSTACLES).toContainEqual({ x: OBSERVATION_BOARD.x, z: OBSERVATION_BOARD.z, r: 0.45 });
+  });
+});
+describe("Knowledge Forest interactables", () => {
+  it("keeps the forest spawn within interaction range of the first archivist route", () => {
+    expect(Math.abs(FOREST_SPAWN.x)).toBeLessThan(30);
+    expect(INTERACTABLES["forest-archivist"]).toEqual(FOREST_NPCS["forest-archivist"]);
+    expect(INTERACTABLES["forest-naturalist"]).toEqual(FOREST_NPCS["forest-naturalist"]);
+    expect(INTERACTABLES["forest-scout"]).toEqual(FOREST_NPCS["forest-scout"]);
+    expect(INTERACTABLES["forest-pattern-stone"]).toEqual(FOREST_PATTERN_STONE);
+  });
+
+  it("protects forest guides from being walked through", () => {
+    for (const npc of Object.values(FOREST_NPCS)) {
+      expect(FOREST_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+      expect(npc.x).toBeLessThan(4.6);
+    }
+  });
+  it("uses the same forest tree and rock layout for rendering and collision", () => {
+    for (const [x, z, scale] of FOREST_TREES) {
+      expect(FOREST_OBSTACLES).toContainEqual({ x, z, r: 0.72 * scale });
+    }
+    for (const rock of FOREST_ROCKS) expect(FOREST_OBSTACLES).toContainEqual(rock);
+  });
+
+  it("keeps the first forest route clear from the spawn to the archivist", () => {
+    let position = { x: FOREST_SPAWN.x, z: FOREST_SPAWN.z };
+    for (let x = FOREST_SPAWN.x + 0.5; x <= FOREST_NPCS["forest-archivist"].x; x += 0.5) {
+      position = resolveMove(position.x, position.z, x, 0, true, FOREST_OBSTACLES);
+      expect(position).toEqual({ x, z: 0 });
+    }
+  });
+
+  it("keeps the later forest NPC routes traversable around the landmark", () => {
+    const routes = [
+      [FOREST_NPCS["forest-archivist"], FOREST_NPCS["forest-naturalist"]],
+      [FOREST_NPCS["forest-naturalist"], FOREST_NPCS["forest-scout"]],
+    ] as const;
+    for (const [start, end] of routes) {
+      let position = { x: start.x, z: start.z };
+      const distance = Math.hypot(end.x - start.x, end.z - start.z);
+      const steps = Math.ceil(distance / 0.5);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = {
+          x: start.x + (end.x - start.x) * ratio,
+          z: start.z + (end.z - start.z) * ratio,
+        };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, FOREST_OBSTACLES);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
+  it("protects the forest clue landmark from walking through it", () => {
+    expect(FOREST_OBSTACLES).toContainEqual({ x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 });
+  });
+});
+
+describe("Heritage Ruins interactables", () => {
+  it("places the heritage spawn on a clear approach to the poet", () => {
+    expect(INTERACTABLES["heritage-poet"]).toEqual(HERITAGE_NPCS["heritage-poet"]);
+    expect(INTERACTABLES["heritage-surveyor"]).toEqual(HERITAGE_NPCS["heritage-surveyor"]);
+    expect(INTERACTABLES["heritage-guide"]).toEqual(HERITAGE_NPCS["heritage-guide"]);
+    expect(INTERACTABLES["heritage-inscription"]).toEqual(HERITAGE_INSCRIPTION);
+    let position = { x: HERITAGE_SPAWN.x, z: HERITAGE_SPAWN.z };
+    for (let x = HERITAGE_SPAWN.x + 0.5; x <= HERITAGE_NPCS["heritage-poet"].x - 1.3; x += 0.5) {
+      position = resolveMove(position.x, position.z, x, 0, true, HERITAGE_OBSTACLES, false);
+      expect(position).toEqual({ x, z: 0 });
+    }
+  });
+
+  it("keeps the inscription, surveyor and guide route traversable", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return {
+        x: from.x + (to.x - from.x) / length * distance,
+        z: from.z + (to.z - from.z) / length * distance,
+      };
+    };
+    const routes = [
+      [HERITAGE_NPCS["heritage-poet"], HERITAGE_INSCRIPTION, 1.3, 2.1],
+      [HERITAGE_INSCRIPTION, HERITAGE_NPCS["heritage-surveyor"], 2.1, 1.3],
+      [HERITAGE_NPCS["heritage-surveyor"], HERITAGE_NPCS["heritage-guide"], 1.3, 1.3],
+    ] as const;
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { ...from };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, HERITAGE_OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
+  it("protects the temple, inscription and heritage NPCs from walking through them", () => {
+    for (const structure of HERITAGE_STRUCTURES) expect(HERITAGE_OBSTACLES).toContainEqual(structure);
+    expect(HERITAGE_OBSTACLES).toContainEqual({ x: HERITAGE_INSCRIPTION.x, z: HERITAGE_INSCRIPTION.z, r: 1.5 });
+    for (const npc of Object.values(HERITAGE_NPCS)) expect(HERITAGE_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+  });
+});
+
+describe("Star Trial interactables", () => {
+  it("places all four trial characters in the playable world and includes them in collision", () => {
+    expect(Math.abs(TRIAL_SPAWN.x)).toBeLessThan(30);
+    for (const [id, npc] of Object.entries(TRIAL_NPCS)) {
+      expect(INTERACTABLES[id as keyof typeof INTERACTABLES]).toEqual(npc);
+      expect(TRIAL_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+    }
+  });
+
+  it("keeps the route between the three commissions and the guardian traversable", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return { x: from.x + (to.x - from.x) / length * distance, z: from.z + (to.z - from.z) / length * distance };
+    };
+    const routes = [
+      [TRIAL_SPAWN, TRIAL_NPCS["trial-archivist"], 0, 1.3],
+      [TRIAL_NPCS["trial-archivist"], TRIAL_NPCS["trial-engineer"], 1.3, 1.3],
+      [TRIAL_NPCS["trial-engineer"], TRIAL_NPCS["trial-envoy"], 1.3, 1.3],
+      [TRIAL_NPCS["trial-envoy"], TRIAL_NPCS["star-guardian"], 1.3, 1.3],
+    ] as const;
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = startClearance === 0 ? start : approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { x: from.x, z: from.z };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, TRIAL_OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+});
+
+describe("Wisdom City interactables", () => {
+  it("places the city spawn on a clear route to the city scribe", () => {
+    expect(Math.abs(CITY_SPAWN.x)).toBeLessThan(30);
+    expect(INTERACTABLES["city-scribe"]).toEqual(CITY_NPCS["city-scribe"]);
+    expect(INTERACTABLES["city-engineer"]).toEqual(CITY_NPCS["city-engineer"]);
+    expect(INTERACTABLES["city-ambassador"]).toEqual(CITY_NPCS["city-ambassador"]);
+    expect(INTERACTABLES["city-blueprint-board"]).toEqual(CITY_BLUEPRINT_BOARD);
+    let position = { x: CITY_SPAWN.x, z: CITY_SPAWN.z };
+    for (let x = CITY_SPAWN.x + 0.5; x <= CITY_NPCS["city-scribe"].x - 1.3; x += 0.5) {
+      position = resolveMove(position.x, position.z, x, 0, true, CITY_OBSTACLES, false);
+      expect(position).toEqual({ x, z: 0 });
+    }
+  });
+
+  it("keeps the city route traversable between the blueprint, engineer and ambassador", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return {
+        x: from.x + (to.x - from.x) / length * distance,
+        z: from.z + (to.z - from.z) / length * distance,
+      };
+    };
+    const routes = [
+      [CITY_NPCS["city-scribe"], CITY_BLUEPRINT_BOARD, 1.3, 2.1],
+      [CITY_BLUEPRINT_BOARD, CITY_NPCS["city-engineer"], 2.1, 1.3],
+      [CITY_NPCS["city-engineer"], CITY_NPCS["city-ambassador"], 1.3, 1.3],
+    ] as const;
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { ...from };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, CITY_OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+  it("protects buildings, the blueprint and city NPCs from walking through them", () => {
+    for (const building of CITY_BUILDINGS) expect(CITY_OBSTACLES).toContainEqual(building);
+    expect(CITY_OBSTACLES).toContainEqual({ x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 });
+    for (const npc of Object.values(CITY_NPCS)) {
+      expect(CITY_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+    }
+  });
+});

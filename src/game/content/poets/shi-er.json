@@ -1,0 +1,67 @@
+{
+  "id": "lu-you-shi-er",
+  "gradeBand": "5-6",
+  "objectiveIds": [
+    "zh5-u4-kp01",
+    "zh5-u4-kp02"
+  ],
+  "title": "示儿",
+  "subtitle": "从临终嘱托读懂诗人的家国情怀",
+  "poet": {
+    "name": "陆游",
+    "dynasty": "南宋",
+    "dates": "1125—1210",
+    "courtesyName": "务观",
+    "introduction": "陆游是南宋诗人，一生创作大量诗歌。《示儿》写于晚年，以简洁的语言表达对国家命运的牵挂。"
+  },
+  "originalText": [
+    "死去元知万事空，",
+    "但悲不见九州同。",
+    "王师北定中原日，",
+    "家祭无忘告乃翁。"
+  ],
+  "vocabulary": [
+    {
+      "term": "元知",
+      "explanation": "本来就知道。"
+    },
+    {
+      "term": "但悲",
+      "explanation": "只是为……感到悲伤。"
+    },
+    {
+      "term": "九州同",
+      "explanation": "指国家统一。"
+    },
+    {
+      "term": "乃翁",
+      "explanation": "你的父亲，诗人自称。"
+    }
+  ],
+  "translation": "本来就知道人死后一切都将归于空无，只是悲伤不能亲眼看到国家统一。等到朝廷军队收复中原的那一天，家祭时不要忘记把这个消息告诉我。",
+  "appreciation": "诗的前两句写遗憾，后两句写嘱托。诗人把个人愿望与国家命运联系起来，情感真挚而克制。理解时要结合关键词和时代背景，不把诗句当作普通的日常叙事。",
+  "culturalContext": "南宋时期，国家处于分裂状态。阅读这首诗，可以先理解“九州同”“中原”等词，再联系诗人对国家统一的期盼。",
+  "learningObjectives": [
+    "能借助注释解释关键词并理解诗意。",
+    "能有感情地朗读诗句，体会诗人的情感与志向。",
+    "能结合时代背景说明诗句表达的愿望。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 5,
+      "term": "first",
+      "status": "pending",
+      "note": "课程地图暂映射至五年级上册家国情怀单元；需以用户实际教材原页核对。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [
+    {
+      "label": "古文岛：示儿",
+      "url": "https://www.gushiwen.cn/shiwenv_966c8a76211f.aspx",
+      "purpose": "poem-text"
+    }
+  ],
+  "challenges": []
+}

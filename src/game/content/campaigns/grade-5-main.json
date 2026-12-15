@@ -1,0 +1,595 @@
+{
+  "id": "grade-5-main-campaign",
+  "grade": 5,
+  "title": "奇幻知识大陆：五年级远征",
+  "status": "scaffold",
+  "textbookSources": [
+    {
+      "subject": "chinese",
+      "publisher": "人民教育出版社",
+      "isbn": "9787107414862",
+      "volume": "first",
+      "edition": "待核对具体印次/版次",
+      "verification": "partial",
+      "notes": "第三方书目检索命中小学语文五年级上册；须以版权页和完整目录复核。"
+    },
+    {
+      "subject": "math",
+      "publisher": "人民教育出版社",
+      "isbn": "9787107389184",
+      "volume": "unknown",
+      "edition": "疑似2026年修订版五年级上册",
+      "verification": "partial",
+      "notes": "教材目录索引出现对应 ISBN 978-7-107-38918-4、五年级上册；仍需出版社版权页及上下册确认。"
+    }
+  ],
+  "explorationClues": [
+    {
+      "id": "village-observation",
+      "title": "村庄观察线索",
+      "requiredCompletedQuestIds": []
+    },
+    {
+      "id": "supply-manifest",
+      "title": "远征物资清单",
+      "requiredCompletedQuestIds": [
+        "ch1-chinese-observation"
+      ]
+    },
+    {
+      "id": "distant-message",
+      "title": "远方伙伴讯息",
+      "requiredCompletedQuestIds": [
+        "ch1-math-number-tools"
+      ]
+    },
+    {
+      "id": "forest-pattern-observation",
+      "title": "森林规律观察线索",
+      "chapterId": "ch2",
+      "requiredCompletedQuestIds": [
+        "ch2-chinese-reading"
+      ]
+    },
+    {
+      "id": "city-blueprint-observation",
+      "title": "城市规划图观察线索",
+      "chapterId": "ch3",
+      "requiredCompletedQuestIds": [
+        "ch3-chinese-expression"
+      ]
+    },
+    {
+      "id": "heritage-inscription-observation",
+      "title": "文明遗迹碑文线索",
+      "chapterId": "ch4",
+      "requiredCompletedQuestIds": [
+        "ch4-poetry-academy"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch1",
+      "title": "晨光村：远征启程",
+      "region": "晨光村与河谷",
+      "storyGoal": "修复村庄交通，认识大陆的规则，建立探索队伍。",
+      "unlock": {
+        "previousChapter": null
+      },
+      "quests": [
+        {
+          "id": "ch1-integrated-onboarding",
+          "subject": "integrated",
+          "title": "认识奇幻大陆",
+          "learningGoals": [
+            "理解任务目标、地图和探索规则"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "masteryGate": false
+        },
+        {
+          "id": "ch1-chinese-observation",
+          "subject": "chinese",
+          "title": "观察者的笔记",
+          "learningGoals": [
+            "观察细节并用清晰、有顺序的语言表达"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp01"
+          ],
+          "requiredClueIds": [
+            "village-observation"
+          ]
+        },
+        {
+          "id": "ch1-math-number-tools",
+          "subject": "math",
+          "title": "修桥物资清点",
+          "learningGoals": [
+            "用本册已学数与运算知识解决真实数量问题"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u2"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u2-kp01",
+            "ma5-u2-kp02",
+            "ma5-u2-kp03",
+            "ma5-u2-kp04",
+            "ma5-u2-kp05"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u2-kp01"
+          ],
+          "requiredClueIds": [
+            "supply-manifest"
+          ]
+        },
+        {
+          "id": "ch1-english-first-contact",
+          "subject": "english",
+          "title": "与新伙伴打招呼",
+          "learningGoals": [
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "activityObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "requiredClueIds": [
+            "distant-message"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "title": "知识森林：规律与发现",
+      "region": "知识森林",
+      "storyGoal": "寻找森林路线，发现自然现象与隐藏规律。",
+      "unlock": {
+        "previousChapter": "ch1"
+      },
+      "quests": [
+        {
+          "id": "ch2-chinese-reading",
+          "subject": "chinese",
+          "title": "森林档案员",
+          "learningGoals": [
+            "提取文本信息、梳理内容关系并表达理解"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u2",
+            "zh5-u3"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u2-kp01",
+            "zh5-u2-kp02",
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05",
+            "zh5-u3-kp01",
+            "zh5-u3-kp02",
+            "zh5-u3-kp03",
+            "zh5-u3-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u2-kp01"
+          ]
+        },
+        {
+          "id": "ch2-math-patterns",
+          "subject": "math",
+          "title": "规律观测站",
+          "learningGoals": [
+            "识别数量关系、表示规律并解释推理过程"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u4",
+            "ma5-u5",
+            "ma5-u7"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u4-kp01",
+            "ma5-u4-kp02",
+            "ma5-u4-kp03",
+            "ma5-u4-kp04",
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03",
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u5-kp01"
+          ],
+          "requiredClueIds": [
+            "forest-pattern-observation"
+          ]
+        },
+        {
+          "id": "ch2-english-world",
+          "subject": "english",
+          "title": "森林访客记录",
+          "learningGoals": [
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ],
+          "activityObjectiveIds": [
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "title": "智慧之城：建造与协作",
+      "region": "智慧之城",
+      "storyGoal": "协助居民规划设施、分配资源并完成团队委托。",
+      "unlock": {
+        "previousChapter": "ch2"
+      },
+      "quests": [
+        {
+          "id": "ch3-chinese-expression",
+          "subject": "chinese",
+          "title": "城市故事工坊",
+          "learningGoals": [
+            "组织材料，完成有中心、有条理的表达"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u5",
+            "zh5-u6"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u5-kp01",
+            "zh5-u5-kp02",
+            "zh5-u5-kp03",
+            "zh5-u5-kp04",
+            "zh5-u6-kp01",
+            "zh5-u6-kp02",
+            "zh5-u6-kp03",
+            "zh5-u6-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u5-kp01",
+            "zh5-u6-kp01"
+          ]
+        },
+        {
+          "id": "ch3-math-modeling",
+          "subject": "math",
+          "title": "城市规划师",
+          "learningGoals": [
+            "将实际问题转化为数量关系、图形或数学模型"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u6"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u6-kp01",
+            "ma5-u6-kp02",
+            "ma5-u6-kp03",
+            "ma5-u6-kp04",
+            "ma5-u6-kp05"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u6-kp01"
+          ],
+          "requiredClueIds": [
+            "city-blueprint-observation"
+          ]
+        },
+        {
+          "id": "ch3-english-cooperation",
+          "subject": "english",
+          "title": "国际交流站",
+          "learningGoals": [
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-dialogue",
+            "en5-reading"
+          ],
+          "activityObjectiveIds": [
+            "en5-dialogue",
+            "en5-reading"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "title": "诗与文明：记忆的回响",
+      "region": "文明遗迹与诗歌高地",
+      "storyGoal": "解读遗迹中的文字、故事与文化线索，理解人与土地的联系。",
+      "unlock": {
+        "previousChapter": "ch3"
+      },
+      "quests": [
+        {
+          "id": "ch4-poetry-academy",
+          "subject": "chinese",
+          "title": "诗人大讲堂",
+          "learningGoals": [
+            "朗读、理解、积累诗文并联系语境表达感受"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u4",
+            "zh5-u7",
+            "zh5-u8"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u4-kp01",
+            "zh5-u4-kp02",
+            "zh5-u4-kp03",
+            "zh5-u4-kp04",
+            "zh5-u4-kp05",
+            "zh5-u7-kp01",
+            "zh5-u7-kp02",
+            "zh5-u7-kp03",
+            "zh5-u7-kp04",
+            "zh5-u8-kp01",
+            "zh5-u8-kp02",
+            "zh5-u8-kp03",
+            "zh5-u8-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u4-kp01",
+            "zh5-u7-kp01"
+          ]
+        },
+        {
+          "id": "ch4-math-data",
+          "subject": "math",
+          "title": "遗迹测绘记录",
+          "learningGoals": [
+            "从不同方向观察组合体，整理遗迹图案，并用密铺与间隔模型解决实际问题"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u1",
+            "ma5-u8",
+            "ma5-practice"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u1-kp01",
+            "ma5-u1-kp02",
+            "ma5-u1-kp03",
+            "ma5-u8-kp01",
+            "ma5-u8-kp02",
+            "ma5-practice-kp01",
+            "ma5-practice-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u1-kp01",
+            "ma5-practice-kp01"
+          ],
+          "requiredClueIds": [
+            "heritage-inscription-observation"
+          ]
+        },
+        {
+          "id": "ch4-english-culture",
+          "subject": "english",
+          "title": "文明访客手册",
+          "learningGoals": [
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-reading",
+            "en5-vocabulary-in-context"
+          ],
+          "activityObjectiveIds": [
+            "en5-reading",
+            "en5-vocabulary-in-context"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "title": "终极试炼：知识守护者",
+      "region": "星辰试炼场",
+      "storyGoal": "综合运用全年所学，完成跨情境挑战，守护奇幻大陆。",
+      "unlock": {
+        "previousChapter": "ch4"
+      },
+      "quests": [
+        {
+          "id": "ch5-chinese-synthesis",
+          "subject": "chinese",
+          "title": "智慧档案终章",
+          "learningGoals": [
+            "综合运用阅读、表达、积累与习作能力"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1",
+            "zh5-u2",
+            "zh5-u3",
+            "zh5-u4",
+            "zh5-u5",
+            "zh5-u6",
+            "zh5-u7",
+            "zh5-u8"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05",
+            "zh5-u2-kp01",
+            "zh5-u2-kp02",
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05",
+            "zh5-u3-kp01",
+            "zh5-u3-kp02",
+            "zh5-u3-kp03",
+            "zh5-u3-kp04",
+            "zh5-u4-kp01",
+            "zh5-u4-kp02",
+            "zh5-u4-kp03",
+            "zh5-u4-kp04",
+            "zh5-u4-kp05",
+            "zh5-u5-kp01",
+            "zh5-u5-kp02",
+            "zh5-u5-kp03",
+            "zh5-u5-kp04",
+            "zh5-u6-kp01",
+            "zh5-u6-kp02",
+            "zh5-u6-kp03",
+            "zh5-u6-kp04",
+            "zh5-u7-kp01",
+            "zh5-u7-kp02",
+            "zh5-u7-kp03",
+            "zh5-u7-kp04",
+            "zh5-u8-kp01",
+            "zh5-u8-kp02",
+            "zh5-u8-kp03",
+            "zh5-u8-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp02"
+          ]
+        },
+        {
+          "id": "ch5-math-synthesis",
+          "subject": "math",
+          "title": "大陆资源总调度",
+          "learningGoals": [
+            "综合运用本学年知识建模、推理、计算并检验结果"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u1",
+            "ma5-u2",
+            "ma5-u3",
+            "ma5-u4",
+            "ma5-u5",
+            "ma5-u6",
+            "ma5-u7",
+            "ma5-u8",
+            "ma5-practice"
+          ],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [
+            "ma5-u1-kp01",
+            "ma5-u1-kp02",
+            "ma5-u1-kp03",
+            "ma5-u2-kp01",
+            "ma5-u2-kp02",
+            "ma5-u2-kp03",
+            "ma5-u2-kp04",
+            "ma5-u2-kp05",
+            "ma5-u3-kp01",
+            "ma5-u3-kp02",
+            "ma5-u3-kp03",
+            "ma5-u3-kp04",
+            "ma5-u3-kp05",
+            "ma5-u4-kp01",
+            "ma5-u4-kp02",
+            "ma5-u4-kp03",
+            "ma5-u4-kp04",
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03",
+            "ma5-u6-kp01",
+            "ma5-u6-kp02",
+            "ma5-u6-kp03",
+            "ma5-u6-kp04",
+            "ma5-u6-kp05",
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04",
+            "ma5-u8-kp01",
+            "ma5-u8-kp02",
+            "ma5-practice-kp01",
+            "ma5-practice-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u3-kp01"
+          ]
+        },
+        {
+          "id": "ch5-english-synthesis",
+          "subject": "english",
+          "title": "远征成果发布会",
+          "learningGoals": [
+            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "masteryGate": true,
+          "sourceKnowledgePointIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-expression",
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ],
+          "activityObjectiveIds": [
+            "en5-expression"
+          ]
+        }
+      ]
+    }
+  ],
+  "curriculumMapId": "grade-5-curriculum-map"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "zhang-ji-feng-qiao-ye-bo",
+  "gradeBand": "5-6",
+  "objectiveIds": [
+    "zh5-u7-kp01",
+    "zh5-u7-kp03",
+    "zh5-u7-kp04"
+  ],
+  "title": "枫桥夜泊",
+  "subtitle": "从声音、光线和景物变化想象夜色",
+  "poet": {
+    "name": "张继",
+    "dynasty": "唐代",
+    "introduction": "张继是唐代诗人，《枫桥夜泊》以夜泊所见所闻写出清冷、寂静而带有愁绪的夜景。"
+  },
+  "originalText": [
+    "月落乌啼霜满天，",
+    "江枫渔火对愁眠。",
+    "姑苏城外寒山寺，",
+    "夜半钟声到客船。"
+  ],
+  "vocabulary": [
+    {
+      "term": "夜泊",
+      "explanation": "夜间停船靠岸。"
+    },
+    {
+      "term": "江枫",
+      "explanation": "江边的枫树。"
+    },
+    {
+      "term": "渔火",
+      "explanation": "渔船上的灯火。"
+    },
+    {
+      "term": "姑苏",
+      "explanation": "苏州的别称。"
+    }
+  ],
+  "translation": "月亮落下，乌鸦啼叫，仿佛满天都是寒霜。江边枫树和渔船灯火映入眼中，诗人带着愁绪难以入眠。姑苏城外寒山寺的钟声，在夜半传到了客船上。",
+  "appreciation": "诗中既有月落、渔火等视觉景物，也有乌啼、钟声等听觉信息。声音从远处传来，让夜晚的空间更有层次。",
+  "culturalContext": "想象诗中画面时，可以分别记录看到的景物和听到的声音，再思考它们如何营造夜泊的氛围。",
+  "learningObjectives": [
+    "抓住关键词想象古诗画面。",
+    "辨认静态景物和动态声音。",
+    "用具体词句说明景物变化带来的感受。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 5,
+      "term": "first",
+      "status": "pending",
+      "note": "课程地图暂映射至五年级上册四时景物单元；需以用户实际教材原页核对。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [
+    {
+      "label": "古文岛：枫桥夜泊",
+      "url": "https://www.gushiwen.cn/shiwenv_6fb73f607ad3.aspx",
+      "purpose": "poem-text"
+    }
+  ],
+  "challenges": []
+}

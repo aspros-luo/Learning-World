@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Learning World Grade Curriculum Map",
+  "type": "object",
+  "required": [
+    "id",
+    "grade",
+    "title",
+    "status",
+    "policy",
+    "sources",
+    "subjects"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "grade": {
+      "const": 5
+    },
+    "title": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "mapping-in-progress",
+        "content-review",
+        "ready"
+      ]
+    },
+    "policy": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "verification",
+          "units"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "chinese",
+              "math",
+              "english"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "sourceMode": {
+            "enum": [
+              "textbook",
+              "competency"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "partial",
+              "pending"
+            ]
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "languageObjectives": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "domain",
+                "title",
+                "description"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "domain": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
