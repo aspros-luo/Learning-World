@@ -7,6 +7,7 @@ import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
+import { BATTLE_SKILLS, getAvailableBosses, getBoss, type BattleSkillId } from "../battle/system";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
@@ -24,6 +25,7 @@ export function Hud() {
       <LearningStudio />
       <FinalTrialModal />
       <QuestTracker />
+      <BattlePanel />
       <InteractControl touch={touch} />
       {touch && <Joystick />}
       <DialogPanel />
@@ -76,6 +78,83 @@ function TopBar() {
       <button className="icon-btn" aria-label="操作说明" onClick={() => setHelp(true)}>?</button>
       <button className="icon-btn" aria-label="暂停与设置" onClick={() => setPaused(true)}>Ⅱ</button>
     </div>
+  );
+}
+
+function BattlePanel() {
+  const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
+  const startBoss = useProfiles((state) => state.startBoss);
+  const useSkill = useProfiles((state) => state.useBattleSkill);
+  const openLearning = useGame((state) => state.setLearningOpen);
+  const progress = profile?.battleProgress;
+  if (!profile || !progress) return null;
+
+  const activeBoss = getBoss(progress.activeBossId);
+  const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds);
+  const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
+  const latestDefeated = progress.defeatedBossIds.at(-1);
+  if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
+
+  return (
+    <section className="panel-sm absolute right-3 top-16 z-10 w-[min(310px,calc(100vw-24px))]" aria-label="章节训练挑战">
+      {activeBoss ? (
+        <>
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold text-muted-foreground">⚔️ 正在挑战</p>
+              <h2 className="font-display text-lg text-primary">{activeBoss.title}</h2>
+              <p className="text-xs text-muted-foreground">{activeBoss.subtitle}</p>
+            </div>
+            <span className="chip">{activeBoss.tier === "midterm" ? "期中试炼" : activeBoss.tier === "final" ? "期末试炼" : "章节训练"}</span>
+          </div>
+          <div className="mt-3 flex items-center justify-between text-sm">
+            <span>守护者生命值</span><strong>{progress.bossHealth}/{activeBoss.maxHealth}</strong>
+          </div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-destructive transition-all" style={{ width: `${(progress.bossHealth / activeBoss.maxHealth) * 100}%` }} />
+          </div>
+          <div className="mt-2 flex items-center justify-between text-sm">
+            <strong className="text-primary">⚡ {progress.combo} 连击</strong>
+            <span>能量 {progress.energy}/100</span>
+          </div>
+          <button className="btn-primary mt-3 w-full" onClick={() => openLearning(true)}>继续挑战学习</button>
+          <div className="mt-2 grid grid-cols-3 gap-1">
+            {skills.map(([id, skill]) => (
+              <button
+                key={id}
+                className="btn-secondary px-1 py-2 text-xs"
+                disabled={progress.energy < skill.cost}
+                onClick={() => useSkill(id)}
+                title={`${skill.title}：消耗 ${skill.cost} 能量`}
+              >
+                {skill.title}<br />{skill.cost} 能量
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">答对学习挑战会造成伤害并积累能量；答错只会中断连击，不扣除生命或能量。</p>
+        </>
+      ) : (
+        <>
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg text-primary">⚔️ 章节训练</h2>
+            <span className="text-xs text-muted-foreground">{availableBosses.length} 个挑战可用</span>
+          </div>
+          {availableBosses.slice(0, 2).map((boss) => (
+            <div key={boss.id} className="mt-2 rounded-xl bg-muted p-3">
+              <div className="flex items-center justify-between gap-2">
+                <strong>{boss.title}</strong>
+                <span className="text-xs text-muted-foreground">{boss.tier === "midterm" ? "期中" : boss.tier === "final" ? "期末" : "章节训练"}</span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle}</p>
+              <button className="btn-primary mt-2 w-full" onClick={() => { startBoss(boss.id); openLearning(true); }}>开始挑战</button>
+            </div>
+          ))}
+          {latestDefeated && availableBosses.length === 0 && (
+            <p className="mt-2 text-sm text-success">🏆 已击败 {getBoss(latestDefeated)?.title ?? "章节守护者"}！新的冒险正在等待你。</p>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 
