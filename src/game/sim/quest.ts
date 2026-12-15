@@ -10,8 +10,7 @@ export type TrialNpcId = "trial-archivist" | "trial-engineer" | "trial-envoy" | 
 export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "startChapterQuest"
-  | "recordForestPattern" | "recordCityBlueprint" | "recordHeritageInscription"
-  | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
+  | "recordForestPattern" | "recordCityBlueprint" | "recordHeritageInscription" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -91,17 +90,14 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     ch4: ["heritage-poet", "heritage-surveyor", "heritage-guide"],
     ch5: ["trial-archivist", "trial-engineer", "trial-envoy"],
   };
-  const chapterHandoffs: Record<string, { npcId: string; name: string; lines: string[]; action: DialogAction }> = {
-    ch2: { npcId: "forest-scout", name: "森林向导", lines: ["森林信标已经修复，失联商队也安全离开了。", "城市中继站收到了森林信号，下一段线索指向智慧之城。"], action: "enterCity" },
-    ch3: { npcId: "city-ambassador", name: "国际交流使者", lines: ["城市中继站重新连接，居民也找回了协作的办法。", "遗迹坐标已经解码，下一站是诗与文明的古老遗迹。"], action: "enterHeritage" },
-    ch4: { npcId: "heritage-guide", name: "文明遗迹向导", lines: ["古代观测台已经恢复，星辰网络的起源终于清楚了。", "最后的坐标指向星辰试炼场，全年远征即将迎来最后一节课。"], action: "enterFinalTrial" },
-  };
-
   if (progress && chapterNpcIds[progress.activeChapterId]?.includes(npc)) {
     const chapterId = progress.activeChapterId;
-    const handoff = chapterHandoffs[chapterId];
-    if (isChapterComplete(progress, chapterId) && handoff?.npcId === npc) {
-      return { name: handoff.name, lines: handoff.lines, choices: [{ label: "前往下一章", action: handoff.action }] };
+    if (isChapterComplete(progress, chapterId)) {
+      return {
+        name: chapterNpcNames[npc] ?? "任务伙伴",
+        lines: ["本章 Boss 已经被击败！你可以使用章节完成提示直接进入下一章，不必返回之前的委托地点。"],
+        choices: [{ label: "知道了", action: "close" }],
+      };
     }
     const nextQuest = getNextCampaignQuest(progress);
     if (progress.activeQuestId) {
@@ -166,14 +162,14 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
 
   if (progress && progress.activeChapterId === "ch1" && stage === "solved" && progress.crossedBridge
     && (npc === "chief" || npc === "librarian" || npc === "keeper" || npc === "carpenter" || npc === "scribe" || npc === "merchant")) {
-    if (isChapterComplete(progress, "ch1") && npc === "keeper") {
+    if (isChapterComplete(progress, "ch1")) {
       return {
-        name: "驿站联络员",
+        name: "村庄伙伴",
         lines: [
           "晨光村终于恢复了往日的热闹！你帮助大家修好了桥梁、重开集市，也找回了失联商队。",
-          "庆典已经准备好了。山谷里的异常信号仍然没有答案，知识森林也许藏着新的线索。",
+          "暴雨守卫已经被击败。庆典后的异常信号仍然指向知识森林，下一段冒险已经开启。",
         ],
-        choices: [{ label: "出发前往知识森林！", action: "enterForest" }],
+        choices: [{ label: "知道了", action: "close" }],
       };
     }
     const nextQuest = getNextCampaignQuest(progress, "ch1");

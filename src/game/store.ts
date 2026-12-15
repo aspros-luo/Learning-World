@@ -181,22 +181,6 @@ export const useGame = create<GameState>()(
       },
       dialogAction: (a) => {
         const s = get();
-        if (a === "enterForest") {
-          s.enterForestExpedition();
-          return;
-        }
-        if (a === "enterCity") {
-          s.enterCityExpedition();
-          return;
-        }
-        if (a === "enterHeritage") {
-          s.enterHeritageExpedition();
-          return;
-        }
-        if (a === "enterFinalTrial") {
-          s.enterFinalTrialExpedition();
-          return;
-        }
         if (a === "startChapterQuest") {
           const profileState = useProfiles.getState();
           const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);

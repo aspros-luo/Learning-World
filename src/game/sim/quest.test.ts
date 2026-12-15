@@ -69,6 +69,8 @@ describe("bridge repair and village story rules", () => {
     const dialog = getDialog("chief", "solved", progress);
     expect(dialog.lines.join(" ")).toContain("基础或进阶 Boss");
     expect(dialog.choices[0]?.action).toBe("close");
-    expect(getDialog("keeper", "solved", markCampaignBossDefeated(progress, "ch1")).choices[0]?.action).toBe("enterForest");
+    const completedDialog = getDialog("keeper", "solved", markCampaignBossDefeated(progress, "ch1"));
+    expect(completedDialog.choices[0]?.action).toBe("close");
+    expect(completedDialog.lines.join(" ")).toContain("章节完成提示");
   });
 });
