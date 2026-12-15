@@ -179,7 +179,7 @@ function CityPlaza({ surveyed, rebuilt, agreed }: { surveyed: boolean; rebuilt: 
           </group>
         );
       })}
-      {!surveyed && Array.from({ length: 5 }, (_, index) => (
+      {!surveyed && !rebuilt && Array.from({ length: 5 }, (_, index) => (
         <mesh key={index} position={[-2.1 + index * 1.05, 0.18 + (index % 2) * 0.08, 2.2]} rotation-z={index * 0.13}>
           <dodecahedronGeometry args={[0.32 + (index % 2) * 0.08, 0]} />
           <meshStandardMaterial color="#777a73" flatShading />
