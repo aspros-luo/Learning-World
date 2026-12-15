@@ -77,6 +77,34 @@ describe("Knowledge Forest interactables", () => {
     }
   });
 
+  it("keeps both approaches to the forest pattern stone reachable", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return {
+        x: from.x + (to.x - from.x) / length * distance,
+        z: from.z + (to.z - from.z) / length * distance,
+      };
+    };
+    const routes = [
+      [FOREST_NPCS["forest-archivist"], FOREST_PATTERN_STONE, 1.3, 2.4],
+      [FOREST_PATTERN_STONE, FOREST_NPCS["forest-naturalist"], 2.4, 1.3],
+    ] as const;
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { ...from };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, FOREST_OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
   it("protects the forest clue landmark from walking through it", () => {
     expect(FOREST_OBSTACLES).toContainEqual({ x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 });
   });
