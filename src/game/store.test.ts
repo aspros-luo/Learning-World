@@ -97,6 +97,23 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(first?.campaignProgress).toEqual(initialCampaignProgress);
   });
 
+  it("does not interrupt an active boss encounter with a campaign commission", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          completedQuestIds: ["ch1-chinese-observation"],
+        },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useGame.getState().startCampaignQuest("ch1-math-number-tools");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+    expect(useGame.getState().learningOpen).toBe(false);
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
+  });
+
   it("does not open the learning studio for an unavailable commission", () => {
     useGame.getState().startCampaignQuest("ch1-chinese-observation");
     expect(useGame.getState().learningOpen).toBe(false);
