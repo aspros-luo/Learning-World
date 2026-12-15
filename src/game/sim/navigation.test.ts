@@ -154,6 +154,29 @@ describe("quest world navigation", () => {
     expect(getQuestWaypoint(solved, { ...englishDone, finalTrialCompleted: true })).toBeNull();
   });
 
+  it("keeps the next-chapter handoff waypoint visible after each chapter is complete", () => {
+    const ch1And2 = [
+      "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+      "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+    ];
+    const ch2Complete = { ...initialCampaignProgress, activeChapterId: "ch2", crossedBridge: true, lighthouseBriefed: true, completedQuestIds: ch1And2 };
+    expect(getQuestWaypoint(initialProgress, ch2Complete)).toMatchObject({ label: "找森林向导，开启智慧之城远征" });
+
+    const ch3Complete = {
+      ...ch2Complete,
+      activeChapterId: "ch3",
+      completedQuestIds: [...ch1And2, "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"],
+    };
+    expect(getQuestWaypoint(initialProgress, ch3Complete)).toMatchObject({ label: "找国际交流使者，开启诗与文明远征" });
+
+    const ch4Complete = {
+      ...ch3Complete,
+      activeChapterId: "ch4",
+      completedQuestIds: [...ch3Complete.completedQuestIds, "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"],
+    };
+    expect(getQuestWaypoint(initialProgress, ch4Complete)).toMatchObject({ label: "找文明遗迹向导，开启星辰最终试炼" });
+  });
+
   it("does not show a world waypoint while the original math modal is active", () => {
     expect(getQuestWaypoint({ ...initialProgress, stage: "clue" }, initialCampaignProgress)).toBeNull();
   });
