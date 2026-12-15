@@ -227,6 +227,15 @@ export const OBSTACLES: Circle[] = [
   ...MARKET_STALLS.map(({ x, z, r }) => ({ x, z, r })),
 ];
 
+const OBSTACLES_WITH_CARAVAN: Circle[] = [
+  ...OBSTACLES,
+  { x: CARAVAN_ARRIVAL.x, z: CARAVAN_ARRIVAL.z, r: 1.3 },
+];
+
+export function getVillageObstacles(caravanArrived: boolean): Circle[] {
+  return caravanArrived ? OBSTACLES_WITH_CARAVAN : OBSTACLES;
+}
+
 function inWater(x: number, z: number, repaired: boolean) {
   const r = PLAYER_RADIUS;
   if (x + r <= STREAM.xMin || x - r >= STREAM.xMax) return false;
