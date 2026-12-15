@@ -35,6 +35,16 @@ describe("chapter Boss assessment", () => {
     expect(abandoned.totalCorrectHits).toBe(progress.totalCorrectHits);
   });
 
+  it("accepts only transfer-phase answers during an advanced Boss", () => {
+    const started = startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS);
+    const apply = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math", "apply");
+    expect(apply.feedback).toBeNull();
+    expect(apply.progress.completedObjectiveIds).toEqual([]);
+    const transfer = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math", "transfer");
+    expect(transfer.feedback?.objectiveCount).toBe(1);
+    expect(transfer.progress.completedObjectiveIds).toEqual(["ma5-u2-kp01"]);
+  });
+
   it("makes the advanced Boss require all twelve Chapter 1 objectives", () => {
     expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
