@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -79,6 +79,55 @@ describe("Knowledge Forest interactables", () => {
 
   it("protects the forest clue landmark from walking through it", () => {
     expect(FOREST_OBSTACLES).toContainEqual({ x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 });
+  });
+});
+
+describe("Heritage Ruins interactables", () => {
+  it("places the heritage spawn on a clear approach to the poet", () => {
+    expect(INTERACTABLES["heritage-poet"]).toEqual(HERITAGE_NPCS["heritage-poet"]);
+    expect(INTERACTABLES["heritage-surveyor"]).toEqual(HERITAGE_NPCS["heritage-surveyor"]);
+    expect(INTERACTABLES["heritage-guide"]).toEqual(HERITAGE_NPCS["heritage-guide"]);
+    expect(INTERACTABLES["heritage-inscription"]).toEqual(HERITAGE_INSCRIPTION);
+    let position = { x: HERITAGE_SPAWN.x, z: HERITAGE_SPAWN.z };
+    for (let x = HERITAGE_SPAWN.x + 0.5; x <= HERITAGE_NPCS["heritage-poet"].x - 1.3; x += 0.5) {
+      position = resolveMove(position.x, position.z, x, 0, true, HERITAGE_OBSTACLES, false);
+      expect(position).toEqual({ x, z: 0 });
+    }
+  });
+
+  it("keeps the inscription, surveyor and guide route traversable", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return {
+        x: from.x + (to.x - from.x) / length * distance,
+        z: from.z + (to.z - from.z) / length * distance,
+      };
+    };
+    const routes = [
+      [HERITAGE_NPCS["heritage-poet"], HERITAGE_INSCRIPTION, 1.3, 2.1],
+      [HERITAGE_INSCRIPTION, HERITAGE_NPCS["heritage-surveyor"], 2.1, 1.3],
+      [HERITAGE_NPCS["heritage-surveyor"], HERITAGE_NPCS["heritage-guide"], 1.3, 1.3],
+    ] as const;
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { ...from };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, HERITAGE_OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
+  it("protects the temple, inscription and heritage NPCs from walking through them", () => {
+    for (const structure of HERITAGE_STRUCTURES) expect(HERITAGE_OBSTACLES).toContainEqual(structure);
+    expect(HERITAGE_OBSTACLES).toContainEqual({ x: HERITAGE_INSCRIPTION.x, z: HERITAGE_INSCRIPTION.z, r: 1.5 });
+    for (const npc of Object.values(HERITAGE_NPCS)) expect(HERITAGE_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
   });
 });
 
