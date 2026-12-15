@@ -8,6 +8,7 @@ export type AnswerSpec =
  | { kind:"text"; accepted:string[]; caseSensitive?:boolean };
 export interface ResponseRubric {
   intro: string;
+  minimumCharacters: number;
   criteria: { id: string; label: string }[];
   exemplar: string;
 }
