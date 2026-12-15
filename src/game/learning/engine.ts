@@ -45,6 +45,7 @@ export function createAttempt(exercise: Exercise, raw: string, at = Date.now(), 
     answer: raw,
     attemptedAt: at,
     contextKey: exercise.context,
+    assessmentMode: exercise.responseRubric ? "self-review" : "objective",
   };
 }
 
