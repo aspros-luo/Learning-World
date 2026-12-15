@@ -148,13 +148,9 @@ describe("campaign runtime", () => {
       ...subject.units.flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
       ...(subject.languageObjectives ?? []).map((objective) => objective.id),
     ]));
-    const sourceIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests
-      
-      .flatMap((quest) => [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])])));
+    const sourceIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests.flatMap((quest) => [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])])));
     expect(sourceIds.size).toBe(74);
-    const activityIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests
-      
-      .flatMap((quest) => quest.activityObjectiveIds ?? [])));
+    const activityIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? [])));
     expect(activityIds.size).toBe(74);
     for (const id of sourceIds) expect(activityIds.has(id), `mainline teaching missing: ${id}`).toBe(true);
     for (const id of sourceIds) {

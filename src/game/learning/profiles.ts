@@ -178,13 +178,6 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, campaignProgress: markBridgeCrossed(profile.campaignProgress) }
           : profile),
       })),
-      briefCampaign: () => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, campaignProgress: markCampaignBriefed(profile.campaignProgress) }
-          : profile),
-      })),
-      // The world save is shared by all learners, so its campaign reset must stay consistent across profiles too.
-      // Learning records are intentionally preserved.
       resetAllCampaignProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => ({
           ...profile,
