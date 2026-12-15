@@ -121,7 +121,7 @@ export function getBossPhase(progress: BattleProgress): BossPhase | null {
   if (!boss) return null;
   const ratio = progress.bossHealth / boss.maxHealth;
   if (ratio > 0.66) return { id: "opening", title: "试探阶段", description: "观察挑战规则，建立第一轮连击。" };
-  if (ratio > 0.33) return { id: "guarded", title: "防御阶段", description: "守护者加强防御，需要继续拓展不同知识目标。" };
+  if (ratio > 0.33) return { id: "guarded", title: "防御阶段", description: "防御阶段：不能重复刷题，需要用新的知识目标继续推进。" };
   return { id: "final", title: "决胜阶段", description: "完成学科覆盖与知识目标要求，寻找最后的突破机会。" };
 }
 
