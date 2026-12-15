@@ -29,7 +29,7 @@
       "title": "森林规律观察线索",
       "chapterId": "ch2",
       "requiredCompletedQuestIds": [
-        "ch2-chinese-reading"
+        "ch2-archive-search"
       ]
     },
     {
@@ -37,7 +37,7 @@
       "title": "城市规划图观察线索",
       "chapterId": "ch3",
       "requiredCompletedQuestIds": [
-        "ch3-chinese-expression"
+        "ch3-exhibit-features"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "title": "文明遗迹碑文线索",
       "chapterId": "ch4",
       "requiredCompletedQuestIds": [
-        "ch4-poetry-academy"
+        "ch4-poem-archive"
       ]
     }
   ],
@@ -315,92 +315,90 @@
       "id": "ch2",
       "title": "知识森林：规律与发现",
       "region": "知识森林",
-      "storyGoal": "寻找森林路线，发现自然现象与隐藏规律。",
+      "storyGoal": "沿着失联商队留下的线索进入知识森林，寻找暴雨前出现闪光的古老信号石阵。通过档案阅读、路径设计、故事复述、数量建模和概率试验，找到并修复第一处森林信标。",
       "unlock": {
         "previousChapter": "ch1"
       },
       "quests": [
         {
-          "id": "ch2-chinese-reading",
+          "id": "ch2-archive-search",
           "subject": "chinese",
-          "title": "森林档案员",
+          "title": "森林档案：带着问题寻找线索",
           "learningGoals": [
-            "提取文本信息、梳理内容关系并表达理解"
+            "根据阅读目的选择材料和方法，集中注意力并带着问题阅读。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "zh5-u2",
-            "zh5-u3"
+            "zh5-u2"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "zh5-u2-kp01",
-            "zh5-u2-kp02",
-            "zh5-u2-kp03",
-            "zh5-u2-kp04",
-            "zh5-u2-kp05",
-            "zh5-u3-kp01",
-            "zh5-u3-kp02",
-            "zh5-u3-kp03",
-            "zh5-u3-kp04"
+            "zh5-u2-kp02"
           ],
           "activityObjectiveIds": [
-            "zh5-u2-kp01"
+            "zh5-u2-kp01",
+            "zh5-u2-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "forest-archivist",
+          "storyBeat": "商队最后的踪迹藏在森林档案里。先确定要找什么，再选择合适的阅读方法，快速定位关键信息。",
+          "dialogue": {
+            "intro": [
+              "你已经走进知识森林。这里的档案很多，但不必每一页都从头读到尾。",
+              "先明确我们要寻找的路线和时间，再带着问题阅读，快速找到真正有用的信息。"
+            ],
+            "prompt": "根据任务目的选择材料与阅读方法，定位关键信息。",
+            "completed": "你找到了商队最后一次经过森林的记录，线索指向一片奇怪的树阵。"
+          }
         },
         {
-          "id": "ch2-math-patterns",
+          "id": "ch2-forest-symmetry",
           "subject": "math",
-          "title": "规律观测站",
+          "title": "树阵标记：辨认对称与平移",
           "learningGoals": [
-            "识别数量关系、表示规律并解释推理过程"
+            "识别轴对称图形并在方格纸上描述图形平移。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "ma5-u4",
-            "ma5-u5",
-            "ma5-u7"
+            "ma5-u4"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "ma5-u4-kp01",
-            "ma5-u4-kp02",
-            "ma5-u4-kp03",
-            "ma5-u4-kp04",
-            "ma5-u5-kp01",
-            "ma5-u5-kp02",
-            "ma5-u5-kp03",
-            "ma5-u7-kp01",
-            "ma5-u7-kp02",
-            "ma5-u7-kp03",
-            "ma5-u7-kp04"
+            "ma5-u4-kp02"
           ],
           "activityObjectiveIds": [
-            "ma5-u5-kp01"
-          ],
-          "requiredClueIds": [
-            "forest-pattern-observation"
+            "ma5-u4-kp01",
+            "ma5-u4-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "forest-naturalist",
+          "storyBeat": "树干上的符号记录了商队的行进路线。只有看懂对称轴和平移方向，才能从重复图案中找出正确路标。",
+          "dialogue": {
+            "intro": [
+              "这些树上的符号看起来很相似，但有些是镜像，有些只是移动了位置。",
+              "我们先找出对称轴，再在方格地图上描述图形平移，才能沿着正确路线前进。"
+            ],
+            "prompt": "识别对称图形，并描述方格纸上的平移。",
+            "completed": "你解读了树阵标记，找到了通往信号石阵的安全小路。"
+          }
         },
         {
-          "id": "ch2-english-world",
+          "id": "ch2-english-visitor-message",
           "subject": "english",
-          "title": "森林访客记录",
+          "title": "林间联络：读懂指令并回应伙伴",
           "learningGoals": [
-            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+            "理解日常任务指令，并组合词汇表达人物、事物与需求。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [],
           "sourceLanguageObjectiveIds": [
             "en5-instruction-comprehension",
             "en5-sentence-building"
@@ -412,7 +410,236 @@
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "forest-scout",
+          "storyBeat": "森林里的另一支小队正在寻找商队。你需要读懂他们的英文指令，再用简单句子描述人物、物品和需求。",
+          "dialogue": {
+            "intro": [
+              "A rescue team is waiting near the old trees. Their message is in English.",
+              "Read the instructions carefully, then build a short sentence to tell them what we found."
+            ],
+            "prompt": "Follow the instructions and send a clear message in English.",
+            "completed": "The team understood your message and sent us a map to the old signal stones."
+          }
+        },
+        {
+          "id": "ch2-trail-investigation",
+          "subject": "chinese",
+          "title": "追踪记录：还原事件顺序与人物选择",
+          "learningGoals": [
+            "梳理事件因果，分析人物品质，并用典型事例和细节刻画人物。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u2"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u2-kp03",
+            "zh5-u2-kp04",
+            "zh5-u2-kp05"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "forest-archivist",
+          "storyBeat": "从商队记录中还原事件顺序，分析人物的语言和行动，判断谁留下了关键线索。",
+          "dialogue": {
+            "intro": [
+              "我们找到了几段不完整的记录。把它们拼起来，才能知道商队为什么改变路线。",
+              "留意人物说了什么、做了什么，再用典型事例和细节判断人物品质。"
+            ],
+            "prompt": "梳理事件顺序、人物关系与因果，找出关键人物留下的证据。",
+            "completed": "你还原了商队的路线，发现他们曾帮助一位守护森林的老人。"
+          }
+        },
+        {
+          "id": "ch2-signal-pattern-design",
+          "subject": "math",
+          "title": "信号图案：理解旋转与组合运动",
+          "learningGoals": [
+            "认识图形旋转特征，并组合图形运动设计图案。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u4"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u4-kp03",
+            "ma5-u4-kp04"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u4-kp03",
+            "ma5-u4-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "forest-naturalist",
+          "storyBeat": "古老信号石需要按特定方向旋转和组合图案才能点亮。",
+          "dialogue": {
+            "intro": [
+              "石阵中央有四块可以转动的石板。方向不对，信号就无法传出去。",
+              "观察每块图形旋转后的变化，再把平移、对称和旋转组合起来设计完整图案。"
+            ],
+            "prompt": "判断图形旋转后的方向，并组合运动设计信号图案。",
+            "completed": "石阵发出第一道光，森林深处传来了回应。"
+          }
+        },
+        {
+          "id": "ch2-folk-story",
+          "subject": "chinese",
+          "title": "守林人的故事：理解情节并复述",
+          "learningGoals": [
+            "把握民间故事情节与人物形象，合理组织语言复述故事。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u3"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u3-kp01",
+            "zh5-u3-kp02"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u3-kp01",
+            "zh5-u3-kp02"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "forest-archivist",
+          "storyBeat": "守林老人讲述一段代代相传的民间故事。你需要理解情节和人物，再把故事讲给失联商队听。",
+          "dialogue": {
+            "intro": [
+              "守林老人终于愿意告诉我们信号石阵的来历。",
+              "听故事时留意人物、起因、经过和结果，再用清楚的语言、动作和表情复述给伙伴。"
+            ],
+            "prompt": "理解民间故事情节与人物形象，并完整复述故事。",
+            "completed": "商队认出了故事中的地点，确认他们就在信号石阵附近。"
+          }
+        },
+        {
+          "id": "ch2-seed-supply-model",
+          "subject": "math",
+          "title": "森林补给：用字母表示数量关系",
+          "learningGoals": [
+            "用字母表示数和数量关系，并用式子解决实际问题。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u5"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u5-kp01",
+            "ma5-u5-kp02",
+            "ma5-u5-kp03"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "forest-naturalist",
+          "storyBeat": "修复信号石需要相同数量的晶石和种子补给。数量会变化，用字母建立关系才能快速计算。",
+          "dialogue": {
+            "intro": [
+              "每个补给箱装的种子数量相同，但箱子数量还会变化。",
+              "用字母表示未知数量，写出数量关系，再把它用于不同批次的补给计算。"
+            ],
+            "prompt": "用字母表示数、规律和实际数量关系。",
+            "completed": "补给清单整理完成，足够的材料被送到了信号石阵。"
+          }
+        },
+        {
+          "id": "ch2-story-memory",
+          "subject": "chinese",
+          "title": "故事密信：体会想象并缩写内容",
+          "learningGoals": [
+            "体会民间故事的想象特点与文化内涵，抓住主要内容缩写故事。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u3"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u3-kp03",
+            "zh5-u3-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u3-kp03",
+            "zh5-u3-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "forest-archivist",
+          "storyBeat": "守林人的故事包含丰富想象和森林文化。你要抓住主要情节，把故事缩写成一封简短密信。",
+          "dialogue": {
+            "intro": [
+              "这个故事不只是传说，它还保存着森林居民的记忆。",
+              "保留最重要的人物和情节，删去重复细节，把故事缩写成商队能快速读懂的密信。"
+            ],
+            "prompt": "体会民间故事的想象与文化内涵，缩写故事并保持情节连贯。",
+            "completed": "密信送到了商队手中，他们终于找到了安全出口。"
+          }
+        },
+        {
+          "id": "ch2-chance-trial",
+          "subject": "math",
+          "title": "安全路线：用试验判断可能性",
+          "learningGoals": [
+            "区分确定事件与不确定事件，分析随机现象并设计公平游戏规则。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u7"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u7-kp01",
+            "ma5-u7-kp02",
+            "ma5-u7-kp03",
+            "ma5-u7-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "forest-naturalist",
+          "storyBeat": "信号石阵周围有几条路线，只有通过试验和数据比较，才能选择更安全的道路，并设计公平的路线游戏。",
+          "dialogue": {
+            "intro": [
+              "有些路线一定安全，有些路线存在风险，还有些结果无法提前确定。",
+              "先区分确定与不确定事件，再通过试验数据比较可能性，最后检查游戏规则是否公平。"
+            ],
+            "prompt": "判断事件确定性、比较可能性，并用试验数据设计公平规则。",
+            "completed": "你和商队一起完成了森林信标修复，远处城市的灯光也亮了起来。"
+          }
         }
       ]
     },
@@ -420,96 +647,253 @@
       "id": "ch3",
       "title": "智慧之城：建造与协作",
       "region": "智慧之城",
-      "storyGoal": "协助居民规划设施、分配资源并完成团队委托。",
+      "storyGoal": "前往智慧之城修复城市中继站。帮助居民更新展览说明、规划公共广场、接待访问团队，并解决居民之间的信息误解，最终让城市重新接入古老信号网络。",
       "unlock": {
         "previousChapter": "ch2"
       },
       "quests": [
         {
-          "id": "ch3-chinese-expression",
+          "id": "ch3-exhibit-features",
           "subject": "chinese",
-          "title": "城市故事工坊",
+          "title": "城市展览：找出展品关键特征",
           "learningGoals": [
-            "组织材料，完成有中心、有条理的表达"
+            "提取说明对象特征，辨别列数字、作比较和打比方等说明方法。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "zh5-u5",
-            "zh5-u6"
+            "zh5-u5"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "zh5-u5-kp01",
-            "zh5-u5-kp02",
-            "zh5-u5-kp03",
-            "zh5-u5-kp04",
-            "zh5-u6-kp01",
-            "zh5-u6-kp02",
-            "zh5-u6-kp03",
-            "zh5-u6-kp04"
+            "zh5-u5-kp02"
           ],
           "activityObjectiveIds": [
             "zh5-u5-kp01",
-            "zh5-u6-kp01"
+            "zh5-u5-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "city-scribe",
+          "storyBeat": "城市展览馆的说明牌被暴雨损坏。你需要识别展品的关键特征，选择合适的说明方法，让参观者快速理解。",
+          "dialogue": {
+            "intro": [
+              "欢迎来到智慧之城。展览馆的说明牌只剩下一半，参观者看不懂展品的特点。",
+              "观察展品，找出最重要的特征，再判断什么时候适合列数字、作比较或打比方。"
+            ],
+            "prompt": "提取说明对象的关键特征，并选择恰当的说明方法。",
+            "completed": "新的说明牌清楚易懂，展览馆重新开放了。"
+          }
         },
         {
-          "id": "ch3-math-modeling",
+          "id": "ch3-square-survey",
           "subject": "math",
-          "title": "城市规划师",
+          "title": "公共广场：测算平行四边形与三角形",
           "learningGoals": [
-            "将实际问题转化为数量关系、图形或数学模型"
+            "通过图形转化推导并应用平行四边形和三角形面积公式。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
             "ma5-u6"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "ma5-u6-kp01",
-            "ma5-u6-kp02",
+            "ma5-u6-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u6-kp01",
+            "ma5-u6-kp02"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "city-engineer",
+          "storyBeat": "城市广场需要重新铺设地面。工程师请你推导平行四边形和三角形面积公式，核算材料。",
+          "dialogue": {
+            "intro": [
+              "广场的地砖被洪水冲乱了，新的铺设方案需要准确计算面积。",
+              "把图形转化成已经熟悉的长方形，再推导平行四边形和三角形的面积。"
+            ],
+            "prompt": "推导并应用平行四边形、三角形面积公式。",
+            "completed": "广场第一片区域的地砖数量计算完成。"
+          }
+        },
+        {
+          "id": "ch3-city-guide",
+          "subject": "english",
+          "title": "城市导览：读懂访问团队的资料",
+          "learningGoals": [
+            "理解简短实用文本中的关键信息。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-reading"
+          ],
+          "activityObjectiveIds": [
+            "en5-reading"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "city-ambassador",
+          "storyBeat": "一支国际访问团队来到智慧之城。你需要读懂简短导览卡中的地点、时间和设施信息，帮助他们规划参观路线。",
+          "dialogue": {
+            "intro": [
+              "Hello, explorer! Our visitors need help reading the city guide.",
+              "Find the places, times and important details in the short text, then help the visitors choose a route."
+            ],
+            "prompt": "Read the guide and identify the key information for the visitors.",
+            "completed": "访问团队顺利完成参观，并带来了一份关于信号中继站的旧地图。"
+          }
+        },
+        {
+          "id": "ch3-accurate-explanations",
+          "subject": "chinese",
+          "title": "说明牌修复：让表达准确有顺序",
+          "learningGoals": [
+            "体会说明文语言准确性，并选择合适顺序和方法介绍事物。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u5"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u5-kp03",
+            "zh5-u5-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u5-kp03",
+            "zh5-u5-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "city-scribe",
+          "storyBeat": "说明牌的内容需要准确、清晰，并按照合理顺序介绍展品。",
+          "dialogue": {
+            "intro": [
+              "说明文字不能只写得好听，还必须准确。",
+              "检查词语是否准确，再按照空间、结构或工作顺序组织介绍内容。"
+            ],
+            "prompt": "体会说明文语言准确性，按顺序介绍事物。",
+            "completed": "展览馆的说明系统全部恢复，工程师也获得了清晰的设备介绍。"
+          }
+        },
+        {
+          "id": "ch3-public-plaza-map",
+          "subject": "math",
+          "title": "广场改造：计算梯形与组合区域",
+          "learningGoals": [
+            "推导梯形面积公式，计算组合图形并探究格点多边形面积。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u6"
+          ],
+          "sourceKnowledgePointIds": [
             "ma5-u6-kp03",
             "ma5-u6-kp04",
             "ma5-u6-kp05"
           ],
           "activityObjectiveIds": [
-            "ma5-u6-kp01"
-          ],
-          "requiredClueIds": [
-            "city-blueprint-observation"
+            "ma5-u6-kp03",
+            "ma5-u6-kp04",
+            "ma5-u6-kp05"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "city-engineer",
+          "storyBeat": "广场中央有梯形花坛、组合地面和不规则格点区域，需要分解图形并选择合适策略计算。",
+          "dialogue": {
+            "intro": [
+              "广场中央的区域形状不规则，不能直接套用一个公式。",
+              "先推导梯形面积，再把复杂图形分割成已知图形；最后用格点方法检查面积。"
+            ],
+            "prompt": "推导梯形面积，分解组合图形并探究格点多边形面积。",
+            "completed": "广场改造方案通过审核，城市中继站获得了稳定的供电区域。"
+          }
         },
         {
-          "id": "ch3-english-cooperation",
-          "subject": "english",
-          "title": "国际交流站",
+          "id": "ch3-family-letters",
+          "subject": "chinese",
+          "title": "居民来信：读懂场景里的情感",
           "learningGoals": [
-            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+            "通过场景细节体会情感，理解不同文本中的情感表达。"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [],
-          "sourceLanguageObjectiveIds": [
-            "en5-dialogue",
-            "en5-reading"
+          "sourceUnitIds": [
+            "zh5-u6"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u6-kp01",
+            "zh5-u6-kp02"
           ],
           "activityObjectiveIds": [
-            "en5-dialogue",
-            "en5-reading"
+            "zh5-u6-kp01",
+            "zh5-u6-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "city-scribe",
+          "storyBeat": "居民来信中记录了家人之间的误会和关心。你需要从场景、细节和不同表达方式中体会情感。",
+          "dialogue": {
+            "intro": [
+              "城市里有几封没有寄出的家书。每个人都在表达关心，但方式并不相同。",
+              "从人物的语言、动作和生活场景中寻找证据，理解不同表达方式背后的情感。"
+            ],
+            "prompt": "通过场景和细节体会情感，理解不同表达方式中的关爱。",
+            "completed": "你帮助居民读懂彼此的心意，误会开始化解。"
+          }
+        },
+        {
+          "id": "ch3-community-forum",
+          "subject": "chinese",
+          "title": "社区议事：比较观点并表达看法",
+          "learningGoals": [
+            "比较文本表达方式与情感，倾听并有依据地表达看法。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u6"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u6-kp03",
+            "zh5-u6-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u6-kp03",
+            "zh5-u6-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "city-ambassador",
+          "storyBeat": "公共广场的用途引发不同意见。你需要比较不同文本和观点，倾听居民，再有依据地表达自己的看法。",
+          "dialogue": {
+            "intro": [
+              "广场恢复后，居民对它应该优先服务谁有不同意见。",
+              "先比较来信中的表达方式和情感，再听取各方观点，清楚说明你的理由。"
+            ],
+            "prompt": "比较不同文本的表达方式，并倾听、表达对亲情与公共议题的看法。",
+            "completed": "居民达成共识，城市中继站重新连接到遗迹信号。"
+          }
         }
       ]
     },
@@ -517,107 +901,391 @@
       "id": "ch4",
       "title": "诗与文明：记忆的回响",
       "region": "文明遗迹与诗歌高地",
-      "storyGoal": "解读遗迹中的文字、故事与文化线索，理解人与土地的联系。",
+      "storyGoal": "沿着城市中继站提供的古老坐标进入文明遗迹。通过诗文、历史资料、季节景观和建筑测绘，理解信号网络的起源，修复古代观测台，并为最终远征准备知识档案。",
       "unlock": {
         "previousChapter": "ch3"
       },
       "quests": [
         {
-          "id": "ch4-poetry-academy",
+          "id": "ch4-poem-archive",
           "subject": "chinese",
-          "title": "诗人大讲堂",
+          "title": "石碑诗篇：读懂古诗与志向",
           "learningGoals": [
-            "朗读、理解、积累诗文并联系语境表达感受"
+            "借助注释理解古诗诗意，体会诗文情感、志向与表达方式。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "zh5-u4",
-            "zh5-u7",
-            "zh5-u8"
+            "zh5-u4"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "zh5-u4-kp01",
-            "zh5-u4-kp02",
-            "zh5-u4-kp03",
-            "zh5-u4-kp04",
-            "zh5-u4-kp05",
-            "zh5-u7-kp01",
-            "zh5-u7-kp02",
-            "zh5-u7-kp03",
-            "zh5-u7-kp04",
-            "zh5-u8-kp01",
-            "zh5-u8-kp02",
-            "zh5-u8-kp03",
-            "zh5-u8-kp04"
+            "zh5-u4-kp02"
           ],
           "activityObjectiveIds": [
             "zh5-u4-kp01",
-            "zh5-u7-kp01"
+            "zh5-u4-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "遗迹入口刻着一首古诗。借助注释理解诗意，再体会诗句中的情感、志向和表达方式。",
+          "dialogue": {
+            "intro": [
+              "这块石碑记录着古人守护家园的愿望。",
+              "先读懂诗句和注释，再想一想诗人为什么选择这样的表达。"
+            ],
+            "prompt": "诵读古诗、理解诗意，并体会诗文情感与志向。",
+            "completed": "你读懂了石碑上的第一段铭文，观测台的大门打开了。"
+          }
         },
         {
-          "id": "ch4-math-data",
+          "id": "ch4-ruins-view",
           "subject": "math",
-          "title": "遗迹测绘记录",
+          "title": "遗迹测绘：从不同方向观察建筑",
           "learningGoals": [
-            "从不同方向观察组合体，整理遗迹图案，并用密铺与间隔模型解决实际问题"
+            "从前面、上面、左面观察组合体，并根据视图还原组合体。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "ma5-u1",
-            "ma5-u8",
-            "ma5-practice"
+            "ma5-u1"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "ma5-u1-kp01",
-            "ma5-u1-kp02",
-            "ma5-u1-kp03",
+            "ma5-u1-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u1-kp01",
+            "ma5-u1-kp02"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-surveyor",
+          "storyBeat": "观测台由多个立体结构组成。你需要从前面、上面和侧面观察，再根据平面图还原组合体。",
+          "dialogue": {
+            "intro": [
+              "观测台的外形很复杂，只看一个方向容易判断错误。",
+              "分别从前面、上面和左面观察，再用不同方向的平面图形还原建筑。"
+            ],
+            "prompt": "从不同方向观察组合体，并根据平面图还原结构。",
+            "completed": "你还原了观测台结构，找到了通往内殿的路径。"
+          }
+        },
+        {
+          "id": "ch4-history-record",
+          "subject": "chinese",
+          "title": "历史档案：用资料讲清文明记忆",
+          "learningGoals": [
+            "搜集资料理解历史事件，并用具体材料表达家国情怀与责任。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u4"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u4-kp03",
+            "zh5-u4-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u4-kp03",
+            "zh5-u4-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "观测台档案散落各处。你需要搜集资料，理解历史事件，再用具体材料表达对家园和责任的认识。",
+          "dialogue": {
+            "intro": [
+              "遗迹里的故事不能只靠猜测，我们要找到真实资料。",
+              "比较不同材料，分辨事实和观点，再用有依据的内容讲述历史。"
+            ],
+            "prompt": "搜集资料理解历史事件，并用具体材料表达家国情怀与责任。",
+            "completed": "历史档案被重新整理，古代信号网络的用途逐渐清晰。"
+          }
+        },
+        {
+          "id": "ch4-visitor-guide",
+          "subject": "english",
+          "title": "遗迹导览：帮助访客读图与交流",
+          "learningGoals": [
+            "复习日常指令理解与简单句子组织，在新场景中迁移使用。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ],
+          "activityObjectiveIds": [
+            "en5-instruction-comprehension",
+            "en5-sentence-building"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-guide",
+          "storyBeat": "研究团队来到遗迹，需要读懂英文指令、描述路线和文物位置。这里复用森林篇学过的英语，练习更复杂的真实交流。",
+          "dialogue": {
+            "intro": [
+              "A research team has arrived at the ruins. They need a clear guide.",
+              "Read the instructions, describe the places and help the visitors follow the safe route."
+            ],
+            "prompt": "Use familiar English to guide the research team through the ruins.",
+            "completed": "访客安全抵达观测台，并带来一份关于古代星图的记录。"
+          }
+        },
+        {
+          "id": "ch4-future-vision",
+          "subject": "chinese",
+          "title": "文明愿景：想象信号网络的未来",
+          "learningGoals": [
+            "展开合理想象，描写未来生活的变化。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u4"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u4-kp05"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u4-kp05"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "古代档案记载了人们对未来生活的想象。你要结合遗迹发现，合理描写信号网络修复后的变化。",
+          "dialogue": {
+            "intro": [
+              "古人留下了对未来的想象。现在，我们也可以根据已经发现的线索，想一想未来会发生什么。",
+              "让想象建立在真实发现之上，写出合理、有依据的未来变化。"
+            ],
+            "prompt": "结合资料展开合理想象，描写未来生活变化。",
+            "completed": "你完成了观测台的未来规划，找到了最后一组星图坐标。"
+          }
+        },
+        {
+          "id": "ch4-seasonal-landscape",
+          "subject": "chinese",
+          "title": "四时星图：想象诗中的景物画面",
+          "learningGoals": [
+            "借助关键词句想象古诗画面，按时间或空间顺序观察描写景物。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u7"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u7-kp01",
+            "zh5-u7-kp02"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u7-kp01",
+            "zh5-u7-kp02"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "星图把四季景物写成诗句。你要借助关键词想象画面，再按时间或空间顺序记录景物。",
+          "dialogue": {
+            "intro": [
+              "星图上的诗句记录着春夏秋冬的变化。",
+              "抓住关键词想象画面，再按时间或空间顺序观察和描写景物。"
+            ],
+            "prompt": "借助关键词想象古诗画面，并按时间或空间顺序描写景物。",
+            "completed": "四季星图被点亮，观测台显示出信号网络的完整轮廓。"
+          }
+        },
+        {
+          "id": "ch4-knowledge-network",
+          "subject": "math",
+          "title": "星图结构：连接不同数学知识",
+          "learningGoals": [
+            "建立不同数学领域之间的联系，并在陌生情境中选择策略解释推理。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u8"
+          ],
+          "sourceKnowledgePointIds": [
             "ma5-u8-kp01",
-            "ma5-u8-kp02",
+            "ma5-u8-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u8-kp01",
+            "ma5-u8-kp02"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-surveyor",
+          "storyBeat": "古代观测台的星图把图形、运算、代数和概率联系在一起。你需要选择策略并解释推理过程。",
+          "dialogue": {
+            "intro": [
+              "星图上的数字和图形看起来来自不同领域，但它们之间存在联系。",
+              "先判断问题涉及哪些知识，再选择策略，把推理过程讲清楚。"
+            ],
+            "prompt": "建立数与运算、代数、图形和概率之间的联系，在陌生情境中解释策略。",
+            "completed": "你解开了星图结构，找到了最后一座密室。"
+          }
+        },
+        {
+          "id": "ch4-dynamic-landscape",
+          "subject": "chinese",
+          "title": "风与光：写出景物的静态和动态",
+          "learningGoals": [
+            "体会静态描写与动态描写，抓住景物变化写出景致特点。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u7"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u7-kp03",
+            "zh5-u7-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u7-kp03",
+            "zh5-u7-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "密室中的壁画记录了风、云、水和光线的变化。你要区分静态与动态描写，抓住景物变化写出特点。",
+          "dialogue": {
+            "intro": [
+              "这幅壁画在不同光线下呈现出不同景象。",
+              "比较静态和动态描写，再抓住景物变化写出最鲜明的特点。"
+            ],
+            "prompt": "体会静态与动态描写，并抓住景物变化写出景致特点。",
+            "completed": "壁画中的最后一束光指向了观测台核心。"
+          }
+        },
+        {
+          "id": "ch4-tiling-garden",
+          "subject": "math",
+          "title": "遗迹花园：设计密铺并规划树阵",
+          "learningGoals": [
+            "发现平面图形密铺规律，识别间隔数与植树棵数关系。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-practice"
+          ],
+          "sourceKnowledgePointIds": [
             "ma5-practice-kp01",
             "ma5-practice-kp02"
           ],
           "activityObjectiveIds": [
-            "ma5-u1-kp01",
-            "ma5-practice-kp01"
-          ],
-          "requiredClueIds": [
-            "heritage-inscription-observation"
+            "ma5-practice-kp01",
+            "ma5-practice-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-surveyor",
+          "storyBeat": "遗迹花园需要铺设地砖并种植树木。你要发现图形密铺规律，再计算间隔数与植树棵数的关系。",
+          "dialogue": {
+            "intro": [
+              "花园地面需要无缝铺满，树木也要按固定间隔种植。",
+              "先找到可以密铺的图形，再弄清间隔数和植树棵数之间的关系。"
+            ],
+            "prompt": "发现平面图形密铺规律，并解决植树间隔问题。",
+            "completed": "花园复原完成，观测台核心露出了最后一块铭牌。"
+          }
         },
         {
-          "id": "ch4-english-culture",
-          "subject": "english",
-          "title": "文明访客手册",
+          "id": "ch4-reading-habits",
+          "subject": "chinese",
+          "title": "观测日志：找到适合自己的读书方法",
           "learningGoals": [
-            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+            "理解古人读书方法，并梳理读书经历与阅读感受。"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [],
-          "sourceLanguageObjectiveIds": [
-            "en5-reading",
-            "en5-vocabulary-in-context"
+          "sourceUnitIds": [
+            "zh5-u8"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u8-kp01",
+            "zh5-u8-kp02"
           ],
           "activityObjectiveIds": [
-            "en5-reading",
-            "en5-vocabulary-in-context"
+            "zh5-u8-kp01",
+            "zh5-u8-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "古代观测员留下了读书日志。你要梳理他们的阅读经历，理解不同读书方法，并联系自己的学习。",
+          "dialogue": {
+            "intro": [
+              "观测员不仅研究星星，也认真记录自己怎样学习。",
+              "梳理他们的读书经历和感受，看看哪些方法适合解决今天的问题。"
+            ],
+            "prompt": "理解古人读书方法，梳理作者读书经历与阅读感受。",
+            "completed": "你整理出一套适合自己的观测日志阅读方法。"
+          }
+        },
+        {
+          "id": "ch4-book-recommendation",
+          "subject": "chinese",
+          "title": "远征书单：有依据地推荐一本书",
+          "learningGoals": [
+            "形成适合自己的阅读方法，有依据地推荐书籍并表达理由。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u8"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u8-kp03",
+            "zh5-u8-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u8-kp03",
+            "zh5-u8-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "heritage-poet",
+          "storyBeat": "离开遗迹前，研究团队需要一份可靠的远征书单。你要形成自己的阅读方法，并有依据地推荐书籍。",
+          "dialogue": {
+            "intro": [
+              "每个人都有适合自己的读书方法，也可以把好书分享给伙伴。",
+              "说清楚这本书适合谁、有什么内容、为什么值得读，并给出具体依据。"
+            ],
+            "prompt": "形成适合自己的阅读方法，并有依据地推荐书籍。",
+            "completed": "文明遗迹的资料整理完成，星辰试炼场的坐标已经确认。"
+          }
         }
       ]
     },
@@ -625,153 +1293,92 @@
       "id": "ch5",
       "title": "终极试炼：知识守护者",
       "region": "星辰试炼场",
-      "storyGoal": "综合运用全年所学，完成跨情境挑战，守护奇幻大陆。",
+      "storyGoal": "集齐晨光村、知识森林、智慧之城和文明遗迹的信号，完成全年远征档案与资源调度，修复星辰网络。最后一节课挑战星辰知识守护者，综合检验全年所学。",
       "unlock": {
         "previousChapter": "ch4"
       },
       "quests": [
         {
-          "id": "ch5-chinese-synthesis",
-          "subject": "chinese",
-          "title": "智慧档案终章",
-          "learningGoals": [
-            "综合运用阅读、表达、积累与习作能力"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [
-            "zh5-u1",
-            "zh5-u2",
-            "zh5-u3",
-            "zh5-u4",
-            "zh5-u5",
-            "zh5-u6",
-            "zh5-u7",
-            "zh5-u8"
-          ],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [
-            "zh5-u1-kp01",
-            "zh5-u1-kp02",
-            "zh5-u1-kp03",
-            "zh5-u1-kp04",
-            "zh5-u1-kp05",
-            "zh5-u2-kp01",
-            "zh5-u2-kp02",
-            "zh5-u2-kp03",
-            "zh5-u2-kp04",
-            "zh5-u2-kp05",
-            "zh5-u3-kp01",
-            "zh5-u3-kp02",
-            "zh5-u3-kp03",
-            "zh5-u3-kp04",
-            "zh5-u4-kp01",
-            "zh5-u4-kp02",
-            "zh5-u4-kp03",
-            "zh5-u4-kp04",
-            "zh5-u4-kp05",
-            "zh5-u5-kp01",
-            "zh5-u5-kp02",
-            "zh5-u5-kp03",
-            "zh5-u5-kp04",
-            "zh5-u6-kp01",
-            "zh5-u6-kp02",
-            "zh5-u6-kp03",
-            "zh5-u6-kp04",
-            "zh5-u7-kp01",
-            "zh5-u7-kp02",
-            "zh5-u7-kp03",
-            "zh5-u7-kp04",
-            "zh5-u8-kp01",
-            "zh5-u8-kp02",
-            "zh5-u8-kp03",
-            "zh5-u8-kp04"
-          ],
-          "activityObjectiveIds": [
-            "zh5-u1-kp02"
-          ],
-          "requiredActivityPhases": [
-            "understand",
-            "apply"
-          ]
-        },
-        {
-          "id": "ch5-math-synthesis",
+          "id": "ch5-decimal-division",
           "subject": "math",
-          "title": "大陆资源总调度",
+          "title": "远征补给：解决小数除法问题",
           "learningGoals": [
-            "综合运用本学年知识建模、推理、计算并检验结果"
+            "掌握小数除法的算理与算法，理解转化过程。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
-            "ma5-u1",
-            "ma5-u2",
-            "ma5-u3",
-            "ma5-u4",
-            "ma5-u5",
-            "ma5-u6",
-            "ma5-u7",
-            "ma5-u8",
-            "ma5-practice"
+            "ma5-u3"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
-            "ma5-u1-kp01",
-            "ma5-u1-kp02",
-            "ma5-u1-kp03",
-            "ma5-u2-kp01",
-            "ma5-u2-kp02",
-            "ma5-u2-kp03",
-            "ma5-u2-kp04",
-            "ma5-u2-kp05",
             "ma5-u3-kp01",
-            "ma5-u3-kp02",
-            "ma5-u3-kp03",
-            "ma5-u3-kp04",
-            "ma5-u3-kp05",
-            "ma5-u4-kp01",
-            "ma5-u4-kp02",
-            "ma5-u4-kp03",
-            "ma5-u4-kp04",
-            "ma5-u5-kp01",
-            "ma5-u5-kp02",
-            "ma5-u5-kp03",
-            "ma5-u6-kp01",
-            "ma5-u6-kp02",
-            "ma5-u6-kp03",
-            "ma5-u6-kp04",
-            "ma5-u6-kp05",
-            "ma5-u7-kp01",
-            "ma5-u7-kp02",
-            "ma5-u7-kp03",
-            "ma5-u7-kp04",
-            "ma5-u8-kp01",
-            "ma5-u8-kp02",
-            "ma5-practice-kp01",
-            "ma5-practice-kp02"
+            "ma5-u3-kp02"
           ],
           "activityObjectiveIds": [
-            "ma5-u3-kp01"
+            "ma5-u3-kp01",
+            "ma5-u3-kp02"
           ],
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "trial-engineer",
+          "storyBeat": "远征队需要把补给平均分配到不同站点。你要理解小数除法的算理，并把除数转化成整数完成计算。",
+          "dialogue": {
+            "intro": [
+              "最后一段远征需要重新分配补给。数量和单位都带着小数，不能只靠猜。",
+              "先理解除数是整数时的计算，再把除数是小数的情况转化成已经会算的问题。"
+            ],
+            "prompt": "计算小数除法，并解释把除数转化成整数的算理。",
+            "completed": "补给分配完成，星辰网络的四个节点都获得了能量。"
+          }
         },
         {
-          "id": "ch5-english-synthesis",
-          "subject": "english",
-          "title": "远征成果发布会",
+          "id": "ch5-quotient-patterns",
+          "subject": "math",
+          "title": "信号校准：处理近似数与循环小数",
           "learningGoals": [
-            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+            "理解商的近似数与情境取值，认识循环小数。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u3"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u3-kp03",
+            "ma5-u3-kp04"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u3-kp03",
+            "ma5-u3-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "trial-engineer",
+          "storyBeat": "星辰信号需要校准精度。你要根据情境选择商的近似值，并辨认循环小数。",
+          "dialogue": {
+            "intro": [
+              "信号仪器显示出许多位小数，但并不是所有场景都需要保留相同位数。",
+              "根据实际用途确定近似数，再观察哪些小数会循环出现。"
+            ],
+            "prompt": "根据情境取商的近似数，认识循环小数和有限、无限小数。",
+            "completed": "信号精度校准成功，星辰守护者现身了。"
+          }
+        },
+        {
+          "id": "ch5-expedition-presentation",
+          "subject": "english",
+          "title": "远征发布：用英语介绍经历与计划",
+          "learningGoals": [
+            "用简单英语表达经历、计划与观点。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [],
           "sourceLanguageObjectiveIds": [
-            "en5-expression",
-            "en5-instruction-comprehension",
-            "en5-sentence-building"
+            "en5-expression"
           ],
           "activityObjectiveIds": [
             "en5-expression"
@@ -779,7 +1386,84 @@
           "requiredActivityPhases": [
             "understand",
             "apply"
-          ]
+          ],
+          "masteryGate": true,
+          "npcId": "trial-envoy",
+          "storyBeat": "远方伙伴等待远征成果。你需要用简单英语介绍经历、计划和观点，让不同地区的人理解修复信号网络的过程。",
+          "dialogue": {
+            "intro": [
+              "The expedition is almost complete. Our friends are waiting for your report.",
+              "Tell them what happened, what you learned and what we plan to do next."
+            ],
+            "prompt": "Use simple English to share an experience, a plan and an opinion.",
+            "completed": "各地伙伴都收到了你的报告，星辰网络重新连接。"
+          }
+        },
+        {
+          "id": "ch5-calculator-discovery",
+          "subject": "math",
+          "title": "规律实验：用计算器验证数字发现",
+          "learningGoals": [
+            "用计算器探索规律并解释发现。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u3"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u3-kp05"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u3-kp05"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "trial-engineer",
+          "storyBeat": "星辰网络出现一组重复数字。你需要用计算器探索规律，记录发现并解释原因。",
+          "dialogue": {
+            "intro": [
+              "这组数字似乎遵循某种规律，但我们需要证据。",
+              "用计算器尝试不同输入，记录结果，比较变化，再解释你发现的规律。"
+            ],
+            "prompt": "使用计算器探索小数除法规律，并解释发现。",
+            "completed": "你找到了最后一条信号规律，守护者开启了最终课堂。"
+          }
+        },
+        {
+          "id": "ch5-expedition-report",
+          "subject": "chinese",
+          "title": "全年档案：整理远征成果与推荐书单",
+          "learningGoals": [
+            "有依据地推荐资料并表达理由，整理全年远征成果。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u8"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u8-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u8-kp04"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ],
+          "masteryGate": true,
+          "npcId": "trial-archivist",
+          "storyBeat": "远征结束前，需要把全年学习成果整理成一份有依据的档案，并向下一批探险者推荐值得阅读的资料。",
+          "dialogue": {
+            "intro": [
+              "一年的远征留下了许多故事、发现和学习记录。",
+              "选择最有价值的资料，说明它能帮助下一位探险者解决什么问题。"
+            ],
+            "prompt": "综合运用有依据地推荐书籍和资料的表达方式，完成远征档案。",
+            "completed": "全年远征档案整理完成。最后一节课已经准备好。"
+          }
         }
       ]
     }

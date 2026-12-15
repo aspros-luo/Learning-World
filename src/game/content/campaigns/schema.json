@@ -73,7 +73,7 @@
                 "activityObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
                 "requiredActivityPhases": { "type": "array", "items": { "enum": ["understand", "apply", "transfer", "review"] }, "uniqueItems": true },
                 "requiredClueIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-                "npcId": { "enum": ["chief", "librarian", "keeper", "carpenter", "scribe", "merchant"] },
+                "npcId": { "enum": ["chief", "librarian", "keeper", "carpenter", "scribe", "merchant", "forest-archivist", "forest-naturalist", "forest-scout", "city-scribe", "city-engineer", "city-ambassador", "heritage-poet", "heritage-surveyor", "heritage-guide", "trial-archivist", "trial-engineer", "trial-envoy", "star-guardian"] },
                 "storyBeat": { "type": "string", "minLength": 1 },
                 "dialogue": {
                   "type": "object",

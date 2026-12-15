@@ -14,7 +14,7 @@ export interface CampaignQuestDefinition {
   requiredActivityPhases?: Array<"understand" | "apply" | "transfer" | "review">;
   requiredClueIds?: string[];
   masteryGate?: boolean;
-  npcId?: "chief" | "librarian" | "keeper" | "carpenter" | "scribe" | "merchant";
+  npcId?: "chief" | "librarian" | "keeper" | "carpenter" | "scribe" | "merchant" | "forest-archivist" | "forest-naturalist" | "forest-scout" | "city-scribe" | "city-engineer" | "city-ambassador" | "heritage-poet" | "heritage-surveyor" | "heritage-guide" | "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
   storyBeat?: string;
   dialogue?: { intro: string[]; prompt: string; completed: string };
 }
