@@ -81,7 +81,7 @@ describe("campaign runtime", () => {
     expect(isChapterComplete(completed, "ch1")).toBe(false);
     expect(isChapterUnlocked(completed, "ch2")).toBe(false);
     const tooEarly = markCampaignBossDefeated({ ...completed, completedQuestIds: completed.completedQuestIds.slice(0, -1) }, "ch1");
-    expect(tooEarly.completedChapterBossIds).toEqual([]);
+    expect(tooEarly.bossClearedChapterIds).toEqual([]);
     const defeated = markCampaignBossDefeated(completed, "ch1");
     expect(isChapterComplete(defeated, "ch1")).toBe(true);
     expect(isChapterUnlocked(defeated, "ch2")).toBe(true);
@@ -91,7 +91,7 @@ describe("campaign runtime", () => {
 
   it("keeps later chapter clue gates local to their own story", () => {
     const forest = {
-      ...initialCampaignProgress, activeChapterId: "ch2", completedChapterBossIds: ["ch1"],
+      ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
       completedQuestIds: [...getCampaignQuests().map((quest) => quest.id), "ch2-chinese-reading"],
     };
     expect(isCampaignClueAvailable(forest, "forest-pattern-observation")).toBe(true);

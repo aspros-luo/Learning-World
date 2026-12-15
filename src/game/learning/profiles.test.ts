@@ -73,7 +73,7 @@ describe("learner profile progress", () => {
       activeProfileId: baseProfile.id,
     });
     expect(migrated.profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
-    expect(migrated.profiles[0]?.campaignProgress.completedChapterBossIds).toContain("ch1");
+    expect(migrated.profiles[0]?.campaignProgress.bossClearedChapterIds).toContain("ch1");
     expect(migrated.profiles[0]?.campaignProgress.completedQuestIds).toEqual(expect.arrayContaining(CH1_QUEST_IDS));
   });
 
@@ -91,8 +91,26 @@ describe("learner profile progress", () => {
       ["zh5-u1-kp03", "chinese"], ["en5-vocabulary-in-context", "english"],
       ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"],
     ] as const) useProfiles.getState().recordCorrectBattleAnswer(id, subject);
-    expect(useProfiles.getState().profiles[0]?.campaignProgress.completedChapterBossIds).toContain("ch1");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.bossClearedChapterIds).toContain("ch1");
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(true);
+  });
+
+  it("can abandon an advanced Boss and choose the basic version without losing learning evidence", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
+    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-storm-guardian-advanced");
+    useProfiles.getState().abandonBoss();
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+    expect(useProfiles.getState().profiles[0]?.battleProgress.defeatedBossIds).toEqual([]);
+    expect(useProfiles.getState().profiles[0]?.record.objectives["ma5-u2-kp01"]).toBeDefined();
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
   });
 
   it("isolates campaign and battle progress between learners", () => {

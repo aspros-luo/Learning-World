@@ -72,7 +72,7 @@ describe("village campaign flow", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
-        ...profile, campaignProgress: { ...profile.campaignProgress, completedChapterBossIds: ["ch1"] },
+        ...profile, campaignProgress: { ...profile.campaignProgress, bossClearedChapterIds: ["ch1"] },
       })),
     }));
     useGame.getState().enterForestExpedition();
@@ -85,7 +85,7 @@ describe("village campaign flow", () => {
       profiles: state.profiles.map((profile) => ({
         ...profile,
         campaignProgress: {
-          ...profile.campaignProgress, activeChapterId: "ch2", completedChapterBossIds: ["ch1"],
+          ...profile.campaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
           completedQuestIds: [...CH1_QUEST_IDS, "ch2-chinese-reading"],
         },
       })),
@@ -110,7 +110,7 @@ describe("village campaign flow", () => {
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(false);
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
-        ...profile, campaignProgress: { ...profile.campaignProgress, completedChapterBossIds: ["ch1"] },
+        ...profile, campaignProgress: { ...profile.campaignProgress, bossClearedChapterIds: ["ch1"] },
       })),
     }));
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(true);
