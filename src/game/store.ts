@@ -148,6 +148,10 @@ export const useGame = create<GameState>()(
           s.enterForestExpedition();
           return;
         }
+        if (a === "enterCity") {
+          s.enterCityExpedition();
+          return;
+        }
         const campaignQuestByAction = {
           startChineseQuest: "ch1-chinese-observation",
           startMathQuest: "ch1-math-number-tools",
