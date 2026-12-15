@@ -99,7 +99,11 @@
             ],
             "prompt": "请打开学习手册，完成木料核算。",
             "completed": "木料数量核对清楚了！桥梁可以正式开放，村民终于能恢复往来。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         },
         {
           "id": "ch1-chinese-observation",
@@ -130,7 +134,11 @@
             ],
             "prompt": "请阅读观察材料，找出最能说明事物特点的细节。",
             "completed": "这份观察记录有细节、有依据，村民终于知道哪些地方需要优先修复。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         },
         {
           "id": "ch1-english-first-contact",
@@ -159,7 +167,11 @@
             ],
             "prompt": "Let's read the message and reply to our new friends!",
             "completed": "你成功联系上商队了！他们带来了庆典物资，也提到暴雨前曾看到山谷里出现奇怪的闪光。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         },
         {
           "id": "ch1-village-charter",
@@ -188,7 +200,11 @@
             ],
             "prompt": "请整理不同意见，选择合理的协商步骤并制定公约。",
             "completed": "村民们认可了这份公约，修复工作终于有了清楚的分工。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         },
         {
           "id": "ch1-market-reconstruction",
@@ -219,7 +235,11 @@
             ],
             "prompt": "帮助商贩核对采购清单和预算。",
             "completed": "采购预算核对完成，集市可以按计划恢复营业。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         },
         {
           "id": "ch1-festival-story",
@@ -250,7 +270,11 @@
             ],
             "prompt": "完成庆典公告：选取细节、组织内容并表达理由。",
             "completed": "公告贴上了村庄广场，村民们都期待着庆典。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         },
         {
           "id": "ch1-festival-plan",
@@ -279,7 +303,11 @@
             ],
             "prompt": "选择合适的运算方法，完成庆典物资清单。",
             "completed": "庆典准备就绪！但驿站又收到一条来自山谷的异常信号，最后一节课也许会揭开它的秘密。"
-          }
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
         }
       ]
     },
@@ -318,6 +346,10 @@
           ],
           "activityObjectiveIds": [
             "zh5-u2-kp01"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -352,6 +384,10 @@
           ],
           "requiredClueIds": [
             "forest-pattern-observation"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -372,6 +408,10 @@
           "activityObjectiveIds": [
             "en5-instruction-comprehension",
             "en5-sentence-building"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         }
       ]
@@ -411,6 +451,10 @@
           "activityObjectiveIds": [
             "zh5-u5-kp01",
             "zh5-u6-kp01"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -437,6 +481,10 @@
           ],
           "requiredClueIds": [
             "city-blueprint-observation"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -457,6 +505,10 @@
           "activityObjectiveIds": [
             "en5-dialogue",
             "en5-reading"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         }
       ]
@@ -502,6 +554,10 @@
           "activityObjectiveIds": [
             "zh5-u4-kp01",
             "zh5-u7-kp01"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -533,6 +589,10 @@
           ],
           "requiredClueIds": [
             "heritage-inscription-observation"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -553,6 +613,10 @@
           "activityObjectiveIds": [
             "en5-reading",
             "en5-vocabulary-in-context"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         }
       ]
@@ -624,6 +688,10 @@
           ],
           "activityObjectiveIds": [
             "zh5-u1-kp02"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -683,6 +751,10 @@
           ],
           "activityObjectiveIds": [
             "ma5-u3-kp01"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         },
         {
@@ -703,6 +775,10 @@
           ],
           "activityObjectiveIds": [
             "en5-expression"
+          ],
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
           ]
         }
       ]

@@ -11,6 +11,7 @@ export interface CampaignQuestDefinition {
   sourceKnowledgePointIds?: string[];
   sourceLanguageObjectiveIds?: string[];
   activityObjectiveIds?: string[];
+  requiredActivityPhases?: Array<"understand" | "apply" | "transfer" | "review">;
   requiredClueIds?: string[];
   masteryGate?: boolean;
   npcId?: "chief" | "librarian" | "keeper" | "carpenter" | "scribe" | "merchant";
@@ -155,8 +156,9 @@ export function isQuestActivityComplete(
   objectives: Record<string, ObjectiveProgress>,
 ): boolean {
   const objectiveIds = getQuestObjectiveIds(quest);
+  const requiredPhases = quest.requiredActivityPhases ?? ["understand"];
   return objectiveIds.length > 0 && objectiveIds.every((id) =>
-    objectives[id]?.successfulPhases.includes("understand"),
+    requiredPhases.every((phase) => objectives[id]?.successfulPhases.includes(phase)),
   );
 }
 

@@ -71,6 +71,7 @@
                 "sourceKnowledgePointIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
                 "sourceLanguageObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
                 "activityObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+                "requiredActivityPhases": { "type": "array", "items": { "enum": ["understand", "apply", "transfer", "review"] }, "uniqueItems": true },
                 "requiredClueIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
                 "npcId": { "enum": ["chief", "librarian", "keeper", "carpenter", "scribe", "merchant"] },
                 "storyBeat": { "type": "string", "minLength": 1 },
