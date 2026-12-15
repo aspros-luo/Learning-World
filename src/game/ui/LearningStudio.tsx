@@ -330,7 +330,7 @@ export function LearningStudio() {
               <span className="ml-auto text-sm">已掌握目标：{masteredCount}</span>
             </div>
 
-            <nav className="flex gap-2">
+            {!completedQuestTitle && <nav className="flex gap-2">
               {(["chinese", "math", "english"] as Subject[]).map((item) => (
                 <button
                   key={item}
@@ -342,15 +342,15 @@ export function LearningStudio() {
                   {subjectNames[item]}
                 </button>
               ))}
-            </nav>
+            </nav>}
 
-            {waitingForReview && (
+            {!completedQuestTitle && waitingForReview && (
               <p className="mt-3 rounded-xl bg-muted p-3 text-sm text-muted-foreground" role="status">
                 今天的学习阶段已经完成。到期复习出现后再回来巩固；你也可以在下方重做已开放的阶段。
               </p>
             )}
 
-            <div className="learning-body">
+            {!completedQuestTitle && <div className="learning-body">
               <aside className="learning-list">
                 <p className="px-3 pb-2 text-xs text-muted-foreground">按“理解 → 情境应用 → 独立迁移 → 到期复习”的顺序逐步解锁。</p>
                 {available.map((item) => (
@@ -473,7 +473,7 @@ export function LearningStudio() {
                   <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p>
                 </section>
               )}
-            </div>
+            </div>}
           </article>
         </div>
       )}
