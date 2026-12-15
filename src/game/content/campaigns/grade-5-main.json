@@ -130,6 +130,39 @@
           ]
         },
         {
+          "id": "ch1-english-first-contact",
+          "subject": "english",
+          "title": "驿站求援：读懂失联商队的短讯",
+          "learningGoals": [
+            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "activityObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "masteryGate": true,
+          "npcId": "scribe",
+          "storyBeat": "村庄记录员整理雨后记录时，发现一张被雨水打湿的商队短讯。你需要读懂其中的问候和关键信息，确认商队是否安全。",
+          "dialogue": {
+            "intro": [
+              "整理记录时，我在湿透的木箱里发现了一张纸条。上面有几句英文，落款是失联商队。",
+              "我们先读懂他们的问候和关键词，确认他们是否安全，再决定怎样回复。"
+            ],
+            "prompt": "Read the message. Find the key words and understand the caravan's situation.",
+            "completed": "短讯里说商队暂时安全，但被山洪困在河谷另一侧。我们需要通过驿站给他们回信。"
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
+        },
+        {
           "id": "ch1-village-charter",
           "subject": "chinese",
           "title": "重建议事：制定村庄互助公约",
@@ -156,114 +189,6 @@
             ],
             "prompt": "整理不同意见，选择合理的协商步骤，制定互助公约。",
             "completed": "村民们认可了这份公约，修复工作终于有了清楚的分工。"
-          },
-          "requiredActivityPhases": [
-            "understand",
-            "apply"
-          ]
-        },
-        {
-          "id": "ch1-festival-story",
-          "subject": "chinese",
-          "title": "庆典筹备：写一份有温度的公告",
-          "learningGoals": [
-            "理解借物抒情、借物喻理的表达方式，并观察典型细节介绍事物。"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [
-            "zh5-u1"
-          ],
-          "sourceKnowledgePointIds": [
-            "zh5-u1-kp02",
-            "zh5-u1-kp04"
-          ],
-          "activityObjectiveIds": [
-            "zh5-u1-kp02",
-            "zh5-u1-kp04"
-          ],
-          "masteryGate": true,
-          "npcId": "scribe",
-          "storyBeat": "集市逐渐恢复，村民决定举办庆典感谢互相帮助的人们。你要观察一件承载回忆的物品，提炼特点，再写出清楚而有感染力的公告。",
-          "dialogue": {
-            "intro": [
-              "集市即将重新开张，村民决定举办一场小小的重建庆典。",
-              "公告不只是时间和地点，还要让大家明白庆典为什么重要。观察一件承载回忆的物品，选取典型细节，把情感和理由表达出来。"
-            ],
-            "prompt": "选取典型细节，组织公告内容，并说明庆典的意义。",
-            "completed": "公告贴上了村庄广场，大家开始期待这场庆典。"
-          },
-          "requiredActivityPhases": [
-            "understand",
-            "apply"
-          ]
-        },
-        {
-          "id": "ch1-chinese-reconstruction-report",
-          "subject": "chinese",
-          "title": "重建档案：整理一份有依据的村庄报告",
-          "learningGoals": [
-            "综合运用观察细节、对比表达、协商方法和借物抒情，整理一份清楚、有依据的重建报告。"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [
-            "zh5-u1"
-          ],
-          "sourceKnowledgePointIds": [
-            "zh5-u1-kp01",
-            "zh5-u1-kp02",
-            "zh5-u1-kp03",
-            "zh5-u1-kp04",
-            "zh5-u1-kp05"
-          ],
-          "activityObjectiveIds": [
-            "zh5-u1-kp01",
-            "zh5-u1-kp02",
-            "zh5-u1-kp03",
-            "zh5-u1-kp04",
-            "zh5-u1-kp05"
-          ],
-          "requiredActivityPhases": [
-            "transfer"
-          ],
-          "masteryGate": true,
-          "npcId": "scribe",
-          "storyBeat": "重建工作接近尾声，村长希望把这段经历记录下来。你要从观察、协商和庆典准备中提取证据，整理成一份村庄重建报告。",
-          "dialogue": {
-            "intro": [
-              "村庄逐渐恢复了往日的样子。村长想把大家共同努力的过程写进村庄档案。",
-              "这次要独立运用已经学过的表达方法：选取细节、突出特点、组织观点，也别忘了写出物品和经历承载的情感。"
-            ],
-            "prompt": "独立整理重建报告，让每一条记录都有细节、有依据。",
-            "completed": "重建报告归档了！村民们看见了彼此的努力，也更加期待庆典。"
-          }
-        },
-        {
-          "id": "ch1-english-first-contact",
-          "subject": "english",
-          "title": "驿站求援：读懂失联商队的短讯",
-          "learningGoals": [
-            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "sourceLanguageObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
-          ],
-          "activityObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
-          ],
-          "masteryGate": true,
-          "npcId": "keeper",
-          "storyBeat": "村庄完成雨后调查和互助分工后，驿站信号塔突然收到微弱讯息。失联商队用英语报告了自己的情况，你需要读懂问候和关键信息，确认他们是否安全。",
-          "dialogue": {
-            "intro": [
-              "桥修好了，可运送重建物资的商队仍然没有消息。驿站的信号灯突然闪了起来！",
-              "信号员收到一封简短的英文讯息。先读懂问候和关键词，再用简单英语确认对方的情况。"
-            ],
-            "prompt": "Read the message, understand the key words and greet the caravan.",
-            "completed": "你成功联系上商队了！他们暂时安全，但道路被山洪阻断，需要我们给出清楚的回复。"
           },
           "requiredActivityPhases": [
             "understand",
@@ -338,6 +263,41 @@
           ]
         },
         {
+          "id": "ch1-festival-story",
+          "subject": "chinese",
+          "title": "庆典筹备：写一份有温度的公告",
+          "learningGoals": [
+            "理解借物抒情、借物喻理的表达方式，并观察典型细节介绍事物。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp02",
+            "zh5-u1-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp02",
+            "zh5-u1-kp04"
+          ],
+          "masteryGate": true,
+          "npcId": "merchant",
+          "storyBeat": "集市准备重新开张，商贩想在公告里感谢帮助过大家的村民。你要从旧桥牌和共同经历中选取典型细节，让公告既清楚又有温度。",
+          "dialogue": {
+            "intro": [
+              "集市马上就要重新开张了。我想贴一份公告，邀请大家参加庆典，也谢谢那些在暴雨后互相帮助的人。",
+              "公告不能只有时间和地点。看看这块旧桥牌，它记录着大家一起修桥的日子。选出有代表性的细节，才能把这份感情说清楚。"
+            ],
+            "prompt": "选取典型细节，围绕公告中心组织内容，并说明庆典的意义。",
+            "completed": "公告贴上了集市入口。村民们认出了旧桥牌上的名字，也开始期待庆典。"
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
+        },
+        {
           "id": "ch1-festival-plan",
           "subject": "math",
           "title": "庆典布置：巧算桌椅与装饰数量",
@@ -369,6 +329,46 @@
             "understand",
             "apply"
           ]
+        },
+        {
+          "id": "ch1-chinese-reconstruction-report",
+          "subject": "chinese",
+          "title": "重建档案：整理一份有依据的村庄报告",
+          "learningGoals": [
+            "综合运用观察细节、对比表达、协商方法和借物抒情，整理一份清楚、有依据的重建报告。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05"
+          ],
+          "requiredActivityPhases": [
+            "transfer"
+          ],
+          "masteryGate": true,
+          "npcId": "merchant",
+          "storyBeat": "庆典准备接近尾声，商贩希望把这段重建经历整理进村庄档案。你要从观察记录、互助公约、集市修复和庆典准备中筛选证据，完成一份有中心、有顺序的报告。",
+          "dialogue": {
+            "intro": [
+              "集市已经恢复了热闹，商队也即将回来。我想把这段日子记录下来，让以后的人知道村庄是怎样重新站起来的。",
+              "请从之前的观察记录、村民公约和修复过程里挑选典型材料，围绕“互相帮助让村庄恢复生机”组织一份报告。"
+            ],
+            "prompt": "独立筛选典型材料，按问题、证据、行动和结果整理重建报告。",
+            "completed": "重建报告完成了！每一条记录都有依据，村民也看见了彼此共同努力的成果。"
+          }
         },
         {
           "id": "ch1-math-festival-audit",
