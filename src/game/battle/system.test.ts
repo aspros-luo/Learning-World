@@ -43,6 +43,8 @@ describe("battle progression", () => {
     expect(skill.damage).toBe(24);
     expect(skill.progress.defeatedBossIds).toContain("ch1-bridge-guardian");
     expect(skill.progress.activeBossId).toBeNull();
+    expect(skill.progress).toMatchObject({ earnedXp: 40, earnedCoins: 15 });
+    expect(startBoss(skill.progress, "ch1-bridge-guardian", ["ch1-chinese-observation"])).toEqual(skill.progress);
   });
 
   it("provides distinct assessment scope for chapter, midterm, and final bosses", () => {
