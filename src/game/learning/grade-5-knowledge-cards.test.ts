@@ -1,14 +1,25 @@
 import { describe, expect, it } from "vitest";
 import campaign from "../content/campaigns/grade-5-main.json";
 import knowledgePack from "./grade-5-knowledge-cards.json";
+import starterPack from "./grade-5-starter.json";
 
-describe("Chapter 1 handbook knowledge cards", () => {
-  it("provides one reference card for every Chapter 1 objective", () => {
-    const chapter = campaign.chapters.find((item) => item.id === "ch1");
-    const objectiveIds = new Set(chapter?.quests.flatMap((quest) => quest.activityObjectiveIds ?? []));
-    expect(knowledgePack.cards).toHaveLength(12);
+describe("Grade 5 handbook knowledge cards", () => {
+  it("provides one reference card for every mainline objective across all five chapters", () => {
+    const objectiveIds = new Set(campaign.chapters.flatMap((chapter) =>
+      chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
+    ));
+    expect(objectiveIds.size).toBe(74);
+    expect(knowledgePack.cards).toHaveLength(objectiveIds.size);
     expect(new Set(knowledgePack.cards.map((card) => card.objectiveId))).toEqual(objectiveIds);
+    expect(new Set(knowledgePack.cards.map((card) => card.objectiveId)).size).toBe(knowledgePack.cards.length);
     expect(knowledgePack.cards.every((card) => card.title && card.summary && card.remember && card.example)).toBe(true);
+  });
+
+  it("keeps each card aligned with its source exercise subject", () => {
+    const subjectByObjective = new Map(starterPack.exercises.map((exercise) => [exercise.objectiveId, exercise.subject]));
+    for (const card of knowledgePack.cards) {
+      expect(card.subject, card.objectiveId).toBe(subjectByObjective.get(card.objectiveId));
+    }
   });
 
   it("keeps all three subjects represented", () => {
