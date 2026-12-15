@@ -161,6 +161,7 @@ export const HERITAGE_STRUCTURES: Circle[] = [
   { x: 11, z: -14, r: 3.1 },
   { x: 20, z: -8, r: 2.7 },
   { x: 21, z: 11, r: 3 },
+  { x: 5, z: -15, r: 4 },
 ];
 
 export const HERITAGE_OBSTACLES: Circle[] = [
