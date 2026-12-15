@@ -31,6 +31,32 @@ describe("Morninglight Village interactables", () => {
     }
   });
 
+  it("keeps the ordered village lesson route traversable after adding the market and Boss landmark", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, clearance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return { x: from.x + (to.x - from.x) / length * clearance, z: from.z + (to.z - from.z) / length * clearance };
+    };
+    const routes = [
+      [NPCS.carpenter, NPCS.scribe],
+      [NPCS.scribe, NPCS.keeper],
+      [NPCS.keeper, NPCS.merchant],
+    ] as const;
+    for (const [start, end] of routes) {
+      const from = approach(start, end, 1.3);
+      const to = approach(end, start, 1.3);
+      let position = { ...from };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
   it("keeps the three story NPCs inside the playable village", () => {
     for (const npc of Object.values(NPCS)) {
       expect(Math.abs(npc.x)).toBeLessThan(30);
