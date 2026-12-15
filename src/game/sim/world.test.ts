@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, resolveMove } from "./world";
+import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -15,6 +15,15 @@ describe("Morninglight Village interactables", () => {
     expect(OBSTACLES.some((item) => item.x === -3.6 && item.z === 4.8)).toBe(false);
     expect(OBSTACLES.some((item) => item.x === -10 && item.z === 4.5)).toBe(false);
     expect(OBSTACLES.some((item) => item.x === 23 && item.z === -3)).toBe(false);
+  });
+
+  it("adds a physical obstacle only after the caravan has returned", () => {
+    expect(getVillageObstacles(false)).toBe(OBSTACLES);
+    expect(getVillageObstacles(true)).toContainEqual({ x: CARAVAN_ARRIVAL.x, z: CARAVAN_ARRIVAL.z, r: 1.3 });
+    const beforeArrival = resolveMove(20, CARAVAN_ARRIVAL.z, 21.5, CARAVAN_ARRIVAL.z, true, getVillageObstacles(false), false);
+    const afterArrival = resolveMove(20, CARAVAN_ARRIVAL.z, 21.5, CARAVAN_ARRIVAL.z, true, getVillageObstacles(true), false);
+    expect(beforeArrival.x).toBeCloseTo(21.5);
+    expect(afterArrival).toEqual({ x: 20, z: CARAVAN_ARRIVAL.z });
   });
 
   it("reserves a collision-safe place for the chapter Boss", () => {
