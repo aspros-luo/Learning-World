@@ -306,4 +306,49 @@ describe("campaign runtime", () => {
     expect(activityObjectiveIds).toHaveLength(5);
   });
 
+  it("unlocks the heritage chapter after the city and gates math behind the inscription", () => {
+    const cityComplete = {
+      ...readyProgress,
+      activeChapterId: "ch3",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+      ],
+    };
+    expect(isChapterUnlocked(cityComplete, "ch4")).toBe(true);
+    const heritage = activateChapter(cityComplete, "ch4");
+    expect(isQuestAvailable(heritage, "ch4-poetry-academy")).toBe(true);
+    let progress = startQuest(heritage, "ch4-poetry-academy");
+    progress = completeQuest(progress, "ch4-poetry-academy");
+    expect(isCampaignClueAvailable(progress, "heritage-inscription-observation")).toBe(true);
+    expect(isQuestAvailable(progress, "ch4-math-data")).toBe(false);
+    progress = collectCampaignClue(progress, "heritage-inscription-observation");
+    expect(isQuestAvailable(progress, "ch4-math-data")).toBe(true);
+    progress = startQuest(progress, "ch4-math-data");
+    progress = completeQuest(progress, "ch4-math-data");
+    expect(isQuestAvailable(progress, "ch4-english-culture")).toBe(true);
+    progress = startQuest(progress, "ch4-english-culture");
+    progress = completeQuest(progress, "ch4-english-culture");
+    expect(isChapterComplete(progress, "ch4")).toBe(true);
+    expect(isChapterUnlocked(progress, "ch5")).toBe(true);
+  });
+
+  it("provides four distinct phases for every chapter-four source objective", () => {
+    const quests = getCampaignQuestsForChapter("ch4");
+    const sourceIds = quests.flatMap((quest) => [
+      ...(quest.sourceKnowledgePointIds ?? []),
+      ...(quest.sourceLanguageObjectiveIds ?? []),
+    ]);
+    const activityIds = quests.flatMap((quest) => getQuestObjectiveIds(quest));
+    expect(new Set(sourceIds).size).toBe(22);
+    expect(activityIds).toHaveLength(6);
+    expect(activityIds.every((id) => sourceIds.includes(id))).toBe(true);
+    for (const objectiveId of sourceIds) {
+      const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+      expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
+    }
+  });
+
 });
