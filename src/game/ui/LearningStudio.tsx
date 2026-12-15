@@ -169,6 +169,7 @@ export function LearningStudio() {
   const resetAnswer = () => {
     setAnswer("");
     setFeedback(null);
+    setBattleFeedback(null);
     setShowHint(false);
   };
 
