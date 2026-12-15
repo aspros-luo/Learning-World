@@ -7,7 +7,7 @@ import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objective
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -40,13 +40,14 @@ function StartScreen() {
   const activeChapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
   const forest = activeChapterId === "ch2";
   const city = activeChapterId === "ch3";
+  const heritage = activeChapterId === "ch4";
   return (
     <div className="absolute inset-0 z-30 grid place-items-center start-bg p-6">
       <div className="panel max-w-xl text-center">
         <p className="text-sm font-bold tracking-widest text-secondary-foreground">LEARNING WORLD · 原型学习活动</p>
         <h1 className="font-display mt-2 text-5xl text-primary sm:text-6xl">奇幻知识大陆</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground">
-          {city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
+          {heritage ? "欢迎来到诗与文明的遗迹！走进诗人大讲堂，探索古诗、建筑和四时景物。" : city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
         </p>
         <ul className="mt-4 space-y-1 text-base text-muted-foreground">
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
@@ -95,6 +96,9 @@ function QuestTracker() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextChapterQuest = campaignQuests.find((quest) => !campaignProgress.completedQuestIds.includes(quest.id));
+  const heritageObjective = nextChapterQuest?.id === "ch4-poetry-academy" ? "去找诗文讲习师，进入诗人大讲堂"
+    : nextChapterQuest?.id === "ch4-math-data" ? campaignProgress.collectedClueIds.includes("heritage-inscription-observation") ? "去找遗迹测绘员，复原遗迹布局" : "阅读文明遗迹碑文，记录方位线索"
+      : nextChapterQuest?.id === "ch4-english-culture" ? "去找文明遗迹向导，完成文化导览" : "诗与文明远征已完成";
   const cityObjective = nextChapterQuest?.id === "ch3-chinese-expression" ? "去找城市记录官，领取城市故事委托"
     : nextChapterQuest?.id === "ch3-math-modeling" ? campaignProgress.collectedClueIds.includes("city-blueprint-observation") ? "去找城市工程师，完成公共广场测绘" : "查看城市规划图，记录关键尺寸线索"
       : nextChapterQuest?.id === "ch3-english-cooperation" ? "去找国际交流使者，完成访客导览" : "智慧之城的本次远征已完成";
@@ -156,7 +160,7 @@ function InteractControl({ touch }: { touch: boolean }) {
   const busy = useGame((s) => !!s.dialog || s.mathOpen || s.learningOpen || s.celebrate || s.paused || s.help);
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
-  const isWorldClue = nearby === "observation-board" || nearby === "supply-crates" || nearby === "signal-beacon" || nearby === "forest-pattern-stone" || nearby === "city-blueprint-board";
+  const isWorldClue = nearby === "observation-board" || nearby === "supply-crates" || nearby === "signal-beacon" || nearby === "forest-pattern-stone" || nearby === "city-blueprint-board" || nearby === "heritage-inscription";
   return (
     <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
       {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isWorldClue ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
