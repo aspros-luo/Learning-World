@@ -424,4 +424,21 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("covers all five campaign chapters with four exercises in four distinct contexts per source objective", () => {
+    const chapters = ["ch1", "ch2", "ch3", "ch4", "ch5"];
+    const sourceIds = chapters.flatMap((chapterId) =>
+      getCampaignQuestsForChapter(chapterId).flatMap((quest) => [
+        ...(quest.sourceKnowledgePointIds ?? []),
+        ...(quest.sourceLanguageObjectiveIds ?? []),
+      ]),
+    );
+    expect(new Set(sourceIds).size).toBe(74);
+    expect(starterExercises).toHaveLength(296);
+    for (const objectiveId of new Set(sourceIds)) {
+      const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+      expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
+    }
+  });
+
 });
