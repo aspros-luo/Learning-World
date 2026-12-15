@@ -100,7 +100,6 @@ export const useProfiles = create<ProfileState>()(
           profiles: [...state.profiles, {
             id, name, createdAt: Date.now(), record: emptyLearningRecord,
             campaignProgress: initialCampaignProgress, battleProgress: initialBattleProgress,
-            battleProgress: initialBattleProgress,
           }],
           activeProfileId: id,
         }));
