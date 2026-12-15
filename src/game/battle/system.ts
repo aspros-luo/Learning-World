@@ -36,7 +36,7 @@ export type BattleSkillId = "arcStrike" | "knowledgeShield" | "finalBurst";
 
 export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; cost: number; damage: number }> = {
   arcStrike: { title: "闪电连击", cost: 20, damage: 24 },
-  knowledgeShield: { title: "知识护盾", cost: 30, damage: 0 },
+  knowledgeShield: { title: "护盾反击", cost: 30, damage: 12 },
   finalBurst: { title: "终结一击", cost: 50, damage: 48 },
 };
 
