@@ -58,7 +58,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
   const nextQuest = getNextCampaignQuest(campaign);
   if (!nextQuest) {
     if (campaign.activeChapterId === "ch1") {
-      return { ...STORM_ALTAR, label: "前往风暴核心，选择 Boss 难度" };
+      return { x: STORM_ALTAR.x, z: STORM_ALTAR.z, label: "前往风暴核心，选择 Boss 难度" };
     }
     return campaign.activeChapterId === "ch5"
       ? { ...TRIAL_NPCS["star-guardian"], label: "选择基础或进阶 Boss，完成最后一节课" }
