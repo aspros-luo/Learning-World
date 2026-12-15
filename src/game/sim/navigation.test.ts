@@ -39,7 +39,7 @@ describe("guided campaign navigation", () => {
 
   it("routes Chapter 2 through its first archivist without requiring a Chapter 1 lighthouse", () => {
     const ch2 = {
-      ...initialCampaignProgress, activeChapterId: "ch2", completedChapterBossIds: ["ch1"],
+      ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
       completedQuestIds: getCampaignQuests().map((quest) => quest.id),
     };
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, ch2))
@@ -48,7 +48,7 @@ describe("guided campaign navigation", () => {
 
   it("does not hand off from Chapter 2 until its Boss is defeated", () => {
     const ch2 = {
-      ...initialCampaignProgress, activeChapterId: "ch2", completedChapterBossIds: ["ch1"],
+      ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
       completedQuestIds: [...getCampaignQuests().map((quest) => quest.id), "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"],
     };
     const solved = { ...initialProgress, stage: "solved" as const };
@@ -68,7 +68,7 @@ describe("guided campaign navigation", () => {
         "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
         "ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis",
       ],
-      completedChapterBossIds: ["ch1", "ch2", "ch3", "ch4"],
+      bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4"],
     };
     const solved = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: "接受星辰最终试炼" });
