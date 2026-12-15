@@ -123,6 +123,26 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("covers all 22 Chapter 2 objectives with four distinct learning phases and forest-specific English tasks", () => {
+    const quests = getCampaignQuestsForChapter("ch2");
+    const objectiveIds = [...new Set(quests.flatMap(getQuestObjectiveIds))];
+    expect(quests).toHaveLength(9);
+    expect(objectiveIds).toHaveLength(22);
+    for (const quest of quests) {
+      const sourceIds = [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
+      expect(quest.activityObjectiveIds?.every((id) => sourceIds.includes(id))).toBe(true);
+      for (const objectiveId of quest.activityObjectiveIds ?? []) {
+        const items = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
+        expect(items.map((exercise) => exercise.phase).sort(), objectiveId).toEqual(["apply", "review", "transfer", "understand"]);
+        expect(new Set(items.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+      }
+    }
+    const sentenceExercise = exercises.find((exercise) => exercise.id === "en5-sentence-building-apply");
+    expect(sentenceExercise?.context).toBe("ch2-forest-position-sentence-apply");
+    expect(sentenceExercise?.answer.kind).toBe("text");
+    expect(sentenceExercise?.answer.kind === "text" ? sentenceExercise.answer.accepted : []).toContain("The caravan is near the old tree.");
+  });
+
   it("requires the declared transfer phase for a transfer lesson", () => {
     const quest = getCampaignQuests().find((item) => item.id === "ch1-english-caravan-reply")!;
     const understandAndApply = (objectiveId: string): ObjectiveProgress => ({
