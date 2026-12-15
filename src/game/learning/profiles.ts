@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
@@ -14,6 +15,7 @@ export interface LearnerProfile {
   createdAt: number;
   record: LearningRecord;
   campaignProgress: CampaignProgress;
+  battleProgress: BattleProgress;
 }
 
 interface ProfileState {
@@ -31,6 +33,10 @@ interface ProfileState {
   briefCampaign: () => void;
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
+  startBoss: (bossId: string) => void;
+  recordCorrectBattleAnswer: () => void;
+  recordIncorrectBattleAnswer: () => void;
+  useBattleSkill: (skillId: BattleSkillId) => void;
 }
 
 const defaultProfile: LearnerProfile = {
@@ -39,6 +45,7 @@ const defaultProfile: LearnerProfile = {
   createdAt: 0,
   record: emptyLearningRecord,
   campaignProgress: initialCampaignProgress,
+  battleProgress: initialBattleProgress,
 };
 
 type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
@@ -69,7 +76,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
-      return { ...profile, campaignProgress: normalizedProgress };
+      return { ...profile, campaignProgress: normalizedProgress, battleProgress: { ...initialBattleProgress, ...(profile.battleProgress ?? {}) } };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
   };
@@ -88,6 +95,7 @@ export const useProfiles = create<ProfileState>()(
           profiles: [...state.profiles, {
             id, name, createdAt: Date.now(), record: emptyLearningRecord,
             campaignProgress: initialCampaignProgress,
+            battleProgress: initialBattleProgress,
           }],
           activeProfileId: id,
         }));
@@ -159,6 +167,26 @@ export const useProfiles = create<ProfileState>()(
       resetActiveProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, record: emptyLearningRecord }
+          : profile),
+      })),
+      startBoss: (bossId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
+          : profile),
+      })),
+      recordCorrectBattleAnswer: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, battleProgress: applyCorrectBattleAnswer(profile.battleProgress).progress }
+          : profile),
+      })),
+      recordIncorrectBattleAnswer: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, battleProgress: applyIncorrectBattleAnswer(profile.battleProgress) }
+          : profile),
+      })),
+      useBattleSkill: (skillId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, battleProgress: applyBattleSkill(profile.battleProgress, skillId).progress }
           : profile),
       })),
     }),
