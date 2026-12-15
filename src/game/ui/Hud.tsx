@@ -38,7 +38,8 @@ function StartScreen() {
   const stage = useGame((s) => s.stage);
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const activeChapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
-  const forest = activeChapterId === "ch2";\n  const city = activeChapterId === "ch3";
+  const forest = activeChapterId === "ch2";
+  const city = activeChapterId === "ch3";
   return (
     <div className="absolute inset-0 z-30 grid place-items-center start-bg p-6">
       <div className="panel max-w-xl text-center">
@@ -94,7 +95,10 @@ function QuestTracker() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextChapterQuest = campaignQuests.find((quest) => !campaignProgress.completedQuestIds.includes(quest.id));
-  const cityObjective = nextChapterQuest?.id === "ch3-chinese-expression" ? "去找城市记录官，领取城市故事委托"\n    : nextChapterQuest?.id === "ch3-math-modeling" ? campaignProgress.collectedClueIds.includes("city-blueprint-observation") ? "去找城市工程师，完成公共广场测绘" : "查看城市规划图，记录关键尺寸线索"\n      : nextChapterQuest?.id === "ch3-english-cooperation" ? "去找国际交流使者，完成访客导览" : "智慧之城的本次远征已完成";\n  const forestObjective = nextChapterQuest?.id === "ch2-chinese-reading" ? "去找森林档案员，领取阅读委托"
+  const cityObjective = nextChapterQuest?.id === "ch3-chinese-expression" ? "去找城市记录官，领取城市故事委托"
+    : nextChapterQuest?.id === "ch3-math-modeling" ? campaignProgress.collectedClueIds.includes("city-blueprint-observation") ? "去找城市工程师，完成公共广场测绘" : "查看城市规划图，记录关键尺寸线索"
+      : nextChapterQuest?.id === "ch3-english-cooperation" ? "去找国际交流使者，完成访客导览" : "智慧之城的本次远征已完成";
+  const forestObjective = nextChapterQuest?.id === "ch2-chinese-reading" ? "去找森林档案员，领取阅读委托"
     : nextChapterQuest?.id === "ch2-math-patterns" ? campaignProgress.collectedClueIds.includes("forest-pattern-observation") ? "去找自然观察员，整理森林中的数量规律" : "观察森林规律之石，记录图形变化线索"
       : nextChapterQuest?.id === "ch2-english-world" ? "去找森林向导，完成访客记录"
         : "知识森林的本次远征已完成";
@@ -104,7 +108,9 @@ function QuestTracker() {
       ? campaignProgress.activeChapterId === "ch1" ? "找灯塔守望者，开启知识森林远征" : `${chapterTitle}委托已完成`
       : campaignProgress.activeChapterId === "ch2"
         ? forestObjective
-        : campaignProgress.lighthouseBriefed
+        : campaignProgress.activeChapterId === "ch3"
+          ? cityObjective
+          : campaignProgress.lighthouseBriefed
           ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
             ? !campaignProgress.collectedClueIds.includes("village-observation")
               ? "去村庄广场边的观察记录牌，收集第一条线索"
