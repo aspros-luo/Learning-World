@@ -35,7 +35,7 @@ export function Player() {
     if (!g) return;
     const s = useGame.getState();
     const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || s.paused || s.celebrate || s.help;
-    const repaired = s.stage === "solved";
+    const repaired = s.stage === "solved";\n    const activeChapterId = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId)?.campaignProgress.activeChapterId ?? "ch1";
 
     let ix = 0, iz = 0;
     if (!frozen) {
@@ -71,7 +71,7 @@ export function Player() {
       body.current.position.y = moving ? Math.abs(Math.sin(t * 10)) * 0.12 : Math.sin(t * 2) * 0.02;
     }
     // standing on the bridge
-    const onBridge = playerLive.x > STREAM.xMin - 1 && playerLive.x < STREAM.xMax + 1;
+    const onBridge = activeChapterId === "ch1" && playerLive.x > STREAM.xMin - 1 && playerLive.x < STREAM.xMax + 1;
     g.position.y = repaired && onBridge ? 0.38 : 0;
 
     // camera
