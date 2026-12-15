@@ -27,7 +27,8 @@ interface GameState extends Saved {
   learningOpen: boolean;
   setLearningOpen: (open: boolean) => void;
   startCampaignQuest: (questId: string) => void;
-  enterForestExpedition: () => void;\n  enterCityExpedition: () => void;
+  enterForestExpedition: () => void;
+  enterCityExpedition: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
@@ -153,7 +154,10 @@ export const useGame = create<GameState>()(
           startEnglishQuest: "ch1-english-first-contact",
           startForestChineseQuest: "ch2-chinese-reading",
           startForestMathQuest: "ch2-math-patterns",
-          startForestEnglishQuest: "ch2-english-world",\n          startCityChineseQuest: "ch3-chinese-expression",\n          startCityMathQuest: "ch3-math-modeling",\n          startCityEnglishQuest: "ch3-english-cooperation",
+          startForestEnglishQuest: "ch2-english-world",
+          startCityChineseQuest: "ch3-chinese-expression",
+          startCityMathQuest: "ch3-math-modeling",
+          startCityEnglishQuest: "ch3-english-cooperation",
         } as const;
         if (a in campaignQuestByAction) {
           const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
@@ -166,7 +170,8 @@ export const useGame = create<GameState>()(
             recordObservation: "village-observation",
             recordSupplies: "supply-manifest",
             recordSignal: "distant-message",
-            recordForestPattern: "forest-pattern-observation",\n            recordCityBlueprint: "city-blueprint-observation",
+            recordForestPattern: "forest-pattern-observation",
+            recordCityBlueprint: "city-blueprint-observation",
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
