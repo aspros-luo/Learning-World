@@ -27,11 +27,7 @@ interface GameState extends Saved {
   learningOpen: boolean;
   poetAcademyOpen: boolean;
   setPoetAcademyOpen: (open: boolean) => void;
-  finalTrialOpen: boolean;
   setLearningOpen: (open: boolean) => void;
-  startFinalTrial: () => void;
-  closeFinalTrial: () => void;
-  completeFinalTrial: () => void;
   startCampaignQuest: (questId: string) => void;
   enterForestExpedition: () => void;
   enterCityExpedition: () => void;
@@ -76,21 +72,8 @@ export const useGame = create<GameState>()(
       nearby: null,
       learningOpen: false,
   poetAcademyOpen: false,
-      finalTrialOpen: false,
       setLearningOpen: (learningOpen) => set({ learningOpen }),
       setPoetAcademyOpen: (poetAcademyOpen) => set({ poetAcademyOpen }),
-      startFinalTrial: () => {
-        const state = useProfiles.getState();
-        const profile = state.profiles.find((item) => item.id === state.activeProfileId);
-        if (!profile || profile.campaignProgress.activeChapterId !== "ch5" || profile.campaignProgress.finalTrialCompleted
-          || !isChapterComplete({ ...profile.campaignProgress, finalTrialCompleted: true }, "ch5")) return;
-        set({ finalTrialOpen: true, dialog: null });
-      },
-      closeFinalTrial: () => set({ finalTrialOpen: false }),
-      completeFinalTrial: () => {
-        useProfiles.getState().completeFinalTrial();
-        set({ finalTrialOpen: false });
-      },
       enterForestExpedition: () => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
@@ -142,7 +125,7 @@ export const useGame = create<GameState>()(
         if (updated?.campaignProgress.activeChapterId !== "ch5") return;
         set((state) => ({
           pos: { x: TRIAL_SPAWN.x, z: TRIAL_SPAWN.z, rot: TRIAL_SPAWN.rot },
-          nearby: null, dialog: null, finalTrialOpen: false,
+          nearby: null, dialog: null,
           resetNonce: state.resetNonce + 1,
         }));
       },
@@ -176,7 +159,7 @@ export const useGame = create<GameState>()(
       setNearby: (nearby) => set({ nearby }),
       interact: () => {
         const s = get();
-        if (!s.started || s.dialog || s.mathOpen || s.learningOpen || s.finalTrialOpen || s.paused || s.celebrate || s.help || !s.nearby) return;
+        if (!s.started || s.dialog || s.mathOpen || s.learningOpen || s.paused || s.celebrate || s.help || !s.nearby) return;
         set({ dialog: { npc: s.nearby, line: 0 } });
       },
       nextLine: () => {
@@ -201,35 +184,11 @@ export const useGame = create<GameState>()(
           s.enterFinalTrialExpedition();
           return;
         }
-        if (a === "startFinalTrial") {
-          s.startFinalTrial();
-          return;
-        }
         if (a === "startChapterQuest") {
           const profileState = useProfiles.getState();
           const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
           const nextQuest = profile ? getNextCampaignQuest(profile.campaignProgress) : undefined;
           if (nextQuest) s.startCampaignQuest(nextQuest.id);
-          set({ dialog: null });
-          return;
-        }
-        const campaignQuestByAction = {
-          startForestChineseQuest: "ch2-chinese-reading",
-          startForestMathQuest: "ch2-math-patterns",
-          startForestEnglishQuest: "ch2-english-world",
-          startCityChineseQuest: "ch3-chinese-expression",
-          startCityMathQuest: "ch3-math-modeling",
-          startCityEnglishQuest: "ch3-english-cooperation",
-          startHeritageChineseQuest: "ch4-poetry-academy",
-          startHeritageMathQuest: "ch4-math-data",
-          startHeritageEnglishQuest: "ch4-english-culture",
-          startTrialChineseQuest: "ch5-chinese-synthesis",
-          startTrialMathQuest: "ch5-math-synthesis",
-          startTrialEnglishQuest: "ch5-english-synthesis",
-        } as const;
-        if (a in campaignQuestByAction) {
-          const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
-          s.startCampaignQuest(questId);
           set({ dialog: null });
           return;
         }
@@ -265,7 +224,6 @@ else if (a === "startMath") {
         else if (s.learningOpen) set({ learningOpen: false });
         else if (s.poetAcademyOpen) set({ poetAcademyOpen: false });
         else if (s.dialog) set({ dialog: null });
-        else if (s.finalTrialOpen) set({ finalTrialOpen: false });
         else if (s.help) set({ help: false });
         else if (s.started) set({ paused: !s.paused });
       },
@@ -280,7 +238,7 @@ else if (a === "startMath") {
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () => {
         useProfiles.getState().resetAllCampaignProgress();
-        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, finalTrialOpen: false, resetNonce: s.resetNonce + 1 }));
+        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, resetNonce: s.resetNonce + 1 }));
       },
     }),
     {

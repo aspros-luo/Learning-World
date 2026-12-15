@@ -17,7 +17,7 @@ afterEach(() => {
   });
   useGame.setState({
     stage: "none", crossedBridge: false, lighthouseBriefed: false, started: false, dialog: null,
-    learningOpen: false, poetAcademyOpen: false, finalTrialOpen: false, mathOpen: false,
+    learningOpen: false, poetAcademyOpen: false, mathOpen: false,
     paused: false, help: false, celebrate: false, pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   });
 });
