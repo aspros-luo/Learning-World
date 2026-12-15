@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { getNextCampaignQuest, initialCampaignProgress, isCampaignClueAvailable, isChapterComplete } from "../content/campaigns/runtime";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_RELAY } from "../sim/world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_COLOSSUS_ARENA, CITY_NPCS, CITY_RELAY } from "../sim/world";
 import type { CityNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -312,6 +312,9 @@ export function CityWorld() {
       ))}
       <CityPlaza surveyed={plazaSurveyed} rebuilt={plazaRebuilt} agreed={communityAgreed} />
       <CityPath ax={CITY_NPCS["city-ambassador"].x} az={CITY_NPCS["city-ambassador"].z} bx={CITY_RELAY.x} bz={CITY_RELAY.z} />
+      {!nextQuest && !isChapterComplete(progress, "ch3") && (
+        <CityPath ax={CITY_NPCS["city-ambassador"].x} az={CITY_NPCS["city-ambassador"].z} bx={CITY_COLOSSUS_ARENA.x} bz={CITY_COLOSSUS_ARENA.z} />
+      )}
       <CityRelay connected={relayConnected} />
       <BlueprintBoard available={blueprintAvailable} />
       <CityNpc id="city-scribe" title="城市记录官" robe="#5f7fae" available={isNextFor("city-scribe")} />
