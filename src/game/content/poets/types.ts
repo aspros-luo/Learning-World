@@ -1,6 +1,6 @@
 export type GradeBand = "1-2" | "3-4" | "5-6";
 export interface PoemLesson {
- id:string; title:string; subtitle:string;
+ id:string; title:string; subtitle:string; gradeBand?:"1-2"|"3-4"|"5-6"; objectiveIds?:string[];
  poet:{name:string;dynasty:string;dates?:string;courtesyName?:string;introduction:string};
  originalText:string[];
  vocabulary:{term:string;explanation:string}[];
