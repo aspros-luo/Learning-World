@@ -697,21 +697,21 @@
       "objectiveId": "en5-reading",
       "subject": "english",
       "phase": "understand",
-      "context": "notice-board",
-      "contextText": "Notice: Library closed on Sunday.",
-      "prompt": "图书馆哪一天不开门？",
+      "context": "city-tour-meeting-card",
+      "contextText": "City Tour Card\nCity Museum: 9:00 a.m.–12:00 p.m.\nScience Hall: 1:00 p.m.–4:00 p.m.\nMeet at the main gate at 8:45 a.m.",
+      "prompt": "访问团队应该在什么时间、什么地点集合？",
       "choices": [
         {
           "id": "a",
-          "label": "Sunday"
+          "label": "At the main gate at 8:45 a.m."
         },
         {
           "id": "b",
-          "label": "Monday"
+          "label": "At the Science Hall at 1:00 p.m."
         },
         {
           "id": "c",
-          "label": "Friday"
+          "label": "At the museum at 12:00 p.m."
         }
       ],
       "answer": {
@@ -720,60 +720,60 @@
           "a"
         ]
       },
-      "hint": "先定位句子中的 closed on...；closed 表示关闭。",
-      "explanation": "closed on Sunday 表示周日关闭。"
+      "hint": "先找 Meet at...，再同时确认地点和时间。",
+      "explanation": "Meet at the main gate at 8:45 a.m. 表示上午8:45在正门集合。"
     },
     {
       "id": "en5-reading-apply",
       "objectiveId": "en5-reading",
       "subject": "english",
       "phase": "apply",
-      "context": "camp-list",
-      "contextText": "List: 2 apples, 3 bottles of water.",
-      "prompt": "清单里有几瓶水？",
+      "context": "city-monday-visitor-notice",
+      "contextText": "Visitor Notice\nThe City Museum is closed on Monday.\nThe Science Hall opens at 9:30 a.m.\nTake the blue bus from Central Square.",
+      "prompt": "星期一，访问团队可以采用哪项安排？",
       "choices": [
         {
+          "id": "a",
+          "label": "Visit the City Museum in the morning."
+        },
+        {
           "id": "b",
-          "label": "Two"
+          "label": "Take the blue bus to the Science Hall after 9:30 a.m."
         },
         {
           "id": "c",
-          "label": "Five"
-        },
-        {
-          "id": "a",
-          "label": "Three"
+          "label": "Take the red bus from the Garden."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
-      "hint": "找到 water 前面的数字，注意 bottles 是表示数量的单位词。",
-      "explanation": "3 bottles of water 表示三瓶水。"
+      "hint": "注意 closed on Monday、opens at 9:30 和 Take the blue bus 三条信息。",
+      "explanation": "博物馆周一关闭；科学馆9:30开放，游客可以从中央广场乘蓝色公交前往。"
     },
     {
       "id": "en5-reading-transfer",
       "objectiveId": "en5-reading",
       "subject": "english",
       "phase": "transfer",
-      "context": "quest-note",
-      "contextText": "Note: Meet Tom at the bridge at 9:00.",
-      "prompt": "你应该在哪里见 Tom？",
+      "context": "city-tour-route-message",
+      "contextText": "Guide's Message\nFirst, meet at the clock tower at 9:00.\nWalk to the City Museum.\nAt 10:30, join the robot show in the Science Hall.\nThe garden is closed today.",
+      "prompt": "哪条路线符合导览员的安排？",
       "choices": [
         {
-          "id": "b",
-          "label": "At the library"
+          "id": "a",
+          "label": "Meet at the clock tower, visit the City Museum, then go to the Science Hall for the 10:30 show."
         },
         {
-          "id": "a",
-          "label": "At the bridge"
+          "id": "b",
+          "label": "Meet at the garden and wait for the 10:30 show there."
         },
         {
           "id": "c",
-          "label": "At the market"
+          "label": "Go to the Science Hall before meeting the guide."
         }
       ],
       "answer": {
@@ -782,29 +782,29 @@
           "a"
         ]
       },
-      "hint": "从便条里提取介词 at 后面的地点信息。",
-      "explanation": "at the bridge 表示在桥边。"
+      "hint": "结合 First、then/后续步骤、At 10:30 和 closed today 判断顺序。",
+      "explanation": "导览员要求先在钟楼集合，再去城市博物馆，最后到科学馆参加10:30的机器人展演；花园当天关闭。"
     },
     {
       "id": "en5-reading-review",
       "objectiveId": "en5-reading",
       "subject": "english",
       "phase": "review",
-      "context": "weather-sign",
-      "contextText": "Weather: Rainy. Bring an umbrella.",
-      "prompt": "根据提示，你应该带什么？",
+      "context": "city-visitor-message",
+      "contextText": "Message from Mia\nOur group has tickets for the 2:00 p.m. show.\nPlease meet me at the fountain at 1:40.\nBring your visitor card.",
+      "prompt": "根据 Mia 的留言，你需要怎样准备？",
       "choices": [
         {
           "id": "a",
-          "label": "An umbrella"
+          "label": "Meet at the fountain at 1:40 and bring your visitor card."
         },
         {
           "id": "b",
-          "label": "A camera"
+          "label": "Meet at the museum at 2:00 and bring a camera."
         },
         {
           "id": "c",
-          "label": "A book"
+          "label": "Meet at the fountain at 2:40 and bring a map."
         }
       ],
       "answer": {
@@ -813,8 +813,8 @@
           "a"
         ]
       },
-      "hint": "先读懂天气词 Rainy，再找与下雨天气相匹配的物品。",
-      "explanation": "rainy 是下雨的，umbrella 是雨伞。"
+      "hint": "分别定位 meet 的地点和时间，以及 Bring 后面的物品。",
+      "explanation": "留言要求1:40在喷泉集合，并带上访客卡。"
     },
     {
       "id": "en5-expression-understand",
