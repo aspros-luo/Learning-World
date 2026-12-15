@@ -3432,6 +3432,1338 @@
       },
       "hint": "公平看机会，不看先后或外观。",
       "explanation": "各方获胜概率相同，规则才公平。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp01-understand",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "city-exhibition",
+      "contextText": "展览馆展出一台古老的水车。资料写着：水车有六个木制水轮叶片，利用水流带动转轴。",
+      "prompt": "哪项信息最能说明水车的关键特征？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "它看起来很有趣"
+        },
+        {
+          "id": "b",
+          "label": "有六个木制水轮叶片，靠水流带动转轴"
+        },
+        {
+          "id": "c",
+          "label": "它是展览馆里最受欢迎的展品"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住说明对象独有、重要的特征。",
+      "explanation": "关键特征应说明水车的结构和工作方式，而不是个人感受或受欢迎程度。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp01-apply",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "city-museum-label",
+      "contextText": "你要为城市钟楼写说明牌。钟楼高约18米，顶部有一口铜钟，每到整点会敲响。",
+      "prompt": "哪条说明最能让游客认识钟楼的主要特征？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "钟楼很漂亮，大家都喜欢"
+        },
+        {
+          "id": "b",
+          "label": "钟楼高约18米，顶部悬挂铜钟，整点报时"
+        },
+        {
+          "id": "c",
+          "label": "钟楼就在广场旁边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从材料中挑选能说明对象特点的信息。",
+      "explanation": "高度、结构和用途共同说明了钟楼的关键特征。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp01-transfer",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "harbor-lighthouse",
+      "contextText": "港口新建了一座潮汐观测塔。它有透明刻度窗，工作人员可以读取水位变化。",
+      "prompt": "介绍这座观测塔时，最应优先说明哪组信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "塔的颜色和游客数量"
+        },
+        {
+          "id": "b",
+          "label": "刻度窗如何显示水位，以及它用于观察潮汐"
+        },
+        {
+          "id": "c",
+          "label": "建造它的工人喜欢什么颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "换一个说明对象，仍要围绕功能和独特结构。",
+      "explanation": "透明刻度窗和观测潮汐的用途，是观测塔最重要的特征。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp01-review",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "city-science-fair",
+      "contextText": "科技节展台介绍一台太阳能小车：车顶有太阳能板，阳光照射时可为电机供电。",
+      "prompt": "下面哪项是这台小车最关键的特征？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "车身是蓝色的"
+        },
+        {
+          "id": "b",
+          "label": "车顶太阳能板把光能转化为电能，驱动电机"
+        },
+        {
+          "id": "c",
+          "label": "展台旁边有一张海报"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "回想说明对象、结构与功能之间的关系。",
+      "explanation": "说明小车的能源来源和驱动方式，才能准确呈现其特征。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp02-understand",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "city-statue",
+      "contextText": "说明牌写着：广场雕像高12米。",
+      "prompt": "“高12米”主要使用了哪种说明方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "列数字"
+        },
+        {
+          "id": "b",
+          "label": "作比较"
+        },
+        {
+          "id": "c",
+          "label": "打比方"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "留意信息是用数量、比较还是形象比喻表达的。",
+      "explanation": "用具体数字说明高度，属于列数字。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp02-apply",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "city-bridge-guide",
+      "contextText": "导览员介绍新桥：桥面宽度是旧桥的两倍。",
+      "prompt": "这句话主要使用了哪种说明方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "列数字"
+        },
+        {
+          "id": "b",
+          "label": "作比较"
+        },
+        {
+          "id": "c",
+          "label": "举例子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "想一想它是否把两个对象放在一起比较。",
+      "explanation": "把新桥宽度与旧桥相比，属于作比较。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp02-transfer",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "city-planetarium",
+      "contextText": "天文馆介绍：穹顶像一只倒扣的巨大碗。",
+      "prompt": "这句话使用说明方法的主要作用是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "给出精确数量"
+        },
+        {
+          "id": "b",
+          "label": "通过相似形象帮助读者理解穹顶形状"
+        },
+        {
+          "id": "c",
+          "label": "说明穹顶比其他建筑更高"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "判断句子是否借助熟悉事物帮助理解。",
+      "explanation": "把穹顶比作倒扣的碗，使用了打比方，使形状更直观。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp02-review",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "city-library",
+      "contextText": "介绍图书馆时写道：馆内有8层，藏书约20万册。",
+      "prompt": "这段话最明显使用了哪种说明方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "列数字"
+        },
+        {
+          "id": "b",
+          "label": "打比方"
+        },
+        {
+          "id": "c",
+          "label": "作比较"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "数量信息是说明文中常见的说明方法线索。",
+      "explanation": "8层、20万册都是具体数字，属于列数字。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp03-understand",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "city-weather-station",
+      "contextText": "说明牌写着：这台雨量计能测量降雨量。",
+      "prompt": "哪种表达最准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "它能测出很多雨"
+        },
+        {
+          "id": "b",
+          "label": "它可以测量一定时间内的降雨量"
+        },
+        {
+          "id": "c",
+          "label": "它能知道所有天气变化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "准确表达要避免模糊或夸大的词语。",
+      "explanation": "“一定时间内的降雨量”比“很多雨”更具体，也没有夸大功能。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp03-apply",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "city-garden-label",
+      "contextText": "园艺师记录：这株树大约高3米，树冠宽约2米。",
+      "prompt": "哪项修改最能保持说明语言准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这株树高得不得了"
+        },
+        {
+          "id": "b",
+          "label": "这株树高约3米，树冠宽约2米"
+        },
+        {
+          "id": "c",
+          "label": "这株树可能是世界上最高的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "保留测量数据和恰当的估计词。",
+      "explanation": "“约”说明数据是估测值，表达准确且不过度断言。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp03-transfer",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "mountain-waterfall",
+      "contextText": "游客介绍瀑布：水流全年都特别大。调查发现，雨季水量明显增加，旱季会减小。",
+      "prompt": "怎样修改更符合事实？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "瀑布全年水量完全相同"
+        },
+        {
+          "id": "b",
+          "label": "瀑布水量会随季节变化，雨季通常较大"
+        },
+        {
+          "id": "c",
+          "label": "瀑布永远不会变小"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让文字符合观察证据，不使用绝对化判断。",
+      "explanation": "新表述体现了季节差异，避免“全年都特别大”的笼统判断。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp03-review",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "city-materials",
+      "contextText": "材料说明：这种砖吸水率低，适合用于室外地面。",
+      "prompt": "哪项表述没有把材料性能夸大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这种砖绝对不会吸水"
+        },
+        {
+          "id": "b",
+          "label": "这种砖吸水率较低，适合室外铺设"
+        },
+        {
+          "id": "c",
+          "label": "这种砖能解决所有建筑问题"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "说明材料性能时要限定范围。",
+      "explanation": "“吸水率较低”是有边界的描述，不等于完全不吸水。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp04-understand",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "city-workshop",
+      "contextText": "工匠要介绍一只纸风车的制作过程。",
+      "prompt": "哪种顺序最清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先展示成品，再随意说材料"
+        },
+        {
+          "id": "b",
+          "label": "准备材料、裁剪纸片、固定中心、安装木柄"
+        },
+        {
+          "id": "c",
+          "label": "先安装木柄，再寻找纸张，最后剪裁"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "说明过程通常按实际操作先后组织。",
+      "explanation": "按准备、制作、组装的顺序介绍，读者容易跟着操作。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp04-apply",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "city-robot-demo",
+      "contextText": "机器人说明牌要介绍它如何避开障碍物。",
+      "prompt": "哪种组织方式更适合说明工作过程？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先说明传感器发现障碍，再说明控制器调整方向"
+        },
+        {
+          "id": "b",
+          "label": "先介绍机器人颜色，再介绍展馆地址"
+        },
+        {
+          "id": "c",
+          "label": "按想到哪写到哪的顺序"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择能呈现因果或操作先后的顺序。",
+      "explanation": "先感知、再判断、后调整，清楚呈现了工作流程。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp04-transfer",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "river-filter",
+      "contextText": "你要向新同学介绍简易过滤器的制作方法。",
+      "prompt": "怎样安排内容更容易让别人成功制作？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写过滤器很有用"
+        },
+        {
+          "id": "b",
+          "label": "按材料准备、装置组装、过滤测试的顺序，并标明关键尺寸"
+        },
+        {
+          "id": "c",
+          "label": "先讲测试结果，再省略组装步骤"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让步骤、材料和必要信息彼此对应。",
+      "explanation": "有顺序的步骤和关键尺寸能帮助读者复现制作过程。"
+    },
+    {
+      "id": "ch3-zh5-u5-kp04-review",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "city-greenhouse",
+      "contextText": "温室说明牌介绍自动浇水：土壤传感器检测湿度，控制器判断是否需要浇水，阀门随后开启。",
+      "prompt": "这段说明最适合按什么顺序组织？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "传感器检测、控制器判断、阀门执行"
+        },
+        {
+          "id": "b",
+          "label": "先写阀门颜色，再写温室历史"
+        },
+        {
+          "id": "c",
+          "label": "把三个动作随机排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据系统运行的先后顺序整理说明。",
+      "explanation": "按检测、判断、执行的顺序，准确表现系统工作过程。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp01-understand",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "city-letter-room",
+      "contextText": "一位母亲深夜仍在灯下缝补孩子的书包，桌边放着第二天要用的课本。",
+      "prompt": "哪个细节最能帮助读者体会人物的情感？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "房间里有一盏灯"
+        },
+        {
+          "id": "b",
+          "label": "深夜缝补书包，并提前准备第二天的课本"
+        },
+        {
+          "id": "c",
+          "label": "窗外天气很冷"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从人物的动作和具体场景寻找情感依据。",
+      "explanation": "深夜仍为孩子准备物品的动作，体现了细致的关心。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp01-apply",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "city-family-exhibition",
+      "contextText": "展览介绍一位父亲送孩子上学：雨天里，他把伞倾向孩子一边，自己的肩膀却湿了。",
+      "prompt": "这处细节主要表现了什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "父亲不喜欢下雨"
+        },
+        {
+          "id": "b",
+          "label": "父亲用行动照顾孩子"
+        },
+        {
+          "id": "c",
+          "label": "父亲忘记带伞"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把动作与人物关系联系起来理解。",
+      "explanation": "把伞倾向孩子、自己淋湿，表现了父亲对孩子的关爱。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp01-transfer",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "community-volunteer",
+      "contextText": "社区志愿者每天帮独居老人送菜。某天大雨，他把菜装进防水袋，还附上一张提醒按时吃药的便条。",
+      "prompt": "哪项理解最有具体细节支持？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "志愿者只想早点回家"
+        },
+        {
+          "id": "b",
+          "label": "志愿者关心老人的生活，也留意健康"
+        },
+        {
+          "id": "c",
+          "label": "老人不需要任何帮助"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "迁移到新的故事，仍需用细节支持理解。",
+      "explanation": "防水袋和提醒便条都说明志愿者考虑得细致周到。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp01-review",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "school-stage",
+      "contextText": "舞台剧中，孩子把比赛奖牌放到母亲手里，说“这是我们一起努力的”。",
+      "prompt": "这句话和动作共同表达了什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "孩子想丢掉奖牌"
+        },
+        {
+          "id": "b",
+          "label": "孩子感谢母亲的陪伴与支持"
+        },
+        {
+          "id": "c",
+          "label": "孩子不在意比赛"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "结合语言和动作，而不是只看单个词语。",
+      "explanation": "把奖牌交给母亲并说“一起努力”，表现了感恩和亲近。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp02-understand",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "family-story-wall",
+      "contextText": "两篇短文分别写父亲陪孩子修自行车、母亲默默整理孩子的学习资料。",
+      "prompt": "哪项理解更恰当？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只有陪伴才是爱"
+        },
+        {
+          "id": "b",
+          "label": "不同人物会用不同方式表达关爱"
+        },
+        {
+          "id": "c",
+          "label": "整理资料与关爱没有关系"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "不要把一种表达方式当成唯一标准。",
+      "explanation": "陪伴和默默整理都可能体现关爱，只是表达方式不同。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp02-apply",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "city-reading-club",
+      "contextText": "一篇文章写母亲鼓励孩子独立尝试，另一篇写父亲在孩子失败后陪他复盘。",
+      "prompt": "这两种表达方式有什么共同点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "都希望孩子不再尝试"
+        },
+        {
+          "id": "b",
+          "label": "都在支持孩子成长，只是做法不同"
+        },
+        {
+          "id": "c",
+          "label": "都只关注比赛结果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较不同做法背后的共同情感。",
+      "explanation": "鼓励尝试和陪伴复盘都体现了支持孩子成长。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp02-transfer",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "friendship-story",
+      "contextText": "同学说：“我爸爸不常说鼓励的话，但会陪我练习骑车。”",
+      "prompt": "怎样回应更能尊重不同家庭的表达方式？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "你爸爸不说话就不关心你"
+        },
+        {
+          "id": "b",
+          "label": "每个家庭表达关爱的方式不同，可以从行动和细节理解"
+        },
+        {
+          "id": "c",
+          "label": "只有送礼物才是关爱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "理解情感时要尊重差异，不急着下结论。",
+      "explanation": "陪伴练习也是关爱的表现，不能只用语言或礼物衡量。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp02-review",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "family-interview",
+      "contextText": "采访记录中，奶奶常用提醒和准备饭菜表达关心，哥哥常用陪伴和倾听表达关心。",
+      "prompt": "哪项总结最准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "他们表达方式不同，但都在关心家人"
+        },
+        {
+          "id": "b",
+          "label": "只有奶奶表达了关心"
+        },
+        {
+          "id": "c",
+          "label": "只有说出来才算关心"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从多个具体事例中归纳共同点。",
+      "explanation": "提醒、做饭、陪伴和倾听都是不同的关爱方式。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp03-understand",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "two-family-texts",
+      "contextText": "甲文通过母亲反复叮嘱表现关心；乙文通过父亲修理旧书桌表现关心。",
+      "prompt": "比较两篇文章时，最合适的角度是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只比较篇幅长短"
+        },
+        {
+          "id": "b",
+          "label": "比较人物行动、细节和情感表达方式"
+        },
+        {
+          "id": "c",
+          "label": "只比较文章标题"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较文本要看内容和表达，而不只看外在形式。",
+      "explanation": "人物行动和细节能帮助我们理解不同的情感表达。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp03-apply",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "reading-notes",
+      "contextText": "读书会要比较两篇亲情文章：一篇写语言交流，一篇写默默付出。",
+      "prompt": "哪条读书笔记更有比较价值？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两篇都很好"
+        },
+        {
+          "id": "b",
+          "label": "一篇通过对话表现关心，另一篇通过行动细节表现关心"
+        },
+        {
+          "id": "c",
+          "label": "第一篇有三段，第二篇有四段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "指出相同主题下不同的表达手法。",
+      "explanation": "这条笔记比较了文本如何呈现情感，信息更具体。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp03-transfer",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "community-memories",
+      "contextText": "两位居民讲述家人支持自己的经历：一位记得家人的鼓励，一位记得家人陪伴练习。",
+      "prompt": "怎样写一段比较，才能避免把两个人的故事混在一起？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分别概括各自的具体细节，再比较共同点和差异"
+        },
+        {
+          "id": "b",
+          "label": "只写自己最喜欢的故事"
+        },
+        {
+          "id": "c",
+          "label": "把两人的细节随意拼接"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先分别梳理，再比较共同点和差异。",
+      "explanation": "分别概括能保留各自故事，再从中归纳共同点与差异。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp03-review",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "book-review",
+      "contextText": "你读过两篇文章，想说明它们都表现亲情，但一篇含蓄、一篇直接。",
+      "prompt": "哪种总结更完整？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两篇都写亲情，所以没有区别"
+        },
+        {
+          "id": "b",
+          "label": "两篇主题相近，但分别通过含蓄的行动描写和直接的语言描写传达情感"
+        },
+        {
+          "id": "c",
+          "label": "第二篇更长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "完整比较要兼顾主题相同与表达差异。",
+      "explanation": "这句话同时概括共同主题和不同表达方式。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp04-understand",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "city-youth-forum",
+      "contextText": "讨论“家人是否应该替孩子安排所有事情”时，同学提出了不同看法。",
+      "prompt": "表达观点时，哪种方式更有说服力？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说“我觉得就是这样”"
+        },
+        {
+          "id": "b",
+          "label": "先说观点，再给出经历或理由作为依据"
+        },
+        {
+          "id": "c",
+          "label": "打断别人并重复自己的观点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "观点需要理由或事实支持，也要尊重交流对象。",
+      "explanation": "观点加理由，比单纯重复结论更清楚。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp04-apply",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "class-meeting",
+      "contextText": "你认为孩子应该学习整理自己的书包。",
+      "prompt": "哪段表达更完整？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "我就是这样认为的"
+        },
+        {
+          "id": "b",
+          "label": "我认为孩子可以自己整理书包，因为这样能学会安排物品，也能减少忘带东西"
+        },
+        {
+          "id": "c",
+          "label": "大家都必须听我的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用清楚的观点和理由说明想法。",
+      "explanation": "观点明确，并给出学习能力和实际效果两个理由。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp04-transfer",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "family-conversation",
+      "contextText": "家人担心你独自参加活动的安全，你希望争取尝试。",
+      "prompt": "怎样表达更容易开展有效沟通？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "你们什么都不懂"
+        },
+        {
+          "id": "b",
+          "label": "我想参加。我会提前确认路线、按时联系，并遵守约定，你们觉得还需要补充什么？"
+        },
+        {
+          "id": "c",
+          "label": "我不管，反正我要去"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "表达自己的想法，也回应对方的担忧。",
+      "explanation": "这段表达提出计划、回应担忧，并邀请对方继续讨论。"
+    },
+    {
+      "id": "ch3-zh5-u6-kp04-review",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "community-debate",
+      "contextText": "同学不同意你的观点。你准备继续讨论。",
+      "prompt": "哪种回应体现了倾听和有依据的表达？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "你错了，不用再说"
+        },
+        {
+          "id": "b",
+          "label": "我听懂了你的担心。我仍认为可以尝试，因为我们能先制定安全计划"
+        },
+        {
+          "id": "c",
+          "label": "我不想听你的理由"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先回应对方观点，再给出自己的理由。",
+      "explanation": "这句话先复述对方担忧，再用计划支持自己的观点。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp01-understand",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "city-square-parallelogram",
+      "contextText": "广场一块平行四边形地砖，底边长8米，高5米。",
+      "prompt": "这块地砖的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          40
+        ]
+      },
+      "hint": "平行四边形面积=底×高。",
+      "explanation": "8×5=40（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp01-apply",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "city-garden-parallelogram",
+      "contextText": "花坛做成平行四边形，底长12米，高4米。",
+      "prompt": "花坛占地面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          48
+        ]
+      },
+      "hint": "用底边长度乘对应的高。",
+      "explanation": "12×4=48（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp01-transfer",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "harbor-platform",
+      "contextText": "港口平台是平行四边形，底边长7.5米，对应的高是6米。",
+      "prompt": "平台面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          45
+        ]
+      },
+      "hint": "先确认给出的是对应的高，不是斜边。",
+      "explanation": "7.5×6=45（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp01-review",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "city-roof",
+      "contextText": "屋顶装饰板为平行四边形，底长9米，高3米。",
+      "prompt": "装饰板面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          27
+        ]
+      },
+      "hint": "回想平行四边形面积公式。",
+      "explanation": "9×3=27（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp02-understand",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "city-triangle-planter",
+      "contextText": "三角形花坛的底是10米，高6米。",
+      "prompt": "花坛面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ]
+      },
+      "hint": "三角形面积=底×高÷2。",
+      "explanation": "10×6÷2=30（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp02-apply",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "city-stage-banner",
+      "contextText": "三角形舞台装饰底边长8米，高5米。",
+      "prompt": "装饰面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          20
+        ]
+      },
+      "hint": "不要忘记除以2。",
+      "explanation": "8×5÷2=20（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp02-transfer",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "river-sail",
+      "contextText": "一面三角形风帆底边长3.6米，高2.5米。",
+      "prompt": "风帆面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          4.5
+        ]
+      },
+      "hint": "用底乘高，再除以2。",
+      "explanation": "3.6×2.5÷2=4.5（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp02-review",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "city-window",
+      "contextText": "三角形窗饰底长12分米，高7分米。",
+      "prompt": "窗饰面积是多少平方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          42
+        ]
+      },
+      "hint": "面积单位跟长度单位保持一致。",
+      "explanation": "12×7÷2=42（平方分米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp03-understand",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "city-trapezoid-bed",
+      "contextText": "梯形花坛上底4米、下底8米、高5米。",
+      "prompt": "花坛面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ]
+      },
+      "hint": "梯形面积=(上底+下底)×高÷2。",
+      "explanation": "(4+8)×5÷2=30（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp03-apply",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "city-ramp",
+      "contextText": "梯形坡道上底3米、下底7米、高4米。",
+      "prompt": "坡道平面面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          20
+        ]
+      },
+      "hint": "先把两条底相加，再乘高除以2。",
+      "explanation": "(3+7)×4÷2=20（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp03-transfer",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "festival-stage",
+      "contextText": "梯形舞台上底5.5米、下底9.5米、高6米。",
+      "prompt": "舞台面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          45
+        ]
+      },
+      "hint": "小数也按同一个梯形面积公式计算。",
+      "explanation": "(5.5+9.5)×6÷2=45（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp03-review",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "city-roof-trapezoid",
+      "contextText": "梯形屋顶截面上底6米、下底10米、高3米。",
+      "prompt": "截面面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "确认上底、下底和高的数据。",
+      "explanation": "(6+10)×3÷2=24（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp04-understand",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "understand",
+      "context": "city-composite-plaza",
+      "contextText": "一块组合地面由长方形和三角形组成。长方形长8米、宽5米，三角形底8米、高3米。",
+      "prompt": "组合地面面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          52
+        ]
+      },
+      "hint": "先分别求两部分面积，再相加。",
+      "explanation": "8×5+8×3÷2=40+12=52（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp04-apply",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "city-playground",
+      "contextText": "活动区由两个长方形组成：一个是10米×4米，另一个是6米×3米，两部分不重叠。",
+      "prompt": "总面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          58
+        ]
+      },
+      "hint": "不重叠的部分可以分别计算后相加。",
+      "explanation": "10×4+6×3=40+18=58（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp04-transfer",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "harbor-park",
+      "contextText": "公园区域是一个12米×8米的长方形，去掉一个底6米、高4米的三角形花池。",
+      "prompt": "剩余铺地面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          84
+        ]
+      },
+      "hint": "先算整体，再减去不铺地的部分。",
+      "explanation": "12×8−6×4÷2=96−12=84（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp04-review",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "review",
+      "context": "city-market-square",
+      "contextText": "广场一角由长方形（9米×6米）和三角形（底9米、高2米）拼成。",
+      "prompt": "总面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          63
+        ]
+      },
+      "hint": "把图形分解成已学过的基本图形。",
+      "explanation": "9×6+9×2÷2=54+9=63（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp05-understand",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "understand",
+      "context": "city-grid-mural",
+      "contextText": "方格纸上一个多边形占满了18个边长为1米的小方格，没有半格。",
+      "prompt": "多边形面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          18
+        ]
+      },
+      "hint": "每个小方格面积是1平方米。",
+      "explanation": "18个单位方格的面积和是18平方米。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp05-apply",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "city-grid-garden",
+      "contextText": "方格图上一个花坛由24个完整的单位方格组成，每格边长1米。",
+      "prompt": "花坛面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "数清完整单位方格，再乘每格面积。",
+      "explanation": "24×1=24（平方米）。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp05-transfer",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "city-grid-roof",
+      "contextText": "一个屋顶轮廓在边长为0.5米的方格纸上覆盖了32个完整方格。",
+      "prompt": "屋顶投影面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          8
+        ]
+      },
+      "hint": "每格面积是0.5×0.5平方米。",
+      "explanation": "每格0.25平方米，32×0.25=8平方米。"
+    },
+    {
+      "id": "ch3-ma5-u6-kp05-review",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "review",
+      "context": "city-grid-fountain",
+      "contextText": "喷泉区域覆盖了20个完整方格，方格边长为2米。",
+      "prompt": "喷泉区域面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          80
+        ]
+      },
+      "hint": "先算一个方格的面积，再乘方格数量。",
+      "explanation": "每格4平方米，20×4=80平方米。"
     }
   ]
 }
