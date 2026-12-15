@@ -212,10 +212,11 @@ export function recordCorrectBattleAnswer(
   progress: BattleProgress,
   objectiveId: string,
   subject: Subject,
+  phase?: LearningPhase,
 ): { progress: BattleProgress; feedback: BattleFeedback | null } {
   if (!progress.activeBossId || progress.bossHealth <= 0) return { progress, feedback: null };
   const boss = getBoss(progress.activeBossId);
-  if (!boss) return { progress, feedback: null };
+  if (!boss || (boss.requiredPhase && phase !== boss.requiredPhase)) return { progress, feedback: null };
   if (progress.completedObjectiveIds.includes(objectiveId)) {
     return {
       progress,
