@@ -96,9 +96,6 @@ export function Player() {
     camera.lookAt(look.current);
 
     // nearby NPC (only commits on change)
-    const profilesState = useProfiles.getState();
-    const learner = profilesState.profiles.find((profile) => profile.id === profilesState.activeProfileId);
-    const campaignProgress = learner?.campaignProgress;
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
