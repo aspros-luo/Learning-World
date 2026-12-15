@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { FOREST_NPCS, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_TREES } from "../sim/world";
+import { FOREST_GUARDIAN, FOREST_NPCS, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_TREES } from "../sim/world";
 import type { ForestNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -137,8 +137,22 @@ export function ForestWorld() {
         <meshStandardMaterial color="#d8c18c" roughness={1} />
       </mesh>
       {/* The newly lit beacon points toward the Forest Warden's clearing. */}
-      <mesh position={[7.5, 0.035, -8.5]} rotation={[-Math.PI / 2, 0, Math.atan2(5, -9)]}>
-        <planeGeometry args={[2.2, Math.hypot(5, 9)]} />
+      <mesh
+        position={[
+          (FOREST_PATTERN_STONE.x + FOREST_GUARDIAN.x) / 2,
+          0.035,
+          (FOREST_PATTERN_STONE.z + FOREST_GUARDIAN.z) / 2,
+        ]}
+        rotation={[
+          -Math.PI / 2,
+          0,
+          Math.atan2(FOREST_GUARDIAN.x - FOREST_PATTERN_STONE.x, FOREST_GUARDIAN.z - FOREST_PATTERN_STONE.z),
+        ]}
+      >
+        <planeGeometry args={[
+          2.2,
+          Math.hypot(FOREST_GUARDIAN.x - FOREST_PATTERN_STONE.x, FOREST_GUARDIAN.z - FOREST_PATTERN_STONE.z),
+        ]} />
         <meshStandardMaterial color="#d8c18c" roughness={1} />
       </mesh>
       {FOREST_TREES.map(([x, z, scale], index) => <ForestTree key={index} x={x} z={z} scale={scale} />)}
