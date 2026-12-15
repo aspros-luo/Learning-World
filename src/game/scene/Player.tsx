@@ -56,7 +56,7 @@ export function Player() {
 
     if (moving) {
       const next = activeChapterId === "ch2"
-        ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, FOREST_OBSTACLES)
+        ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, FOREST_OBSTACLES, false)
         : activeChapterId === "ch3"
           ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, CITY_OBSTACLES, false)
           : activeChapterId === "ch4"
