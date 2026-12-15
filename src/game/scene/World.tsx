@@ -9,7 +9,7 @@ import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
 import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -356,6 +356,82 @@ function Landmark() {
   );
 }
 
+function MarketStall({ x, z, index, open, festivalReady }: {
+  x: number; z: number; index: number; open: boolean; festivalReady: boolean;
+}) {
+  const canopy = index === 0 ? "#c65b45" : "#4d8f72";
+  return (
+    <group position={[x, 0, z]}>
+      <mesh position={[0, 0.88, 0]} castShadow receiveShadow>
+        <boxGeometry args={[2.3, 0.16, 1.25]} />
+        <meshStandardMaterial color="#9a6338" flatShading />
+      </mesh>
+      {[-0.95, 0.95].flatMap((px) => [-0.48, 0.48].map((pz) => (
+        <mesh key={`${px}-${pz}`} position={[px, 0.43, pz]} castShadow>
+          <boxGeometry args={[0.12, 0.86, 0.12]} />
+          <meshStandardMaterial color="#80502f" />
+        </mesh>
+      )))}
+      {[-1, 1].map((px) => (
+        <mesh key={px} position={[px * 1.08, 1.72, 0]} castShadow>
+          <boxGeometry args={[0.12, 1.75, 0.12]} />
+          <meshStandardMaterial color="#80502f" />
+        </mesh>
+      ))}
+      <mesh position={[0, 2.62, 0]} castShadow>
+        <boxGeometry args={[2.65, 0.16, 1.65]} />
+        <meshStandardMaterial color={open ? canopy : "#887b69"} flatShading />
+      </mesh>
+      {open ? (
+        <>
+          {[-0.65, 0, 0.65].map((px, i) => (
+            <mesh key={px} position={[px, 1.08, 0]} castShadow>
+              <sphereGeometry args={[0.22, 10, 8]} />
+              <meshStandardMaterial color={["#d95b42", "#e6b94f", "#79a84b"][i]} flatShading />
+            </mesh>
+          ))}
+          {festivalReady && [-0.8, 0, 0.8].map((px, i) => (
+            <mesh key={px} position={[px, 2.85, 0.12]} castShadow>
+              <octahedronGeometry args={[0.16, 0]} />
+              <meshStandardMaterial color={["#f2c84b", "#e77b9a", "#7dc6db"][i]} emissive={["#f2c84b", "#e77b9a", "#7dc6db"][i]} emissiveIntensity={0.35} />
+            </mesh>
+          ))}
+        </>
+      ) : (
+        <mesh position={[0, 1.12, 0]} rotation-x={-0.12}>
+          <boxGeometry args={[1.7, 0.08, 0.9]} />
+          <meshStandardMaterial color="#b59a75" />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function VillageMarket() {
+  const completedQuestIds = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.completedQuestIds ?? [],
+  );
+  const marketOpen = completedQuestIds.includes("ch1-market-reconstruction");
+  const festivalReady = completedQuestIds.includes("ch1-math-festival-audit");
+  return (
+    <group>
+      {MARKET_STALLS.map((stall, index) => (
+        <MarketStall key={index} {...stall} index={index} open={marketOpen} festivalReady={festivalReady} />
+      ))}
+      {festivalReady && (
+        <group position={[21.2, 0, 8.1]}>
+          {[-1, 0, 1].map((offset, index) => (
+            <mesh key={offset} position={[offset * 0.75, 2.1 + (index % 2) * 0.2, 0]} castShadow>
+              <octahedronGeometry args={[0.18, 0]} />
+              <meshStandardMaterial color={["#f2c84b", "#e77b9a", "#7dc6db"][index]} emissive={["#f2c84b", "#e77b9a", "#7dc6db"][index]} emissiveIntensity={0.4} />
+            </mesh>
+          ))}
+        </group>
+      )}
+    </group>
+  );
+}
+
 function Npc({ id }: { id: CharacterId }) {
   const p = NPCS[id];
   const stage = useGame((s) => s.stage);
@@ -501,6 +577,7 @@ export function World() {
       <Flowers />
       <Well />
       <Landmark />
+      <VillageMarket />
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />
