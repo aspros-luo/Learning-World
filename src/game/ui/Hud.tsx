@@ -116,7 +116,11 @@ function QuestTracker() {
   const campaignObjective = activeQuest
     ? `完成学习委托：${activeQuest.title}`
     : chapterComplete
-      ? campaignProgress.activeChapterId === "ch1" ? "找灯塔守望者，开启知识森林远征" : `${chapterTitle}委托已完成`
+      ? campaignProgress.activeChapterId === "ch1" ? "找灯塔守望者，开启知识森林远征"
+        : campaignProgress.activeChapterId === "ch2" ? "找森林向导，开启智慧之城远征"
+          : campaignProgress.activeChapterId === "ch3" ? "找国际交流使者，开启诗与文明远征"
+            : campaignProgress.activeChapterId === "ch4" ? "找文明遗迹向导，开启星辰最终试炼"
+              : "五年级远征已完成"
       : campaignProgress.activeChapterId === "ch2"
         ? forestObjective
         : campaignProgress.activeChapterId === "ch3"
