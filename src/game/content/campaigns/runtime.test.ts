@@ -20,11 +20,12 @@ const ready = (objectiveId: string): ObjectiveProgress => ({
 describe("campaign runtime", () => {
   it("defines one linear Chapter 1 story that teaches all three subjects without repeated NPC visits", () => {
     expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
-      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter",
-      "ch1-festival-story", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-english-first-contact",
+      "ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply",
+      "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report",
+      "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit",
     ]);
     expect(getCampaignQuests().map((quest) => quest.subject)).toEqual([
-      "math", "chinese", "chinese", "chinese", "math", "math", "english",
+      "math", "english", "english", "chinese", "chinese", "chinese", "chinese", "math", "math", "math",
     ]);
   });
 
@@ -46,10 +47,25 @@ describe("campaign runtime", () => {
 
   it("teaches all twelve selected Chapter 1 objectives in mainline activities", () => {
     const activityIds = getCampaignQuests().flatMap(getQuestObjectiveIds);
-    expect(activityIds).toHaveLength(12);
+    expect(new Set(activityIds).size).toBe(12);
+    expect(getCampaignQuests()).toHaveLength(10);
+    expect(getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.includes("transfer"))).toHaveLength(3);
     expect(new Set(activityIds).size).toBe(12);
     const available = new Set(exercises.map((exercise) => exercise.objectiveId));
     for (const id of activityIds) expect(available.has(id), id).toBe(true);
+  });
+
+  it("uses transfer-only mainline lessons to apply previously taught knowledge in new story situations", () => {
+    const transferQuests = getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.length === 1 && quest.requiredActivityPhases[0] === "transfer");
+    expect(transferQuests.map((quest) => quest.id)).toEqual([
+      "ch1-english-caravan-reply", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit",
+    ]);
+    for (const quest of transferQuests) {
+      expect(quest.activityObjectiveIds?.length).toBeGreaterThan(0);
+      expect(quest.activityObjectiveIds?.every((id) => getCampaignQuests().some((lesson) =>
+        lesson.id !== quest.id && (lesson.activityObjectiveIds ?? []).includes(id),
+      ))).toBe(true);
+    }
   });
 
   it("provides four learning phases and four contexts for every Chapter 1 objective", () => {
