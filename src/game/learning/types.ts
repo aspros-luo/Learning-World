@@ -26,6 +26,7 @@ export interface LearningAttempt {
 export interface ObjectiveProgress {
  objectiveId:string; subject:Subject; status:MasteryStatus; attempts:number;
  correctAttempts:number; successfulPhases:LearningPhase[]; distinctContexts:string[];
+ verifiedPhases?:LearningPhase[]; selfAssessmentAttempts?:number;
  intervalDays:number; easeFactor:number; dueAt:number|null; lastAttemptAt:number|null;
  masteredAt:number|null;
 }
