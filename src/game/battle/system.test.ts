@@ -28,7 +28,7 @@ describe("chapter Boss assessment", () => {
 
   it("allows leaving an advanced Boss without recording a win or losing learning progress", () => {
     let progress = startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS);
-    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math").progress;
+    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math", "transfer").progress;
     const abandoned = abandonBoss(progress);
     expect(abandoned).toMatchObject({ activeBossId: null, bossHealth: 0, completedObjectiveIds: [], coveredSubjects: [] });
     expect(abandoned.defeatedBossIds).toEqual([]);
@@ -49,7 +49,9 @@ describe("chapter Boss assessment", () => {
     expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
     expect(getBoss("ch1-storm-guardian-advanced")?.requiredPhase).toBe("transfer");
+    expect(getBoss("ch1-bridge-guardian")?.requiredPhase).toBe("apply");
     expect(getBoss("ch1-bridge-guardian")?.scenarioDescription).toContain("语文、英语和数学");
+    expect(getBoss("ch1-bridge-guardian")?.scenarioTitle).toBe(getBoss("ch1-storm-guardian-advanced")?.scenarioTitle);
   });
 
   it("uses all twelve selected objectives for the Chapter 1 assessment", () => {
@@ -59,8 +61,8 @@ describe("chapter Boss assessment", () => {
 
   it("turns correct answers into combo hits and energy without rewarding speed", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
-    const first = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math");
-    const second = recordCorrectBattleAnswer(first.progress, "ma5-u2-kp05", "math");
+    const first = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math", "apply");
+    const second = recordCorrectBattleAnswer(first.progress, "ma5-u2-kp05", "math", "apply");
     expect(first.feedback).toMatchObject({ damage: 8, combo: 1, energy: 15, bossHealth: 102 });
     expect(second.feedback).toMatchObject({ damage: 10, combo: 2, energy: 30, bossHealth: 92 });
   });
@@ -70,7 +72,7 @@ describe("chapter Boss assessment", () => {
     expect(getBossPhase(progress)?.id).toBe("opening");
     for (const [id, subject] of [
       ["ma5-u2-kp01", "math"], ["ma5-u2-kp05", "math"], ["zh5-u1-kp01", "chinese"], ["zh5-u1-kp03", "chinese"],
-    ] as const) progress = recordCorrectBattleAnswer(progress, id, subject).progress;
+    ] as const) progress = recordCorrectBattleAnswer(progress, id, subject, "apply").progress;
     expect(getBossPhase(progress)?.id).toBe("guarded");
   });
 
@@ -82,7 +84,7 @@ describe("chapter Boss assessment", () => {
       ["zh5-u1-kp03", "chinese"], ["en5-vocabulary-in-context", "english"],
       ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"], ["zh5-u1-kp02", "chinese"],
     ] as const) {
-      const result = recordCorrectBattleAnswer(progress, id, subject);
+      const result = recordCorrectBattleAnswer(progress, id, subject, "apply");
       progress = result.progress;
       feedback = result.feedback;
     }
@@ -93,14 +95,14 @@ describe("chapter Boss assessment", () => {
 
   it("lets learners recover from mistakes without losing health or energy", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
-    const hit = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math").progress;
+    const hit = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math", "apply").progress;
     expect(recordIncorrectBattleAnswer(hit)).toMatchObject({ bossHealth: hit.bossHealth, energy: hit.energy, combo: 0 });
   });
 
   it("lets the knowledge shield protect one mistake without losing a combo", () => {
     let progress = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
-    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math").progress;
-    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp05", "math").progress;
+    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math", "apply").progress;
+    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp05", "math", "apply").progress;
     const shield = useBattleSkill(progress, "knowledgeShield");
     expect(shield.used).toBe(true);
     expect(shield.progress).toMatchObject({ energy: 0, shieldCharges: 1, combo: 2 });
