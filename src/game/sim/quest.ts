@@ -103,9 +103,9 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       : { name: "远征交流使者", lines: ["The explorers are waiting for your report. 请读懂任务要求，组织关键信息，再用简单清楚的英语介绍远征成果。"], choices: [{ label: "领取英语综合委托", action: "startTrialEnglishQuest" }] };
   }
   if (progress && npc === "star-guardian") {
-    return progress.finalTrialCompleted
-      ? { name: "星辰守护者", lines: ["知识之光重新点亮了！你完成了语文调查、数学调度和英语交流，也在全新的情境中综合运用所学。", "五年级远征到这里告一段落。真正的学习仍会继续：回到学习手册，按计划完成延迟复习，让今天的能力留得更久。"], choices: [{ label: "完成五年级远征", action: "close" }] }
-      : { name: "星辰守护者", lines: ["三项远征委托已经完成。最后一道星辰试炼会把阅读判断、数学建模和英语理解放进同一个新情境。", "这是一项剧情综合应用挑战，不会直接替代学习手册里的四阶段练习与掌握度确认。准备好了吗？"], choices: [{ label: "开始最终试炼", action: "startFinalTrial" }] };
+    return isChapterComplete(progress, "ch5")
+      ? { name: "星辰守护者", lines: ["你击败了星辰知识守护者！五年级远征到这里告一段落。真正的学习仍会继续：回到学习手册，按计划完成延迟复习，让今天的能力留得更久。"], choices: [{ label: "完成五年级远征", action: "close" }] }
+      : { name: "星辰守护者", lines: ["全年学习委托已经完成。最后一节课就是综合 Boss：你可以自由选择基础或进阶版本，击败其中一个就能完成五年级远征。"], choices: [{ label: "打开 Boss 挑战", action: "close" }] };
   }
   if (progress && npc === "heritage-inscription") {
     const recorded = !!progress.collectedClueIds.includes("heritage-inscription-observation");
@@ -189,41 +189,6 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       : { name: "森林向导", lines: ["Hello, explorer! 我需要你读懂路标和任务说明，还要用简单句子告诉队友下一步怎么走。", "完成访客记录后，我们就能一起确认森林深处的路线。"], choices: [{ label: "领取访客记录委托", action: "startForestEnglishQuest" }] };
   }
 
-  if (npc === "supply-crates") {
-    return suppliesRecorded
-      ? { name: "远征物资箱", lines: ["物资清单已经记录好了。把清单交给村长，核对数量并完成物资清点委托吧！"], choices: [{ label: "去找村长", action: "close" }] }
-      : {
-          name: "远征物资箱",
-          lines: ["木箱里装着木板、绳索和工具。箱盖上夹着一张物资清单，记下它，才能帮村长准确准备远征物资。"],
-          choices: [{ label: "记录物资清单", action: "recordSupplies" }],
-        };
-  }
-  if (npc === "signal-beacon") {
-    return signalRecorded
-      ? { name: "灯塔信号台", lines: ["远方伙伴的讯息已经接收。回到灯塔守望者身边，完成联络委托吧！"], choices: [{ label: "回到守望者身边", action: "close" }] }
-      : {
-          name: "灯塔信号台",
-          lines: ["水晶里传来断断续续的声音：“Hello... Can you hear me?” 这是一条来自远方伙伴的讯息。记录讯息后，回去和守望者一起回复吧！"],
-          choices: [{ label: "记录远方讯息", action: "recordSignal" }],
-        };
-  }
-  if (npc === "observation-board") {
-    return observationRecorded
-      ? {
-          name: "村庄观察记录牌",
-          lines: ["你已经记录了村庄的第一条观察线索！图书管理员可以用这份线索带你整理观察者的笔记。"],
-          choices: [{ label: "去找图书管理员", action: "close" }],
-        }
-      : {
-          name: "村庄观察记录牌",
-          lines: [
-            "木牌上画着三幅小图：蓝色屋顶、河边的花朵，还有远处的知识灯塔。",
-            "仔细观察这些图案，你发现它们分别代表村庄的建筑、自然和重要地点。",
-            "把这条发现记录进远征日志吧！",
-          ],
-          choices: [{ label: "记录观察线索", action: "recordObservation" }],
-        };
-  }
   if (progress && progress.activeChapterId === "ch1" && stage === "solved" && progress.crossedBridge
     && (npc === "chief" || npc === "librarian" || npc === "keeper")) {
     if (isChapterComplete(progress, "ch1") && npc === "keeper") {
@@ -308,7 +273,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       };
     return {
       name,
-      lines: ["太棒了！小桥修好啦，全村都要谢谢你！", "快走过小桥，去河对岸看看知识灯塔吧！"],
+      lines: ["太棒了！小桥修好啦，全村都要谢谢你！", "快走过小桥，去村口驿站看看通信是否恢复了！"],
       choices: [{ label: "出发！", action: "close" }],
     };
   }
@@ -343,11 +308,6 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     lines: ["你真是个爱动脑筋的孩子！欢迎常来图书馆看书。"],
     choices: [{ label: "谢谢！", action: "close" }],
   };
-}
-
-/** Opens the lighthouse handoff as soon as the repaired bridge is crossed. */
-export function shouldAutoOpenLighthouseBriefing(p: Progress): boolean {
-  return p.stage === "solved" && p.crossedBridge && !p.lighthouseBriefed;
 }
 
 export function objectiveText(p: Progress): string {

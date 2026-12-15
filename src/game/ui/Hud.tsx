@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
-import { FinalTrialModal } from "./FinalTrialModal";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
@@ -23,7 +22,6 @@ export function Hud() {
       <TopBar />
       <PoetAcademy />
       <LearningStudio />
-      <FinalTrialModal />
       <QuestTracker />
       <BattlePanel />
       <InteractControl touch={touch} />
@@ -99,7 +97,7 @@ function BattlePanel() {
   const coverageReady = !!activeBoss
     && progress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((subject) => progress.coveredSubjects.includes(subject));
-  const latestDefeated = progress.defeatedBossIds[progress.defeatedBossIds.length - 1];
+  const latestDefeated = [...progress.defeatedBossIds].reverse().find((id) => getBoss(id)?.chapterId === profile.campaignProgress.activeChapterId);
   if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
 
   return (

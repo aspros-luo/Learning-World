@@ -12,7 +12,7 @@ export interface QuestWaypoint {
 export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
   if (campaign.activeQuestId) return null;
   if (campaign.activeChapterId === "ch5") {
-    if (campaign.finalTrialCompleted) return null;
+    if (isChapterComplete(campaign, "ch5")) return null;
     const nextQuest = getCampaignQuestsForChapter("ch5").find((quest) => !campaign.completedQuestIds.includes(quest.id));
     if (nextQuest?.id === "ch5-chinese-synthesis") return { ...TRIAL_NPCS["trial-archivist"], label: "找星辰档案员" };
     if (nextQuest?.id === "ch5-math-synthesis") return { ...TRIAL_NPCS["trial-engineer"], label: "找资源调度工程师" };

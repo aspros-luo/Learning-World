@@ -365,7 +365,7 @@ function Npc({ id }: { id: CharacterId }) {
   const nextQuest = getNextCampaignQuest(campaignProgress, "ch1");
   const wantsTalk = id === "chief" && stage === "none"
     || id === "librarian" && stage === "accepted"
-    || stage === "solved" && campaignProgress.crossedBridge && (
+    || stage === "solved" && campaignProgress.crossedBridge && !campaignProgress.activeQuestId && (
       nextQuest?.npcId === id || (isChapterComplete(campaignProgress, "ch1") && id === "keeper")
     );
   const isChief = id === "chief";
