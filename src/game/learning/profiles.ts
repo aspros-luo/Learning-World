@@ -24,7 +24,7 @@ interface ProfileState {
   addProfile: (name: string) => void;
   activateCampaignChapter: (chapterId: string) => void;
   selectProfile: (id: string) => void;
-  submit: (exercise: Exercise, answer: string) => boolean;
+  submit: (exercise: Exercise, answer: string, rubricComplete?: boolean) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
   completeFinalTrial: () => void;
@@ -130,11 +130,11 @@ export const useProfiles = create<ProfileState>()(
       selectProfile: (id) => set((state) =>
         state.profiles.some((profile) => profile.id === id) ? { activeProfileId: id } : {},
       ),
-      submit: (exercise, answer) => {
+      submit: (exercise, answer, rubricComplete) => {
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
         if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
-        const attempt = createAttempt(exercise, answer);
+        const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? !!rubricComplete : undefined);
         set((current) => ({
           profiles: current.profiles.map((item) =>
             item.id === profile.id ? { ...item, record: recordAttempt(item.record, attempt) } : item,
