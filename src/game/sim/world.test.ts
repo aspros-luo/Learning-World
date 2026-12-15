@@ -211,7 +211,7 @@ describe("Wisdom City interactables", () => {
     }
   });
   it("protects buildings, the blueprint and city NPCs from walking through them", () => {
-    for (const building of CITY_BUILDINGS) expect(CITY_OBSTACLES).toContainEqual(building);
+    for (const { x, z, r } of CITY_BUILDINGS) expect(CITY_OBSTACLES).toContainEqual({ x, z, r });
     expect(CITY_OBSTACLES).toContainEqual({ x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 });
     for (const npc of Object.values(CITY_NPCS)) {
       expect(CITY_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
