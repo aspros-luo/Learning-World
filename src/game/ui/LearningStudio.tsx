@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
-import type { Exercise, Subject } from "../learning/types";
+import type { Exercise, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
@@ -13,13 +13,13 @@ import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, type BattleS
 
 const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
-const phaseNames = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
+const phaseNames: Record<LearningPhase, string> = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
 
 function getPendingQuestStep(
   quest: NonNullable<ReturnType<typeof getCampaignQuest>>,
-  objectives: Record<string, { successfulPhases: string[] } | undefined>,
+  objectives: Record<string, ObjectiveProgress | undefined>,
 ): { objectiveId: string; phase: "understand" | "apply" | "transfer" | "review" } | null {
-  const phases = quest.requiredActivityPhases ?? ["understand"];
+  const phases: LearningPhase[] = quest.requiredActivityPhases ?? ["understand"];
   for (const phase of phases) {
     const objectiveId = getQuestObjectiveIds(quest).find((id) => !objectives[id]?.successfulPhases.includes(phase));
     if (objectiveId) return { objectiveId, phase };
@@ -74,6 +74,7 @@ export function LearningStudio() {
     lighthouseBriefed: campaignProgress.lighthouseBriefed,
   }, campaignProgress);
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeQuestPhases: LearningPhase[] = activeQuest?.requiredActivityPhases ?? ["understand"];
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
   const battleActive = !!activeBossId;
@@ -273,7 +274,7 @@ export function LearningStudio() {
                 <div className="mt-2">
                   <p className="font-semibold">{subjectNames[activeQuest.subject]} · 本节课：{activeQuest.title}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{activeQuest.learningGoals.join("；")}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">按「{(activeQuest.requiredActivityPhases ?? ["understand"]).map((phase) => phaseNames[phase]).join(" → ")}」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做其他阶段的巩固与延迟复习。</p>
+                  <p className="mt-2 text-xs text-muted-foreground">按「{activeQuestPhases.map((phase) => phaseNames[phase]).join(" → ")}」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做其他阶段的巩固与延迟复习。</p>
                 </div>
               ) : battleActive && activeBoss ? (
                 <p className="mt-2 text-sm text-muted-foreground">正在挑战「{activeBoss.title}」。本次答题会同时推进 Boss 战斗与知识复习。</p>
