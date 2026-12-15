@@ -131,7 +131,7 @@ function BattlePanel() {
           </div>
           <div className="mt-2 flex items-center justify-between text-sm">
             <strong className="text-primary">⚡ {progress.combo} 连击</strong>
-            <span>能量 {progress.energy}/100</span>
+            <span>能量 {progress.energy}/100 · 护盾 {progress.shieldCharges}</span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">有效知识目标：{progress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</p>
           <p className="text-xs text-muted-foreground">学科覆盖：{activeBoss.requiredSubjects.map((subject) => `${subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语"}${progress.coveredSubjects.includes(subject) ? " ✓" : " ·"}`).join("　")}</p>
