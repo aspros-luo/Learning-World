@@ -122,6 +122,8 @@ function BattlePanel() {
               <p className="text-xs font-bold text-muted-foreground">⚔️ 正在挑战</p>
               <h2 className="font-display text-lg text-primary">{activeBoss.title}</h2>
               <p className="text-xs text-muted-foreground">{activeBoss.subtitle} · {activeBoss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
+              {activeBoss.scenarioTitle && <p className="mt-2 text-xs font-semibold text-foreground">{activeBoss.scenarioTitle}</p>}
+              {activeBoss.scenarioDescription && <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-muted-foreground">{activeBoss.scenarioDescription}</p>}
               {activeBoss.requiredPhase === "transfer" && <p className="mt-1 text-xs text-secondary-foreground">进阶挑战：所有题目都要求把已学知识迁移到新情境中。</p>}
               {battlePhase && <p className="text-xs font-semibold text-secondary-foreground">{battlePhase.title}</p>}
             </div>
@@ -172,6 +174,8 @@ function BattlePanel() {
                 <span className="text-xs font-bold text-primary">{boss.difficulty === "advanced" ? "进阶难度" : boss.difficulty === "basic" ? "基础难度" : "遭遇战"}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle} · {boss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
+              {boss.scenarioTitle && <p className="mt-2 text-xs font-semibold text-foreground">{boss.scenarioTitle}</p>}
+              {boss.scenarioDescription && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{boss.scenarioDescription}</p>}
               <button className="btn-primary mt-2 w-full" onClick={() => { startBoss(boss.id); openLearning(true); }}>开始挑战</button>
             </div>
           ))}
