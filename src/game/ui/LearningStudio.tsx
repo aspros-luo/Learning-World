@@ -5,7 +5,7 @@ import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learni
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
-  getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete, isFirstChapterComplete, isQuestAvailable,
+  getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -28,7 +28,6 @@ export function LearningStudio() {
 
   const learningRequested = useGame((s) => s.learningOpen);
   const setLearningOpen = useGame((s) => s.setLearningOpen);
-  const startCampaignQuest = useGame((s) => s.startCampaignQuest);
   const completeCampaignQuest = useGame((s) => s.completeCampaignQuest);
   const gameStage = useGame((s) => s.stage);
   const gameXp = useGame((s) => s.xp);
@@ -53,6 +52,7 @@ export function LearningStudio() {
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
   const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
+  const nextCampaignQuest = getNextCampaignQuest(campaignProgress);
   const nextWaypoint = getQuestWaypoint({
     stage: gameStage,
     xp: gameXp,
@@ -174,19 +174,6 @@ export function LearningStudio() {
     setShowHint(false);
   };
 
-  const chooseQuest = (questId: string) => {
-    const quest = campaignQuests.find((item) => item.id === questId);
-    if (!quest || quest.subject === "integrated") return;
-    startCampaignQuest(questId);
-    setSubject(quest.subject);
-    const objectiveIds = getQuestObjectiveIds(quest);
-    const firstExercise = exercises.find((item) =>
-      item.subject === quest.subject && objectiveIds.includes(item.objectiveId),
-    );
-    setSelected(firstExercise?.id ?? "");
-    resetAnswer();
-  };
-
   const changeSubject = (nextSubject: Subject) => {
     setSubject(nextSubject);
     const nextAvailableExercise = nextExercise(
@@ -251,7 +238,7 @@ export function LearningStudio() {
               <div>
                 <p className="text-xs font-bold tracking-widest text-secondary-foreground">LEARNING STUDIO</p>
                 <h2 className="font-display text-3xl text-primary">学习手册</h2>
-                <p className="text-sm text-muted-foreground">完成委托可以推进故事；掌握知识仍需要独立验证。</p>
+                <p className="text-sm text-muted-foreground">主线任务带你学习新知识；学习手册随时可查阅、复习和练习。</p>
               </div>
               <button className="icon-btn" onClick={close} aria-label="关闭学习手册">✕</button>
             </header>
@@ -274,43 +261,27 @@ export function LearningStudio() {
 
             <section className="mt-4 rounded-xl border border-border p-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>🗺️ {chapterTitle}学习委托</strong>
+                <strong>📖 {chapterTitle}学习进度</strong>
                 <span className="text-xs text-muted-foreground">
-                  {campaignQuests.filter((quest) => campaignProgress.completedQuestIds.includes(quest.id)).length}/{campaignQuests.length} 项完成
+                  {campaignQuests.filter((quest) => campaignProgress.completedQuestIds.includes(quest.id)).length}/{campaignQuests.length} 节主线课
                 </span>
               </div>
-              {campaignProgress.activeChapterId === "ch1" && !campaignProgress.collectedClueIds.includes("village-observation") && (
-                <p className="mt-2 text-sm text-muted-foreground">先回到村庄广场边的观察记录牌，收集第一条线索，才能领取观察者的笔记。</p>
-              )}
-              <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                {campaignQuests.map((quest) => {
-                  const completed = campaignProgress.completedQuestIds.includes(quest.id);
-                  const active = campaignProgress.activeQuestId === quest.id;
-                  const available = isQuestAvailable(campaignProgress, quest.id);
-                  return (
-                    <button
-                      key={quest.id}
-                      className={active ? "btn-primary text-left" : "btn-secondary text-left"}
-                      disabled={completed || !available || battleActive}
-                      onClick={() => chooseQuest(quest.id)}
-                    >
-                      <span className="block text-xs opacity-75">{subjectNames[quest.subject as Subject]}</span>
-                      <strong className="block">{quest.title}</strong>
-                      <span className="block text-xs">{completed ? "✓ 已完成" : battleActive ? "完成BOSS挑战后继续" : active ? "进行中" : available ? "开始委托" : "等待前置委托"}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              {isFirstChapterComplete(campaignProgress) && campaignProgress.activeChapterId === "ch1" && (
-                <p className="mt-2 text-sm font-semibold text-success">晨光村的三项学习委托已经完成！第一章学习活动阶段完成。</p>
-              )}
-              {activeQuest && (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  当前委托：{activeQuest.title}。完成关联目标的理解活动即可推进剧情；这不代表已经掌握该知识。
-                </p>
+              {activeQuest ? (
+                <div className="mt-2">
+                  <p className="font-semibold">{subjectNames[activeQuest.subject as Subject]} · 本节课：{activeQuest.title}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{activeQuest.learningGoals.join("；")}</p>
+                  <p className="mt-2 text-xs text-muted-foreground">按「理解 → 情境应用」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做迁移练习和延迟复习。</p>
+                </div>
+              ) : battleActive && activeBoss ? (
+                <p className="mt-2 text-sm text-muted-foreground">正在挑战「{activeBoss.title}」。本次答题会同时推进 Boss 战斗与知识复习。</p>
+              ) : nextCampaignQuest ? (
+                <p className="mt-2 text-sm text-muted-foreground">下一节主线课是「{nextCampaignQuest.title}」。关闭手册，跟随黄色指引找到委托人；学习手册不会发布或替代主线任务。</p>
+              ) : chapterComplete ? (
+                <p className="mt-2 text-sm font-semibold text-success">本章 Boss 已击败，下一章已经开启。</p>
+              ) : (
+                <p className="mt-2 text-sm font-semibold">本章主线课程已经完成。选择基础或进阶 Boss，完成最后一节课即可进入下一章。</p>
               )}
             </section>
-
             <div className="learning-profile mt-3 flex flex-wrap items-center gap-2">
               <label htmlFor="learner-profile">学习者</label>
               <select id="learner-profile" value={activeId} onChange={(event) => select(event.target.value)}>

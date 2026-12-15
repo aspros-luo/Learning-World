@@ -3,10 +3,11 @@ import { useGame } from "../store";
 import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
-import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
+import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
+import { getQuestWaypoint } from "../sim/navigation";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
@@ -185,80 +186,50 @@ function QuestTracker() {
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
   const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
-  const items = [
-    ...(campaignProgress.activeChapterId === "ch1"
-      ? checklist({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed })
-      : []),
-    ...campaignQuests.map((quest) => ({
-      label: `${quest.subject === "chinese" ? "语文" : quest.subject === "math" ? "数学" : "英语"}：${quest.title}`,
-      done: campaignProgress.completedQuestIds.includes(quest.id),
-    })),
-  ];
-  const done = items.filter((i) => i.done).length;
+  const completedCount = campaignQuests.filter((quest) => campaignProgress.completedQuestIds.includes(quest.id)).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const nextQuest = getNextCampaignQuest(campaignProgress);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
-  const nextChapterQuest = getNextCampaignQuest(campaignProgress);
-  const finalTrialObjective = nextChapterQuest?.id === "ch5-chinese-synthesis" ? "去找星辰档案员，整理全年阅读与表达记录"
-    : nextChapterQuest?.id === "ch5-math-synthesis" ? "去找资源调度工程师，制定大陆资源方案"
-      : nextChapterQuest?.id === "ch5-english-synthesis" ? "去找远征交流使者，准备英语成果发布"
-        : campaignProgress.finalTrialCompleted ? "五年级远征已完成" : "去找星辰守护者，接受最终试炼";
-  const heritageObjective = nextChapterQuest?.id === "ch4-poetry-academy" ? "去找诗文讲习师，进入诗人大讲堂"
-    : nextChapterQuest?.id === "ch4-math-data" ? campaignProgress.collectedClueIds.includes("heritage-inscription-observation") ? "去找遗迹测绘员，复原遗迹布局" : "阅读文明遗迹碑文，记录方位线索"
-      : nextChapterQuest?.id === "ch4-english-culture" ? "去找文明遗迹向导，完成文化导览" : "诗与文明远征已完成";
-  const cityObjective = nextChapterQuest?.id === "ch3-chinese-expression" ? "去找城市记录官，领取城市故事委托"
-    : nextChapterQuest?.id === "ch3-math-modeling" ? campaignProgress.collectedClueIds.includes("city-blueprint-observation") ? "去找城市工程师，完成公共广场测绘" : "查看城市规划图，记录关键尺寸线索"
-      : nextChapterQuest?.id === "ch3-english-cooperation" ? "去找国际交流使者，完成访客导览" : "智慧之城的本次远征已完成";
-  const forestObjective = nextChapterQuest?.id === "ch2-chinese-reading" ? "去找森林档案员，领取阅读委托"
-    : nextChapterQuest?.id === "ch2-math-patterns" ? campaignProgress.collectedClueIds.includes("forest-pattern-observation") ? "去找自然观察员，整理森林中的数量规律" : "观察森林规律之石，记录图形变化线索"
-      : nextChapterQuest?.id === "ch2-english-world" ? "去找森林向导，完成访客记录"
-        : "知识森林的本次远征已完成";
-  const villageNpcName = nextChapterQuest?.npcId === "librarian" ? "图书管理员"
-    : nextChapterQuest?.npcId === "keeper" ? "驿站联络员"
-      : nextChapterQuest?.npcId === "carpenter" ? "木匠"
-        : nextChapterQuest?.npcId === "scribe" ? "村庄记录员"
-          : nextChapterQuest?.npcId === "merchant" ? "集市商贩" : "村长";
+  const waypoint = getQuestWaypoint({
+    ...p,
+    crossedBridge: campaignProgress.crossedBridge,
+    lighthouseBriefed: campaignProgress.lighthouseBriefed,
+  }, campaignProgress);
   const campaignObjective = activeQuest
-    ? `完成主线课程：${activeQuest.title}`
-    : chapterComplete
-      ? campaignProgress.activeChapterId === "ch1" ? "找驿站联络员，开启知识森林远征"
-        : campaignProgress.activeChapterId === "ch2" ? "找森林向导，开启智慧之城远征"
-          : campaignProgress.activeChapterId === "ch3" ? "找国际交流使者，开启诗与文明远征"
-            : campaignProgress.activeChapterId === "ch4" ? "找文明遗迹向导，开启星辰最终试炼"
-              : "五年级远征已完成"
-      : !nextChapterQuest
-        ? "本章课程已完成！打开章节挑战，选择基础或进阶 Boss"
-        : campaignProgress.activeChapterId === "ch1"
-          ? !campaignProgress.crossedBridge
-            ? objectiveText({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed })
-            : `去找${villageNpcName}，开始“${nextChapterQuest.title}”`
-          : campaignProgress.activeChapterId === "ch2"
-            ? forestObjective
-            : campaignProgress.activeChapterId === "ch3"
-              ? cityObjective
-              : campaignProgress.activeChapterId === "ch4"
-                ? heritageObjective
-                : finalTrialObjective;
+    ? `完成本节主线课程：${activeQuest.title}`
+    : waypoint?.label
+      ? waypoint.label
+      : chapterComplete
+        ? "五年级远征已完成"
+        : "本章主线课程已完成。选择基础或进阶 Boss，击败它进入下一章";
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
       <button className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
         <span className="font-display text-lg text-primary">📜 {chapterTitle}</span>
-        <span className="text-sm font-bold text-muted-foreground">{done}/{items.length}</span>
+        <span className="text-sm font-bold text-muted-foreground">{completedCount}/{campaignQuests.length}</span>
       </button>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${(done / items.length) * 100}%` }} />
+        <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${campaignQuests.length ? (completedCount / campaignQuests.length) * 100 : 0}%` }} />
       </div>
       <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">➡️ 下一步：{campaignObjective}</p>
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
-        <ul className="mt-2 space-y-1 border-t pt-2">
-          <li className="text-xs font-bold text-muted-foreground">{chapterTitle}远征</li>
-          {items.map((i) => (
-            <li key={i.label} className={`text-sm ${i.done ? "text-success line-through" : "text-foreground"}`}>
-              {i.done ? "✅" : "⬜"} {i.label}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-2 space-y-1 border-t pt-2">
+          <p className="text-xs font-bold text-muted-foreground">本章主线进度：{completedCount}/{campaignQuests.length} 节课</p>
+          {activeQuest ? (
+            <>
+              <p className="text-sm font-semibold">{activeQuest.title}</p>
+              <p className="text-xs text-muted-foreground">{activeQuest.storyBeat ?? activeQuest.learningGoals.join("；")}</p>
+            </>
+          ) : nextQuest ? (
+            <p className="text-sm text-muted-foreground">下一节课：{nextQuest.title}。完成当前目标后，故事会继续推进。</p>
+          ) : chapterComplete ? (
+            <p className="text-sm text-success">本章 Boss 已击败，章节通关。</p>
+          ) : (
+            <p className="text-sm text-muted-foreground">所有主线课程已完成。现在可以自由选择基础或进阶 Boss。</p>
+          )}
+        </div>
       )}
     </div>
   );
