@@ -94,6 +94,14 @@ export function PoetAcademy() {
                 <p className="mt-3 text-xs text-muted-foreground">
                   教材映射：{lesson.textbookMappings.map((item) => `${item.edition} · 五年级${item.term === "first" ? "上" : "下"}册（待官方教材原页核验）`).join("；")}
                 </p>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                  <span className="text-muted-foreground">诗文来源：</span>
+                  {lesson.sources.map((source) => (
+                    <a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="font-semibold text-primary underline">
+                      {source.label}
+                    </a>
+                  ))}
+                </div>
               </section>
             </div>
             <footer className="mt-4 flex flex-wrap items-center justify-between gap-2">
