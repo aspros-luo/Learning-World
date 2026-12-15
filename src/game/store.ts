@@ -4,9 +4,9 @@ import {
   checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
-import { BRIDGE_FAR_BANK_X, FOREST_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
-import { isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
+import { isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -27,7 +27,7 @@ interface GameState extends Saved {
   learningOpen: boolean;
   setLearningOpen: (open: boolean) => void;
   startCampaignQuest: (questId: string) => void;
-  enterForestExpedition: () => void;
+  enterForestExpedition: () => void;\n  enterCityExpedition: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
@@ -76,6 +76,20 @@ export const useGame = create<GameState>()(
         if (updated?.campaignProgress.activeChapterId !== "ch2") return;
         set((state) => ({
           pos: { x: FOREST_SPAWN.x, z: FOREST_SPAWN.z, rot: FOREST_SPAWN.rot },
+          nearby: null,
+          dialog: null,
+          resetNonce: state.resetNonce + 1,
+        }));
+      },
+      enterCityExpedition: () => {
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile || profile.campaignProgress.activeQuestId || !isChapterComplete(profile.campaignProgress, "ch2")) return;
+        profileState.activateCampaignChapter("ch3");
+        const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
+        if (updated?.campaignProgress.activeChapterId !== "ch3") return;
+        set((state) => ({
+          pos: { x: CITY_SPAWN.x, z: CITY_SPAWN.z, rot: CITY_SPAWN.rot },
           nearby: null,
           dialog: null,
           resetNonce: state.resetNonce + 1,
@@ -139,7 +153,7 @@ export const useGame = create<GameState>()(
           startEnglishQuest: "ch1-english-first-contact",
           startForestChineseQuest: "ch2-chinese-reading",
           startForestMathQuest: "ch2-math-patterns",
-          startForestEnglishQuest: "ch2-english-world",
+          startForestEnglishQuest: "ch2-english-world",\n          startCityChineseQuest: "ch3-chinese-expression",\n          startCityMathQuest: "ch3-math-modeling",\n          startCityEnglishQuest: "ch3-english-cooperation",
         } as const;
         if (a in campaignQuestByAction) {
           const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
@@ -147,12 +161,12 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
           return;
         }
-        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal" || a === "recordForestPattern") {
+        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal" || a === "recordForestPattern" || a === "recordCityBlueprint") {
           const clueByAction = {
             recordObservation: "village-observation",
             recordSupplies: "supply-manifest",
             recordSignal: "distant-message",
-            recordForestPattern: "forest-pattern-observation",
+            recordForestPattern: "forest-pattern-observation",\n            recordCityBlueprint: "city-blueprint-observation",
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
