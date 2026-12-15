@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
-import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, initialCampaignProgress, isCampaignClueAvailable, isChapterComplete } from "../content/campaigns/runtime";
 import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS } from "../sim/world";
 import type { CityNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -150,12 +150,116 @@ function BlueprintBoard({ available }: { available: boolean }) {
   );
 }
 
+
+function CityPlaza({ surveyed, rebuilt, agreed }: { surveyed: boolean; rebuilt: boolean; agreed: boolean }) {
+  return (
+    <group position={[1, 0.055, -2]}>
+      {Array.from({ length: 16 }, (_, index) => {
+        const row = Math.floor(index / 4);
+        const column = index % 4;
+        const complete = rebuilt || (surveyed && index < 8);
+        const offsetX = (column - 1.5) * 1.48;
+        const offsetZ = (row - 1.5) * 1.48;
+        return (
+          <group key={index} position={[offsetX, 0, offsetZ]}>
+            <mesh position={[0, complete ? 0.09 : 0.025, 0]} rotation-y={complete ? 0 : (index % 2 ? 0.12 : -0.1)} receiveShadow castShadow>
+              <boxGeometry args={[1.34, complete ? 0.16 : 0.07, 1.34]} />
+              <meshStandardMaterial
+                color={complete ? (agreed ? "#c7d8bd" : "#b8c8c7") : "#777c79"}
+                roughness={0.88}
+                flatShading
+              />
+            </mesh>
+            {complete && (
+              <mesh position={[0, 0.177, 0]}>
+                <boxGeometry args={[0.035, 0.012, 1.2]} />
+                <meshStandardMaterial color="#e8e2cf" />
+              </mesh>
+            )}
+          </group>
+        );
+      })}
+      {!surveyed && Array.from({ length: 5 }, (_, index) => (
+        <mesh key={index} position={[-2.1 + index * 1.05, 0.18 + (index % 2) * 0.08, 2.2]} rotation-z={index * 0.13}>
+          <dodecahedronGeometry args={[0.32 + (index % 2) * 0.08, 0]} />
+          <meshStandardMaterial color="#777a73" flatShading />
+        </mesh>
+      ))}
+      {rebuilt && (
+        <>
+          {[-2.7, 2.7].map((x) => (
+            <group key={x} position={[x, 0, 0]}>
+              <mesh position={[0, 0.42, 0]}>
+                <cylinderGeometry args={[0.08, 0.12, 0.84, 7]} />
+                <meshStandardMaterial color="#6f765f" />
+              </mesh>
+              <mesh position={[0, 0.95, 0]}>
+                <sphereGeometry args={[0.38, 9, 8]} />
+                <meshStandardMaterial color={agreed ? "#7eae70" : "#9eaa78"} flatShading />
+              </mesh>
+            </group>
+          ))}
+        </>
+      )}
+      <Html position={[0, 1.35, 3.55]} center distanceFactor={14}>
+        <div className="world-label world-label-near whitespace-nowrap">
+          {rebuilt ? (agreed ? "居民共建广场" : "广场改造完成") : surveyed ? "广场测绘进行中" : "待测绘的公共广场"}
+        </div>
+      </Html>
+    </group>
+  );
+}
+
+function CityRelay({ connected }: { connected: boolean }) {
+  return (
+    <group position={[17, 0, -7]}>
+      <mesh position={[0, 0.35, 0]} castShadow>
+        <cylinderGeometry args={[1.15, 1.45, 0.7, 8]} />
+        <meshStandardMaterial color="#7e8c91" metalness={0.35} roughness={0.55} />
+      </mesh>
+      <mesh position={[0, 1.55, 0]} castShadow>
+        <cylinderGeometry args={[0.22, 0.42, 2.5, 8]} />
+        <meshStandardMaterial color="#657f8c" metalness={0.5} roughness={0.38} />
+      </mesh>
+      <mesh position={[0, 2.95, 0]}>
+        <octahedronGeometry args={[connected ? 0.68 : 0.48, 0]} />
+        <meshStandardMaterial
+          color={connected ? "#b7f4ff" : "#788b91"}
+          emissive={connected ? "#45c9ee" : "#263a40"}
+          emissiveIntensity={connected ? 2.1 : 0.12}
+          metalness={0.3}
+        />
+      </mesh>
+      <mesh position={[0, 2.95, 0]} rotation-x={Math.PI / 2}>
+        <torusGeometry args={[connected ? 1.05 : 0.72, 0.055, 8, 40]} />
+        <meshStandardMaterial color={connected ? "#7ce7ff" : "#697e82"} emissive={connected ? "#42c9e8" : "#263a40"} emissiveIntensity={connected ? 1.2 : 0.05} />
+      </mesh>
+      {connected && (
+        <mesh position={[0, 5.2, 0]}>
+          <coneGeometry args={[0.24, 3.5, 8]} />
+          <meshBasicMaterial color="#7ce7ff" transparent opacity={0.16} depthWrite={false} />
+        </mesh>
+      )}
+      <Html position={[0, 4.1, 0]} center distanceFactor={13}>
+        <div className="world-label world-label-near whitespace-nowrap">
+          {connected ? "城市中继站 · 已连接" : "城市中继站 · 待修复"}
+        </div>
+      </Html>
+    </group>
+  );
+}
+
 export function CityWorld() {
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const progress = profile?.campaignProgress ?? initialCampaignProgress;
   const nextQuest = getNextCampaignQuest(progress);
   const active = progress.activeQuestId;
   const isNextFor = (npcId: string) => !active && nextQuest?.npcId === npcId;
+  const plazaSurveyed = progress.completedQuestIds.includes("ch3-square-survey");
+  const plazaRebuilt = progress.completedQuestIds.includes("ch3-public-plaza-map");
+  const communityAgreed = progress.completedQuestIds.includes("ch3-community-forum");
+  const relayConnected = progress.completedQuestIds.includes("ch3-city-guide");
+  const blueprintAvailable = isCampaignClueAvailable(progress, "city-blueprint-observation");
   return (
     <group>
       <CityWaypoint />
@@ -194,7 +298,9 @@ export function CityWorld() {
           </mesh>
         </group>
       ))}
-      <BlueprintBoard available={false} />
+      <CityPlaza surveyed={plazaSurveyed} rebuilt={plazaRebuilt} agreed={communityAgreed} />
+      <CityRelay connected={relayConnected} />
+      <BlueprintBoard available={blueprintAvailable} />
       <CityNpc id="city-scribe" title="城市记录官" robe="#5f7fae" available={isNextFor("city-scribe")} />
       <CityNpc id="city-engineer" title="城市工程师" robe="#548d75" available={isNextFor("city-engineer")} />
       <CityNpc id="city-ambassador" title="国际交流使者" robe="#b77b4f" available={isNextFor("city-ambassador") || isChapterComplete(progress, "ch3")} />
