@@ -4,7 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { FOREST_NPCS, NPCS, TRIAL_NPCS } from "./world";
+import { FOREST_NPCS, NPCS, STORM_ALTAR, TRIAL_NPCS } from "./world";
 
 describe("guided campaign navigation", () => {
   it("guides a new player through the bridge repair opening", () => {
@@ -30,6 +30,16 @@ describe("guided campaign navigation", () => {
     expect(getQuestWaypoint(solved, markCampaignBossDefeated(campaign, "ch1"))).toMatchObject({
       ...NPCS.keeper, label: "找驿站联络员，开启知识森林远征",
     });
+  });
+
+  it("guides the learner to the storm altar when all ten village lessons are complete", () => {
+    const completed = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      completedQuestIds: getCampaignQuests().map((quest) => quest.id),
+    };
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, completed))
+      .toMatchObject({ ...STORM_ALTAR, label: "前往风暴核心，选择 Boss 难度" });
   });
 
   it("hides the waypoint while a learning lesson is active", () => {
