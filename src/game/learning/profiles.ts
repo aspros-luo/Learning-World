@@ -148,9 +148,16 @@ export const useProfiles = create<ProfileState>()(
           : profile),
       })),
       startCampaignQuest: (questId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, campaignProgress: startQuest(profile.campaignProgress, questId) }
-          : profile),
+        profiles: state.profiles.map((profile) => {
+          if (profile.id !== state.activeProfileId || !isQuestAvailable(profile.campaignProgress, questId)) return profile;
+          const quest = getCampaignQuest(questId);
+          if (!quest) return profile;
+          const started = startQuest(profile.campaignProgress, questId);
+          const campaignProgress = isQuestActivityComplete(quest, profile.record.objectives)
+            ? completeQuest(started, questId)
+            : started;
+          return { ...profile, campaignProgress };
+        }),
       })),
       completeCampaignQuest: (questId) => set((state) => {
         const quest = getCampaignQuest(questId);
