@@ -26,12 +26,12 @@ describe("campaign runtime", () => {
 
   it("defines one linear Chapter 1 story that teaches all three subjects without repeated NPC visits", () => {
     expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
-      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report",
-      "ch1-english-first-contact", "ch1-english-caravan-reply",
-      "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit",
+      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter",
+      "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan",
+      "ch1-chinese-reconstruction-report", "ch1-math-festival-audit",
     ]);
     expect(getCampaignQuests().map((quest) => quest.subject)).toEqual([
-      "math", "chinese", "chinese", "chinese", "chinese", "english", "english", "math", "math", "math",
+      "math", "chinese", "english", "chinese", "english", "math", "chinese", "math", "chinese", "math",
     ]);
   });
 
@@ -76,7 +76,7 @@ describe("campaign runtime", () => {
   it("uses transfer-only mainline lessons to apply previously taught knowledge in new story situations", () => {
     const transferQuests = getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.length === 1 && quest.requiredActivityPhases[0] === "transfer");
     expect(transferQuests.map((quest) => quest.id)).toEqual([
-      "ch1-chinese-reconstruction-report", "ch1-english-caravan-reply", "ch1-math-festival-audit",
+      "ch1-english-caravan-reply", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit",
     ]);
     const orderedQuests = getCampaignQuests();
     for (const quest of transferQuests) {
