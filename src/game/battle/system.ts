@@ -100,6 +100,21 @@ export const initialBattleProgress: BattleProgress = {
   earnedCoins: 0,
 };
 
+export interface BossPhase {
+  id: "opening" | "guarded" | "final";
+  title: string;
+  description: string;
+}
+
+export function getBossPhase(progress: BattleProgress): BossPhase | null {
+  const boss = getBoss(progress.activeBossId);
+  if (!boss) return null;
+  const ratio = progress.bossHealth / boss.maxHealth;
+  if (ratio > 0.66) return { id: "opening", title: "试探阶段", description: "观察挑战规则，建立第一轮连击。" };
+  if (ratio > 0.33) return { id: "guarded", title: "防御阶段", description: "守护者加强防御，需要继续拓展不同知识目标。" };
+  return { id: "final", title: "决胜阶段", description: "完成学科覆盖与知识目标要求，寻找最后的突破机会。" };
+}
+
 export function getBoss(id: string | null | undefined): BossDefinition | undefined {
   return BOSS_CATALOG.find((boss) => boss.id === id);
 }
