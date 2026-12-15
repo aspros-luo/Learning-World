@@ -135,7 +135,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       : { name: "自然观察员", lines: ["每盏林间灯需要相同数量的晶石，每个种子箱也装着相同数量的种子。数量还不知道时，可以用字母表示，再用乘法表达总量。", "来帮我整理森林补给记录吧！"], choices: [{ label: "领取规律观测委托", action: "startForestMathQuest" }] };
   }
   if (progress && isChapterComplete(progress, "ch2") && npc === "forest-scout") {
-    return { name: "森林向导", lines: ["知识森林的三项委托全部完成！你已经学会带着目的阅读、用字母表示数量关系，并读懂和表达简单指令。真正的掌握仍需要在之后的复习中继续验证。", "更远处的智慧之城尚未开放，等下一次远征再出发吧！"], choices: [{ label: "结束森林远征", action: "close" }] };
+    return { name: "森林向导", lines: ["知识森林的三项委托全部完成！你已经学会带着目的阅读、用字母表示数量关系，并读懂和表达简单指令。真正的掌握仍需要在之后的复习中继续验证。", "智慧之城的道路已经开放。下一段远征需要你协助居民规划城市、测量广场，并与远方访客交流！"], choices: [{ label: "出发前往智慧之城！", action: "enterCity" }] };
   }
   if (progress && npc === "forest-scout") {
     const done = completed("ch2-english-world");
