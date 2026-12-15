@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -128,6 +128,43 @@ describe("Heritage Ruins interactables", () => {
     for (const structure of HERITAGE_STRUCTURES) expect(HERITAGE_OBSTACLES).toContainEqual(structure);
     expect(HERITAGE_OBSTACLES).toContainEqual({ x: HERITAGE_INSCRIPTION.x, z: HERITAGE_INSCRIPTION.z, r: 1.5 });
     for (const npc of Object.values(HERITAGE_NPCS)) expect(HERITAGE_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+  });
+});
+
+describe("Star Trial interactables", () => {
+  it("places all four trial characters in the playable world and includes them in collision", () => {
+    expect(Math.abs(TRIAL_SPAWN.x)).toBeLessThan(30);
+    for (const [id, npc] of Object.entries(TRIAL_NPCS)) {
+      expect(INTERACTABLES[id as keyof typeof INTERACTABLES]).toEqual(npc);
+      expect(TRIAL_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+    }
+  });
+
+  it("keeps the route between the three commissions and the guardian traversable", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return { x: from.x + (to.x - from.x) / length * distance, z: from.z + (to.z - from.z) / length * distance };
+    };
+    const routes = [
+      [TRIAL_SPAWN, TRIAL_NPCS["trial-archivist"], 0, 1.3],
+      [TRIAL_NPCS["trial-archivist"], TRIAL_NPCS["trial-engineer"], 1.3, 1.3],
+      [TRIAL_NPCS["trial-engineer"], TRIAL_NPCS["trial-envoy"], 1.3, 1.3],
+      [TRIAL_NPCS["trial-envoy"], TRIAL_NPCS["star-guardian"], 1.3, 1.3],
+    ] as const;
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = startClearance === 0 ? start : approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { x: from.x, z: from.z };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, TRIAL_OBSTACLES, false);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
   });
 });
 
