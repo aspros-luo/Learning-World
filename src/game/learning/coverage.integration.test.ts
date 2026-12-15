@@ -46,7 +46,7 @@ describe("Grade 5 curriculum integration", () => {
       const objectiveIds = getBossObjectiveIds(bossId);
       expect(new Set(objectiveIds)).toEqual(new Set(chapter2ObjectiveIds));
       expect(boss.assessmentObjectiveOrder).toHaveLength(22);
-      expect(new Set(boss.assessmentObjectiveOrder)).toEqual(new Set(chapter2ObjectiveIds));
+      expect(new Set(boss.assessmentObjectiveOrder ?? [])).toEqual(new Set(chapter2ObjectiveIds));
       const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
       expect(pool.usesDedicatedPool).toBe(true);
       const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
