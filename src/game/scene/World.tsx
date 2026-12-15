@@ -569,7 +569,7 @@ function QuestWaypoint() {
     s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
   );
   const progress = {
-    stage, crossedBridge: campaign.crossedBridge, lighthouseBriefed: campaign.lighthouseBriefed,
+    stage, crossedBridge: campaign.crossedBridge,
     xp, coins, rewardClaimed,
   };
   const target = getQuestWaypoint(progress, campaign);
