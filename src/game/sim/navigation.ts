@@ -1,6 +1,9 @@
-import { getCampaignQuestsForChapter, getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, TRIAL_NPCS } from "./world";
+import {
+  BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE,
+  HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, TRIAL_NPCS,
+} from "./world";
 
 export interface QuestWaypoint {
   x: number;
@@ -8,66 +11,61 @@ export interface QuestWaypoint {
   label: string;
 }
 
-/** Resolves the next physical destination from story and per-learner campaign state. */
+const CAMPAIGN_NPCS = {
+  ...NPCS, ...FOREST_NPCS, ...CITY_NPCS, ...HERITAGE_NPCS, ...TRIAL_NPCS,
+};
+
+const NPC_LABELS: Record<string, string> = {
+  chief: "村长", librarian: "图书管理员", keeper: "驿站联络员",
+  carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩",
+  "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导",
+  "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者",
+  "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导",
+  "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师",
+  "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者",
+};
+
+const CHAPTER_HANDOFF: Record<string, { npcId: keyof typeof CAMPAIGN_NPCS; label: string }> = {
+  ch1: { npcId: "keeper", label: "找驿站联络员，开启知识森林远征" },
+  ch2: { npcId: "forest-scout", label: "找森林向导，开启智慧之城远征" },
+  ch3: { npcId: "city-ambassador", label: "找国际交流使者，开启诗与文明远征" },
+  ch4: { npcId: "heritage-guide", label: "找文明遗迹向导，开启星辰最终试炼" },
+};
+
+const CLUE_WAYPOINTS: Record<string, QuestWaypoint> = {
+  "forest-pattern-observation": { ...FOREST_PATTERN_STONE, label: "观察森林规律之石" },
+  "city-blueprint-observation": { ...CITY_BLUEPRINT_BOARD, label: "查看城市规划图" },
+  "heritage-inscription-observation": { ...HERITAGE_INSCRIPTION, label: "阅读遗迹碑文" },
+};
+
+/** One data-driven waypoint: opening steps, next lesson, optional clue, or chapter handoff. */
 export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
   if (campaign.activeQuestId) return null;
-  if (campaign.activeChapterId === "ch5") {
-    if (isChapterComplete(campaign, "ch5")) return null;
-    const nextQuest = getCampaignQuestsForChapter("ch5").find((quest) => !campaign.completedQuestIds.includes(quest.id));
-    if (nextQuest?.id === "ch5-chinese-synthesis") return { ...TRIAL_NPCS["trial-archivist"], label: "找星辰档案员" };
-    if (nextQuest?.id === "ch5-math-synthesis") return { ...TRIAL_NPCS["trial-engineer"], label: "找资源调度工程师" };
-    if (nextQuest?.id === "ch5-english-synthesis") return { ...TRIAL_NPCS["trial-envoy"], label: "找远征交流使者" };
-    return { ...TRIAL_NPCS["star-guardian"], label: "接受星辰最终试炼" };
-  }
-  if (campaign.activeChapterId === "ch4") {
-    if (isChapterComplete(campaign, "ch4")) return { ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导，开启星辰最终试炼" };
-    const nextQuest = getCampaignQuestsForChapter("ch4").find((quest) =>
-      !campaign.completedQuestIds.includes(quest.id),
-    );
-    if (nextQuest?.id === "ch4-poetry-academy") return { ...HERITAGE_NPCS["heritage-poet"], label: "找诗文讲习师" };
-    if (nextQuest?.id === "ch4-math-data" && !campaign.collectedClueIds.includes("heritage-inscription-observation")) {
-      return { ...HERITAGE_INSCRIPTION, label: "阅读文明遗迹碑文" };
-    }
-    if (nextQuest?.id === "ch4-math-data") return { ...HERITAGE_NPCS["heritage-surveyor"], label: "找遗迹测绘员" };
-    if (nextQuest?.id === "ch4-english-culture") return { ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导" };
-    return null;
-  }
-  if (campaign.activeChapterId === "ch3") {
-    if (isChapterComplete(campaign, "ch3")) return { ...CITY_NPCS["city-ambassador"], label: "找国际交流使者，开启诗与文明远征" };
-    const nextQuest = getCampaignQuestsForChapter("ch3").find((quest) =>
-      !campaign.completedQuestIds.includes(quest.id),
-    );
-    if (nextQuest?.id === "ch3-chinese-expression") return { ...CITY_NPCS["city-scribe"], label: "找城市记录官" };
-    if (nextQuest?.id === "ch3-math-modeling" && !campaign.collectedClueIds.includes("city-blueprint-observation")) {
-      return { ...CITY_BLUEPRINT_BOARD, label: "查看城市规划图" };
-    }
-    if (nextQuest?.id === "ch3-math-modeling") return { ...CITY_NPCS["city-engineer"], label: "找城市工程师" };
-    if (nextQuest?.id === "ch3-english-cooperation") return { ...CITY_NPCS["city-ambassador"], label: "找国际交流使者" };
-    return null;
-  }
-  if (campaign.activeChapterId === "ch2") {
-    if (isChapterComplete(campaign, "ch2")) return { ...FOREST_NPCS["forest-scout"], label: "找森林向导，开启智慧之城远征" };
-    const nextQuest = getCampaignQuestsForChapter("ch2").find((quest) =>
-      !campaign.completedQuestIds.includes(quest.id),
-    );
-    if (nextQuest?.id === "ch2-chinese-reading") return { ...FOREST_NPCS["forest-archivist"], label: "找森林档案员" };
-    if (nextQuest?.id === "ch2-math-patterns" && !campaign.collectedClueIds.includes("forest-pattern-observation")) {
-      return { ...FOREST_PATTERN_STONE, label: "观察森林规律之石" };
-    }
-    if (nextQuest?.id === "ch2-math-patterns") return { ...FOREST_NPCS["forest-naturalist"], label: "找自然观察员" };
-    if (nextQuest?.id === "ch2-english-world") return { ...FOREST_NPCS["forest-scout"], label: "找森林向导" };
-    return null;
-  }
-  if (progress.stage === "none") return { ...NPCS.chief, label: "找村长，了解暴雨后的麻烦" };
-  if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员，查看修桥线索" };
-  if (progress.stage === "clue") return null;
-  if (!campaign.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过修好的小桥" };
-  if (isChapterComplete(campaign, "ch1")) return { ...NPCS.keeper, label: "找驿站联络员，开启知识森林远征" };
 
-  const nextVillageQuest = getNextCampaignQuest(campaign, "ch1");
-  if (!nextVillageQuest) return null; // All lessons are complete; the chapter Boss is the next activity.
-  const npcId = nextVillageQuest.npcId ?? "chief";
-  const npc = NPCS[npcId];
-  const npcLabel = npcId === "chief" ? "村长" : npcId === "librarian" ? "图书管理员" : npcId === "keeper" ? "驿站联络员" : npcId === "carpenter" ? "木匠" : npcId === "scribe" ? "村庄记录员" : "集市商贩";
-  return { ...npc, label: `找${npcLabel}：${nextVillageQuest.title}` };
+  if (campaign.activeChapterId === "ch1") {
+    if (progress.stage === "none") return { ...NPCS.chief, label: "找村长，了解暴雨后的麻烦" };
+    if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员，查看修桥线索" };
+    if (progress.stage === "clue") return null;
+    if (!campaign.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过修好的小桥" };
+  }
+
+  if (isChapterComplete(campaign, campaign.activeChapterId)) {
+    const handoff = CHAPTER_HANDOFF[campaign.activeChapterId];
+    if (!handoff) return null;
+    return { ...CAMPAIGN_NPCS[handoff.npcId], label: handoff.label };
+  }
+
+  const nextQuest = getNextCampaignQuest(campaign);
+  if (!nextQuest) {
+    return campaign.activeChapterId === "ch5"
+      ? { ...TRIAL_NPCS["star-guardian"], label: "选择基础或进阶 Boss，完成最后一节课" }
+      : null;
+  }
+
+  const missingClue = nextQuest.requiredClueIds?.find((clueId) => !campaign.collectedClueIds.includes(clueId));
+  if (missingClue && CLUE_WAYPOINTS[missingClue]) return CLUE_WAYPOINTS[missingClue];
+
+  const npcId = nextQuest.npcId;
+  if (!npcId || !CAMPAIGN_NPCS[npcId]) return null;
+  return { ...CAMPAIGN_NPCS[npcId], label: `找${NPC_LABELS[npcId] ?? "任务伙伴"}：${nextQuest.title}` };
 }
