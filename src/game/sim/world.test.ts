@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -79,5 +79,47 @@ describe("Knowledge Forest interactables", () => {
 
   it("protects the forest clue landmark from walking through it", () => {
     expect(FOREST_OBSTACLES).toContainEqual({ x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 });
+  });
+});
+
+describe("Wisdom City interactables", () => {
+  it("places the city spawn on a clear route to the city scribe", () => {
+    expect(Math.abs(CITY_SPAWN.x)).toBeLessThan(30);
+    expect(INTERACTABLES["city-scribe"]).toEqual(CITY_NPCS["city-scribe"]);
+    expect(INTERACTABLES["city-engineer"]).toEqual(CITY_NPCS["city-engineer"]);
+    expect(INTERACTABLES["city-ambassador"]).toEqual(CITY_NPCS["city-ambassador"]);
+    expect(INTERACTABLES["city-blueprint-board"]).toEqual(CITY_BLUEPRINT_BOARD);
+    let position = { x: CITY_SPAWN.x, z: CITY_SPAWN.z };
+    for (let x = CITY_SPAWN.x + 0.5; x <= CITY_NPCS["city-scribe"].x; x += 0.5) {
+      position = resolveMove(position.x, position.z, x, 0, true, CITY_OBSTACLES);
+      expect(position).toEqual({ x, z: 0 });
+    }
+  });
+
+  it("keeps the city route traversable between the blueprint, engineer and ambassador", () => {
+    const routes = [
+      [CITY_NPCS["city-scribe"], CITY_BLUEPRINT_BOARD],
+      [CITY_BLUEPRINT_BOARD, CITY_NPCS["city-engineer"]],
+      [CITY_NPCS["city-engineer"], CITY_NPCS["city-ambassador"]],
+    ] as const;
+    for (const [start, end] of routes) {
+      let position = { x: start.x, z: start.z };
+      const distance = Math.hypot(end.x - start.x, end.z - start.z);
+      const steps = Math.ceil(distance / 0.35);
+      for (let step = 1; step <= steps; step++) {
+        const ratio = step / steps;
+        const target = { x: start.x + (end.x - start.x) * ratio, z: start.z + (end.z - start.z) * ratio };
+        position = resolveMove(position.x, position.z, target.x, target.z, true, CITY_OBSTACLES);
+        expect(position.x).toBeCloseTo(target.x);
+        expect(position.z).toBeCloseTo(target.z);
+      }
+    }
+  });
+
+  it("protects the blueprint and city NPCs from walking through them", () => {
+    expect(CITY_OBSTACLES).toContainEqual({ x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 });
+    for (const npc of Object.values(CITY_NPCS)) {
+      expect(CITY_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+    }
   });
 });
