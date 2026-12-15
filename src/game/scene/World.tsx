@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
-import { ForestWorld } from "./ForestWorld";
+import { ForestWorld } from "./ForestWorld";\nimport { CityWorld } from "./CityWorld";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isCampaignClueAvailable, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
@@ -586,7 +586,7 @@ export function World() {
   const activeChapterId = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeChapterId ?? "ch1",
   );
-  if (activeChapterId === "ch2") return <ForestWorld />;
+  if (activeChapterId === "ch2") return <ForestWorld />;\n  if (activeChapterId === "ch3") return <CityWorld />;
   return (
     <group>
       <Ground />
