@@ -210,7 +210,7 @@ export function LearningStudio() {
     setBattleFeedback(null);
     if (activeBossId) {
       if (correct) {
-        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject);
+        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback("🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。");
         else if (hit) setBattleFeedback("命中！造成 " + hit.damage + " 点伤害 · " + hit.combo + " 连击 · 能量 " + hit.energy + "/100 · 已覆盖 " + hit.objectiveCount + " 个不同目标。");
