@@ -15,6 +15,18 @@ const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
 const phaseNames = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
 
+function getPendingQuestStep(
+  quest: NonNullable<ReturnType<typeof getCampaignQuest>>,
+  objectives: Record<string, { successfulPhases: string[] } | undefined>,
+): { objectiveId: string; phase: "understand" | "apply" | "transfer" | "review" } | null {
+  const phases = quest.requiredActivityPhases ?? ["understand"];
+  for (const phase of phases) {
+    const objectiveId = getQuestObjectiveIds(quest).find((id) => !objectives[id]?.successfulPhases.includes(phase));
+    if (objectiveId) return { objectiveId, phase };
+  }
+  return null;
+}
+
 export function LearningStudio() {
   const [open, setOpen] = useState(false);
   const [subject, setSubject] = useState<Subject>("math");
@@ -78,16 +90,10 @@ export function LearningStudio() {
     const record = profile?.record ?? emptyLearningRecord;
     if (activeQuest && activeQuestSubject) {
       setSubject(activeQuestSubject);
-      const pendingObjectiveId = activeObjectiveIds.find((id) =>
-        !record.objectives[id]?.successfulPhases.includes("understand"),
-      );
-      const firstExercise = pendingObjectiveId
-        ? exercises.find((item) => item.objectiveId === pendingObjectiveId && item.phase === "understand")
-        : nextExercise(
-            exercises.filter((item) => item.subject === activeQuestSubject && activeObjectiveIds.includes(item.objectiveId)),
-            record,
-            activeQuestSubject,
-          );
+      const pendingStep = getPendingQuestStep(activeQuest, record.objectives);
+      const firstExercise = pendingStep
+        ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, record))
+        : undefined;
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
       const nextBossExercise = nextExercise(
@@ -111,15 +117,12 @@ export function LearningStudio() {
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    const pendingObjectiveId = activeQuest
-      ? activeObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
-      : undefined;
+    const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, record.objectives) : null;
     return exercises.filter((exercise) =>
       exercise.subject === subject &&
-      (learningObjectiveIds.length === 0
-        || (pendingObjectiveId
-          ? exercise.objectiveId === pendingObjectiveId && exercise.phase === "understand"
-          : learningObjectiveIds.includes(exercise.objectiveId))) &&
+      (activeQuest
+        ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
+        : learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)) &&
       (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(exercise.objectiveId)) &&
       canAttemptExercise(exercise, record),
     );
@@ -131,17 +134,16 @@ export function LearningStudio() {
   const record = profile?.record ?? emptyLearningRecord;
   const recommendedExercise = useMemo(() => {
     if (activeQuest && activeQuestSubject) {
-      const pendingObjectiveId = activeObjectiveIds.find((id) =>
-        !record.objectives[id]?.successfulPhases.includes("understand"),
-      );
-      if (pendingObjectiveId) {
+      const pendingStep = getPendingQuestStep(activeQuest, record.objectives);
+      if (pendingStep) {
         const first = exercises.find((item) =>
-          item.objectiveId === pendingObjectiveId
-          && item.phase === "understand"
+          item.objectiveId === pendingStep.objectiveId
+          && item.phase === pendingStep.phase
           && canAttemptExercise(item, record),
         );
         if (first) return first;
       }
+      return undefined;
     }
     const eligibleExercises = activeBossId
       ? subjectExercises.filter((item) => !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))
@@ -176,14 +178,15 @@ export function LearningStudio() {
 
   const changeSubject = (nextSubject: Subject) => {
     setSubject(nextSubject);
-    const nextAvailableExercise = nextExercise(
-      exercises.filter((item) =>
-        item.subject === nextSubject
-        && (!activeQuestSubject || activeObjectiveIds.includes(item.objectiveId)),
-      ),
-      profile?.record ?? emptyLearningRecord,
-      nextSubject,
-    );
+    const currentRecord = profile?.record ?? emptyLearningRecord;
+    const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, currentRecord.objectives) : null;
+    const nextAvailableExercise = activeQuest && pendingStep
+      ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, currentRecord))
+      : nextExercise(
+          exercises.filter((item) => item.subject === nextSubject && (!activeQuestSubject || activeObjectiveIds.includes(item.objectiveId))),
+          currentRecord,
+          nextSubject,
+        );
     setSelected(nextAvailableExercise?.id ?? "");
     resetAnswer();
   };
@@ -270,7 +273,7 @@ export function LearningStudio() {
                 <div className="mt-2">
                   <p className="font-semibold">{subjectNames[activeQuest.subject]} · 本节课：{activeQuest.title}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{activeQuest.learningGoals.join("；")}</p>
-                  <p className="mt-2 text-xs text-muted-foreground">按「理解 → 情境应用」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做迁移练习和延迟复习。</p>
+                  <p className="mt-2 text-xs text-muted-foreground">按「{(activeQuest.requiredActivityPhases ?? ["understand"]).map((phase) => phaseNames[phase]).join(" → ")}」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做其他阶段的巩固与延迟复习。</p>
                 </div>
               ) : battleActive && activeBoss ? (
                 <p className="mt-2 text-sm text-muted-foreground">正在挑战「{activeBoss.title}」。本次答题会同时推进 Boss 战斗与知识复习。</p>
