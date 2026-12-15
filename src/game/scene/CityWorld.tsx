@@ -202,7 +202,7 @@ export function CityWorld() {
       <BlueprintBoard available={chineseDone && !blueprintRecorded && !active} />
       <CityNpc id="city-scribe" title="城市记录官" robe="#5f7fae" available={!chineseDone && !active} />
       <CityNpc id="city-engineer" title="城市工程师" robe="#548d75" available={chineseDone && blueprintRecorded && !mathDone && !active} />
-      <CityNpc id="city-ambassador" title="国际交流使者" robe="#b77b4f" available={mathDone && !englishDone && !active} />
+      <CityNpc id="city-ambassador" title="国际交流使者" robe="#b77b4f" available={(mathDone && !englishDone && !active) || isChapterComplete(progress, "ch3")} />
       {isChapterComplete(progress, "ch3") && (
         <Html position={[12, 3.2, 0]} center distanceFactor={14}>
           <div className="world-label world-label-near">✓ 智慧之城远征完成</div>
