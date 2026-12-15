@@ -94,7 +94,7 @@ export const useProfiles = create<ProfileState>()(
         set((state) => ({
           profiles: [...state.profiles, {
             id, name, createdAt: Date.now(), record: emptyLearningRecord,
-            campaignProgress: initialCampaignProgress,
+            campaignProgress: initialCampaignProgress, battleProgress: initialBattleProgress,
             battleProgress: initialBattleProgress,
           }],
           activeProfileId: id,
@@ -162,6 +162,7 @@ export const useProfiles = create<ProfileState>()(
         profiles: state.profiles.map((profile) => ({
           ...profile,
           campaignProgress: initialCampaignProgress,
+          battleProgress: initialBattleProgress,
         })),
       })),
       resetActiveProgress: () => set((state) => ({
