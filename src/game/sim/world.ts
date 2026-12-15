@@ -16,8 +16,8 @@ export const NPCS = {
   librarian: { x: -9.6, z: -5.4, rot: 0.5 },
   keeper: { x: 16.2, z: -3, rot: -Math.PI / 2 },
   carpenter: { x: 10.5, z: 2.8, rot: -0.9 },
-  scribe: { x: 13.2, z: -7.2, rot: 0.3 },
-  merchant: { x: 15.2, z: 6.2, rot: -2.1 },
+  scribe: { x: 13.2, z: -4.2, rot: 0.3 },
+  merchant: { x: 14.8, z: 3, rot: -2.1 },
 } as const;
 
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
