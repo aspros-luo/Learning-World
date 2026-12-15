@@ -38,6 +38,7 @@ describe("chapter Boss assessment", () => {
   it("makes the advanced Boss require all twelve Chapter 1 objectives", () => {
     expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
+    expect(getBoss("ch1-storm-guardian-advanced")?.requiredPhase).toBe("transfer");
   });
 
   it("uses all twelve selected objectives for the Chapter 1 assessment", () => {
