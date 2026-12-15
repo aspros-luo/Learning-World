@@ -83,6 +83,7 @@ function BattlePanel() {
   const [collapsed, setCollapsed] = useState(true);
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const startBoss = useProfiles((state) => state.startBoss);
+  const abandonBoss = useProfiles((state) => state.abandonBoss);
   const useSkill = useProfiles((state) => state.useBattleSkill);
   const openLearning = useGame((state) => state.setLearningOpen);
   const progress = profile?.battleProgress;
@@ -135,6 +136,7 @@ function BattlePanel() {
           <p className="text-xs text-muted-foreground">学科覆盖：{activeBoss.requiredSubjects.map((subject) => `${subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语"}${progress.coveredSubjects.includes(subject) ? " ✓" : " ·"}`).join("　")}</p>
           {!coverageReady && <p className="text-xs font-semibold text-secondary-foreground">还需要覆盖更多不同知识目标和学科，才能完成最后一击。</p>}
           <button className="btn-primary mt-3 w-full" onClick={() => openLearning(true)}>继续挑战学习</button>
+          <button className="btn-secondary mt-2 w-full" onClick={() => { abandonBoss(); setCollapsed(false); }}>退出挑战，重新选择难度</button>
           <div className="mt-2 grid grid-cols-3 gap-1">
             {skills.map(([id, skill]) => (
               <button

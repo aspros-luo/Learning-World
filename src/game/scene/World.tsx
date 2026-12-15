@@ -8,8 +8,8 @@ import { CityWorld } from "./CityWorld";
 import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
-import { getNextCampaignQuest, initialCampaignProgress, isCampaignClueAvailable, isChapterComplete } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
+import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -71,9 +71,7 @@ function Paths() {
       <PathStrip ax={-18} az={0} bx={STREAM.xMin - 0.8} bz={0} w={2.6} />
       <PathStrip ax={STREAM.xMax + 0.8} az={0} bx={LANDMARK.x - 2} bz={LANDMARK.z + 1} w={2.4} />
       <PathStrip ax={-4} az={0} bx={-10.5} bz={-7} w={2} />
-      <PathStrip ax={-4} az={0} bx={-3.6} bz={4.8} w={1.5} />
-      <PathStrip ax={-4} az={0} bx={-10} bz={4.5} w={1.8} />
-      <PathStrip ax={17} az={-2} bx={23} bz={-3} w={1.8} />
+      <PathStrip ax={17} az={-2} bx={19} bz={-3} w={1.8} />
       <PathStrip ax={-4} az={0} bx={-3} bz={-4} w={1.8} />
       <mesh position={[-4, 0.025, 0.5]} rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[4, 18]} />
@@ -433,105 +431,6 @@ function Npc({ id }: { id: CharacterId }) {
   );
 }
 
-function ObservationBoard() {
-  const campaignProgress = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
-  const unlocked = campaignProgress.crossedBridge && campaignProgress.lighthouseBriefed;
-  const available = unlocked && isCampaignClueAvailable(campaignProgress, "village-observation");
-  const nearby = useGame((s) => s.nearby === "observation-board");
-  const marker = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
-    if (marker.current) marker.current.position.y = 2.25 + Math.sin(clock.elapsedTime * 3) * 0.12;
-  });
-  return (
-    <group position={[OBSERVATION_BOARD.x, 0, OBSERVATION_BOARD.z]} rotation-y={OBSERVATION_BOARD.rot}>
-      <mesh position={[-0.62, 0.78, 0]} castShadow>
-        <boxGeometry args={[0.14, 1.55, 0.14]} />
-        <meshStandardMaterial color="#80502d" flatShading />
-      </mesh>
-      <mesh position={[0.62, 0.78, 0]} castShadow>
-        <boxGeometry args={[0.14, 1.55, 0.14]} />
-        <meshStandardMaterial color="#80502d" flatShading />
-      </mesh>
-      <mesh position={[0, 1.38, 0]} castShadow>
-        <boxGeometry args={[1.55, 1.05, 0.16]} />
-        <meshStandardMaterial color="#c99555" flatShading />
-      </mesh>
-      <Html position={[0, 1.4, 0.12]} center distanceFactor={8} zIndexRange={[5, 0]}><div className="text-2xl">🏠 🌼 🪵</div></Html>
-      {available && (
-        <group ref={marker} position={[0, 2.25, 0]}>
-          <mesh>
-            <octahedronGeometry args={[0.16, 0]} />
-            <meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} />
-          </mesh>
-        </group>
-      )}
-      <Html position={[0, available ? 2.8 : 2.1, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
-        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>观察记录牌</div>
-      </Html>
-    </group>
-  );
-}
-function SupplyCrates() {
-  const nearby = useGame((s) => s.nearby === "supply-crates");
-  const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
-  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
-  const unlocked = campaignProgress.crossedBridge && campaignProgress.lighthouseBriefed;
-  const marker = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 1.9 + Math.sin(clock.elapsedTime * 3) * 0.12; });
-  const available = unlocked && isCampaignClueAvailable(campaignProgress, "supply-manifest");
-  return (
-    <group position={[SUPPLY_CRATES.x, 0, SUPPLY_CRATES.z]} rotation-y={SUPPLY_CRATES.rot}>
-      <mesh position={[-0.42, 0.45, 0]} castShadow>
-        <boxGeometry args={[0.9, 0.85, 0.8]} />
-        <meshStandardMaterial color="#a96e3e" flatShading />
-      </mesh>
-      <mesh position={[0.48, 0.34, -0.08]} rotation-y={0.18} castShadow>
-        <boxGeometry args={[0.75, 0.65, 0.72]} />
-        <meshStandardMaterial color="#bd854c" flatShading />
-      </mesh>
-      {[-0.42, 0.48].map((x) => (
-        <mesh key={x} position={[x, 0.48, 0.42]}>
-          <boxGeometry args={[0.08, 0.82, 0.04]} />
-          <meshStandardMaterial color="#714525" />
-        </mesh>
-      ))}
-      {available && <group ref={marker} position={[0, 1.9, 0]}>
-        <mesh><octahedronGeometry args={[0.15, 0]} /><meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} /></mesh>
-      </group>}
-      <Html position={[0, 2.25, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
-        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>木料与物资堆</div>
-      </Html>
-    </group>
-  );
-}
-
-function SignalBeacon() {
-  const nearby = useGame((s) => s.nearby === "signal-beacon");
-  const profile = useProfiles((s) => s.profiles.find((item) => item.id === s.activeProfileId));
-  const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
-  const unlocked = campaignProgress.crossedBridge && campaignProgress.lighthouseBriefed;
-  const marker = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => { if (marker.current) marker.current.position.y = 2.2 + Math.sin(clock.elapsedTime * 3) * 0.12; });
-  const available = unlocked && isCampaignClueAvailable(campaignProgress, "distant-message");
-  return (
-    <group position={[SIGNAL_BEACON.x, 0, SIGNAL_BEACON.z]} rotation-y={SIGNAL_BEACON.rot}>
-      <mesh position={[0, 0.8, 0]} castShadow>
-        <cylinderGeometry args={[0.28, 0.42, 1.6, 8]} />
-        <meshStandardMaterial color="#6f8fe0" flatShading />
-      </mesh>
-      <mesh position={[0, 1.85, 0]} castShadow>
-        <octahedronGeometry args={[0.38, 0]} />
-        <meshStandardMaterial color="#9ff0ff" emissive="#4fd8ff" emissiveIntensity={available ? 1.4 : 0.45} flatShading />
-      </mesh>
-      {available && <group ref={marker} position={[0, 2.2, 0]}>
-        <mesh><octahedronGeometry args={[0.14, 0]} /><meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} /></mesh>
-      </group>}
-      <Html position={[0, 2.65, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
-        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>驿站信号台</div>
-      </Html>
-    </group>
-  );
-}
 function QuestWaypoint() {
   const stage = useGame((s) => s.stage);
   const xp = useGame((s) => s.xp);
@@ -597,9 +496,6 @@ export function World() {
       <Flowers />
       <Well />
       <Landmark />
-      <ObservationBoard />
-      <SupplyCrates />
-      <SignalBeacon />
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />

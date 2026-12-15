@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
+  abandonBoss, getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
   recordIncorrectBattleAnswer, startBoss, useBattleSkill,
 } from "./system";
 
@@ -22,6 +22,15 @@ describe("chapter Boss assessment", () => {
     expect(startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS))
       .toMatchObject({ activeBossId: "ch1-storm-guardian-advanced", bossHealth: 145 });
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS.slice(0, -1))).toEqual(initialBattleProgress);
+  });
+
+  it("allows leaving an advanced Boss without recording a win or losing learning progress", () => {
+    let progress = startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS);
+    progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math").progress;
+    const abandoned = abandonBoss(progress);
+    expect(abandoned).toMatchObject({ activeBossId: null, bossHealth: 0, completedObjectiveIds: [], coveredSubjects: [] });
+    expect(abandoned.defeatedBossIds).toEqual([]);
+    expect(abandoned.totalCorrectHits).toBe(progress.totalCorrectHits);
   });
 
   it("uses all twelve selected objectives for the Chapter 1 assessment", () => {
