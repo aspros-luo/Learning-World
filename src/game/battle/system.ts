@@ -11,6 +11,8 @@ export interface BossDefinition {
   /** Main-line commissions that must be completed before this assessment appears. */
   requiredQuestIds: string[];
   maxHealth: number;
+  rewardXp: number;
+  rewardCoins: number;
   /** Chapter objective IDs are derived from the official campaign, not duplicated here. */
 }
 
@@ -22,6 +24,8 @@ export interface BattleProgress {
   defeatedBossIds: string[];
   totalCorrectHits: number;
   totalSkillsUsed: number;
+  earnedXp: number;
+  earnedCoins: number;
 }
 
 export interface BattleFeedback {
@@ -43,27 +47,27 @@ export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; cost: number;
 export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-bridge-guardian", chapterId: "ch1", title: "断桥守卫", subtitle: "第一次连击训练",
-    tier: "chapter", requiredQuestIds: ["ch1-chinese-observation"], maxHealth: 60,
+    tier: "chapter", requiredQuestIds: ["ch1-chinese-observation"], maxHealth: 60, rewardXp: 40, rewardCoins: 15,
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节训练",
-    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 90,
+    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 90, rewardXp: 60, rewardCoins: 20,
   },
   {
     id: "grade5-midterm-guardian", chapterId: "ch2", title: "时序监察者", subtitle: "五年级上半程综合试炼",
-    tier: "midterm", requiredQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 160,
+    tier: "midterm", requiredQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 160, rewardXp: 120, rewardCoins: 50,
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节训练",
-    tier: "chapter", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"], maxHealth: 110,
+    tier: "chapter", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"], maxHealth: 110, rewardXp: 80, rewardCoins: 30,
   },
   {
     id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节训练",
-    tier: "chapter", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"], maxHealth: 130,
+    tier: "chapter", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"], maxHealth: 130, rewardXp: 100, rewardCoins: 40,
   },
   {
     id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合终极试炼",
-    tier: "final", requiredQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"], maxHealth: 220,
+    tier: "final", requiredQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"], maxHealth: 220, rewardXp: 200, rewardCoins: 100,
   },
 ];
 
@@ -75,6 +79,8 @@ export const initialBattleProgress: BattleProgress = {
   defeatedBossIds: [],
   totalCorrectHits: 0,
   totalSkillsUsed: 0,
+  earnedXp: 0,
+  earnedCoins: 0,
 };
 
 export function getBoss(id: string | null | undefined): BossDefinition | undefined {
@@ -132,6 +138,8 @@ export function recordCorrectBattleAnswer(progress: BattleProgress): { progress:
     combo,
     energy,
     totalCorrectHits: progress.totalCorrectHits + 1,
+    earnedXp: progress.earnedXp + (defeated ? (getBoss(progress.activeBossId)?.rewardXp ?? 0) : 0),
+    earnedCoins: progress.earnedCoins + (defeated ? (getBoss(progress.activeBossId)?.rewardCoins ?? 0) : 0),
     activeBossId: defeated ? null : progress.activeBossId,
     defeatedBossIds: defeated && !progress.defeatedBossIds.includes(progress.activeBossId)
       ? [...progress.defeatedBossIds, progress.activeBossId]
@@ -152,6 +160,8 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
       energy: progress.energy - skill.cost,
       bossHealth,
       totalSkillsUsed: progress.totalSkillsUsed + 1,
+      earnedXp: progress.earnedXp + (defeated ? (getBoss(activeBossId)?.rewardXp ?? 0) : 0),
+      earnedCoins: progress.earnedCoins + (defeated ? (getBoss(activeBossId)?.rewardCoins ?? 0) : 0),
       activeBossId: defeated ? null : activeBossId,
       defeatedBossIds: defeated && !progress.defeatedBossIds.includes(activeBossId)
         ? [...progress.defeatedBossIds, activeBossId]
