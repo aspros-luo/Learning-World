@@ -90,7 +90,7 @@
             "ma5-u2-kp05"
           ],
           "masteryGate": true,
-          "npcId": "chief",
+          "npcId": "carpenter",
           "storyBeat": "暴雨后的第一件事是确认桥梁能否安全通行。村长拿来木料清单，请你核算用料并检查结果。",
           "dialogue": {
             "intro": [
@@ -121,7 +121,7 @@
             "zh5-u1-kp03"
           ],
           "masteryGate": true,
-          "npcId": "librarian",
+          "npcId": "scribe",
           "storyBeat": "雨停后，村民发现屋顶、河岸和田地都有变化。你需要从观察材料中提取细节，写出有依据的记录。",
           "dialogue": {
             "intro": [
@@ -179,7 +179,7 @@
             "zh5-u1-kp05"
           ],
           "masteryGate": true,
-          "npcId": "chief",
+          "npcId": "scribe",
           "storyBeat": "桥梁恢复通行后，村民需要共同决定修复顺序、公共区域使用规则和庆典分工。",
           "dialogue": {
             "intro": [
@@ -210,7 +210,7 @@
             "ma5-u2-kp03"
           ],
           "masteryGate": true,
-          "npcId": "chief",
+          "npcId": "merchant",
           "storyBeat": "集市准备重新开张。木料、布料和食物都需要采购，村长请你核对小数乘法、估算和预算。",
           "dialogue": {
             "intro": [
@@ -241,7 +241,7 @@
             "zh5-u1-kp04"
           ],
           "masteryGate": true,
-          "npcId": "librarian",
+          "npcId": "scribe",
           "storyBeat": "为了感谢帮助村庄的人们，村民决定举办庆典。你要从故事和实物中提炼特点，写出清楚、生动的公告。",
           "dialogue": {
             "intro": [
@@ -270,7 +270,7 @@
             "ma5-u2-kp04"
           ],
           "masteryGate": true,
-          "npcId": "chief",
+          "npcId": "merchant",
           "storyBeat": "庆典需要布置相同规格的桌椅和装饰。你要运用小数乘法的运算律，设计高效的计算方案。",
           "dialogue": {
             "intro": [

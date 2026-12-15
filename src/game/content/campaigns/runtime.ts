@@ -13,7 +13,7 @@ export interface CampaignQuestDefinition {
   activityObjectiveIds?: string[];
   requiredClueIds?: string[];
   masteryGate?: boolean;
-  npcId?: "chief" | "librarian" | "keeper";
+  npcId?: "chief" | "librarian" | "keeper" | "carpenter" | "scribe" | "merchant";
   storyBeat?: string;
   dialogue?: { intro: string[]; prompt: string; completed: string };
 }

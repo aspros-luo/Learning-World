@@ -72,7 +72,7 @@
                 "sourceLanguageObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
                 "activityObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
                 "requiredClueIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-                "npcId": { "enum": ["chief", "librarian", "keeper"] },
+                "npcId": { "enum": ["chief", "librarian", "keeper", "carpenter", "scribe", "merchant"] },
                 "storyBeat": { "type": "string", "minLength": 1 },
                 "dialogue": {
                   "type": "object",
