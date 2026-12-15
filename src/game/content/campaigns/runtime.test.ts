@@ -59,11 +59,12 @@ describe("campaign runtime", () => {
     expect(transferQuests.map((quest) => quest.id)).toEqual([
       "ch1-english-caravan-reply", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit",
     ]);
+    const orderedQuests = getCampaignQuests();
     for (const quest of transferQuests) {
+      const questIndex = orderedQuests.findIndex((item) => item.id === quest.id);
+      const previouslyTaught = new Set(orderedQuests.slice(0, questIndex).flatMap(getQuestObjectiveIds));
       expect(quest.activityObjectiveIds?.length).toBeGreaterThan(0);
-      expect(quest.activityObjectiveIds?.every((id) => getCampaignQuests().some((lesson) =>
-        lesson.id !== quest.id && (lesson.activityObjectiveIds ?? []).includes(id),
-      ))).toBe(true);
+      expect(quest.activityObjectiveIds?.every((id) => previouslyTaught.has(id))).toBe(true);
     }
   });
 
