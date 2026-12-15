@@ -54,6 +54,12 @@ describe("chapter Boss assessment", () => {
     expect(getBoss("ch1-bridge-guardian")?.scenarioTitle).toBe(getBoss("ch1-storm-guardian-advanced")?.scenarioTitle);
   });
 
+  it("assigns application to every basic Boss and transfer to every advanced Boss", () => {
+    expect(BOSS_CATALOG.every((boss) =>
+      boss.requiredPhase === (boss.difficulty === "basic" ? "apply" : "transfer"),
+    )).toBe(true);
+  });
+
   it("interleaves the three subjects so the basic Boss samples all of them early", () => {
     const basicOrder = getBoss("ch1-bridge-guardian")?.assessmentObjectiveOrder ?? [];
     const advancedOrder = getBoss("ch1-storm-guardian-advanced")?.assessmentObjectiveOrder ?? [];
