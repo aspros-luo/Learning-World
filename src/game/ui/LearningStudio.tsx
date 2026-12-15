@@ -92,6 +92,7 @@ export function LearningStudio() {
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   const activeBossObjectiveOrder = activeBoss?.assessmentObjectiveOrder ?? activeBossObjectiveIds;
   const activeBossNextObjectiveId = activeBossObjectiveOrder.find((id) => !profile?.battleProgress.completedObjectiveIds.includes(id));
+  // Chapter 1 has a dedicated, fresh assessment pack; later chapters fall back to their phase-specific course exercises until their variants are authored.
   const hasDedicatedBossPool = !!activeBoss && activeBossObjectiveIds.every((id) =>
     bossExercises.some((item) => item.objectiveId === id && item.assessmentDifficulty === activeBoss.difficulty),
   );
