@@ -48,6 +48,10 @@ export const INTERACTABLES = {
   "signal-beacon": SIGNAL_BEACON,
   ...FOREST_NPCS,
   "forest-pattern-stone": FOREST_PATTERN_STONE,
+  ...CITY_NPCS,
+  "city-blueprint-board": CITY_BLUEPRINT_BOARD,
+  ...HERITAGE_NPCS,
+  "heritage-inscription": HERITAGE_INSCRIPTION,
 } as const;
 
 export const HOUSES: House[] = [
