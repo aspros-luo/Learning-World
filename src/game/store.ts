@@ -25,6 +25,8 @@ interface GameState extends Saved {
   help: boolean;
   nearby: NpcId | null;
   learningOpen: boolean;
+  poetAcademyOpen: boolean;
+  setPoetAcademyOpen: (open: boolean) => void;
   finalTrialOpen: boolean;
   setLearningOpen: (open: boolean) => void;
   startFinalTrial: () => void;
@@ -73,6 +75,7 @@ export const useGame = create<GameState>()(
       help: false,
       nearby: null,
       learningOpen: false,
+  poetAcademyOpen: false,
       finalTrialOpen: false,
       setLearningOpen: (learningOpen) => set({ learningOpen }),
       startFinalTrial: () => {
