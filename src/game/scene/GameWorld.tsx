@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { Sky } from "@react-three/drei";
 import { World } from "./World";
 import { Player } from "./Player";
+import { BossAvatar } from "./BossAvatar";
 import { cam } from "../input";
 
 export default function GameWorld({ onReady }: { onReady: () => void }) {
@@ -51,6 +52,7 @@ export default function GameWorld({ onReady }: { onReady: () => void }) {
           shadow-bias={-0.0005}
         />
         <World />
+        <BossAvatar />
         <Player />
       </Canvas>
     </div>
