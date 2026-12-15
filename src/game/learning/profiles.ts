@@ -60,6 +60,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         completedQuestIds,
         collectedClueIds,
         activeChapterId: legacyProgress.activeChapterId ?? "ch1",
+        finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
       };
       const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
         ? campaignProgress
