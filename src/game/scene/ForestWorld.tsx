@@ -153,6 +153,27 @@ export function ForestWorld() {
           <cylinderGeometry args={[1.5, 1.8, 1.3, 8]} />
           <meshStandardMaterial color="#7e8d83" flatShading />
         </mesh>
+        <group rotation-y={signalPatternReady ? Math.PI / 4 : 0}>
+          {Array.from({ length: 4 }, (_, index) => {
+            const angle = index * Math.PI / 2;
+            return (
+              <mesh
+                key={index}
+                position={[Math.cos(angle) * 1.12, 0.86, Math.sin(angle) * 1.12]}
+                rotation-y={angle}
+                castShadow
+              >
+                <boxGeometry args={[0.82, 0.22, 0.58]} />
+                <meshStandardMaterial
+                  color={signalPatternReady ? "#6caeb8" : "#65766e"}
+                  emissive={signalPatternReady ? "#286b7b" : "#172b29"}
+                  emissiveIntensity={signalPatternReady ? 0.7 : 0.05}
+                  flatShading
+                />
+              </mesh>
+            );
+          })}
+        </group>
         <mesh position={[0, 1.55, 0]}>
           <octahedronGeometry args={[0.55, 0]} />
           <meshStandardMaterial
