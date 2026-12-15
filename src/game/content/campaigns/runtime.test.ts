@@ -385,4 +385,43 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("keeps the final chapter incomplete until the integrated trial is passed", () => {
+    const allCommissions = {
+      ...readyProgress,
+      activeChapterId: "ch5",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
+        "ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis",
+      ],
+    };
+    expect(isChapterComplete(allCommissions, "ch5")).toBe(false);
+    expect(completeFinalTrial({ ...allCommissions, completedQuestIds: allCommissions.completedQuestIds.slice(0, -1) }))
+      .toEqual({ ...allCommissions, completedQuestIds: allCommissions.completedQuestIds.slice(0, -1) });
+    const completed = completeFinalTrial(allCommissions);
+    expect(completed.finalTrialCompleted).toBe(true);
+    expect(completed.completedQuestIds).toContain("ch5-final-mastery");
+    expect(isChapterComplete(completed, "ch5")).toBe(true);
+    expect(completeFinalTrial(completed)).toEqual(completed);
+  });
+
+  it("provides four learning phases for every final chapter source objective", () => {
+    const quests = getCampaignQuestsForChapter("ch5");
+    const sourceIds = quests.flatMap((quest) => [
+      ...(quest.sourceKnowledgePointIds ?? []),
+      ...(quest.sourceLanguageObjectiveIds ?? []),
+    ]);
+    const activityIds = quests.flatMap((quest) => getQuestObjectiveIds(quest));
+    expect(new Set(sourceIds).size).toBe(71);
+    expect(activityIds).toEqual(["zh5-u1-kp02", "ma5-u3-kp01", "en5-expression"]);
+    expect(activityIds.every((id) => sourceIds.includes(id))).toBe(true);
+    for (const objectiveId of sourceIds) {
+      const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+      expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
+    }
+  });
+
 });
