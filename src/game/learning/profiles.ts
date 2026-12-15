@@ -143,6 +143,7 @@ export const useProfiles = create<ProfileState>()(
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
         if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
+        if (exercise.responseRubric && (answer.trim().length < exercise.responseRubric.minimumCharacters || !rubricComplete)) return false;
         const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? !!rubricComplete : undefined);
         set((current) => ({
           profiles: current.profiles.map((item) =>
