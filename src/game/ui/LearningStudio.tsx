@@ -64,6 +64,7 @@ export function LearningStudio() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
+  const battleActive = !!activeBossId;
   const activeBoss = getBoss(activeBossId);
   const battleProgress = profile?.battleProgress;
   const battlePhase = battleProgress ? getBossPhase(battleProgress) : null;
@@ -287,12 +288,12 @@ export function LearningStudio() {
                     <button
                       key={quest.id}
                       className={active ? "btn-primary text-left" : "btn-secondary text-left"}
-                      disabled={completed || !available}
+                      disabled={completed || !available || battleActive}
                       onClick={() => chooseQuest(quest.id)}
                     >
                       <span className="block text-xs opacity-75">{subjectNames[quest.subject as Subject]}</span>
                       <strong className="block">{quest.title}</strong>
-                      <span className="block text-xs">{completed ? "✓ 已完成" : active ? "进行中" : available ? "开始委托" : "等待前置委托"}</span>
+                      <span className="block text-xs">{completed ? "✓ 已完成" : battleActive ? "完成BOSS挑战后继续" : active ? "进行中" : available ? "开始委托" : "等待前置委托"}</span>
                     </button>
                   );
                 })}
