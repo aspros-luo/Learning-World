@@ -11,7 +11,7 @@ const objectives = [...new Set(chapter1?.quests.flatMap((quest) => quest.activit
 describe("Chapter 1 Boss assessment content", () => {
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(68);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(96);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -85,6 +85,60 @@ describe("Chapter 2 Forest Guardian assessment content", () => {
   it("covers all three subjects in both forest guardian difficulties", () => {
     for (const difficulty of ["basic", "advanced"] as const) {
       const subjects = new Set(exercises.filter((exercise) => exercise.id.startsWith("ch2-boss-") && exercise.assessmentDifficulty === difficulty).map((exercise) => exercise.subject));
+      expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
+    }
+  });
+});
+
+
+const chapter3 = campaign.chapters.find((item) => item.id === "ch3");
+const chapter3Objectives = [...new Set(chapter3?.quests.flatMap((quest) => quest.activityObjectiveIds ?? []) ?? [])];
+
+describe("Chapter 3 City Colossus assessment content", () => {
+  it("provides a dedicated basic and advanced assessment for all 14 city objectives", () => {
+    expect(chapter3Objectives).toHaveLength(14);
+    const chapter3Exercises = exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-"));
+    expect(chapter3Exercises).toHaveLength(28);
+    for (const objectiveId of chapter3Objectives) {
+      const variants = chapter3Exercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(variants, objectiveId).toHaveLength(2);
+      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      for (const exercise of variants) {
+        expect(exercise.context).toMatch(/^city-colossus-/);
+        expect(exercise.contextText).toBeTruthy();
+        expect(exercise.prompt).toBeTruthy();
+        expect(exercise.hint).toBeTruthy();
+        expect(exercise.explanation).toBeTruthy();
+        if (exercise.answer.kind === "choice") {
+          expect(exercise.choices).toHaveLength(3);
+          const ids = new Set((exercise.choices ?? []).map((choice) => choice.id));
+          expect(exercise.answer.accepted.every((id) => ids.has(id))).toBe(true);
+        } else {
+          expect(exercise.answer.kind).toBe("number");
+          expect(exercise.answer.accepted.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("uses fresh city assessment contexts instead of replaying handbook practice", () => {
+    const cityExercises = exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-"));
+    for (const assessment of cityExercises) {
+      const mainlineContexts = starterPack.exercises
+        .filter((exercise) => exercise.objectiveId === assessment.objectiveId)
+        .map((exercise) => exercise.context);
+      expect(mainlineContexts).not.toContain(assessment.context);
+    }
+  });
+
+  it("covers Chinese, Math, and English in both city colossus difficulties", () => {
+    for (const difficulty of ["basic", "advanced"] as const) {
+      const subjects = new Set(exercises
+        .filter((exercise) => exercise.id.startsWith("ch3-boss-") && exercise.assessmentDifficulty === difficulty)
+        .map((exercise) => exercise.subject));
       expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
     }
   });
