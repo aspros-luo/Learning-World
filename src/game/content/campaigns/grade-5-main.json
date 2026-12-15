@@ -95,71 +95,6 @@
           ]
         },
         {
-          "id": "ch1-english-first-contact",
-          "subject": "english",
-          "title": "驿站求援：读懂失联商队的短讯",
-          "learningGoals": [
-            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "sourceLanguageObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
-          ],
-          "activityObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
-          ],
-          "masteryGate": true,
-          "npcId": "keeper",
-          "storyBeat": "桥梁恢复通行后，驿站信号塔终于收到微弱讯息。失联商队用英语报告了自己的情况，你需要读懂问候和关键信息，确认他们是否安全。",
-          "dialogue": {
-            "intro": [
-              "桥修好了，可运送重建物资的商队仍然没有消息。驿站的信号灯突然闪了起来！",
-              "信号员收到一封简短的英文讯息。先读懂问候和关键词，再用简单英语确认对方的情况。"
-            ],
-            "prompt": "Read the message, understand the key words and greet the caravan.",
-            "completed": "你成功联系上商队了！他们暂时安全，但道路被山洪阻断，需要我们给出清楚的回复。"
-          },
-          "requiredActivityPhases": [
-            "understand",
-            "apply"
-          ]
-        },
-        {
-          "id": "ch1-english-caravan-reply",
-          "subject": "english",
-          "title": "驿站回信：帮助商队找到回村路线",
-          "learningGoals": [
-            "在新的交流情境中迁移常见词汇和问候表达，理解对方需求并作出恰当回应。"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "sourceLanguageObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
-          ],
-          "activityObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
-          ],
-          "requiredActivityPhases": [
-            "transfer"
-          ],
-          "masteryGate": true,
-          "npcId": "keeper",
-          "storyBeat": "商队再次发来讯息：他们需要确认饮水补给，也想知道如何礼貌地向接应村民打招呼。你要运用刚学会的英语完成回信。",
-          "dialogue": {
-            "intro": [
-              "商队已经收到你的第一封回信。他们又发来一条短讯，询问饮水补给，并向接应的村民表达问候。",
-              "这次没有现成范例，试着独立理解关键词，并选择自然、礼貌的回应。"
-            ],
-            "prompt": "Reply to the caravan. Understand the key word and choose a friendly response.",
-            "completed": "商队确认了补给需求，也收到了友好的问候。他们决定沿河谷小路返回晨光村。"
-          }
-        },
-        {
           "id": "ch1-chinese-observation",
           "subject": "chinese",
           "title": "雨后调查：整理村庄观察记录",
@@ -300,6 +235,71 @@
             ],
             "prompt": "独立整理重建报告，让每一条记录都有细节、有依据。",
             "completed": "重建报告归档了！村民们看见了彼此的努力，也更加期待庆典。"
+          }
+        },
+        {
+          "id": "ch1-english-first-contact",
+          "subject": "english",
+          "title": "驿站求援：读懂失联商队的短讯",
+          "learningGoals": [
+            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "activityObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "masteryGate": true,
+          "npcId": "keeper",
+          "storyBeat": "村庄完成雨后调查和互助分工后，驿站信号塔突然收到微弱讯息。失联商队用英语报告了自己的情况，你需要读懂问候和关键信息，确认他们是否安全。",
+          "dialogue": {
+            "intro": [
+              "桥修好了，可运送重建物资的商队仍然没有消息。驿站的信号灯突然闪了起来！",
+              "信号员收到一封简短的英文讯息。先读懂问候和关键词，再用简单英语确认对方的情况。"
+            ],
+            "prompt": "Read the message, understand the key words and greet the caravan.",
+            "completed": "你成功联系上商队了！他们暂时安全，但道路被山洪阻断，需要我们给出清楚的回复。"
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
+        },
+        {
+          "id": "ch1-english-caravan-reply",
+          "subject": "english",
+          "title": "驿站回信：帮助商队找到回村路线",
+          "learningGoals": [
+            "在新的交流情境中迁移常见词汇和问候表达，理解对方需求并作出恰当回应。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "activityObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "requiredActivityPhases": [
+            "transfer"
+          ],
+          "masteryGate": true,
+          "npcId": "keeper",
+          "storyBeat": "商队再次发来讯息：他们需要确认饮水补给，也想知道如何礼貌地向接应村民打招呼。你要运用刚学会的英语完成回信。",
+          "dialogue": {
+            "intro": [
+              "商队已经收到你的第一封回信。他们又发来一条短讯，询问饮水补给，并向接应的村民表达问候。",
+              "这次没有现成范例，试着独立理解关键词，并选择自然、礼貌的回应。"
+            ],
+            "prompt": "Reply to the caravan. Understand the key word and choose a friendly response.",
+            "completed": "商队确认了补给需求，也收到了友好的问候。他们决定沿河谷小路返回晨光村。"
           }
         },
         {
