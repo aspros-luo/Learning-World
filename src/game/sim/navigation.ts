@@ -68,6 +68,6 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
   if (!nextVillageQuest) return null; // All lessons are complete; the chapter Boss is the next activity.
   const npcId = nextVillageQuest.npcId ?? "chief";
   const npc = NPCS[npcId];
-  const npcLabel = npcId === "chief" ? "村长" : npcId === "librarian" ? "图书管理员" : "驿站联络员";
+  const npcLabel = npcId === "chief" ? "村长" : npcId === "librarian" ? "图书管理员" : npcId === "keeper" ? "驿站联络员" : npcId === "carpenter" ? "木匠" : npcId === "scribe" ? "村庄记录员" : "集市商贩";
   return { ...npc, label: `找${npcLabel}：${nextVillageQuest.title}` };
 }

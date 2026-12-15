@@ -2,7 +2,7 @@ import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "
 
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
-export type CharacterId = "chief" | "librarian" | "keeper";
+export type CharacterId = "chief" | "librarian" | "keeper" | "carpenter" | "scribe" | "merchant";
 export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-scout";
 export type CityNpcId = "city-scribe" | "city-engineer" | "city-ambassador";
 export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-guide";
@@ -188,7 +188,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   }
 
   if (progress && progress.activeChapterId === "ch1" && stage === "solved" && progress.crossedBridge
-    && (npc === "chief" || npc === "librarian" || npc === "keeper")) {
+    && (npc === "chief" || npc === "librarian" || npc === "keeper" || npc === "carpenter" || npc === "scribe" || npc === "merchant")) {
     if (isChapterComplete(progress, "ch1") && npc === "keeper") {
       return {
         name: "驿站联络员",
@@ -208,7 +208,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       };
     }
     const targetNpc = nextQuest.npcId ?? "chief";
-    const names = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员" } as const;
+    const names = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩" } as const;
     if (progress.activeQuestId) {
       return {
         name: names[targetNpc],
@@ -218,7 +218,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     }
     if (npc !== targetNpc) {
       return {
-        name: npc === "chief" ? "村长" : npc === "librarian" ? "图书管理员" : "驿站联络员",
+        name: names[npc],
         lines: [`当前最重要的是“${nextQuest.title}”。跟随黄色指引去找${names[targetNpc]}吧！`],
         choices: [{ label: "知道了", action: "close" }],
       };
