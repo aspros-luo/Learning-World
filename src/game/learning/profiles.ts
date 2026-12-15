@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord } from "./types";
 import {
-  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeQuest, getCampaignQuest,
+  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
   markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
@@ -25,6 +25,7 @@ interface ProfileState {
   submit: (exercise: Exercise, answer: string) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
+  completeFinalTrial: () => void;
   collectCampaignClue: (clueId: string) => void;
   markCampaignBridgeCrossed: () => void;
   briefCampaign: () => void;
@@ -126,6 +127,11 @@ export const useProfiles = create<ProfileState>()(
           }),
         };
       }),
+      completeFinalTrial: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, campaignProgress: markFinalTrialComplete(profile.campaignProgress) }
+          : profile),
+      })),
       collectCampaignClue: (clueId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, campaignProgress: addCampaignClue(profile.campaignProgress, clueId) }
