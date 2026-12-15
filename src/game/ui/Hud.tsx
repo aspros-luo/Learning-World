@@ -118,6 +118,8 @@ function BattlePanel() {
             <strong className="text-primary">⚡ {progress.combo} 连击</strong>
             <span>能量 {progress.energy}/100</span>
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">有效知识目标：{progress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</p>
+          <p className="text-xs text-muted-foreground">学科覆盖：{activeBoss.requiredSubjects.map((subject) => `${subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语"}${progress.coveredSubjects.includes(subject) ? " ✓" : " ·"}`).join("　")}</p>
           <button className="btn-primary mt-3 w-full" onClick={() => openLearning(true)}>继续挑战学习</button>
           <div className="mt-2 grid grid-cols-3 gap-1">
             {skills.map(([id, skill]) => (
