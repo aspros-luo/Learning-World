@@ -986,14 +986,14 @@
           ],
           "masteryGate": true,
           "npcId": "city-ambassador",
-          "storyBeat": "一支国际访问团队来到智慧之城。你需要读懂简短导览卡中的地点、时间和设施信息，帮助他们规划参观路线。",
+          "storyBeat": "一支国际访问团队来到智慧之城。你需要阅读导览牌、开放时间表和简短留言，综合判断集合地点、开放时间与路线顺序，帮助团队完成参观。",
           "dialogue": {
             "intro": [
-              "Hello, explorer! Our visitors need help reading the city guide.",
-              "Find the places, times and important details in the short text, then help the visitors choose a route."
+              "Hello, explorer! Our international visitors need help planning a city tour.",
+              "Read the signs, timetable and short messages. Check where to meet, when each place opens and which route the group should take."
             ],
-            "prompt": "Read the guide and identify the key information for the visitors.",
-            "completed": "访问团队顺利完成参观，并带来了一份关于信号中继站的旧地图。中继站恢复稳定后，第三枚信号铭片从控制台升起，显现出文明遗迹的坐标。"
+            "prompt": "Read the visitor guide. Find the places, times, opening hours and route instructions, then choose a plan that works.",
+            "completed": "The visitors finish their tour with the correct route. They bring an old map of the signal relay station. When the relay becomes stable, the third signal fragment rises from the control panel and reveals the coordinates of the Heritage Ruins."
           }
         }
       ]
