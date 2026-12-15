@@ -7,6 +7,7 @@ import {
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
+import { isWithinCityColossusReach } from "./sim/navigation";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -29,6 +30,7 @@ interface GameState extends Saved {
   setPoetAcademyOpen: (open: boolean) => void;
   setLearningOpen: (open: boolean) => void;
   startCampaignQuest: (questId: string) => void;
+  startCampaignBoss: (bossId: string) => void;
   enterForestExpedition: () => void;
   enterCityExpedition: () => void;
   enterHeritageExpedition: () => void;
@@ -140,6 +142,15 @@ export const useGame = create<GameState>()(
         else if (nextChapterId === "ch3") get().enterCityExpedition();
         else if (nextChapterId === "ch4") get().enterHeritageExpedition();
         else if (nextChapterId === "ch5") get().enterFinalTrialExpedition();
+      },
+      startCampaignBoss: (bossId) => {
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile || profile.campaignProgress.activeQuestId) return;
+        if (profile.campaignProgress.activeChapterId === "ch3" && !isWithinCityColossusReach(get().pos)) return;
+        profileState.startBoss(bossId);
+        const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
+        if (updated?.battleProgress.activeBossId === bossId) set({ learningOpen: true });
       },
       startCampaignQuest: (questId) => {
         const profileState = useProfiles.getState();
