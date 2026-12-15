@@ -79,7 +79,6 @@ export function LearningStudio() {
     coins: gameCoins,
     rewardClaimed,
     crossedBridge: campaignProgress.crossedBridge,
-    lighthouseBriefed: campaignProgress.lighthouseBriefed,
   }, campaignProgress);
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeQuestPhases: LearningPhase[] = activeQuest?.requiredActivityPhases ?? ["understand", "apply"];
