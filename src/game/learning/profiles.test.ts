@@ -33,6 +33,21 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.record).toEqual(legacyRecord);
   });
 
+  it("backfills verified learning phases for legacy progress without weakening old mastery evidence", () => {
+    const legacyProgress = {
+      objectiveId: "objective-1", subject: "math" as const, status: "learning" as const,
+      attempts: 2, correctAttempts: 2, successfulPhases: ["understand", "apply"] as const,
+      distinctContexts: ["bridge", "market"], intervalDays: 1, easeFactor: 2.5,
+      dueAt: 1000, lastAttemptAt: 500, masteredAt: null,
+    };
+    const migrated = migrateProfileState({
+      profiles: [{ ...baseProfile, record: { ...emptyLearningRecord, objectives: { "objective-1": legacyProgress } } }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.record.objectives["objective-1"]?.verifiedPhases).toEqual(["understand", "apply"]);
+    expect(migrated.profiles[0]?.record.objectives["objective-1"]?.selfAssessmentAttempts).toBe(0);
+  });
+
   it("does not skip the first mainline lesson after crossing the bridge", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
