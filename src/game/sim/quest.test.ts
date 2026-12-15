@@ -63,7 +63,7 @@ describe("bridge repair and village story rules", () => {
     expect(progress.completedQuestIds).toEqual(expect.arrayContaining(forestQuests.map((quest) => quest.id)));
   });
 
-  it("makes the Boss the last lesson after all seven mainline commissions", () => {
+  it("makes the Boss the last lesson after all ten mainline courses", () => {
     let progress = { ...initialCampaignProgress, crossedBridge: true };
     for (const quest of getCampaignQuests()) progress = completeQuest(startQuest(progress, quest.id), quest.id);
     const dialog = getDialog("chief", "solved", progress);
