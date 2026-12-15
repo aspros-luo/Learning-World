@@ -1,0 +1,60 @@
+{
+  "id": "lin-sheng-ti-lin-an-di",
+  "gradeBand": "5-6",
+  "objectiveIds": [
+    "zh5-u4-kp01",
+    "zh5-u4-kp02",
+    "zh5-u4-kp03"
+  ],
+  "title": "题临安邸",
+  "subtitle": "从反问与对照中读懂诗句的情感",
+  "poet": {
+    "name": "林升",
+    "dynasty": "南宋",
+    "introduction": "林升是南宋诗人，生平资料较少。《题临安邸》借临安城中的景象表达对现实的忧虑与批评。"
+  },
+  "originalText": [
+    "山外青山楼外楼，",
+    "西湖歌舞几时休？",
+    "暖风熏得游人醉，",
+    "直把杭州作汴州。"
+  ],
+  "vocabulary": [
+    {
+      "term": "邸",
+      "explanation": "旅店、客舍。"
+    },
+    {
+      "term": "休",
+      "explanation": "停止。"
+    },
+    {
+      "term": "熏",
+      "explanation": "温暖的风使人沉醉。"
+    },
+    {
+      "term": "汴州",
+      "explanation": "北宋都城汴京，今河南开封一带。"
+    }
+  ],
+  "translation": "青山之外还有青山，高楼之外还有高楼；西湖上的歌舞什么时候才能停止？暖洋洋的风把游人吹得沉醉，他们竟把杭州当成了昔日的汴京。",
+  "appreciation": "诗人通过连续的画面和反问，写出表面繁华与现实忧患之间的反差。理解“直把杭州作汴州”时，要结合汴州曾是北宋都城这一背景。",
+  "culturalContext": "南宋都城临安与北宋旧都汴京具有不同的历史处境。诗句通过地名和对照表达忧思，阅读时应区分诗中描写与诗人的态度。",
+  "learningObjectives": [
+    "借助注释理解关键词和诗句意思。",
+    "体会诗句中的反问、对照及情感。",
+    "结合必要的历史背景理解文本表达。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 5,
+      "term": "first",
+      "status": "pending",
+      "note": "课程地图暂映射至五年级上册家国情怀单元；需以用户实际教材原页核对。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [],
+  "challenges": []
+}
