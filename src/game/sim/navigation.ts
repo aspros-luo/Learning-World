@@ -1,6 +1,6 @@
 import { getCampaignQuestsForChapter, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 export interface QuestWaypoint {
   x: number;
@@ -11,6 +11,19 @@ export interface QuestWaypoint {
 /** Resolves the next physical destination from story and per-learner campaign state. */
 export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
   if (campaign.activeQuestId) return null;
+  if (campaign.activeChapterId === "ch4") {
+    if (isChapterComplete(campaign, "ch4")) return null;
+    const nextQuest = getCampaignQuestsForChapter("ch4").find((quest) =>
+      !campaign.completedQuestIds.includes(quest.id),
+    );
+    if (nextQuest?.id === "ch4-poetry-academy") return { ...HERITAGE_NPCS["heritage-poet"], label: "找诗文讲习师" };
+    if (nextQuest?.id === "ch4-math-data" && !campaign.collectedClueIds.includes("heritage-inscription-observation")) {
+      return { ...HERITAGE_INSCRIPTION, label: "阅读文明遗迹碑文" };
+    }
+    if (nextQuest?.id === "ch4-math-data") return { ...HERITAGE_NPCS["heritage-surveyor"], label: "找遗迹测绘员" };
+    if (nextQuest?.id === "ch4-english-culture") return { ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导" };
+    return null;
+  }
   if (campaign.activeChapterId === "ch3") {
     if (isChapterComplete(campaign, "ch3")) return null;
     const nextQuest = getCampaignQuestsForChapter("ch3").find((quest) =>
