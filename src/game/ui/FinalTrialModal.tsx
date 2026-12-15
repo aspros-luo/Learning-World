@@ -43,12 +43,14 @@ export function FinalTrialModal() {
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [feedback, setFeedback] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => {
     if (open) {
       setStep(0);
       setSelected(null);
       setFeedback("");
+      setConfirmed(false);
     }
   }, [open]);
 
@@ -66,9 +68,9 @@ export function FinalTrialModal() {
       complete();
       return;
     }
-    setStep((current) => current + 1);
     setSelected(null);
-    setFeedback("正确！你已经把这一科的信息用在新情境中了。");
+    setConfirmed(true);
+    setFeedback(question.explanation);
   };
 
   return (
@@ -87,7 +89,7 @@ export function FinalTrialModal() {
         <p className="mt-4 text-sm font-extrabold text-secondary-foreground">{question.subject}</p>
         <div className="mt-2 rounded-2xl bg-muted p-4 text-base leading-relaxed">{question.context}</div>
         <p className="mt-4 text-lg font-bold">{question.prompt}</p>
-        <div className="mt-3 grid gap-2">
+        {!confirmed && <div className="mt-3 grid gap-2">
           {question.options.map((option, index) => (
             <button
               key={option}
@@ -99,11 +101,13 @@ export function FinalTrialModal() {
               {String.fromCharCode(65 + index)}. {option}
             </button>
           ))}
-        </div>
+        </div>}
         {feedback && <p className="mt-3 text-sm font-semibold" role="status">{feedback}</p>}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-md text-xs text-muted-foreground">这是剧情综合应用挑战，不等同于知识掌握认证。掌握度仍以学习手册中的理解、应用、迁移和延迟复习证据为准。</p>
-          <button className="btn-primary" disabled={selected === null} onClick={check}>{step === QUESTIONS.length - 1 ? "完成试炼" : "确认答案"}</button>
+          {confirmed
+            ? <button className="btn-primary" onClick={() => { setStep((current) => current + 1); setConfirmed(false); setFeedback(""); }}>继续下一题</button>
+            : <button className="btn-primary" disabled={selected === null} onClick={check}>{step === QUESTIONS.length - 1 ? "完成试炼" : "确认答案"}</button>}
         </div>
       </section>
     </div>
