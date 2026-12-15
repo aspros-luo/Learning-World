@@ -32,6 +32,121 @@ function getPendingQuestStep(
   return null;
 }
 
+
+function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
+  const [transformed, setTransformed] = useState(false);
+  const lessons: Record<string, { title: string; before: string; after: string; action: string }> = {
+    "ma5-u6-kp01": {
+      title: "平行四边形：剪拼成长方形",
+      before: "沿着高剪下左侧三角形，再平移到右侧。",
+      after: "底边没有改变，高也没有改变，所以面积仍是底 × 高。",
+      action: "剪开并平移",
+    },
+    "ma5-u6-kp02": {
+      title: "三角形：两个相同图形拼成平行四边形",
+      before: "再取一个完全相同的三角形，旋转后与它拼在一起。",
+      after: "两个相同三角形组成一个平行四边形，因此一个三角形的面积是底 × 高 ÷ 2。",
+      action: "拼出第二个三角形",
+    },
+    "ma5-u6-kp03": {
+      title: "梯形：两个相同图形拼成平行四边形",
+      before: "把第二个相同梯形倒转，与第一个梯形拼合。",
+      after: "拼成图形的底是上底 + 下底，高不变；一个梯形的面积要除以2。",
+      action: "翻转并拼合",
+    },
+    "ma5-u6-kp04": {
+      title: "组合图形：分割后分别计算",
+      before: "先找出长方形和三角形的边界，标出各自需要的底和高。",
+      after: "分别计算每个部分的面积，再根据图形关系相加或相减。",
+      action: "显示分割线",
+    },
+    "ma5-u6-kp05": {
+      title: "格点多边形：用单位方格测量",
+      before: "先确认每个小方格的边长，再数出完整方格。",
+      after: "单位方格面积 = 边长 × 边长；总面积 = 单位方格面积 × 方格数。",
+      action: "显示方格与计数",
+    },
+  };
+  const lesson = lessons[objectiveId];
+  if (!lesson) return null;
+  return (
+    <section className="mt-4 rounded-xl border border-border bg-muted/40 p-3" aria-label={lesson.title}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="text-sm font-bold">📐 城市测绘工坊 · {lesson.title}</h4>
+        <span className="text-xs text-muted-foreground">{transformed ? "操作后" : "操作前"}</span>
+      </div>
+      <svg viewBox="0 0 240 150" role="img" aria-label={lesson.title} className="mx-auto mt-2 w-full max-w-sm">
+        <defs>
+          <pattern id="city-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#8b9aa0" strokeWidth="1" />
+          </pattern>
+        </defs>
+        {objectiveId === "ma5-u6-kp01" && (transformed ? (
+          <g>
+            <rect x="35" y="30" width="150" height="90" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <path d="M35 30 L65 30 L35 120 Z" fill="#f1c879" stroke="#8d6834" strokeWidth="1.5" />
+            <path d="M185 30 L155 30 L185 120 Z" fill="#f1c879" stroke="#8d6834" strokeWidth="1.5" />
+            <text x="110" y="82" textAnchor="middle" fontSize="11" fill="#244451">长方形</text>
+          </g>
+        ) : (
+          <g>
+            <polygon points="65,30 215,30 185,120 35,120" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <path d="M65 30 L65 120" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />
+            <path d="M65 30 L35 120" stroke="#8d6834" strokeWidth="2" />
+            <text x="125" y="82" textAnchor="middle" fontSize="11" fill="#244451">平行四边形</text>
+          </g>
+        ))}
+        {objectiveId === "ma5-u6-kp02" && (transformed ? (
+          <g>
+            <polygon points="35,115 115,115 75,35" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <polygon points="115,115 195,115 155,35" fill="#f1c879" stroke="#8d6834" strokeWidth="2" />
+            <text x="115" y="137" textAnchor="middle" fontSize="10" fill="currentColor">两个相同三角形</text>
+          </g>
+        ) : (
+          <g>
+            <polygon points="35,120 205,120 120,25" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <path d="M120 25 L120 120" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />
+            <text x="120" y="140" textAnchor="middle" fontSize="10" fill="currentColor">一个三角形</text>
+          </g>
+        ))}
+        {objectiveId === "ma5-u6-kp03" && (transformed ? (
+          <g>
+            <polygon points="35,35 185,35 215,115 5,115" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <path d="M120 35 L120 115" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />
+            <text x="120" y="82" textAnchor="middle" fontSize="10" fill="#244451">上底 + 下底</text>
+          </g>
+        ) : (
+          <g>
+            <polygon points="75,35 165,35 205,115 35,115" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <text x="120" y="82" textAnchor="middle" fontSize="11" fill="#244451">梯形</text>
+          </g>
+        ))}
+        {objectiveId === "ma5-u6-kp04" && (
+          <g>
+            <rect x="35" y="30" width="145" height="90" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <polygon points="35,30 95,30 35,85" fill={transformed ? "#f1c879" : "#7eae70"} stroke="#365c70" strokeWidth="1.5" />
+            <path d="M35 85 L95 30" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />
+            {transformed && <path d="M95 30 L95 120" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />}
+            <text x="140" y="82" textAnchor="middle" fontSize="10" fill="#244451">分块计算</text>
+          </g>
+        )}
+        {objectiveId === "ma5-u6-kp05" && (
+          <g>
+            <rect x="20" y="15" width="200" height="120" fill="url(#city-grid-pattern)" stroke="#365c70" strokeWidth="1.5" />
+            <polygon points="40,95 60,35 140,35 180,75 160,115 80,115" fill="#9cc8db" fillOpacity="0.72" stroke="#365c70" strokeWidth="2" />
+            {transformed && <text x="120" y="82" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#244451">单位格 × 格数</text>}
+          </g>
+        )}
+        <text x="120" y="146" textAnchor="middle" fontSize="9" fill="currentColor">示意图 · 不按比例</text>
+      </svg>
+      <p className="mt-2 text-sm text-muted-foreground">{transformed ? lesson.after : lesson.before}</p>
+      <button type="button" className="btn-primary mt-3 w-full" aria-pressed={transformed} onClick={() => setTransformed((value) => !value)}>
+        {transformed ? "还原图形" : lesson.action}
+      </button>
+    </section>
+  );
+}
+
 export function LearningStudio() {
   const [open, setOpen] = useState(false);
   const [subject, setSubject] = useState<Subject>("math");
@@ -522,6 +637,9 @@ export function LearningStudio() {
                         </>
                       )}
                     </div>
+                  )}
+                  {exercise.objectiveId.startsWith("ma5-u6-") && (activeQuest?.id.startsWith("ch3-") || activeBoss?.chapterId === "ch3") && (
+                    <CityGeometryWorkbench objectiveId={exercise.objectiveId} />
                   )}
                   <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
