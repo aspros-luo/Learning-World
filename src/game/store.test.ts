@@ -189,10 +189,32 @@ describe("bridge-to-lighthouse runtime handoff", () => {
       profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: forestComplete })),
     }));
     const nonce = useGame.getState().resetNonce;
-    useGame.getState().enterCityExpedition();
+    useGame.setState({ dialog: { npc: "forest-scout", line: 0 } });
+    useGame.getState().dialogAction("enterCity");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch3");
     expect(useGame.getState().pos).toEqual({ x: CITY_SPAWN.x, z: CITY_SPAWN.z, rot: CITY_SPAWN.rot });
     expect(useGame.getState().resetNonce).toBe(nonce + 1);
+  });
+
+  it("records the city blueprint clue through its guarded dialogue action", () => {
+    const cityProgress = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      activeChapterId: "ch3",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression",
+      ],
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: cityProgress })),
+    }));
+    useGame.setState({ dialog: { npc: "city-blueprint-board", line: 0 } });
+    useGame.getState().dialogAction("recordCityBlueprint");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.collectedClueIds).toContain("city-blueprint-observation");
+    expect(useGame.getState().dialog).toBeNull();
   });
 
   it("does not record a bridge crossing before the bridge is repaired", () => {
