@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("places the observation board within reach of the village spawn", () => {
@@ -97,26 +97,35 @@ describe("Wisdom City interactables", () => {
   });
 
   it("keeps the city route traversable between the blueprint, engineer and ambassador", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, distance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return {
+        x: from.x + (to.x - from.x) / length * distance,
+        z: from.z + (to.z - from.z) / length * distance,
+      };
+    };
     const routes = [
-      [CITY_NPCS["city-scribe"], CITY_BLUEPRINT_BOARD],
-      [CITY_BLUEPRINT_BOARD, CITY_NPCS["city-engineer"]],
-      [CITY_NPCS["city-engineer"], CITY_NPCS["city-ambassador"]],
+      [CITY_NPCS["city-scribe"], CITY_BLUEPRINT_BOARD, 1.3, 2.1],
+      [CITY_BLUEPRINT_BOARD, CITY_NPCS["city-engineer"], 2.1, 1.3],
+      [CITY_NPCS["city-engineer"], CITY_NPCS["city-ambassador"], 1.3, 1.3],
     ] as const;
-    for (const [start, end] of routes) {
-      let position = { x: start.x, z: start.z };
-      const distance = Math.hypot(end.x - start.x, end.z - start.z);
+    for (const [start, end, startClearance, endClearance] of routes) {
+      const from = approach(start, end, startClearance);
+      const to = approach(end, start, endClearance);
+      let position = { ...from };
+      const distance = Math.hypot(to.x - from.x, to.z - from.z);
       const steps = Math.ceil(distance / 0.35);
       for (let step = 1; step <= steps; step++) {
         const ratio = step / steps;
-        const target = { x: start.x + (end.x - start.x) * ratio, z: start.z + (end.z - start.z) * ratio };
+        const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
         position = resolveMove(position.x, position.z, target.x, target.z, true, CITY_OBSTACLES);
         expect(position.x).toBeCloseTo(target.x);
         expect(position.z).toBeCloseTo(target.z);
       }
     }
   });
-
-  it("protects the blueprint and city NPCs from walking through them", () => {
+  it("protects buildings, the blueprint and city NPCs from walking through them", () => {
+    for (const building of CITY_BUILDINGS) expect(CITY_OBSTACLES).toContainEqual(building);
     expect(CITY_OBSTACLES).toContainEqual({ x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 });
     for (const npc of Object.values(CITY_NPCS)) {
       expect(CITY_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
