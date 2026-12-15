@@ -48,6 +48,21 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.record.objectives["objective-1"]?.selfAssessmentAttempts).toBe(0);
   });
 
+  it("does not accept a short self-reviewed story response even when every rubric box is checked", () => {
+    const makeExercise = (phase: "understand" | "apply", rubric = false) => ({
+      id: `writing-${phase}`, objectiveId: "ma5-u2-kp01", subject: "math" as const, phase,
+      context: `writing-${phase}`, prompt: "写下你的故事。",
+      answer: rubric ? { kind: "text" as const, accepted: [] } : { kind: "number" as const, accepted: [1] },
+      ...(rubric ? { responseRubric: { intro: "自检", minimumCharacters: 30,
+        criteria: [{ id: "order", label: "顺序清楚" }], exemplar: "示例" } } : {}),
+      hint: "想一想。", explanation: "解释。",
+    });
+    expect(useProfiles.getState().submit(makeExercise("understand"), "1")).toBe(true);
+    const before = useProfiles.getState().profiles[0]!.record.attempts.length;
+    expect(useProfiles.getState().submit(makeExercise("apply", true), "勇士救鸟。", true)).toBe(false);
+    expect(useProfiles.getState().profiles[0]!.record.attempts).toHaveLength(before);
+  });
+
   it("does not skip the first mainline lesson after crossing the bridge", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useProfiles.getState().startCampaignQuest("ch1-chinese-observation");
