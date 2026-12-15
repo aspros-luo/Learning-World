@@ -9,7 +9,7 @@ import {
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
-import { getBossObjectiveIds } from "../battle/system";
+import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, type BattleSkillId } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
@@ -46,6 +46,7 @@ export function LearningStudio() {
   const submit = useProfiles((s) => s.submit);
   const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
   const recordIncorrectBattleAnswer = useProfiles((s) => s.recordIncorrectBattleAnswer);
+  const useBattleSkill = useProfiles((s) => s.useBattleSkill);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
@@ -62,6 +63,11 @@ export function LearningStudio() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
+  const activeBoss = getBoss(activeBossId);
+  const battleProgress = profile?.battleProgress;
+  const battleCoverageReady = !!activeBoss && !!battleProgress
+    && battleProgress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
+    && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest && activeQuest.subject !== "integrated" ? activeQuest.subject : null;
@@ -357,6 +363,38 @@ export function LearningStudio() {
                       {progress?.status === "mastered" ? "已掌握" : progress ? "练习 " + progress.attempts + " 次" : "尚未开始"}
                     </span>
                   </div>
+                  {activeBoss && battleProgress && (
+                    <section className="mt-3 rounded-xl border border-primary/30 bg-muted p-3" aria-label="BOSS 战斗状态">
+                      <div className="flex items-center justify-between gap-2">
+                        <strong>⚔️ {activeBoss.title}</strong>
+                        <span className="text-xs">生命 {battleProgress.bossHealth}/{activeBoss.maxHealth}</span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-xs">
+                        <span>⚡ {battleProgress.combo} 连击</span>
+                        <span>能量 {battleProgress.energy}/100</span>
+                        <span>目标 {battleProgress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</span>
+                      </div>
+                      <div className="mt-2 grid grid-cols-3 gap-1">
+                        {(Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][]).map(([id, skill]) => (
+                          <button
+                            key={id}
+                            className="btn-secondary px-1 py-2 text-xs"
+                            disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
+                            onClick={() => {
+                              useBattleSkill(id);
+                              const latest = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
+                              if (latest && !latest.activeBossId && latest.defeatedBossIds.includes(activeBoss.id)) {
+                                setCompletedQuestTitle("击败守护者！战斗胜利");
+                              }
+                            }}
+                          >
+                            {skill.title}<br />{skill.cost} 能量
+                          </button>
+                        ))}
+                      </div>
+                      <p className="mt-1 text-xs text-muted-foreground">每个知识目标只计入一次；期中、期末挑战还要求覆盖语文、数学和英语。</p>
+                    </section>
+                  )}
                   <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
                   {exercise.choices ? (
