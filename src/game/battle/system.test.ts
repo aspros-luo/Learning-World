@@ -12,6 +12,18 @@ const CH1_QUESTS = [
 ];
 
 describe("chapter Boss assessment", () => {
+  it("presents each chapter Boss as one character with basic and advanced forms", () => {
+    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
+      const tier = chapterId === "ch5" ? "final" : "chapter";
+      const pair = BOSS_CATALOG.filter((boss) => boss.chapterId === chapterId && boss.tier === tier);
+      const basic = pair.find((boss) => boss.difficulty === "basic");
+      const advanced = pair.find((boss) => boss.difficulty === "advanced");
+      expect(basic, chapterId).toBeDefined();
+      expect(advanced, chapterId).toBeDefined();
+      expect(advanced!.title.startsWith(`${basic!.title}·`), chapterId).toBe(true);
+    }
+  });
+
   it("does not expose a Chapter 1 Boss until every mainline lesson is complete", () => {
     expect(getAvailableBosses(initialBattleProgress, CH1_QUESTS.slice(0, -1))).toEqual([]);
     expect(getAvailableBosses(initialBattleProgress, CH1_QUESTS).map((boss) => boss.id))
