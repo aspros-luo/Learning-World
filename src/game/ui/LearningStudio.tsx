@@ -92,6 +92,10 @@ export function LearningStudio() {
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   const activeBossObjectiveOrder = activeBoss?.assessmentObjectiveOrder ?? activeBossObjectiveIds;
   const activeBossNextObjectiveId = activeBossObjectiveOrder.find((id) => !profile?.battleProgress.completedObjectiveIds.includes(id));
+  const hasDedicatedBossPool = !!activeBoss && activeBossObjectiveIds.every((id) =>
+    bossExercises.some((item) => item.objectiveId === id && item.assessmentDifficulty === activeBoss.difficulty),
+  );
+  const activeBossExercises = hasDedicatedBossPool ? bossExercises : exercises;
   const handbookObjectiveIds = Object.keys(profile?.record.objectives ?? {});
   const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossId ? activeBossObjectiveIds : handbookObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest?.subject ?? null;
@@ -105,9 +109,9 @@ export function LearningStudio() {
         : undefined;
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
-      const nextBossExercise = bossExercises.find((item) =>
+      const nextBossExercise = activeBossExercises.find((item) =>
         item.objectiveId === activeBossNextObjectiveId
-        && item.assessmentDifficulty === activeBoss?.difficulty
+        && (!hasDedicatedBossPool || item.assessmentDifficulty === activeBoss?.difficulty)
         && item.phase === activeBoss?.requiredPhase
         && canAttemptExercise(item, record),
       );
@@ -124,10 +128,10 @@ export function LearningStudio() {
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
     const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, record.objectives) : null;
-    const sourceExercises = activeBoss ? bossExercises : exercises;
+    const sourceExercises = activeBoss ? activeBossExercises : exercises;
     return sourceExercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeBoss || (exercise.assessmentDifficulty === activeBoss.difficulty && exercise.objectiveId === activeBossNextObjectiveId)) &&
+      (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
       (activeQuest
         ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
         : learningObjectiveIds.includes(exercise.objectiveId)) &&
@@ -140,7 +144,7 @@ export function LearningStudio() {
   const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
     learningObjectiveIds.includes(exercise.objectiveId) &&
-    (!activeBoss || (exercise.assessmentDifficulty === activeBoss.difficulty && exercise.objectiveId === activeBossNextObjectiveId)) &&
+    (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
     (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
   const record = profile?.record ?? emptyLearningRecord;
@@ -208,9 +212,9 @@ export function LearningStudio() {
     const nextAvailableExercise = activeQuest && pendingStep
       ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, currentRecord))
       : nextExercise(
-          (activeBoss ? bossExercises : exercises).filter((item) => item.subject === nextSubject
+          (activeBoss ? activeBossExercises : exercises).filter((item) => item.subject === nextSubject
             && learningObjectiveIds.includes(item.objectiveId)
-            && (!activeBoss || item.assessmentDifficulty === activeBoss.difficulty)
+            && (!activeBoss || !hasDedicatedBossPool || item.assessmentDifficulty === activeBoss.difficulty)
             && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
             && (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))),
           currentRecord,
