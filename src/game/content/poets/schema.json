@@ -215,6 +215,20 @@
         },
         "additionalProperties": false
       }
+    },
+    "gradeBand": {
+      "enum": [
+        "1-2",
+        "3-4",
+        "5-6"
+      ]
+    },
+    "objectiveIds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
     }
   },
   "additionalProperties": false
