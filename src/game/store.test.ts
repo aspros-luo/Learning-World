@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { initialCampaignProgress } from "./content/campaigns/runtime";
 
@@ -194,6 +194,51 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch3");
     expect(useGame.getState().pos).toEqual({ x: CITY_SPAWN.x, z: CITY_SPAWN.z, rot: CITY_SPAWN.rot });
     expect(useGame.getState().resetNonce).toBe(nonce + 1);
+  });
+
+  it("enters the heritage chapter from the completed city dialogue", () => {
+    const cityComplete = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      activeChapterId: "ch3",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+      ],
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: cityComplete })),
+    }));
+    const nonce = useGame.getState().resetNonce;
+    useGame.setState({ dialog: { npc: "city-ambassador", line: 0 } });
+    useGame.getState().dialogAction("enterHeritage");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch4");
+    expect(useGame.getState().pos).toEqual({ x: HERITAGE_SPAWN.x, z: HERITAGE_SPAWN.z, rot: HERITAGE_SPAWN.rot });
+    expect(useGame.getState().resetNonce).toBe(nonce + 1);
+  });
+
+  it("records the heritage inscription clue through its guarded dialogue action", () => {
+    const heritageProgress = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      activeChapterId: "ch4",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+        "ch4-poetry-academy",
+      ],
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: heritageProgress })),
+    }));
+    useGame.setState({ dialog: { npc: "heritage-inscription", line: 0 } });
+    useGame.getState().dialogAction("recordHeritageInscription");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.collectedClueIds).toContain("heritage-inscription-observation");
+    expect(useGame.getState().dialog).toBeNull();
   });
 
   it("records the city blueprint clue through its guarded dialogue action", () => {
