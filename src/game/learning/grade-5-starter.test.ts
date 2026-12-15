@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import pack from "./grade-5-starter.json";
+import curriculum from "../content/curriculum/grade-5.json";
+import campaign from "../content/campaigns/grade-5-main.json";
 import type { Exercise, LearningPhase } from "./types";
 
 const exercises = pack.exercises as Exercise[];
@@ -21,6 +23,50 @@ describe("Grade 5 starter-pack integrity", () => {
       expect(group, objectiveId).toHaveLength(4);
       expect(new Set(group.map((exercise) => exercise.phase)), objectiveId).toEqual(new Set(requiredPhases));
       expect(new Set(group.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+    }
+  });
+
+  it("uses distinct question wording across phases for each objective", () => {
+    const byObjective = new Map<string, Exercise[]>();
+    for (const exercise of exercises) {
+      const group = byObjective.get(exercise.objectiveId) ?? [];
+      group.push(exercise);
+      byObjective.set(exercise.objectiveId, group);
+    }
+    for (const [objectiveId, group] of byObjective) {
+      expect(new Set(group.map((exercise) => exercise.prompt.trim().toLowerCase())).size, objectiveId).toBe(4);
+    }
+  });
+
+  it("keeps numeric answer keys finite and non-empty", () => {
+    for (const exercise of exercises) {
+      if (exercise.answer.kind !== "number") continue;
+      expect(exercise.answer.accepted.length, exercise.id).toBeGreaterThan(0);
+      for (const value of exercise.answer.accepted) {
+        expect(Number.isFinite(value), exercise.id).toBe(true);
+      }
+    }
+  });
+
+  it("matches all exercises to the curriculum and to mainline teaching activities", () => {
+    const curriculumSubjects = new Map<string, string>();
+    for (const subject of curriculum.subjects) {
+      for (const unit of subject.units) {
+        for (const point of unit.knowledgePoints) curriculumSubjects.set(point.id, subject.id);
+      }
+      for (const objective of subject.languageObjectives ?? []) curriculumSubjects.set(objective.id, subject.id);
+    }
+    const mainlineObjectives = new Set(
+      campaign.chapters.flatMap((chapter) =>
+        chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? [])
+      )
+    );
+    const exerciseObjectives = new Set(exercises.map((exercise) => exercise.objectiveId));
+    expect(curriculumSubjects.size).toBe(74);
+    expect([...exerciseObjectives].sort()).toEqual([...curriculumSubjects.keys()].sort());
+    for (const exercise of exercises) {
+      expect(curriculumSubjects.get(exercise.objectiveId), exercise.id).toBe(exercise.subject);
+      expect(mainlineObjectives.has(exercise.objectiveId), exercise.objectiveId).toBe(true);
     }
   });
 
