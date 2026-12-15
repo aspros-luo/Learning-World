@@ -4,7 +4,7 @@ import {
   checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
-import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 
@@ -28,7 +28,7 @@ interface GameState extends Saved {
   setLearningOpen: (open: boolean) => void;
   startCampaignQuest: (questId: string) => void;
   enterForestExpedition: () => void;
-  enterCityExpedition: () => void;
+  enterCityExpedition: () => void;\n  enterHeritageExpedition: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
@@ -91,6 +91,20 @@ export const useGame = create<GameState>()(
         if (updated?.campaignProgress.activeChapterId !== "ch3") return;
         set((state) => ({
           pos: { x: CITY_SPAWN.x, z: CITY_SPAWN.z, rot: CITY_SPAWN.rot },
+          nearby: null,
+          dialog: null,
+          resetNonce: state.resetNonce + 1,
+        }));
+      },
+      enterHeritageExpedition: () => {
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile || profile.campaignProgress.activeQuestId || !isChapterComplete(profile.campaignProgress, "ch3")) return;
+        profileState.activateCampaignChapter("ch4");
+        const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
+        if (updated?.campaignProgress.activeChapterId !== "ch4") return;
+        set((state) => ({
+          pos: { x: HERITAGE_SPAWN.x, z: HERITAGE_SPAWN.z, rot: HERITAGE_SPAWN.rot },
           nearby: null,
           dialog: null,
           resetNonce: state.resetNonce + 1,
@@ -161,7 +175,7 @@ export const useGame = create<GameState>()(
           startForestEnglishQuest: "ch2-english-world",
           startCityChineseQuest: "ch3-chinese-expression",
           startCityMathQuest: "ch3-math-modeling",
-          startCityEnglishQuest: "ch3-english-cooperation",
+          startCityEnglishQuest: "ch3-english-cooperation",\n          startHeritageChineseQuest: "ch4-poetry-academy",\n          startHeritageMathQuest: "ch4-math-data",\n          startHeritageEnglishQuest: "ch4-english-culture",
         } as const;
         if (a in campaignQuestByAction) {
           const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
@@ -169,13 +183,13 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
           return;
         }
-        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal" || a === "recordForestPattern" || a === "recordCityBlueprint") {
+        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal" || a === "recordForestPattern" || a === "recordCityBlueprint" || a === "recordHeritageInscription") {
           const clueByAction = {
             recordObservation: "village-observation",
             recordSupplies: "supply-manifest",
             recordSignal: "distant-message",
             recordForestPattern: "forest-pattern-observation",
-            recordCityBlueprint: "city-blueprint-observation",
+            recordCityBlueprint: "city-blueprint-observation",\n            recordHeritageInscription: "heritage-inscription-observation",
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
