@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  completeQuest, getCampaignQuests, initialCampaignProgress, markCampaignBossDefeated, startQuest,
+  completeQuest, getCampaignQuests, getCampaignQuestsForChapter, initialCampaignProgress, markCampaignBossDefeated, startQuest,
 } from "../content/campaigns/runtime";
 import { checkAnswer, completeChallenge, initialProgress, objectiveText, getDialog, checklist } from "./quest";
 
