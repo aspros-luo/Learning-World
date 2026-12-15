@@ -40,11 +40,17 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("uses a self-check rubric for the forest story retelling instead of exact-string matching", () => {
     const retelling = exercises.find((exercise) => exercise.id === "zh5-u3-kp02-apply")!;
+    const summary = exercises.find((exercise) => exercise.id === "zh5-u3-kp04-apply")!;
     expect(retelling.answer.kind).toBe("text");
     expect(retelling.answer.kind === "text" ? retelling.answer.accepted : []).toEqual([]);
     expect(retelling.responseRubric?.criteria).toHaveLength(4);
+    expect(new Set(retelling.responseRubric?.criteria.map((item) => item.id)).size).toBe(4);
     expect(retelling.responseRubric?.exemplar).toContain("勇士");
     expect(retelling.choices).toBeUndefined();
+    expect(summary.answer.kind).toBe("text");
+    expect(summary.responseRubric?.criteria).toHaveLength(4);
+    expect(summary.contextText).toContain("小松鼠");
+    expect(summary.choices).toBeUndefined();
   });
 
   it("keeps numeric answer keys finite and non-empty", () => {
