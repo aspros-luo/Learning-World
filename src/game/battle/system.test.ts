@@ -19,15 +19,15 @@ describe("battle progression", () => {
 
   it("turns correct answers into combo hits and energy without rewarding speed", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
-    const first = recordCorrectBattleAnswer(started);
-    const second = recordCorrectBattleAnswer(first.progress);
+    const first = recordCorrectBattleAnswer(started, "zh5-u1-kp01", "chinese");
+    const second = recordCorrectBattleAnswer(first.progress, "zh5-u1-kp02", "chinese");
     expect(first.feedback).toMatchObject({ damage: 8, combo: 1, energy: 15, bossHealth: 52 });
     expect(second.feedback).toMatchObject({ damage: 10, combo: 2, energy: 30, bossHealth: 42 });
   });
 
   it("lets learners recover from mistakes without losing health or energy", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
-    const hit = recordCorrectBattleAnswer(started).progress;
+    const hit = recordCorrectBattleAnswer(started, "zh5-u1-kp01", "chinese").progress;
     const wrong = recordIncorrectBattleAnswer(hit);
     expect(wrong).toMatchObject({ bossHealth: hit.bossHealth, energy: hit.energy, combo: 0 });
   });
@@ -37,7 +37,7 @@ describe("battle progression", () => {
     const unavailable = useBattleSkill(started, "finalBurst");
     expect(unavailable.used).toBe(false);
     let progress = started;
-    for (let i = 0; i < 4; i++) progress = recordCorrectBattleAnswer(progress).progress;
+    for (let i = 0; i < 4; i++) progress = recordCorrectBattleAnswer(progress, `zh5-u1-kp0${i + 1}`, "chinese").progress;
     const skill = useBattleSkill(progress, "arcStrike");
     expect(skill.used).toBe(true);
     expect(skill.damage).toBe(24);
@@ -45,6 +45,35 @@ describe("battle progression", () => {
     expect(skill.progress.activeBossId).toBeNull();
     expect(skill.progress).toMatchObject({ earnedXp: 40, earnedCoins: 15 });
     expect(startBoss(skill.progress, "ch1-bridge-guardian", ["ch1-chinese-observation"])).toEqual(skill.progress);
+  });
+
+  it("does not award repeated hits for the same objective", () => {
+    const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
+    const first = recordCorrectBattleAnswer(started, "zh5-u1-kp01", "chinese");
+    const repeated = recordCorrectBattleAnswer(first.progress, "zh5-u1-kp01", "chinese");
+    expect(repeated.feedback?.alreadyCounted).toBe(true);
+    expect(repeated.feedback?.damage).toBe(0);
+    expect(repeated.progress).toEqual(first.progress);
+  });
+
+  it("requires the minimum number of distinct objectives and every required subject before a midterm victory", () => {
+    const completed = ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"];
+    const started = startBoss(initialBattleProgress, "grade5-midterm-guardian", completed);
+    const nearlyReady = {
+      ...started,
+      bossHealth: 1,
+      energy: 100,
+      completedObjectiveIds: Array.from({ length: 10 }, (_, index) => `midterm-objective-${index}`),
+      coveredSubjects: ["chinese", "math"] as const,
+    };
+    const skill = useBattleSkill(nearlyReady, "finalBurst");
+    expect(skill.used).toBe(true);
+    expect(skill.progress.activeBossId).toBe("grade5-midterm-guardian");
+    expect(skill.progress.bossHealth).toBe(1);
+
+    const finalSubject = recordCorrectBattleAnswer(skill.progress, "midterm-english-objective", "english");
+    expect(finalSubject.progress.activeBossId).toBeNull();
+    expect(finalSubject.progress.defeatedBossIds).toContain("grade5-midterm-guardian");
   });
 
   it("provides distinct assessment scope for chapter, midterm, and final bosses", () => {
