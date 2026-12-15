@@ -22,6 +22,13 @@ export const SUPPLY_CRATES = { x: -10, z: 4.5, rot: 0 };
 export const SIGNAL_BEACON = { x: 23, z: -3, rot: 0 };
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
 export const FOREST_PATTERN_STONE = { x: 5, z: -4, rot: 0 };
+export const CITY_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
+export const CITY_NPCS = {
+  "city-scribe": { x: -10, z: 0, rot: Math.PI / 2 },
+  "city-engineer": { x: 2, z: -10, rot: 0 },
+  "city-ambassador": { x: 12, z: 0, rot: -Math.PI / 2 },
+} as const;
+export const CITY_BLUEPRINT_BOARD = { x: -2, z: -4, rot: 0 };
 export const FOREST_NPCS = {
   "forest-archivist": { x: -10, z: 0, rot: Math.PI / 2 },
   "forest-naturalist": { x: -3, z: -7, rot: 0 },
@@ -126,6 +133,11 @@ export const FOREST_OBSTACLES: Circle[] = [
   ...FOREST_TREES.map(([x, z, scale]) => ({ x, z, r: 0.72 * scale })),
   ...FOREST_ROCKS,
   { x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 },
+];
+
+export const CITY_OBSTACLES: Circle[] = [
+  ...Object.values(CITY_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
+  { x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 },
 ];
 
 export const OBSTACLES: Circle[] = [
