@@ -9,7 +9,7 @@ import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STORM_ALTAR, STREAM, TREES, WELL, type House } from "../sim/world";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -77,6 +77,10 @@ function Paths() {
       <PathStrip ax={16.2} az={-3} bx={14.8} bz={3} w={1.8} />
       <PathStrip ax={14.8} az={3} bx={13.2} bz={-4.2} w={1.8} />
       <PathStrip ax={17} az={-2} bx={19} bz={-3} w={1.8} />
+      {STORM_ALTAR_ROUTE.slice(0, -1).map((point, index) => {
+        const next = STORM_ALTAR_ROUTE[index + 1];
+        return <PathStrip key={`storm-route-${index}`} ax={point.x} az={point.z} bx={next.x} bz={next.z} w={2} />;
+      })}
       <PathStrip ax={-4} az={0} bx={-3} bz={-4} w={1.8} />
       <mesh position={[-4, 0.025, 0.5]} rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[4, 18]} />
