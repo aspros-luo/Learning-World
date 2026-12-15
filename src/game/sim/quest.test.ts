@@ -135,6 +135,29 @@ describe("bridge repair quest rules", () => {
     expect(getDialog("forest-scout", "solved", allDone, true).lines[0]).toContain("三项委托全部完成");
   });
 
+  it("hands the completed forest expedition into the wisdom city", () => {
+    const forestComplete = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch2",
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+      ],
+    };
+    const scout = getDialog("forest-scout", "solved", forestComplete, true);
+    expect(scout.choices[0]?.action).toBe("enterCity");
+    const city = { ...forestComplete, activeChapterId: "ch3" };
+    expect(getDialog("city-scribe", "solved", city, true).choices[0]?.action).toBe("startCityChineseQuest");
+    const chineseDone = { ...city, completedQuestIds: [...city.completedQuestIds, "ch3-chinese-expression"] };
+    expect(getDialog("city-blueprint-board", "solved", chineseDone, true).choices[0]?.action).toBe("recordCityBlueprint");
+    const clueRecorded = { ...chineseDone, collectedClueIds: ["city-blueprint-observation"] };
+    expect(getDialog("city-engineer", "solved", clueRecorded, true).choices[0]?.action).toBe("startCityMathQuest");
+    const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch3-math-modeling"] };
+    expect(getDialog("city-ambassador", "solved", mathDone, true).choices[0]?.action).toBe("startCityEnglishQuest");
+  });
+
   it("automatically requests the lighthouse briefing only after crossing the repaired bridge", () => {
     const repaired = completeChallenge(initialProgress);
     expect(shouldAutoOpenLighthouseBriefing(repaired)).toBe(false);
