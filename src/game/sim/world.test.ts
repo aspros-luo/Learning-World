@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -23,6 +23,13 @@ describe("Morninglight Village interactables", () => {
     expect(Math.abs(STORM_ALTAR.z)).toBeLessThan(30);
     expect(Math.hypot(STORM_ALTAR_APPROACH.x - STORM_ALTAR.x, STORM_ALTAR_APPROACH.z - STORM_ALTAR.z))
       .toBeGreaterThan(STORM_ALTAR.r + PLAYER_RADIUS);
+  });
+
+  it("reserves collision-safe physical spaces for the workshop and village records station", () => {
+    expect(OBSTACLES).toContainEqual({ x: WORKSHOP.x, z: WORKSHOP.z, r: WORKSHOP.r });
+    expect(OBSTACLES).toContainEqual({ x: RECORDS_STATION.x, z: RECORDS_STATION.z, r: RECORDS_STATION.r });
+    expect(Math.hypot(WORKSHOP.x - NPCS.carpenter.x, WORKSHOP.z - NPCS.carpenter.z)).toBeGreaterThan(2.8);
+    expect(Math.hypot(RECORDS_STATION.x - NPCS.scribe.x, RECORDS_STATION.z - NPCS.scribe.z)).toBeGreaterThan(2.8);
   });
 
   it("reserves collision-safe space for the village market stalls", () => {

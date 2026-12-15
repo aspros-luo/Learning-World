@@ -67,6 +67,8 @@ export const HOUSES: House[] = [
   { x: -18, z: -4, rot: 1.9, roof: "#c8628f", wall: "#f3e4cc", s: 0.9 },
 ];
 export const WELL = { x: -6, z: 2.5 };
+export const WORKSHOP = { x: 8.7, z: 5.5, r: 1.15 };
+export const RECORDS_STATION = { x: 10.5, z: -7.5, r: 0.95 };
 export const LANDMARK = { x: 19, z: -3 };
 export const STORM_ALTAR = { x: 26, z: -8, r: 1.35 };
 export const STORM_ALTAR_APPROACH = { x: STORM_ALTAR.x - STORM_ALTAR.r - PLAYER_RADIUS - 0.4, z: STORM_ALTAR.z };
@@ -118,7 +120,7 @@ function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: numbe
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [...Object.values(NPCS), SPAWN, WELL, STORM_ALTAR, ...MARKET_STALLS];
+  const spots = [...Object.values(NPCS), SPAWN, WELL, WORKSHOP, RECORDS_STATION, STORM_ALTAR, ...MARKET_STALLS];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
@@ -216,6 +218,8 @@ export const OBSTACLES: Circle[] = [
   ...ROCKS.map((t) => ({ x: t.x, z: t.z, r: 0.7 * t.s })),
   ...Object.values(NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: WELL.x, z: WELL.z, r: 1.1 },
+  { x: WORKSHOP.x, z: WORKSHOP.z, r: WORKSHOP.r },
+  { x: RECORDS_STATION.x, z: RECORDS_STATION.z, r: RECORDS_STATION.r },
   { x: LANDMARK.x, z: LANDMARK.z, r: 2.2 },
   { x: STORM_ALTAR.x, z: STORM_ALTAR.z, r: STORM_ALTAR.r },
   ...MARKET_STALLS.map(({ x, z, r }) => ({ x, z, r })),

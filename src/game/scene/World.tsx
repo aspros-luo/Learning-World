@@ -9,7 +9,7 @@ import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, type House } from "../sim/world";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -324,6 +324,66 @@ function Well() {
   );
 }
 
+function VillageWorkshop() {
+  return (
+    <group position={[WORKSHOP.x, 0, WORKSHOP.z]}>
+      <mesh position={[0, 0.82, 0]} castShadow receiveShadow>
+        <boxGeometry args={[2.2, 0.18, 1.15]} />
+        <meshStandardMaterial color="#8b5a32" flatShading />
+      </mesh>
+      {[-0.92, 0.92].flatMap((x) => [-0.4, 0.4].map((z) => (
+        <mesh key={`${x}-${z}`} position={[x, 0.4, z]} castShadow>
+          <boxGeometry args={[0.14, 0.8, 0.14]} />
+          <meshStandardMaterial color="#704628" />
+        </mesh>
+      )))}
+      {[-0.5, 0.1, 0.7].map((x, index) => (
+        <mesh key={x} position={[x, 1.02, 0.02]} rotation-z={index % 2 ? 0.04 : -0.04} castShadow>
+          <boxGeometry args={[0.48, 0.12, 0.72]} />
+          <meshStandardMaterial color={index === 1 ? "#c18a4e" : "#b47a40"} flatShading />
+        </mesh>
+      ))}
+      <mesh position={[-1.15, 0.35, -0.72]} rotation-z={Math.PI / 2} castShadow>
+        <cylinderGeometry args={[0.34, 0.34, 1.2, 10]} />
+        <meshStandardMaterial color="#9a6638" flatShading />
+      </mesh>
+      <Html position={[0, 1.55, 0]} center distanceFactor={13} zIndexRange={[4, 0]}>
+        <div className="world-label">河岸工坊</div>
+      </Html>
+    </group>
+  );
+}
+
+function VillageRecordsStation() {
+  return (
+    <group position={[RECORDS_STATION.x, 0, RECORDS_STATION.z]}>
+      {[-0.86, 0.86].map((x) => (
+        <mesh key={x} position={[x, 1.05, 0]} castShadow>
+          <boxGeometry args={[0.13, 2.1, 0.14]} />
+          <meshStandardMaterial color="#80502f" />
+        </mesh>
+      ))}
+      <mesh position={[0, 1.75, 0]} castShadow receiveShadow>
+        <boxGeometry args={[1.95, 1.25, 0.16]} />
+        <meshStandardMaterial color="#9b683a" flatShading />
+      </mesh>
+      {[-0.48, 0, 0.48].map((x, index) => (
+        <mesh key={x} position={[x, 1.78, 0.095]} rotation-z={index === 1 ? 0.04 : -0.03}>
+          <boxGeometry args={[0.34, 0.82, 0.025]} />
+          <meshStandardMaterial color={["#f2e6c7", "#e7d9b8", "#f7edcf"][index] ?? "#f2e6c7"} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.34, 0.28]} castShadow>
+        <boxGeometry args={[1.75, 0.16, 0.5]} />
+        <meshStandardMaterial color="#80502f" />
+      </mesh>
+      <Html position={[0, 2.55, 0]} center distanceFactor={13} zIndexRange={[4, 0]}>
+        <div className="world-label">村庄记录站</div>
+      </Html>
+    </group>
+  );
+}
+
 function Landmark() {
   const crystal = useRef<THREE.Mesh>(null);
   useFrame(({ clock }) => {
@@ -613,6 +673,8 @@ export function World() {
       <Rocks />
       <Flowers />
       <Well />
+      <VillageWorkshop />
+      <VillageRecordsStation />
       <Landmark />
       <VillageMarket />
       <StormAltar />
