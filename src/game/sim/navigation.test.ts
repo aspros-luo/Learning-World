@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { completeQuest, initialCampaignProgress, startQuest } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 describe("quest world navigation", () => {
   it("guides a new player to the chief and then to the librarian", () => {
@@ -82,6 +82,29 @@ describe("quest world navigation", () => {
     const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch2-math-patterns"] };
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...FOREST_NPCS["forest-scout"], label: "找森林向导" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch2-english-world"] };
+    expect(getQuestWaypoint(solved, complete)).toBeNull();
+  });
+
+  it("routes chapter three through the city story, blueprint clue, engineer and ambassador", () => {
+    const ch3 = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch3",
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+      ],
+    };
+    const solved = { ...initialProgress, stage: "solved" as const };
+    expect(getQuestWaypoint(solved, ch3)).toMatchObject({ ...CITY_NPCS["city-scribe"], label: "找城市记录官" });
+    const chineseDone = { ...ch3, completedQuestIds: [...ch3.completedQuestIds, "ch3-chinese-expression"] };
+    expect(getQuestWaypoint(solved, chineseDone)).toMatchObject({ ...CITY_BLUEPRINT_BOARD, label: "查看城市规划图" });
+    const clueRecorded = { ...chineseDone, collectedClueIds: ["city-blueprint-observation"] };
+    expect(getQuestWaypoint(solved, clueRecorded)).toMatchObject({ ...CITY_NPCS["city-engineer"], label: "找城市工程师" });
+    const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch3-math-modeling"] };
+    expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...CITY_NPCS["city-ambassador"], label: "找国际交流使者" });
+    const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch3-english-cooperation"] };
     expect(getQuestWaypoint(solved, complete)).toBeNull();
   });
 
