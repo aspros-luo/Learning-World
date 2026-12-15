@@ -504,6 +504,10 @@
             "zh5-u8-kp02",
             "zh5-u8-kp03",
             "zh5-u8-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u4-kp01",
+            "zh5-u5-kp01"
           ]
         },
         {
@@ -560,6 +564,10 @@
             "ma5-u8-kp02",
             "ma5-practice-kp01",
             "ma5-practice-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u6-kp01",
+            "ma5-u1-kp01"
           ]
         },
         {
@@ -577,18 +585,11 @@
             "en5-expression",
             "en5-instruction-comprehension",
             "en5-sentence-building"
-          ]
-        },
-        {
-          "id": "ch5-final-mastery",
-          "subject": "integrated",
-          "title": "五年级最终试炼",
-          "learningGoals": [
-            "在延迟复测和新情境中证明知识能够迁移"
           ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "masteryGate": true
+          "activityObjectiveIds": [
+            "en5-reading",
+            "en5-expression"
+          ]
         }
       ]
     }
