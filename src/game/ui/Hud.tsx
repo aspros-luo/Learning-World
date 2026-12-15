@@ -91,12 +91,13 @@ function BattlePanel() {
 
   const activeBoss = getBoss(progress.activeBossId);
   const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds);
+  if (!activeBoss && profile.campaignProgress.activeQuestId) return null;
   const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
-  const latestDefeated = progress.defeatedBossIds.at(-1);
+  const latestDefeated = progress.defeatedBossIds[progress.defeatedBossIds.length - 1];
   if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
 
   return (
-    <section className="panel-sm absolute right-3 top-16 z-10 w-[min(310px,calc(100vw-24px))]" aria-label="章节训练挑战">
+    <section className="panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(310px,calc(100vw-24px))] overflow-y-auto" aria-label="章节训练挑战">
       {activeBoss ? (
         <>
           <div className="flex items-center justify-between gap-2">
@@ -132,6 +133,7 @@ function BattlePanel() {
             ))}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">答对学习挑战会造成伤害并积累能量；答错只会中断连击，不扣除生命或能量。</p>
+          <p className="mt-2 text-xs font-semibold text-success">累计战斗奖励：⭐ {progress.earnedXp} XP · 🪙 {progress.earnedCoins} 金币</p>
         </>
       ) : (
         <>
@@ -139,7 +141,7 @@ function BattlePanel() {
             <h2 className="font-display text-lg text-primary">⚔️ 章节训练</h2>
             <span className="text-xs text-muted-foreground">{availableBosses.length} 个挑战可用</span>
           </div>
-          {availableBosses.slice(0, 2).map((boss) => (
+          {availableBosses.map((boss) => (
             <div key={boss.id} className="mt-2 rounded-xl bg-muted p-3">
               <div className="flex items-center justify-between gap-2">
                 <strong>{boss.title}</strong>
@@ -150,7 +152,7 @@ function BattlePanel() {
             </div>
           ))}
           {latestDefeated && availableBosses.length === 0 && (
-            <p className="mt-2 text-sm text-success">🏆 已击败 {getBoss(latestDefeated)?.title ?? "章节守护者"}！新的冒险正在等待你。</p>
+            <p className="mt-2 text-sm text-success">🏆 已击败 {getBoss(latestDefeated)?.title ?? "章节守护者"}！累计获得 ⭐ {progress.earnedXp} XP、🪙 {progress.earnedCoins} 金币。</p>
           )}
         </>
       )}
