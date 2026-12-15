@@ -35,7 +35,19 @@ function getPendingQuestStep(
 
 function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   const [transformed, setTransformed] = useState(false);
-  useEffect(() => setTransformed(false), [objectiveId]);
+  const [base, setBase] = useState(8);
+  const [height, setHeight] = useState(5);
+  const [upperBase, setUpperBase] = useState(4);
+  const [gridSide, setGridSide] = useState(0.5);
+  const [gridCount, setGridCount] = useState(18);
+  useEffect(() => {
+    setTransformed(false);
+    setBase(8);
+    setHeight(5);
+    setUpperBase(4);
+    setGridSide(0.5);
+    setGridCount(18);
+  }, [objectiveId]);
   const lessons: Record<string, { title: string; before: string; after: string; action: string }> = {
     "ma5-u6-kp01": {
       title: "平行四边形：剪拼成长方形",
@@ -70,6 +82,16 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   };
   const lesson = lessons[objectiveId];
   if (!lesson) return null;
+  const area = objectiveId === "ma5-u6-kp01" ? base * height
+    : objectiveId === "ma5-u6-kp02" ? base * height / 2
+      : objectiveId === "ma5-u6-kp03" ? (upperBase + base) * height / 2
+        : objectiveId === "ma5-u6-kp04" ? base * height + base * 3 / 2
+          : gridSide * gridSide * gridCount;
+  const formula = objectiveId === "ma5-u6-kp01" ? "底 × 高"
+    : objectiveId === "ma5-u6-kp02" ? "底 × 高 ÷ 2"
+      : objectiveId === "ma5-u6-kp03" ? "(上底 + 下底) × 高 ÷ 2"
+        : objectiveId === "ma5-u6-kp04" ? "长方形面积 + 三角形面积"
+          : "方格边长 × 方格边长 × 方格数";
   return (
     <section className="mt-4 rounded-xl border border-border bg-muted/40 p-3" aria-label={lesson.title}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -141,6 +163,38 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
         <text x="120" y="146" textAnchor="middle" fontSize="9" fill="currentColor">示意图 · 不按比例</text>
       </svg>
       <p className="mt-2 text-sm text-muted-foreground">{transformed ? lesson.after : lesson.before}</p>
+      <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+        {objectiveId === "ma5-u6-kp03" && (
+          <label className="block">上底：{upperBase} 米
+            <input className="mt-1 w-full" type="range" min="2" max="14" step="0.5" value={upperBase} onChange={(event) => setUpperBase(Number(event.target.value))} />
+          </label>
+        )}
+        {objectiveId !== "ma5-u6-kp05" && (
+          <label className="block">{objectiveId === "ma5-u6-kp03" ? "下底" : objectiveId === "ma5-u6-kp04" ? "长" : "底"}：{base} 米
+            <input className="mt-1 w-full" type="range" min="2" max="16" step="0.5" value={base} onChange={(event) => setBase(Number(event.target.value))} />
+          </label>
+        )}
+        {objectiveId !== "ma5-u6-kp05" && (
+          <label className="block">{objectiveId === "ma5-u6-kp04" ? "宽" : "高"}：{height} 米
+            <input className="mt-1 w-full" type="range" min="1" max="12" step="0.5" value={height} onChange={(event) => setHeight(Number(event.target.value))} />
+          </label>
+        )}
+        {objectiveId === "ma5-u6-kp05" && (
+          <>
+            <label className="block">方格边长：{gridSide} 米
+              <input className="mt-1 w-full" type="range" min="0.25" max="2" step="0.25" value={gridSide} onChange={(event) => setGridSide(Number(event.target.value))} />
+            </label>
+            <label className="block">方格数量：{gridCount} 格
+              <input className="mt-1 w-full" type="range" min="4" max="40" step="1" value={gridCount} onChange={(event) => setGridCount(Number(event.target.value))} />
+            </label>
+          </>
+        )}
+      </div>
+      <div className="mt-3 rounded-lg border border-border bg-background p-3 text-sm">
+        <p className="text-muted-foreground">测量公式：{formula}</p>
+        <p className="mt-1 font-bold">当前面积：{area.toFixed(2)} 平方米</p>
+        <p className="mt-1 text-xs text-muted-foreground">拖动尺寸，观察面积如何变化。这里是探索工具，不会替你提交答案或增加掌握度。</p>
+      </div>
       <button type="button" className="btn-primary mt-3 w-full" aria-pressed={transformed} onClick={() => setTransformed((value) => !value)}>
         {transformed ? "还原图形" : lesson.action}
       </button>
