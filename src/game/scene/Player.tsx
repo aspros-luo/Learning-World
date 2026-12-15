@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
@@ -59,7 +59,9 @@ export function Player() {
         ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, FOREST_OBSTACLES)
         : activeChapterId === "ch3"
           ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, CITY_OBSTACLES, false)
-          : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
+          : activeChapterId === "ch4"
+            ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, HERITAGE_OBSTACLES, false)
+            : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
       playerLive.x = next.x; playerLive.z = next.z;
       const target = Math.atan2(mx, mz);
       let d = target - playerLive.rot;
@@ -93,12 +95,14 @@ export function Player() {
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
       const forestNpc = id.startsWith("forest-");
       const cityNpc = id.startsWith("city-");
-      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : forestNpc || cityNpc) return;
+      const heritageNpc = id.startsWith("heritage-");
+      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : forestNpc || cityNpc || heritageNpc) return;
       if (id === "observation-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation")) return;
       if (id === "supply-crates" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest")) return;
       if (id === "signal-beacon" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message")) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
       if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
+      if (id === "heritage-inscription" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "heritage-inscription-observation")) return;
       const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
