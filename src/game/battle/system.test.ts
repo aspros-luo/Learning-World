@@ -6,8 +6,8 @@ import {
 } from "./system";
 
 const CH1_QUESTS = [
-  "ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact",
-  "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan",
+  "ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter",
+  "ch1-festival-story", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-english-first-contact",
 ];
 
 describe("chapter Boss assessment", () => {

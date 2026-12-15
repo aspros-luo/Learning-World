@@ -18,14 +18,30 @@ const ready = (objectiveId: string): ObjectiveProgress => ({
 });
 
 describe("campaign runtime", () => {
-  it("defines one linear Chapter 1 story that interleaves all three subjects", () => {
+  it("defines one linear Chapter 1 story that teaches all three subjects without repeated NPC visits", () => {
     expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
-      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact",
-      "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan",
+      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter",
+      "ch1-festival-story", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-english-first-contact",
     ]);
     expect(getCampaignQuests().map((quest) => quest.subject)).toEqual([
-      "math", "chinese", "english", "chinese", "math", "chinese", "math",
+      "math", "chinese", "chinese", "chinese", "math", "math", "english",
     ]);
+  });
+
+  it("groups each chapter's lessons by location so the mainline never sends the player back to a previous NPC", () => {
+    for (const chapter of campaignData.chapters) {
+      const visited = new Set<string>();
+      let currentNpc: string | undefined;
+      for (const quest of chapter.quests.filter((item) => item.subject !== "integrated")) {
+        expect(quest.npcId, quest.id).toBeTruthy();
+        const npcId = quest.npcId!;
+        if (npcId !== currentNpc) {
+          expect(visited.has(npcId), `${chapter.id} returns to ${npcId} after leaving that location`).toBe(false);
+          visited.add(npcId);
+          currentNpc = npcId;
+        }
+      }
+    }
   });
 
   it("teaches all twelve selected Chapter 1 objectives in mainline activities", () => {
