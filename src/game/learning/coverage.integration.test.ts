@@ -11,7 +11,9 @@ import type { Exercise } from "./types";
 const exercises = starterPack.exercises as unknown as Exercise[];
 const assessments = bossPack.exercises as unknown as Exercise[];
 const chapter2 = campaign.chapters.find((chapter) => chapter.id === "ch2")!;
+const chapter3 = campaign.chapters.find((chapter) => chapter.id === "ch3")!;
 const chapter2ObjectiveIds = [...new Set(chapter2.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+const chapter3ObjectiveIds = [...new Set(chapter3.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 
 describe("Grade 5 curriculum integration", () => {
   it("keeps all 74 curriculum objectives connected to campaign, exercises and handbook cards", () => {
@@ -51,6 +53,23 @@ describe("Grade 5 curriculum integration", () => {
     expect(chapter3.quests[chapter3.quests.length - 1]?.dialogue.completed).toContain("第三枚信号铭片");
     expect(chapter4.storyGoal).toContain("第四枚信号铭片");
     expect(chapter5.storyGoal).toContain("四枚信号铭片");
+  });
+
+  it("keeps the City Colossus dedicated assessments tied to all Chapter 3 objectives", () => {
+    expect(chapter3.quests).toHaveLength(7);
+    expect(chapter3ObjectiveIds).toHaveLength(14);
+    for (const bossId of ["ch3-city-colossus", "ch3-city-colossus-advanced"]) {
+      const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+      const objectiveIds = getBossObjectiveIds(bossId);
+      expect(new Set(objectiveIds)).toEqual(new Set(chapter3ObjectiveIds));
+      expect(boss.assessmentObjectiveOrder).toHaveLength(14);
+      expect(new Set(boss.assessmentObjectiveOrder ?? [])).toEqual(new Set(chapter3ObjectiveIds));
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
+      expect(pool.usesDedicatedPool).toBe(true);
+      const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
+      expect(selected).toHaveLength(14);
+      expect(new Set(selected.map((exercise) => exercise.objectiveId))).toEqual(new Set(chapter3ObjectiveIds));
+    }
   });
 
   it("keeps the Forest Guardian's two difficulties tied to the complete Chapter 2 scope", () => {
