@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
+import { FinalTrialModal } from "./FinalTrialModal";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -21,6 +22,7 @@ export function Hud() {
       <TopBar />
       <PoetAcademy />
       <LearningStudio />
+      <FinalTrialModal />
       <QuestTracker />
       <InteractControl touch={touch} />
       {touch && <Joystick />}
@@ -41,13 +43,14 @@ function StartScreen() {
   const forest = activeChapterId === "ch2";
   const city = activeChapterId === "ch3";
   const heritage = activeChapterId === "ch4";
+  const finalTrial = activeChapterId === "ch5";
   return (
     <div className="absolute inset-0 z-30 grid place-items-center start-bg p-6">
       <div className="panel max-w-xl text-center">
         <p className="text-sm font-bold tracking-widest text-secondary-foreground">LEARNING WORLD · 原型学习活动</p>
         <h1 className="font-display mt-2 text-5xl text-primary sm:text-6xl">奇幻知识大陆</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground">
-          {heritage ? "欢迎来到诗与文明的遗迹！走进诗人大讲堂，探索古诗、建筑和四时景物。" : city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
+          {finalTrial ? "欢迎来到星辰试炼场！整理全年远征记录，完成三科综合委托，迎接最后的挑战。" : heritage ? "欢迎来到诗与文明的遗迹！走进诗人大讲堂，探索古诗、建筑和四时景物。" : city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
         </p>
         <ul className="mt-4 space-y-1 text-base text-muted-foreground">
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
@@ -96,6 +99,10 @@ function QuestTracker() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextChapterQuest = campaignQuests.find((quest) => !campaignProgress.completedQuestIds.includes(quest.id));
+  const finalTrialObjective = nextChapterQuest?.id === "ch5-chinese-synthesis" ? "去找星辰档案员，整理全年阅读与表达记录"
+    : nextChapterQuest?.id === "ch5-math-synthesis" ? "去找资源调度工程师，制定大陆资源方案"
+      : nextChapterQuest?.id === "ch5-english-synthesis" ? "去找远征交流使者，准备英语成果发布"
+        : campaignProgress.finalTrialCompleted ? "五年级远征已完成" : "去找星辰守护者，接受最终试炼";
   const heritageObjective = nextChapterQuest?.id === "ch4-poetry-academy" ? "去找诗文讲习师，进入诗人大讲堂"
     : nextChapterQuest?.id === "ch4-math-data" ? campaignProgress.collectedClueIds.includes("heritage-inscription-observation") ? "去找遗迹测绘员，复原遗迹布局" : "阅读文明遗迹碑文，记录方位线索"
       : nextChapterQuest?.id === "ch4-english-culture" ? "去找文明遗迹向导，完成文化导览" : "诗与文明远征已完成";
@@ -116,7 +123,9 @@ function QuestTracker() {
           ? cityObjective
           : campaignProgress.activeChapterId === "ch4"
             ? heritageObjective
-            : campaignProgress.lighthouseBriefed
+            : campaignProgress.activeChapterId === "ch5"
+              ? finalTrialObjective
+              : campaignProgress.lighthouseBriefed
           ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
             ? !campaignProgress.collectedClueIds.includes("village-observation")
               ? "去村庄广场边的观察记录牌，收集第一条线索"
