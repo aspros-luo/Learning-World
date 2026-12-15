@@ -8,8 +8,8 @@ import { CityWorld } from "./CityWorld";
 import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
-import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STORM_ALTAR, STREAM, TREES, WELL, type House } from "../sim/world";
+import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -432,57 +432,6 @@ function VillageMarket() {
   );
 }
 
-function StormGuardian() {
-  const campaign = useProfiles((state) =>
-    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
-  );
-  const defeatedBossIds = useProfiles((state) =>
-    state.profiles.find((profile) => profile.id === state.activeProfileId)?.battleProgress.defeatedBossIds ?? [],
-  );
-  const allLessonsComplete = getCampaignQuestsForChapter("ch1").every((quest) =>
-    campaign.completedQuestIds.includes(quest.id),
-  );
-  const bothBossModesDefeated = ["ch1-bridge-guardian", "ch1-storm-guardian-advanced"].every((id) => defeatedBossIds.includes(id));
-  const awakened = allLessonsComplete && !bothBossModesDefeated;
-  const orb = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
-    if (!orb.current) return;
-    orb.current.position.y = (awakened ? 2.8 : 2.35) + Math.sin(clock.elapsedTime * (awakened ? 2.2 : 0.8)) * (awakened ? 0.22 : 0.06);
-    orb.current.rotation.y = clock.elapsedTime * (awakened ? 0.8 : 0.18);
-  });
-  const crystalColor = defeated ? "#9eb7b0" : awakened ? "#7185f5" : "#68727b";
-  return (
-    <group position={[STORM_ALTAR.x, 0, STORM_ALTAR.z]}>
-      <mesh position={[0, 0.45, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[1.25, 1.55, 0.9, 7]} />
-        <meshStandardMaterial color="#555c68" roughness={0.92} flatShading />
-      </mesh>
-      <mesh position={[0, 1.02, 0]} castShadow>
-        <cylinderGeometry args={[0.95, 1.2, 0.22, 7]} />
-        <meshStandardMaterial color="#777e88" metalness={0.3} roughness={0.6} />
-      </mesh>
-      <group ref={orb} position={[0, 2.5, 0]}>
-        <mesh castShadow>
-          <icosahedronGeometry args={[awakened ? 0.92 : 0.62, 1]} />
-          <meshStandardMaterial color={crystalColor} emissive={awakened ? "#4359d8" : "#26333b"} emissiveIntensity={awakened ? 1.6 : 0.12} metalness={0.28} roughness={0.25} />
-        </mesh>
-        {awakened && (
-          <>
-            <mesh rotation-x={Math.PI / 2}>
-              <torusGeometry args={[1.25, 0.035, 8, 48]} />
-              <meshBasicMaterial color="#91a3ff" />
-            </mesh>
-            <pointLight color="#7185ff" intensity={18} distance={16} />
-          </>
-        )}
-      </group>
-      <Html position={[0, 4.15, 0]} center distanceFactor={14} zIndexRange={[5, 0]}>
-        <div className="world-label">{awakened ? "⚡ 暴雨守卫 · 章节 Boss" : "风暴已平息"}</div>
-      </Html>
-    </group>
-  );
-}
-
 function Npc({ id }: { id: CharacterId }) {
   const p = NPCS[id];
   const stage = useGame((s) => s.stage);
@@ -629,7 +578,6 @@ export function World() {
       <Well />
       <Landmark />
       <VillageMarket />
-      <StormGuardian />
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />
