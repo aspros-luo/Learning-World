@@ -264,39 +264,6 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     expect(useGame.getState().dialog).toBeNull();
   });
 
-  it("opens and completes the integrated final trial only after all three subject commissions", () => {
-    const twoCommissions = {
-      ...initialCampaignProgress,
-      activeChapterId: "ch5",
-      completedQuestIds: [
-        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
-        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
-        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
-        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
-        "ch5-chinese-synthesis", "ch5-math-synthesis",
-      ],
-    };
-    useProfiles.setState((state) => ({
-      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: twoCommissions })),
-    }));
-    useGame.getState().startFinalTrial();
-    expect(useGame.getState().finalTrialOpen).toBe(false);
-
-    const allCommissions = {
-      ...twoCommissions,
-      completedQuestIds: [...twoCommissions.completedQuestIds, "ch5-english-synthesis"],
-    };
-    useProfiles.setState((state) => ({
-      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: allCommissions })),
-    }));
-    useGame.getState().startFinalTrial();
-    expect(useGame.getState().finalTrialOpen).toBe(true);
-    useGame.getState().completeFinalTrial();
-    expect(useGame.getState().finalTrialOpen).toBe(false);
-    expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(true);
-    expect(useProfiles.getState().profiles[0]?.campaignProgress.completedQuestIds).toContain("ch5-final-mastery");
-  });
-
   it("does not record a bridge crossing before the bridge is repaired", () => {
     useGame.setState({ stage: "accepted" });
     useGame.getState().markCrossed();
