@@ -386,6 +386,9 @@ function VillageRecordsStation() {
 
 function Landmark() {
   const crystal = useRef<THREE.Mesh>(null);
+  const messageReceived = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.completedQuestIds.includes("ch1-english-first-contact") ?? false,
+  );
   useFrame(({ clock }) => {
     if (crystal.current) {
       crystal.current.rotation.y = clock.elapsedTime * 0.8;
@@ -412,9 +415,9 @@ function Landmark() {
         <octahedronGeometry args={[1, 0]} />
         <meshStandardMaterial color="#9ff0ff" emissive="#4fd8ff" emissiveIntensity={1.2} flatShading />
       </mesh>
-      <pointLight position={[0, 8.6, 0]} color="#7fe8ff" intensity={20} distance={18} />
+      <pointLight position={[0, 8.6, 0]} color={messageReceived ? "#ffc66b" : "#7fe8ff"} intensity={messageReceived ? 28 : 20} distance={18} />
       <Html position={[0, 10.3, 0]} center distanceFactor={18} zIndexRange={[5, 0]}>
-        <div className="world-label world-label-landmark">村口驿站信号塔</div>
+        <div className="world-label world-label-landmark">{messageReceived ? "商队讯息已接收" : "村口驿站信号塔"}</div>
       </Html>
     </group>
   );
