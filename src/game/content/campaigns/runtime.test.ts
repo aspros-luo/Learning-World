@@ -35,6 +35,23 @@ describe("campaign runtime", () => {
     ]);
   });
 
+  it("anchors Chapter 1 first-teaching and transfer exercises in the village recovery story", () => {
+    const objectiveIds = new Set(getCampaignQuests().flatMap(getQuestObjectiveIds));
+    expect(objectiveIds.size).toBe(12);
+    for (const objectiveId of objectiveIds) {
+      const storyExercises = exercises.filter((exercise) =>
+        exercise.objectiveId === objectiveId && exercise.phase !== "review",
+      );
+      expect(storyExercises, objectiveId).toHaveLength(3);
+      for (const exercise of storyExercises) {
+        expect(exercise.context, exercise.id).toMatch(/^ch1-/);
+        expect(exercise.contextText, exercise.id).toBeTruthy();
+        expect(exercise.prompt, exercise.id).toBeTruthy();
+        expect(exercise.explanation, exercise.id).toBeTruthy();
+      }
+    }
+  });
+
   it("groups each chapter's lessons by location so the mainline never sends the player back to a previous NPC", () => {
     for (const chapter of campaignData.chapters) {
       const visited = new Set<string>();
