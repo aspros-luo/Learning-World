@@ -154,13 +154,17 @@ export const FOREST_OBSTACLES: Circle[] = [
   { x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 },
 ];
 
+export const HERITAGE_COLUMNS = [
+  { x: -18, z: -9, r: 3, height: 4.5 },
+  { x: -17, z: 10, r: 2.8, height: 3.8 },
+  { x: -6, z: -15, r: 3, height: 5 },
+  { x: 11, z: -14, r: 3.1, height: 4.2 },
+  { x: 20, z: -8, r: 2.7, height: 3.7 },
+  { x: 21, z: 11, r: 3, height: 4.6 },
+] as const;
+
 export const HERITAGE_STRUCTURES: Circle[] = [
-  { x: -18, z: -9, r: 3 },
-  { x: -17, z: 10, r: 2.8 },
-  { x: -6, z: -15, r: 3 },
-  { x: 11, z: -14, r: 3.1 },
-  { x: 20, z: -8, r: 2.7 },
-  { x: 21, z: 11, r: 3 },
+  ...HERITAGE_COLUMNS.map(({ x, z, r }) => ({ x, z, r })),
   { x: 5, z: -15, r: 4 },
 ];
 
