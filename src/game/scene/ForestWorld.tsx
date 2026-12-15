@@ -111,6 +111,8 @@ export function ForestWorld() {
   const nextQuest = getNextCampaignQuest(progress);
   const active = progress.activeQuestId;
   const isNextFor = (npcId: string) => !active && nextQuest?.npcId === npcId;
+  const signalPatternReady = progress.completedQuestIds.includes("ch2-signal-pattern-design");
+  const beaconLit = progress.completedQuestIds.includes("ch2-english-visitor-message");
   return (
     <group>
       <ForestWaypoint />
@@ -148,12 +150,30 @@ export function ForestWorld() {
         </mesh>
         <mesh position={[0, 1.55, 0]}>
           <octahedronGeometry args={[0.55, 0]} />
-          <meshStandardMaterial color="#9ff0ff" emissive="#4fd8ff" emissiveIntensity={1.3} />
+          <meshStandardMaterial
+            color={beaconLit ? "#d8fbff" : signalPatternReady ? "#9ff0ff" : "#788f91"}
+            emissive={beaconLit ? "#4fd8ff" : signalPatternReady ? "#287e9c" : "#263f42"}
+            emissiveIntensity={beaconLit ? 2.4 : signalPatternReady ? 1.15 : 0.2}
+          />
         </mesh>
-        <pointLight position={[0, 2, 0]} color="#7fe8ff" intensity={8} distance={10} />
+        {signalPatternReady && (
+          <mesh position={[0, 0.72, 0]} rotation-x={-Math.PI / 2}>
+            <ringGeometry args={[1.9, 2.15, 40]} />
+            <meshBasicMaterial color={beaconLit ? "#72e9ff" : "#58b8d2"} transparent opacity={beaconLit ? 0.95 : 0.55} side={THREE.DoubleSide} />
+          </mesh>
+        )}
+        {beaconLit && (
+          <mesh position={[0, 5.2, 0]}>
+            <cylinderGeometry args={[0.08, 0.38, 8, 10, 1, true]} />
+            <meshBasicMaterial color="#8beaff" transparent opacity={0.22} depthWrite={false} side={THREE.DoubleSide} />
+          </mesh>
+        )}
+        <pointLight position={[0, 2, 0]} color="#7fe8ff" intensity={beaconLit ? 18 : signalPatternReady ? 8 : 1.5} distance={beaconLit ? 22 : 10} />
 
         <Html position={[0, 2.5, 0]} center distanceFactor={14}>
-          <div className="world-label">森林规律之石</div>
+          <div className="world-label">
+            {beaconLit ? "森林信标 · 已稳定点亮" : signalPatternReady ? "信号石阵 · 图案已校准" : "古代信号石阵"}
+          </div>
         </Html>
       </group>
       <ForestNpc id="forest-archivist" title="森林档案员" robe="#6b8cbd" available={isNextFor("forest-archivist")} />
