@@ -21,7 +21,7 @@ function getPendingQuestStep(
   quest: NonNullable<ReturnType<typeof getCampaignQuest>>,
   objectives: Record<string, ObjectiveProgress | undefined>,
 ): { objectiveId: string; phase: "understand" | "apply" | "transfer" | "review" } | null {
-  const phases: LearningPhase[] = quest.requiredActivityPhases;
+  const phases: LearningPhase[] = quest.requiredActivityPhases ?? ["understand", "apply"];
   for (const phase of phases) {
     const objectiveId = getQuestObjectiveIds(quest).find((id) => !objectives[id]?.successfulPhases.includes(phase));
     if (objectiveId) return { objectiveId, phase };
@@ -87,6 +87,8 @@ export function LearningStudio() {
     && battleProgress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
+  const activeBossObjectiveOrder = activeBoss?.assessmentObjectiveOrder ?? activeBossObjectiveIds;
+  const activeBossNextObjectiveId = activeBossObjectiveOrder.find((id) => !profile?.battleProgress.completedObjectiveIds.includes(id));
   const handbookObjectiveIds = Object.keys(profile?.record.objectives ?? {});
   const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossId ? activeBossObjectiveIds : handbookObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest?.subject ?? null;
@@ -100,12 +102,8 @@ export function LearningStudio() {
         : undefined;
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
-      const orderedObjectiveIds = activeBoss?.assessmentObjectiveOrder ?? activeBossObjectiveIds;
-      const nextObjectiveId = orderedObjectiveIds.find((id) =>
-        !profile?.battleProgress.completedObjectiveIds.includes(id),
-      );
       const nextBossExercise = bossExercises.find((item) =>
-        item.objectiveId === nextObjectiveId
+        item.objectiveId === activeBossNextObjectiveId
         && item.assessmentDifficulty === activeBoss?.difficulty
         && item.phase === activeBoss?.requiredPhase
         && canAttemptExercise(item, record),
@@ -130,7 +128,7 @@ export function LearningStudio() {
     const sourceExercises = activeBoss ? bossExercises : exercises;
     return sourceExercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeBoss || exercise.assessmentDifficulty === activeBoss.difficulty) &&
+      (!activeBoss || (exercise.assessmentDifficulty === activeBoss.difficulty && exercise.objectiveId === activeBossNextObjectiveId)) &&
       (activeQuest
         ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
         : learningObjectiveIds.includes(exercise.objectiveId)) &&
@@ -138,12 +136,12 @@ export function LearningStudio() {
       (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase) &&
       canAttemptExercise(exercise, record),
     );
-  }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), profile?.record]);
+  }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record]);
   const sourceExercises = activeBoss ? bossExercises : exercises;
   const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
     learningObjectiveIds.includes(exercise.objectiveId) &&
-    (!activeBoss || exercise.assessmentDifficulty === activeBoss.difficulty) &&
+    (!activeBoss || (exercise.assessmentDifficulty === activeBoss.difficulty && exercise.objectiveId === activeBossNextObjectiveId)) &&
     (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
   const record = profile?.record ?? emptyLearningRecord;
@@ -192,6 +190,7 @@ export function LearningStudio() {
   };
 
   const changeSubject = (nextSubject: Subject) => {
+    if (activeBossId || (activeQuestSubject && nextSubject !== activeQuestSubject)) return;
     setSubject(nextSubject);
     const currentRecord = profile?.record ?? emptyLearningRecord;
     const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, currentRecord.objectives) : null;
