@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove } from "./world";
+import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -201,8 +201,29 @@ describe("Knowledge Forest interactables", () => {
     }
   });
 
+  it("keeps the route from the activated beacon to the Forest Guardian traversable", () => {
+    const approach = (from: { x: number; z: number }, to: { x: number; z: number }, clearance: number) => {
+      const length = Math.hypot(to.x - from.x, to.z - from.z);
+      return { x: from.x + (to.x - from.x) / length * clearance, z: from.z + (to.z - from.z) / length * clearance };
+    };
+    const from = approach(FOREST_PATTERN_STONE, FOREST_GUARDIAN, 2.4);
+    const to = approach(FOREST_GUARDIAN, FOREST_PATTERN_STONE, 1.3);
+    let position = { ...from };
+    const distance = Math.hypot(to.x - from.x, to.z - from.z);
+    const steps = Math.ceil(distance / 0.35);
+    for (let step = 1; step <= steps; step++) {
+      const ratio = step / steps;
+      const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+      position = resolveMove(position.x, position.z, target.x, target.z, true, FOREST_OBSTACLES, false);
+      expect(position.x).toBeCloseTo(target.x);
+      expect(position.z).toBeCloseTo(target.z);
+    }
+  });
+
   it("protects the forest clue landmark from walking through it", () => {
     expect(FOREST_OBSTACLES).toContainEqual({ x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 });
+    expect(Math.abs(FOREST_GUARDIAN.x)).toBeLessThan(30);
+    expect(Math.abs(FOREST_GUARDIAN.z)).toBeLessThan(30);
   });
 });
 
