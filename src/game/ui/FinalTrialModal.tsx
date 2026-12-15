@@ -4,29 +4,37 @@ import { useGame } from "../store";
 const QUESTIONS = [
   {
     subject: "语文 · 阅读判断",
-    context: "天刚亮，山谷里还有薄雾。小禾听见东边传来三声短促的鸟鸣。她没有立刻出发，而是把声音方向和地图上的溪流位置对照，才决定沿着东侧小路寻找队友。",
-    prompt: "哪条信息最能说明小禾不是凭感觉选择路线？",
-    options: ["她看见山谷里有薄雾。", "她把鸟鸣方向和地图上的溪流位置进行对照。", "她决定沿着小路寻找队友。"],
+    context: "调查记录：北侧山路因雨水冲刷暂时封闭；东侧石路干燥，沿途路标清楚；地图必须在日落前送到访客站。",
+    prompt: "哪条结论最有证据支持？",
+    options: ["北侧山路一定是最快路线。", "东侧石路适合作为送图路线，并且要在日落前抵达。", "先等待所有道路都恢复原状再决定。"],
     answer: 1,
-    explanation: "她把现场观察与地图信息相互印证，再作出判断。"
+    explanation: "结论同时依据道路状态、路标情况和送达时间要求。"
   },
   {
     subject: "数学 · 综合建模",
-    context: "四个营地每个需要 18 个能量晶体。仓库里共有 80 个晶体。",
+    context: "四个营地每个需要18个能量晶体。仓库里共有80个晶体。",
     prompt: "给四个营地各分配足够的晶体后，还剩多少个？",
-    options: ["8 个", "12 个", "18 个"],
+    options: ["8个", "12个", "18个"],
     answer: 0,
-    explanation: "先算总需求：4 × 18 = 72，再算剩余：80 − 72 = 8。"
+    explanation: "总需求是4×18=72，剩余80−72=8个。"
   },
   {
     subject: "English · Read the instruction",
-    context: "“Walk past the fountain. Turn left at the blue tower. Wait beside the stone gate.”",
-    prompt: "Where should the explorer wait?",
-    options: ["Beside the fountain.", "At the blue tower.", "Beside the stone gate."],
-    answer: 2,
-    explanation: "The last instruction says: “Wait beside the stone gate.”"
+    context: "“Use the east path. The north path is closed. Deliver the map before sunset.”",
+    prompt: "Which plan follows the instruction?",
+    options: ["Take the north path after sunset.", "Use the east path and deliver the map before sunset.", "Wait beside the north path."],
+    answer: 1,
+    explanation: "The instruction says to use the east path and deliver the map before sunset."
+  },
+  {
+    subject: "综合应用 · 形成完整方案",
+    context: "你已经确认东侧道路安全、北侧道路封闭；四个营地各需要18个能量晶体，仓库有80个；英语指令要求在日落前沿东侧道路送达地图。",
+    prompt: "哪份方案同时符合阅读证据、数学计算和英语指令？",
+    options: ["沿北路送图，给每个营地18个晶体，剩余8个。", "日落前沿东路送图，给每个营地18个晶体，并保留8个备用晶体。", "日落后沿东路送图，给每个营地20个晶体。"],
+    answer: 1,
+    explanation: "东路安全且符合英语指令；4×18=72，80−72=8，因此应保留8个备用晶体。"
   }
-] as const;
+] as const;;
 
 export function FinalTrialModal() {
   const open = useGame((state) => state.finalTrialOpen);
