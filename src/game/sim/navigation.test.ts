@@ -14,7 +14,7 @@ describe("guided campaign navigation", () => {
       .toMatchObject({ x: expect.any(Number), z: 0, label: "走过修好的小桥" });
   });
 
-  it("routes the seven village lessons in one linear chain without clue-site detours", () => {
+  it("routes all ten village lessons in one linear chain without clue-site detours", () => {
     const solved = { ...initialProgress, stage: "solved" as const };
     let campaign = { ...initialCampaignProgress, crossedBridge: true };
     const quests = getCampaignQuests();
