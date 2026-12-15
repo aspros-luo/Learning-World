@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { migrateProfileState, useProfiles } from "./profiles";
-import { getCampaignQuestsForChapter as requireCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
 
@@ -121,7 +121,7 @@ describe("learner profile progress", () => {
 
   it("preserves partial Chapter 3 progress and learning evidence when restoring a legacy save", () => {
     const previousQuestIds = ["ch1", "ch2"].flatMap((chapterId) =>
-      requireCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+      getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
     );
     const migrated = migrateProfileState({
       profiles: [{
