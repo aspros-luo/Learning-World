@@ -104,7 +104,16 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
-      return { ...profile, campaignProgress: normalizedProgress, battleProgress };
+      const record = profile.record ?? emptyLearningRecord;
+      const normalizedRecord: LearningRecord = {
+        ...record,
+        objectives: Object.fromEntries(Object.entries(record.objectives ?? {}).map(([objectiveId, progress]) => [objectiveId, {
+          ...progress,
+          verifiedPhases: progress.verifiedPhases ?? progress.successfulPhases ?? [],
+          selfAssessmentAttempts: progress.selfAssessmentAttempts ?? 0,
+        }])),
+      };
+      return { ...profile, record: normalizedRecord, campaignProgress: normalizedProgress, battleProgress };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
   };
