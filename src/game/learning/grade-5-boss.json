@@ -2809,52 +2809,20 @@
       "phase": "apply",
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-en5-reading",
-      "contextText": "City Guide: The Science Hall opens at 10:00. The garden closes at 5:00. Meet your guide at the fountain.",
-      "prompt": "Where should the visitors meet the guide?",
+      "contextText": "Visitor Schedule\nThe City Museum opens at 9:00 a.m. and closes at noon.\nThe Science Hall opens at 1:00 p.m.\nMeet the guide at the East Gate at 8:50 a.m.",
+      "prompt": "Which plan matches the visitor schedule?",
       "choices": [
         {
           "id": "a",
-          "label": "At the Science Hall"
+          "label": "Meet at the East Gate at 8:50 a.m., then visit the City Museum."
         },
         {
           "id": "b",
-          "label": "At the garden"
+          "label": "Meet at the Science Hall at noon."
         },
         {
           "id": "c",
-          "label": "At the fountain"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "c"
-        ]
-      },
-      "hint": "Look for the sentence that tells the meeting place.",
-      "explanation": "“Meet your guide at the fountain” clearly gives the meeting place."
-    },
-    {
-      "id": "ch3-boss-advanced-en5-reading",
-      "objectiveId": "en5-reading",
-      "subject": "english",
-      "phase": "transfer",
-      "assessmentDifficulty": "advanced",
-      "context": "city-colossus-advanced-en5-reading",
-      "contextText": "Visitor Plan: First, visit the City Museum at 9:30. Then walk to the Science Hall for a 11:00 show. The garden closes at 5:00. The group must meet at the fountain before the first visit.",
-      "prompt": "Which plan follows the information?",
-      "choices": [
-        {
-          "id": "a",
-          "label": "Meet at the fountain first, visit the museum at 9:30, then go to the Science Hall for the 11:00 show"
-        },
-        {
-          "id": "b",
-          "label": "Go to the garden at 11:00, then meet at the fountain"
-        },
-        {
-          "id": "c",
-          "label": "Visit the Science Hall before meeting, and skip the museum"
+          "label": "Visit the museum after it closes at noon."
         }
       ],
       "answer": {
@@ -2863,8 +2831,40 @@
           "a"
         ]
       },
-      "hint": "Combine the meeting place, time, and sequence words such as “first” and “then”.",
-      "explanation": "The note says to meet at the fountain before the first visit, then visit the museum at 9:30 and the Science Hall at 11:00."
+      "hint": "Check the meeting place and time first, then compare them with the museum's opening hours.",
+      "explanation": "The group must meet at the East Gate at 8:50 a.m.; the museum opens at 9:00 a.m., so this plan follows the schedule."
+    },
+    {
+      "id": "ch3-boss-advanced-en5-reading",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-en5-reading",
+      "contextText": "International Team Plan\nMeet at the West Gate at 9:10 a.m.\nBus 2 leaves at 9:20 for the City Museum, which closes at 11:30.\nThe Science Hall show starts at 1:00 p.m.\nThe garden is closed on Monday.",
+      "prompt": "Which plan correctly combines the meeting time, transport, opening hours and next activity?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Meet at the West Gate at 9:10, take Bus 2 at 9:20, visit the museum before 11:30, then attend the 1:00 show."
+        },
+        {
+          "id": "b",
+          "label": "Meet at the garden on Monday, then take Bus 2 after the 1:00 show."
+        },
+        {
+          "id": "c",
+          "label": "Arrive at the museum after 11:30, then expect it to remain open for the visit."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Check all four constraints: where and when to meet, which bus to take, when the museum closes, and when the show begins.",
+      "explanation": "The group meets at 9:10, takes Bus 2 at 9:20, visits the museum before its 11:30 closing time, and attends the 1:00 p.m. show. The garden is not an option on Monday."
     }
   ]
 }
