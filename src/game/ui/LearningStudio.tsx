@@ -101,8 +101,8 @@ export function LearningStudio() {
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    const pendingObjectiveId = learningObjectiveIds.length > 0
-      ? learningObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
+    const pendingObjectiveId = activeQuest
+      ? activeObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
       : undefined;
     return exercises.filter((exercise) =>
       exercise.subject === subject &&
@@ -119,8 +119,8 @@ export function LearningStudio() {
   );
   const record = profile?.record ?? emptyLearningRecord;
   const recommendedExercise = useMemo(() => {
-    if (learningObjectiveIds.length > 0) {
-      const pendingObjectiveId = learningObjectiveIds.find((id) =>
+    if (activeQuest && activeQuestSubject) {
+      const pendingObjectiveId = activeObjectiveIds.find((id) =>
         !record.objectives[id]?.successfulPhases.includes("understand"),
       );
       if (pendingObjectiveId) {
