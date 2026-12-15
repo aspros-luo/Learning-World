@@ -88,6 +88,7 @@ function BattlePanel() {
   const useSkill = useProfiles((state) => state.useBattleSkill);
   const openLearning = useGame((state) => state.setLearningOpen);
   const progress = profile?.battleProgress;
+  useEffect(() => { if (progress?.activeBossId) setCollapsed(false); }, [progress?.activeBossId]);
   if (!profile || !progress) return null;
 
   const activeBoss = getBoss(progress.activeBossId);
@@ -99,7 +100,6 @@ function BattlePanel() {
     && progress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((subject) => progress.coveredSubjects.includes(subject));
   const latestDefeated = progress.defeatedBossIds[progress.defeatedBossIds.length - 1];
-  useEffect(() => { if (progress.activeBossId) setCollapsed(false); }, [progress.activeBossId]);
   if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
 
   return (
