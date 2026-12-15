@@ -507,23 +507,9 @@ function VillageStoryMilestones() {
   return (
     <group>
       {festivalAnnounced && (
-        <group position={[25, 0, 2.2]}>
-          <mesh position={[0, 1.15, 0]} castShadow>
-            <boxGeometry args={[1.9, 1.7, 0.16]} />
-            <meshStandardMaterial color="#80502f" />
-          </mesh>
-          <mesh position={[0, 1.18, 0.1]}>
-            <boxGeometry args={[1.55, 1.35, 0.035]} />
-            <meshStandardMaterial color="#f5e7c8" />
-          </mesh>
-          <mesh position={[0, 2.08, 0]}>
-            <boxGeometry args={[2.05, 0.18, 0.2]} />
-            <meshStandardMaterial color="#bd7542" />
-          </mesh>
-          <Html position={[0, 2.65, 0]} center distanceFactor={13} zIndexRange={[4, 0]}>
-            <div className="world-label">晨光村重建庆典公告</div>
-          </Html>
-        </group>
+        <Html position={[23.2, 3.55, 6.2]} center distanceFactor={13} zIndexRange={[4, 0]}>
+          <div className="world-label">晨光村重建庆典公告已张贴</div>
+        </Html>
       )}
       {festivalPlanned && (
         <group position={[21.2, 0, 5.2]}>
