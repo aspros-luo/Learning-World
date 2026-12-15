@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import bossPack from "./grade-5-boss.json";
+import starterPack from "./grade-5-starter.json";
 import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 
 const exercises = bossPack.exercises as Exercise[];
@@ -24,6 +25,17 @@ describe("Chapter 1 Boss assessment content", () => {
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply" satisfies LearningPhase);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer" satisfies LearningPhase);
       expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+    }
+  });
+
+  it("uses fresh assessment contexts instead of replaying mainline questions", () => {
+    const mainlineIds = new Set(starterPack.exercises.map((exercise) => exercise.id));
+    for (const assessment of exercises) {
+      expect(mainlineIds.has(assessment.id)).toBe(false);
+      const mainlineContexts = starterPack.exercises
+        .filter((exercise) => exercise.objectiveId === assessment.objectiveId)
+        .map((exercise) => exercise.context);
+      expect(mainlineContexts).not.toContain(assessment.context);
     }
   });
 
