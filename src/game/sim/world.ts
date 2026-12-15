@@ -68,6 +68,7 @@ export const HOUSES: House[] = [
 ];
 export const WELL = { x: -6, z: 2.5 };
 export const LANDMARK = { x: 19, z: -3 };
+export const STORM_ALTAR = { x: 26, z: -8, r: 1.35 };
 export const MARKET_STALLS = [
   { x: 19.2, z: 6.2, r: 1.15 },
   { x: 23.2, z: 6.2, r: 1.15 },
@@ -106,7 +107,7 @@ function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: numbe
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [...Object.values(NPCS), SPAWN, WELL, ...MARKET_STALLS];
+  const spots = [...Object.values(NPCS), SPAWN, WELL, STORM_ALTAR, ...MARKET_STALLS];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
@@ -205,6 +206,7 @@ export const OBSTACLES: Circle[] = [
   ...Object.values(NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: WELL.x, z: WELL.z, r: 1.1 },
   { x: LANDMARK.x, z: LANDMARK.z, r: 2.2 },
+  { x: STORM_ALTAR.x, z: STORM_ALTAR.z, r: STORM_ALTAR.r },
   ...MARKET_STALLS.map(({ x, z, r }) => ({ x, z, r })),
 ];
 
