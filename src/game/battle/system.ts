@@ -72,6 +72,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-storm-guardian-advanced", chapterId: "ch1", title: "暴雨守卫·风暴形态", subtitle: "晨光村综合课堂 · 进阶挑战（12项独立迁移）",
     tier: "chapter", difficulty: "advanced", scenarioTitle: "风暴救援行动", scenarioDescription: "风暴守卫封住了山谷出口。救援行动需要你交替完成三类任务：记录并判断现场信息，读懂商队的英文求援讯息，核算木料与补给并选择简便算法。每一步都与同一场救援有关，语文、英语和数学缺一不可。",
+    assessmentObjectiveOrder: ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context", "ma5-u2-kp05", "zh5-u1-kp03", "en5-dialogue", "ma5-u2-kp02", "zh5-u1-kp05", "ma5-u2-kp03", "zh5-u1-kp02", "ma5-u2-kp04", "zh5-u1-kp04"],
     requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
     maxHealth: 180, rewardXp: 160, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
   },
