@@ -1,57 +1,68 @@
-# Learning World Battle System
+# Learning World Chapter Boss System
 
 ## Product intent
 
-Combat is a visible feedback layer for learning evidence, not a separate RPG and not a punishment for mistakes.
+Boss 是每章的最后一节课，也是章节综合考核。它不是独立于学习系统的刷怪玩法，也不是额外的综合提升入口。
 
-- Daily exploration and ordinary commissions remain the default learning loop.
-- Chapter BOSS encounters act as chapter/unit practice.
-- The midterm BOSS acts as a provisional first-half assessment.
-- The final BOSS acts as a provisional whole-grade assessment.
-- Teacher-authored lesson plans and custom side quests remain deferred.
+- 主线任务负责首次教学、情境应用和明确声明的迁移活动。
+- 学习手册负责随时查阅、巩固、迁移练习和延迟复习。
+- Boss 负责检验本章知识能否在新情境中迁移应用。
+- 击败 Boss 才能进入下一章。
 
-## Encounter progression
+## Chapter progression
 
-| Encounter | Unlock condition | Assessment scope |
-|---|---|---|
-| Broken Bridge Guardian | Chapter 1 Chinese commission completed | The required Chinese commission objectives; introduces combos and skills |
-| Thorn Ranger | Chapter 2 Chinese commission completed | The required Chinese commission objectives; an early forest encounter |
-| Mistwood Warden | All Chapter 2 subject commissions completed | All mapped Chapter 2 source objectives |
-| Chronology Sentinel (midterm) | All Chapter 1 and Chapter 2 commissions completed | All mapped source objectives from Chapters 1–2 |
-| Gear Colossus | All Chapter 3 subject commissions completed | All mapped Chapter 3 source objectives |
-| Echo Keeper | All Chapter 4 subject commissions completed | All mapped Chapter 4 source objectives |
-| Star Knowledge Guardian (final) | All Chapter 5 subject commissions completed | All 74 currently mapped source objectives across the five chapters |
+| Chapter | Basic Boss | Advanced Boss | Mainline unlock |
+|---|---|---|---|
+| 晨光村 | 暴雨守卫 | 风暴回响者 | 完成 10 节主线课 |
+| 知识森林 | 迷雾树灵 | 远古森林之心 | 完成 9 节主线课 |
+| 智慧之城 | 齿轮巨像 | 城市核心机神 | 完成 7 节主线课 |
+| 诗与文明 | 回响守护者 | 文明回响巨像 | 完成 11 节主线课 |
+| 星辰试炼 | 星辰知识守护者 | 星辰知识守护者·终极形态 | 完成 5 节主线课 |
 
-The midterm scope currently uses Chapters 1–2 as a provisional game boundary. It must be reconciled with the actual textbook/semester schedule before being described as an official school midterm. The final encounter currently uses all 74 mapped objectives; this is not proof that the official Grade 5 curriculum is fully covered.
+每章只提供基础、进阶两个难度。孩子可以自由选择，不要求先通过基础版。击败任意一个版本即可记录本章 Boss 通关并开启下一章；进阶挑战提供额外奖励，不是额外的剧情门槛。
 
-BOSS encounters are currently optional and do not block the main campaign. This avoids unexpectedly locking existing saves or turning story progression into a test gate. Mandatory assessment gates require a separate product decision and migration plan.
+第五章 Boss 的考核范围覆盖五章全部 74 个知识目标，是五年级全年综合考试。它取代旧的独立最终试炼弹窗，不再存在第二套终章入口。
+
+## Assessment scope
+
+| Chapter | Basic minimum unique objectives | Advanced minimum unique objectives |
+|---|---:|---:|
+| 晨光村 | 8 / 12 | 12 / 12 |
+| 知识森林 | 11 / 22 | 18 / 22 |
+| 智慧之城 | 7 / 14 | 12 / 14 |
+| 诗与文明 | 11 / 22 | 18 / 22 |
+| 全年终章 | 37 / 74 | 60 / 74 |
+
+所有 Boss 都要求语文、数学、英语三科覆盖。章节 Boss 只从本章来源目标中抽题；第五章全年 Boss 从五章全部目标中抽题。Boss 不得考查尚未在主线中首次教学的目标，课程覆盖测试负责防止出现未教先考。
+
+基础 Boss 使用当前可用的章节练习；进阶 Boss 要求独立迁移阶段证据。进阶难度不能仅靠放大数字或增加题干长度制造；应改变条件、信息组织方式和实际应用情境。
 
 ## Combat rules
 
-1. A valid correct learning attempt on a new objective creates one hit.
-2. A hit increases combo, deals damage, and adds energy. No speed bonus is granted.
-3. An objective can contribute only once per encounter; repeating it cannot farm damage, combo, energy, or rewards.
-4. A wrong answer resets combo only. It does not remove health, energy, objective evidence, or earned rewards.
-5. A BOSS victory requires the configured number of distinct objectives and coverage of every required subject.
-6. Skills spend energy and have distinct roles: Lightning Strike deals burst damage, Knowledge Shield protects one combo from a wrong answer, and Final Burst deals heavy damage. Skills cannot bypass objective/subject coverage.
-7. Health thresholds provide three readable phases: opening, guarded, and final.
-8. Battle progress, defeated BOSS IDs, and accumulated battle rewards are stored per learner, not in the shared world save.
+1. 一次有效的正确学习尝试在当前 Boss 战中为一个新知识目标记一次命中。
+2. 命中增加连击、造成伤害并积累能量；不按答题速度奖励。
+3. 一个知识目标在同一次 Boss 战中只能贡献一次，不能重复刷伤害、连击或能量。
+4. 答错只重置连击，不扣除生命、能量、学习证据或已获得奖励。
+5. Boss 胜利必须达到配置的不同知识目标数量，并覆盖所有要求学科。
+6. 技能分别承担爆发伤害、保护连击和终结伤害；不能绕过知识目标或学科覆盖要求。
+7. 生命值阈值提供试探、防御、决胜三个可读阶段。
+8. Boss 状态、击败记录和奖励按学习者独立保存。
 
 ## Implementation boundaries
 
-- `src/game/battle/system.ts` owns pure BOSS definitions and battle rules.
-- `src/game/learning/profiles.ts` persists battle progress with each learner profile and migrates older saves.
-- `src/game/ui/LearningStudio.tsx` converts accepted learning evidence into battle hits and presents skill controls/feedback.
-- `src/game/ui/Hud.tsx` presents unlocked encounters and battle status.
-- `src/game/scene/BossAvatar.tsx` renders the current chapter's unlocked or active guardian in the 3D world.
-- The battle layer reads campaign source objective mappings; it does not duplicate the curriculum list or modify mastery rules.
+- `src/game/battle/system.ts`：Boss 定义、难度、考核范围与纯战斗规则。
+- `src/game/learning/profiles.ts`：按学习者保存 Boss 进度，并在胜利后写入章节通关状态。
+- `src/game/ui/LearningStudio.tsx`：把有效学习证据转换为 Boss 命中，展示题目、反馈与技能。
+- `src/game/ui/Hud.tsx`：显示 Boss 入口、基础/进阶选择、战斗状态和奖励；本章 Boss 可挑战时自动展开。
+- `src/game/scene/BossAvatar.tsx`：呈现当前章节的 Boss 形象。
+
+Boss 读取 Campaign 中的课程目标，不在战斗代码中复制知识点清单，也不负责改变学习掌握规则。
 
 ## Deferred work
 
-- Distinct BOSS attack patterns and phase-specific mechanics.
-- Full attack/impact/victory animations, audio, and richer character art.
-- Human playtesting and balance tuning on Mac and iPad.
-- Teacher-uploaded lesson plans, AI extraction, reviewed custom objectives, and teacher-created BOSS/side quests.
-- Official semester/unit exam mapping based on verified textbook editions.
+- Boss 专属攻击模式与阶段演出。
+- 更完整的命中、受击、胜利动画和音效。
+- Mac 与 iPad 的完整试玩和难度平衡。
+- 真实教材核验与题目答案、解释和难度审核。
 
-Keep the BOSS system as a reusable assessment wrapper. Do not move curriculum mastery logic into combat code, and do not let custom teacher content mutate the official campaign.
+Boss 必须保持为学习证据的可视化考核层，不要把课程掌握逻辑迁入战斗代码。
