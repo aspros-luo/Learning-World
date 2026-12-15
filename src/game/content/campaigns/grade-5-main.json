@@ -50,6 +50,14 @@
       "requiredCompletedQuestIds": [
         "ch2-chinese-reading"
       ]
+    },
+    {
+      "id": "city-blueprint-observation",
+      "title": "城市规划图观察线索",
+      "chapterId": "ch3",
+      "requiredCompletedQuestIds": [
+        "ch3-chinese-expression"
+      ]
     }
   ],
   "chapters": [
@@ -274,6 +282,10 @@
             "zh5-u6-kp02",
             "zh5-u6-kp03",
             "zh5-u6-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u5-kp01",
+            "zh5-u6-kp01"
           ]
         },
         {
@@ -294,6 +306,12 @@
             "ma5-u6-kp03",
             "ma5-u6-kp04",
             "ma5-u6-kp05"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u6-kp01"
+          ],
+          "requiredClueIds": [
+            "city-blueprint-observation"
           ]
         },
         {
@@ -308,6 +326,10 @@
           "masteryGate": true,
           "sourceKnowledgePointIds": [],
           "sourceLanguageObjectiveIds": [
+            "en5-dialogue",
+            "en5-reading"
+          ],
+          "activityObjectiveIds": [
             "en5-dialogue",
             "en5-reading"
           ]
