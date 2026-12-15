@@ -25,8 +25,6 @@ export interface Progress {
   coins: number;
   rewardClaimed: boolean;
   crossedBridge: boolean;
-  /** @deprecated Legacy save field; retained only for old save compatibility. */
-  lighthouseBriefed: boolean;
 }
 
 export const initialProgress: Progress = {
@@ -35,7 +33,6 @@ export const initialProgress: Progress = {
   coins: 0,
   rewardClaimed: false,
   crossedBridge: false,
-  lighthouseBriefed: false,
 };
 
 export interface AnswerResult {
