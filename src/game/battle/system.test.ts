@@ -6,8 +6,9 @@ import {
 } from "./system";
 
 const CH1_QUESTS = [
-  "ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter",
-  "ch1-festival-story", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-english-first-contact",
+  "ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply",
+  "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report",
+  "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit",
 ];
 
 describe("chapter Boss assessment", () => {
@@ -19,9 +20,9 @@ describe("chapter Boss assessment", () => {
 
   it("offers freely selectable basic and advanced difficulties", () => {
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS))
-      .toMatchObject({ activeBossId: "ch1-bridge-guardian", bossHealth: 90 });
+      .toMatchObject({ activeBossId: "ch1-bridge-guardian", bossHealth: 110 });
     expect(startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS))
-      .toMatchObject({ activeBossId: "ch1-storm-guardian-advanced", bossHealth: 145 });
+      .toMatchObject({ activeBossId: "ch1-storm-guardian-advanced", bossHealth: 180 });
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS.slice(0, -1))).toEqual(initialBattleProgress);
   });
 
@@ -32,6 +33,11 @@ describe("chapter Boss assessment", () => {
     expect(abandoned).toMatchObject({ activeBossId: null, bossHealth: 0, completedObjectiveIds: [], coveredSubjects: [] });
     expect(abandoned.defeatedBossIds).toEqual([]);
     expect(abandoned.totalCorrectHits).toBe(progress.totalCorrectHits);
+  });
+
+  it("makes the advanced Boss require all twelve Chapter 1 objectives", () => {
+    expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
+    expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
   });
 
   it("uses all twelve selected objectives for the Chapter 1 assessment", () => {
