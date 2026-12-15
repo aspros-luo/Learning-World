@@ -169,9 +169,9 @@ function blocked(x: number, z: number, repaired: boolean, obstacles: Circle[], w
 }
 
 /** Moves from (px,pz) toward (nx,nz), sliding along whichever axis stays free. */
-export function resolveMove(px: number, pz: number, nx: number, nz: number, repaired: boolean, obstacles: Circle[] = OBSTACLES) {
-  if (!blocked(nx, nz, repaired, obstacles)) return { x: nx, z: nz };
-  if (!blocked(nx, pz, repaired, obstacles)) return { x: nx, z: pz };
-  if (!blocked(px, nz, repaired, obstacles)) return { x: px, z: nz };
+export function resolveMove(px: number, pz: number, nx: number, nz: number, repaired: boolean, obstacles: Circle[] = OBSTACLES, waterEnabled = true) {
+  if (!blocked(nx, nz, repaired, obstacles, waterEnabled)) return { x: nx, z: nz };
+  if (!blocked(nx, pz, repaired, obstacles, waterEnabled)) return { x: nx, z: pz };
+  if (!blocked(px, nz, repaired, obstacles, waterEnabled)) return { x: px, z: nz };
   return { x: px, z: pz };
 }
