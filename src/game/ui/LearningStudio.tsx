@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
+import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
@@ -90,13 +91,22 @@ export function LearningStudio() {
     && battleProgress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
-  const activeBossObjectiveOrder = activeBoss?.assessmentObjectiveOrder ?? activeBossObjectiveIds;
-  const activeBossNextObjectiveId = activeBossObjectiveOrder.find((id) => !profile?.battleProgress.completedObjectiveIds.includes(id));
   // Chapter 1 has a dedicated, fresh assessment pack; later chapters fall back to their phase-specific course exercises until their variants are authored.
-  const hasDedicatedBossPool = !!activeBoss && activeBossObjectiveIds.every((id) =>
-    bossExercises.some((item) => item.objectiveId === id && item.assessmentDifficulty === activeBoss.difficulty),
-  );
-  const activeBossExercises = hasDedicatedBossPool ? bossExercises : exercises;
+  const activeBossPool = activeBoss
+    ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, exercises, bossExercises)
+    : null;
+  const hasDedicatedBossPool = activeBossPool?.usesDedicatedPool ?? false;
+  const activeBossExercises = activeBossPool?.exercises ?? exercises;
+  const nextBossAssessmentExercise = activeBoss
+    ? getNextBossAssessmentExercise(
+      activeBoss,
+      activeBossObjectiveIds,
+      profile?.battleProgress.completedObjectiveIds ?? [],
+      exercises,
+      bossExercises,
+    )
+    : undefined;
+  const activeBossNextObjectiveId = nextBossAssessmentExercise?.objectiveId;
   const handbookObjectiveIds = Object.keys(profile?.record.objectives ?? {});
   const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossId ? activeBossObjectiveIds : handbookObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest?.subject ?? null;
@@ -110,13 +120,8 @@ export function LearningStudio() {
         : undefined;
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
-      const nextBossExercise = activeBossExercises.find((item) =>
-        item.objectiveId === activeBossNextObjectiveId
-        && (!hasDedicatedBossPool || item.assessmentDifficulty === activeBoss?.difficulty)
-        && item.phase === activeBoss?.requiredPhase
-        && canAttemptExercise(item, record),
-      );
-      if (nextBossExercise) {
+      const nextBossExercise = nextBossAssessmentExercise;
+      if (nextBossExercise && canAttemptExercise(nextBossExercise, record)) {
         setSubject(nextBossExercise.subject);
         setSelected(nextBossExercise.id);
       }
