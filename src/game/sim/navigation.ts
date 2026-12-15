@@ -1,7 +1,7 @@
 import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
 import {
-  BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE,
+  BRIDGE, CITY_BLUEPRINT_BOARD, CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE,
   HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS,
 } from "./world";
 
@@ -51,6 +51,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     if (campaign.activeChapterId === "ch1") {
       return { x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" };
     }
+    if (campaign.activeChapterId === "ch3") return { ...CITY_COLOSSUS_ARENA, label: "前往齿轮巨像，选择基础或进阶挑战" };
     return campaign.activeChapterId === "ch5"
       ? { ...TRIAL_NPCS["star-guardian"], label: "选择基础或进阶 Boss，完成最后一节课" }
       : null;
