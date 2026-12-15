@@ -78,12 +78,20 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch2-archive-search", "ch2-forest-symmetry", "ch2-english-visitor-message", "ch2-trail-investigation", "ch2-signal-pattern-design", "ch2-folk-story", "ch2-seed-supply-model", "ch2-story-memory", "ch2-chance-trial"],
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply",
+    scenarioTitle: "迷雾信标守护战",
+    scenarioDescription: "迷雾树灵守住了森林信标。你需要先从档案中找出商队线索，再解读树阵的对称、平移与旋转，计算信号补给，并用试验数据判断安全规则。最后读懂救援队的英文指令，让三地伙伴重新会合。挑战会交替调用语文、数学和英语知识，每道题都来自新的森林情境。",
+    assessmentObjectiveOrder: ["zh5-u2-kp01", "ma5-u4-kp01", "en5-instruction-comprehension", "zh5-u2-kp02", "ma5-u4-kp02", "en5-sentence-building", "zh5-u2-kp03", "ma5-u4-kp03", "zh5-u2-kp04", "ma5-u4-kp04", "zh5-u2-kp05", "ma5-u5-kp01", "zh5-u3-kp01", "ma5-u5-kp02", "zh5-u3-kp02", "ma5-u5-kp03", "zh5-u3-kp03", "ma5-u7-kp01", "zh5-u3-kp04", "ma5-u7-kp02", "ma5-u7-kp03", "ma5-u7-kp04"],
+    requiredQuestIds: ["ch2-archive-search", "ch2-trail-investigation", "ch2-folk-story", "ch2-story-memory", "ch2-forest-symmetry", "ch2-signal-pattern-design", "ch2-seed-supply-model", "ch2-chance-trial", "ch2-english-visitor-message"],
     maxHealth: 115, rewardXp: 90, rewardCoins: 35, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 11,
   },
   {
     id: "ch2-forest-warden-advanced", chapterId: "ch2", title: "迷雾树灵·远古形态", subtitle: "知识森林章节课堂 · 进阶挑战",
-    tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch2-archive-search", "ch2-forest-symmetry", "ch2-english-visitor-message", "ch2-trail-investigation", "ch2-signal-pattern-design", "ch2-folk-story", "ch2-seed-supply-model", "ch2-story-memory", "ch2-chance-trial"],
+    tier: "chapter", difficulty: "advanced",
+    scenarioTitle: "迷雾信标守护战 · 远古试炼",
+    scenarioDescription: "远古形态不会重复基础挑战的原题。你需要在新的档案、石阵和救援情境中独立迁移已学知识，解释人物选择、推演图形运动和数量关系，比较随机事件，并准确理解英文路线指令。",
+    assessmentObjectiveOrder: ["zh5-u2-kp01", "ma5-u4-kp01", "en5-instruction-comprehension", "zh5-u2-kp02", "ma5-u4-kp02", "en5-sentence-building", "zh5-u2-kp03", "ma5-u4-kp03", "zh5-u2-kp04", "ma5-u4-kp04", "zh5-u2-kp05", "ma5-u5-kp01", "zh5-u3-kp01", "ma5-u5-kp02", "zh5-u3-kp02", "ma5-u5-kp03", "zh5-u3-kp03", "ma5-u7-kp01", "zh5-u3-kp04", "ma5-u7-kp02", "ma5-u7-kp03", "ma5-u7-kp04"],
+    requiredQuestIds: ["ch2-archive-search", "ch2-trail-investigation", "ch2-folk-story", "ch2-story-memory", "ch2-forest-symmetry", "ch2-signal-pattern-design", "ch2-seed-supply-model", "ch2-chance-trial", "ch2-english-visitor-message"],
     maxHealth: 170, rewardXp: 155, rewardCoins: 65, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
   },
   {
