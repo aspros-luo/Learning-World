@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { migrateProfileState, useProfiles } from "./profiles";
 import { initialCampaignProgress } from "../content/campaigns/runtime";
+import { initialBattleProgress } from "../battle/system";
 
 const baseProfile = {
   id: "learner-default",
@@ -9,6 +10,7 @@ const baseProfile = {
   createdAt: 0,
   record: emptyLearningRecord,
   campaignProgress: initialCampaignProgress,
+  battleProgress: initialBattleProgress,
 };
 
 afterEach(() => {
@@ -43,6 +45,29 @@ describe("learner profile campaign progress", () => {
     expect(v2.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-chinese-observation"]);
     expect(v2.profiles[0]?.campaignProgress.activeQuestId).toBeNull();
     expect(v2.profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
+  });
+
+  it("migrates old learner profiles with an empty battle record", () => {
+    const migrated = migrateProfileState({
+      profiles: [{ ...baseProfile, battleProgress: undefined }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.battleProgress).toEqual(initialBattleProgress);
+  });
+
+  it("keeps battle progress isolated between learners", () => {
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => profile.id === secondId
+        ? { ...profile, campaignProgress: { ...profile.campaignProgress, completedQuestIds: ["ch1-chinese-observation"] } }
+        : profile),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.battleProgress.activeBossId)
+      .toBe("ch1-bridge-guardian");
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === baseProfile.id)?.battleProgress)
+      .toEqual(initialBattleProgress);
   });
 
   it("falls back to chapter one when a saved chapter has not been unlocked", () => {
