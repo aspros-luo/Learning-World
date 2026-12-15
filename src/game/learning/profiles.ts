@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
-import type { Exercise, LearningRecord } from "./types";
+import type { Exercise, LearningRecord, Subject } from "./types";
 import {
   activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
@@ -34,7 +34,7 @@ interface ProfileState {
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
-  recordCorrectBattleAnswer: () => void;
+  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject) => void;
   recordIncorrectBattleAnswer: () => void;
   useBattleSkill: (skillId: BattleSkillId) => void;
 }
@@ -177,9 +177,9 @@ export const useProfiles = create<ProfileState>()(
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),
       })),
-      recordCorrectBattleAnswer: () => set((state) => ({
+      recordCorrectBattleAnswer: (objectiveId, subject) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, battleProgress: applyCorrectBattleAnswer(profile.battleProgress).progress }
+          ? { ...profile, battleProgress: applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject).progress }
           : profile),
       })),
       recordIncorrectBattleAnswer: () => set((state) => ({
