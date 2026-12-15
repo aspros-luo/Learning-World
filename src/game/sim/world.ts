@@ -15,6 +15,9 @@ export const NPCS = {
   chief: { x: -1.5, z: 1.8, rot: -0.6 },
   librarian: { x: -9.6, z: -5.4, rot: 0.5 },
   keeper: { x: 16.2, z: -3, rot: -Math.PI / 2 },
+  carpenter: { x: 10.5, z: 2.8, rot: -0.9 },
+  scribe: { x: 13.2, z: -7.2, rot: 0.3 },
+  merchant: { x: 15.2, z: 6.2, rot: -2.1 },
 } as const;
 
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
@@ -80,6 +83,11 @@ function onPath(x: number, z: number, pad: number) {
   if (Math.abs(z) < 1.6 + pad && x > -18 && x < 26) return true;
   const paths = [
     { ax: -4, az: 0, bx: -10.5, bz: -7 },
+    { ax: 8.2, az: 0, bx: 10.5, bz: 2.8 },
+    { ax: 10.5, az: 2.8, bx: 13.2, bz: -7.2 },
+    { ax: 13.2, az: -7.2, bx: 16.2, bz: -3 },
+    { ax: 16.2, az: -3, bx: 15.2, bz: 6.2 },
+    { ax: 15.2, az: 6.2, bx: 13.2, bz: -7.2 },
     { ax: 17, az: -2, bx: 19, bz: -3 },
   ];
   for (const path of paths) {
@@ -94,7 +102,7 @@ function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: numbe
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [NPCS.chief, NPCS.librarian, NPCS.keeper, SPAWN, WELL];
+  const spots = [...Object.values(NPCS), SPAWN, WELL];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
@@ -190,9 +198,7 @@ export const OBSTACLES: Circle[] = [
   ...HOUSES.map((h) => ({ x: h.x, z: h.z, r: 2.5 * h.s })),
   ...TREES.map((t) => ({ x: t.x, z: t.z, r: 0.55 * t.s })),
   ...ROCKS.map((t) => ({ x: t.x, z: t.z, r: 0.7 * t.s })),
-  { x: NPCS.chief.x, z: NPCS.chief.z, r: 0.6 },
-  { x: NPCS.librarian.x, z: NPCS.librarian.z, r: 0.6 },
-  { x: NPCS.keeper.x, z: NPCS.keeper.z, r: 0.6 },
+  ...Object.values(NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: WELL.x, z: WELL.z, r: 1.1 },
   { x: LANDMARK.x, z: LANDMARK.z, r: 2.2 },
 ];
