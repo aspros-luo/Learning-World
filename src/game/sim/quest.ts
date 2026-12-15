@@ -5,12 +5,13 @@ export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type CharacterId = "chief" | "librarian" | "keeper";
 export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-scout";
 export type CityNpcId = "city-scribe" | "city-engineer" | "city-ambassador";
-export type NpcId = CharacterId | ForestNpcId | CityNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board";
+export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-guide";
+export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
   | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
   | "recordObservation" | "recordSupplies" | "recordSignal"
-  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "enterForest" | "enterCity" | "close";
+  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "startHeritageChineseQuest" | "startHeritageMathQuest" | "startHeritageEnglishQuest" | "recordHeritageInscription" | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -89,6 +90,33 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
   const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
+  if (progress && npc === "heritage-inscription") {
+    const recorded = !!progress.collectedClueIds.includes("heritage-inscription-observation");
+    return recorded
+      ? { name: "文明遗迹碑文", lines: ["碑文线索已经记录。遗迹测绘员可以用这些方向信息复原古代建筑的布局。"], choices: [{ label: "去找遗迹测绘员", action: "close" }] }
+      : { name: "文明遗迹碑文", lines: ["石碑上刻着关于殿门、回廊和石柱的方位提示。你发现，古人把空间关系藏在文字和图案里，先找参照物，再判断方向，才能读懂遗迹布局。", "记录碑文线索，交给遗迹测绘员吧！"], choices: [{ label: "记录碑文线索", action: "recordHeritageInscription" }] };
+  }
+  if (progress && npc === "heritage-poet") {
+    const done = completed("ch4-poetry-academy");
+    return done
+      ? { name: "诗文讲习师", lines: ["诗词讲习已经完成。你能借助注释理解诗意，也能从关键词想象画面、体会诗人的情感。"], choices: [{ label: "继续探索遗迹", action: "close" }] }
+      : { name: "诗文讲习师", lines: ["欢迎来到诗与文明的遗迹！这里保存着古人的诗句、志向和四时景物。走进诗人大讲堂，先读懂关键词，再把诗句中的画面和情感说出来。", "请完成两份诗文学习记录，帮助我整理遗迹诗册。"], choices: [{ label: "领取诗文讲习委托", action: "startHeritageChineseQuest" }] };
+  }
+  if (progress && npc === "heritage-surveyor") {
+    const done = completed("ch4-math-data");
+    return done
+      ? { name: "遗迹测绘员", lines: ["遗迹测绘图已经复原。你能从不同方向观察组合体，也能用密铺与间隔模型解释设计规律。"], choices: [{ label: "继续探索遗迹", action: "close" }] }
+      : { name: "遗迹测绘员", lines: ["这些石柱和地砖组成了复杂的遗迹结构。我们要从不同方向观察建筑，再找出地砖如何无缝铺满地面。", "请根据碑文线索，帮我完成遗迹测绘委托。"], choices: [{ label: "领取遗迹测绘委托", action: "startHeritageMathQuest" }] };
+  }
+  if (progress && npc === "heritage-guide" && isChapterComplete(progress, "ch4")) {
+    return { name: "文明遗迹向导", lines: ["太好了！你完成了诗文讲习、遗迹测绘和文化导览。诗句、图形和语言都能帮助我们理解不同的文明。", "最终试炼之门已经开启，去迎接五年级的综合挑战吧！"], choices: [{ label: "前往最终试炼", action: "enterFinalTrial" }] };
+  }
+  if (progress && npc === "heritage-guide") {
+    const done = completed("ch4-english-culture");
+    return done
+      ? { name: "文明遗迹向导", lines: ["文化导览已经完成。你读懂了简短介绍，也能从上下文推断关键词的意思。"], choices: [{ label: "完成遗迹远征", action: "close" }] }
+      : { name: "文明遗迹向导", lines: ["Hello, explorer! 访客想了解遗迹中的诗句、建筑和四季景色。请读懂导览卡，并根据上下文理解关键词，帮助大家完成参观。"], choices: [{ label: "领取文化导览委托", action: "startHeritageEnglishQuest" }] };
+  }
   if (progress && npc === "city-blueprint-board") {
     const recorded = !!progress.collectedClueIds.includes("city-blueprint-observation");
     return recorded
@@ -108,7 +136,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       : { name: "城市工程师", lines: ["我们要为公共广场铺设地砖。规划图里有平行四边形、三角形和组合区域。先把图形转化成容易计算的形状，再决定需要多少材料。", "请帮我完成广场测绘委托。"], choices: [{ label: "领取城市测绘委托", action: "startCityMathQuest" }] };
   }
   if (progress && npc === "city-ambassador" && isChapterComplete(progress, "ch3")) {
-    return { name: "国际交流使者", lines: ["太好了！你完成了城市故事、广场测绘和国际交流三项委托。你不仅解决了问题，也学会了把信息清楚地传递给别人。", "下一段旅程将通往诗与文明的遗迹。"], choices: [{ label: "结束智慧之城远征", action: "close" }] };
+    return { name: "国际交流使者", lines: ["太好了！你完成了城市故事、广场测绘和国际交流三项委托。你不仅解决了问题，也学会了把信息清楚地传递给别人。", "诗与文明的遗迹已经开放，下一段旅程将带你走进古诗、建筑与文化。"], choices: [{ label: "出发前往诗与文明！", action: "enterHeritage" }] };
   }
   if (progress && npc === "city-ambassador") {
     const done = completed("ch3-english-cooperation");
