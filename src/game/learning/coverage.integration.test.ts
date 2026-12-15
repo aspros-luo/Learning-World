@@ -55,6 +55,19 @@ describe("Grade 5 curriculum integration", () => {
     expect(chapter5.storyGoal).toContain("四枚信号铭片");
   });
 
+  it("teaches city-guide reading through connected schedules, notices and route messages", () => {
+    const guideExercises = exercises.filter((exercise) => exercise.objectiveId === "en5-reading");
+    expect(guideExercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+    expect(new Set(guideExercises.map((exercise) => exercise.context)).size).toBe(4);
+    expect(guideExercises.every((exercise) => exercise.contextText?.includes("City") || exercise.contextText?.includes("city"))).toBe(true);
+    expect(guideExercises.some((exercise) => exercise.contextText?.includes("opens at"))).toBe(true);
+    expect(guideExercises.some((exercise) => exercise.contextText?.includes("closed"))).toBe(true);
+    expect(guideExercises.some((exercise) => exercise.contextText?.includes("First"))).toBe(true);
+    const englishAssessments = assessments.filter((exercise) => exercise.id.startsWith("ch3-boss-") && exercise.objectiveId === "en5-reading");
+    expect(englishAssessments).toHaveLength(2);
+    expect(englishAssessments.every((exercise) => exercise.contextText?.includes("Meet") || exercise.contextText?.includes("meet"))).toBe(true);
+  });
+
   it("keeps the City Colossus dedicated assessments tied to all Chapter 3 objectives", () => {
     expect(chapter3.quests).toHaveLength(7);
     expect(chapter3ObjectiveIds).toHaveLength(14);
