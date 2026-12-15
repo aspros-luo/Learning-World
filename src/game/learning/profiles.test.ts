@@ -4,7 +4,7 @@ import { migrateProfileState, useProfiles } from "./profiles";
 import { initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { initialBattleProgress } from "../battle/system";
 
-const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
+const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
 const baseProfile = {
   id: "learner-default", name: "小小探险家", createdAt: 0,
   record: emptyLearningRecord, campaignProgress: initialCampaignProgress, battleProgress: initialBattleProgress,
