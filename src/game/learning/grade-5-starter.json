@@ -338,21 +338,21 @@
       "objectiveId": "en5-instruction-comprehension",
       "subject": "english",
       "phase": "understand",
-      "context": "garden-task",
-      "contextText": "园丁说：“Pick up two red flowers.”",
-      "prompt": "你应该拿起什么？",
+      "context": "ch2-forest-signal-stones-understand",
+      "contextText": "自然观察员留下英文指令：“Take three blue stones to the old tree.” 你要帮助队员准备信号石。",
+      "prompt": "这条指令要求你拿什么？",
       "choices": [
         {
           "id": "a",
-          "label": "两朵红花"
+          "label": "三块蓝色石头，送到老树旁"
         },
         {
           "id": "b",
-          "label": "两片绿叶"
+          "label": "两块红色石头，送到河边"
         },
         {
           "id": "c",
-          "label": "三朵红花"
+          "label": "三片绿色树叶，送到营地"
         }
       ],
       "answer": {
@@ -361,29 +361,29 @@
           "a"
         ]
       },
-      "hint": "把指令拆成数量、颜色和物品三个部分：two、red、flowers。",
-      "explanation": "two 是两个，red 是红色，flowers 是花。"
+      "hint": "把指令拆成数量、颜色、物品和地点：three、blue stones、old tree。",
+      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。"
     },
     {
       "id": "en5-instruction-comprehension-apply",
       "objectiveId": "en5-instruction-comprehension",
       "subject": "english",
       "phase": "apply",
-      "context": "bridge-site",
-      "contextText": "工匠说：“Put the box under the table.”",
-      "prompt": "箱子应该放在哪里？",
+      "context": "ch2-forest-rescue-route-apply",
+      "contextText": "救援队发来路线说明：“Go past the tall pine, then turn left at the stream.”",
+      "prompt": "救援队应该怎样走？",
       "choices": [
         {
+          "id": "a",
+          "label": "经过高大的松树，再到溪边左转"
+        },
+        {
           "id": "b",
-          "label": "桌子上面"
+          "label": "先过溪，再向右转"
         },
         {
           "id": "c",
-          "label": "门外"
-        },
-        {
-          "id": "a",
-          "label": "桌子下面"
+          "label": "停在松树前，不再前进"
         }
       ],
       "answer": {
@@ -392,8 +392,8 @@
           "a"
         ]
       },
-      "hint": "注意介词 under，它表示物品相对于桌子的位置。",
-      "explanation": "under 表示在……下面。"
+      "hint": "按 then 前后的顺序执行路线指令。",
+      "explanation": "先经过高大的松树，再在溪边左转，顺序和方向都要理解准确。"
     },
     {
       "id": "en5-instruction-comprehension-transfer",
@@ -462,21 +462,21 @@
       "objectiveId": "en5-sentence-building",
       "subject": "english",
       "phase": "understand",
-      "context": "village-intro",
-      "contextText": "你向新朋友介绍自己。",
-      "prompt": "哪句话表达“我叫 Alex”？",
+      "context": "ch2-forest-position-sentence-understand",
+      "contextText": "救援队询问商队的位置。你先学习怎样用英语表达地点。",
+      "prompt": "哪句话表达“商队在古树旁”？",
       "choices": [
         {
+          "id": "a",
+          "label": "The caravan is near the old tree."
+        },
+        {
           "id": "b",
-          "label": "I name Alex."
+          "label": "The caravan are old tree."
         },
         {
           "id": "c",
-          "label": "Me is Alex."
-        },
-        {
-          "id": "a",
-          "label": "My name is Alex."
+          "label": "Caravan near is tree old."
         }
       ],
       "answer": {
@@ -485,17 +485,17 @@
           "a"
         ]
       },
-      "hint": "介绍姓名时，英语常用 My name is 加上姓名。",
-      "explanation": "My name is… 是介绍姓名的常用句型。"
+      "hint": "描述位置可用主语 + is + near + 地点。",
+      "explanation": "The caravan is near the old tree. 表示商队在古树附近。"
     },
     {
       "id": "en5-sentence-building-apply",
       "objectiveId": "en5-sentence-building",
       "subject": "english",
       "phase": "apply",
-      "context": "forest-animal",
-      "contextText": "你看到一只鸟。",
-      "prompt": "哪句话表达“这是一只鸟”？",
+      "context": "ch2-forest-position-sentence-apply",
+      "contextText": "救援队只收到简短讯息。你需要用一个完整英语句子告诉他们：商队在古树附近。",
+      "prompt": "请用英语写出“商队在古树旁”。",
       "choices": [
         {
           "id": "b",
@@ -511,13 +511,14 @@
         }
       ],
       "answer": {
-        "kind": "choice",
+        "kind": "text",
         "accepted": [
-          "a"
+          "The caravan is near the old tree.",
+          "The caravan is by the old tree."
         ]
       },
-      "hint": "This 指一个事物；注意 be 动词要与单数主语搭配。",
-      "explanation": "This is… 用于介绍单数事物。"
+      "hint": "用 The caravan is near... 开头，再补上地点。",
+      "explanation": "The caravan is near the old tree. 使用了主语 The caravan、be 动词 is 和地点短语 near the old tree。"
     },
     {
       "id": "en5-sentence-building-transfer",
