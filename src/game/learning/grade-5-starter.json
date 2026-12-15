@@ -4764,6 +4764,2486 @@
       },
       "hint": "先算一个方格的面积，再乘方格数量。",
       "explanation": "每格4平方米，20×4=80平方米。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp01-understand",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "poem-shi-er",
+      "contextText": "《示儿》注释说明“九州同”指国家统一。“但悲不见九州同”表达什么？",
+      "prompt": "《示儿》注释说明“九州同”指国家统一。“但悲不见九州同”表达什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "诗人牵挂国家未能统一"
+        },
+        {
+          "id": "b",
+          "label": "诗人没看到新房子"
+        },
+        {
+          "id": "c",
+          "label": "诗人错过节日"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把关键词义放回整句。",
+      "explanation": "诗人牵挂的是国家统一。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp01-apply",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "poem-ti-lin-an-di",
+      "contextText": "《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "prompt": "《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两座城市完全相同"
+        },
+        {
+          "id": "b",
+          "label": "批评有人沉醉眼前繁华、忘记现实处境"
+        },
+        {
+          "id": "c",
+          "label": "诗人要搬去汴州"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "联系反问句和历史背景。",
+      "explanation": "诗句借杭州与汴州对照表达忧虑和批评。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp01-transfer",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "poem-annotation",
+      "contextText": "读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "prompt": "读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只背注释"
+        },
+        {
+          "id": "b",
+          "label": "把词义放回整句，再联系上下文理解"
+        },
+        {
+          "id": "c",
+          "label": "只看诗题猜意思"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "注释是理解诗句的工具。",
+      "explanation": "词义必须放回诗句整体理解。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp01-review",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "poem-reading-card",
+      "contextText": "诗册建议先读诗题、解释关键词，再用自己的话说诗意。这套方法主要帮助什么？",
+      "prompt": "诗册建议先读诗题、解释关键词，再用自己的话说诗意。这套方法主要帮助什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不看原诗也能答题"
+        },
+        {
+          "id": "b",
+          "label": "借助注释和上下文理解古诗"
+        },
+        {
+          "id": "c",
+          "label": "只记作者名字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从词语理解走向整首诗。",
+      "explanation": "注释、上下文和转述共同支持诗意理解。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp02-understand",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "poem-shi-er-feeling",
+      "contextText": "《示儿》前两句写遗憾，后两句写家祭时的嘱托。最突出的情感是？",
+      "prompt": "《示儿》前两句写遗憾，后两句写家祭时的嘱托。最突出的情感是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "对国家统一的牵挂"
+        },
+        {
+          "id": "b",
+          "label": "对春景的喜爱"
+        },
+        {
+          "id": "c",
+          "label": "对旅行的兴奋"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "联系“九州同”和“告乃翁”。",
+      "explanation": "诗人临终仍牵挂国家统一。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp02-apply",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "poem-ti-lin-an-di-tone",
+      "contextText": "《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "prompt": "《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只赞美杭州景色"
+        },
+        {
+          "id": "b",
+          "label": "通过热闹景象和反问形成讽刺、忧虑"
+        },
+        {
+          "id": "c",
+          "label": "介绍杭州地理位置"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较表面景象与诗句态度。",
+      "explanation": "诗人借繁华场景讽刺沉醉享乐。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp02-transfer",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "poem-new-voice",
+      "contextText": "一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "prompt": "一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只统计景物数量"
+        },
+        {
+          "id": "b",
+          "label": "景物、语气和前后句关系"
+        },
+        {
+          "id": "c",
+          "label": "只看诗歌行数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从表达方式和情境变化推断情感。",
+      "explanation": "景物与语气共同服务于诗歌情感。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp02-review",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "poem-wish-wall",
+      "contextText": "《己亥杂诗》写“不拘一格降人才”，表达什么愿望？",
+      "prompt": "《己亥杂诗》写“不拘一格降人才”，表达什么愿望？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "社会更有生机并重视人才"
+        },
+        {
+          "id": "b",
+          "label": "天气永远晴朗"
+        },
+        {
+          "id": "c",
+          "label": "所有人做同一种工作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "理解“不拘一格”的含义。",
+      "explanation": "诗人希望社会焕发生机并重视不同人才。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp03-understand",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "ruins-history-note",
+      "contextText": "展板写“南宋定都临安，北宋旧都汴京后来被攻陷”。这段内容属于？",
+      "prompt": "展板写“南宋定都临安，北宋旧都汴京后来被攻陷”。这段内容属于？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "诗句原文"
+        },
+        {
+          "id": "b",
+          "label": "帮助理解诗歌的历史背景资料"
+        },
+        {
+          "id": "c",
+          "label": "诗人的日常对话"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "区分文本与背景资料。",
+      "explanation": "展板提供历史背景帮助理解诗句。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp03-apply",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "museum-source-check",
+      "contextText": "一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "prompt": "一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "直接当成事实"
+        },
+        {
+          "id": "b",
+          "label": "寻找可靠来源核对时间、人物和事件"
+        },
+        {
+          "id": "c",
+          "label": "只挑喜欢的句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "历史资料需要核对来源。",
+      "explanation": "交叉核对能减少错误信息。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp03-transfer",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "heritage-research",
+      "contextText": "介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "prompt": "介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只用点赞最多的帖子"
+        },
+        {
+          "id": "b",
+          "label": "核对博物馆资料与现场信息并记录来源"
+        },
+        {
+          "id": "c",
+          "label": "混合材料不注明来源"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较来源可靠性并保留出处。",
+      "explanation": "可靠资料和现场证据相互印证。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp03-review",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "history-caption",
+      "contextText": "说明古诗创作背景的展板，哪种结构最清楚？",
+      "prompt": "说明古诗创作背景的展板，哪种结构最清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写结论"
+        },
+        {
+          "id": "b",
+          "label": "列出时间、地点、关键事件并注明来源"
+        },
+        {
+          "id": "c",
+          "label": "把猜测和事实混写"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用时间和证据组织背景。",
+      "explanation": "时间线和来源标注帮助判断信息。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp04-understand",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "heritage-duty",
+      "contextText": "同学想把纪念馆资料分享给班级。哪种做法负责任？",
+      "prompt": "同学想把纪念馆资料分享给班级。哪种做法负责任？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "转发无来源传言"
+        },
+        {
+          "id": "b",
+          "label": "核对来源并说明看到的证据"
+        },
+        {
+          "id": "c",
+          "label": "为吸引注意夸大事件"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "责任表达需要尊重事实。",
+      "explanation": "核对来源、说明证据，避免夸大。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp04-apply",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "school-memory",
+      "contextText": "班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "prompt": "班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "未经核实的听说"
+        },
+        {
+          "id": "b",
+          "label": "现场观察记录和纪念地公开介绍"
+        },
+        {
+          "id": "c",
+          "label": "随意编造的故事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择可查证材料。",
+      "explanation": "现场观察和公开介绍都可核验。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp04-transfer",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "community-action",
+      "contextText": "公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "prompt": "公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "责骂所有游客"
+        },
+        {
+          "id": "b",
+          "label": "描述情况并建议增加保护提示和定期维护"
+        },
+        {
+          "id": "c",
+          "label": "编造事件引起关注"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先描述事实，再提出可执行建议。",
+      "explanation": "事实和行动建议有助于解决问题。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp04-review",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "responsibility-note",
+      "contextText": "写保护文化遗产倡议，哪项内容最完整？",
+      "prompt": "写保护文化遗产倡议，哪项内容最完整？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写“大家要爱护”"
+        },
+        {
+          "id": "b",
+          "label": "说明对象、问题、具体行动和理由"
+        },
+        {
+          "id": "c",
+          "label": "只写口号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让观点、事实和行动建议互相支持。",
+      "explanation": "倡议需要明确对象、问题和可执行行动。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp05-understand",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "future-home",
+      "contextText": "想象二十年后的家乡，哪种想象更合理？",
+      "prompt": "想象二十年后的家乡，哪种想象更合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "无缘由出现魔法城市"
+        },
+        {
+          "id": "b",
+          "label": "结合交通、环境和科技想象可能变化"
+        },
+        {
+          "id": "c",
+          "label": "只写未来会更好"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "合理想象要有现实依据。",
+      "explanation": "从现实条件出发，想象有依据的变化。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp05-apply",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "future-transport",
+      "contextText": "写未来家乡交通，哪项细节最具体？",
+      "prompt": "写未来家乡交通，哪项细节最具体？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "交通很先进"
+        },
+        {
+          "id": "b",
+          "label": "公交站显示实时到站，街道增加安全步行道"
+        },
+        {
+          "id": "c",
+          "label": "所有人都不用出门"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用具体场景代替空泛评价。",
+      "explanation": "具体设施和情境让变化可信。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp05-transfer",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "future-school",
+      "contextText": "写未来学校生活，哪种顺序更清楚？",
+      "prompt": "写未来学校生活，哪种顺序更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "随机排列想法"
+        },
+        {
+          "id": "b",
+          "label": "按早晨到校、课堂学习、课后活动描写"
+        },
+        {
+          "id": "c",
+          "label": "只写学校外观"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用时间顺序组织场景。",
+      "explanation": "按一天经历展开，读者容易跟随。"
+    },
+    {
+      "id": "ch4-zh5-u4-kp05-review",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "future-town",
+      "contextText": "未来家乡短文写完后，怎样检查？",
+      "prompt": "未来家乡短文写完后，怎样检查？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只检查字数"
+        },
+        {
+          "id": "b",
+          "label": "检查变化依据、细节和段落连贯性"
+        },
+        {
+          "id": "c",
+          "label": "删掉所有个人想法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从合理性、具体性和结构检查。",
+      "explanation": "好的想象兼具创造和现实依据。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp01-understand",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "shan-ju-scene",
+      "contextText": "《山居秋暝》写“明月松间照，清泉石上流”。画面是什么？",
+      "prompt": "《山居秋暝》写“明月松间照，清泉石上流”。画面是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "月光穿过松林，泉水沿石流淌"
+        },
+        {
+          "id": "b",
+          "label": "烈日照沙漠"
+        },
+        {
+          "id": "c",
+          "label": "大雪覆盖城市"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "抓住明月、松间、清泉、石上。",
+      "explanation": "景物词提供画面，动词让画面生动。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp01-apply",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "feng-qiao-sound",
+      "contextText": "《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "prompt": "《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "船舱里"
+        },
+        {
+          "id": "b",
+          "label": "远处寺院传到客船"
+        },
+        {
+          "id": "c",
+          "label": "天空中"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "联系“城外寒山寺”和“到客船”。",
+      "explanation": "钟声从远处传来，表现空间层次。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp01-transfer",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "poem-landscape",
+      "contextText": "读一首写山水的诗，怎样把诗句转成画面？",
+      "prompt": "读一首写山水的诗，怎样把诗句转成画面？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "找景物、颜色、动作和时间词"
+        },
+        {
+          "id": "b",
+          "label": "只数每句字数"
+        },
+        {
+          "id": "c",
+          "label": "猜诗人年龄"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把关键词转化成可见可闻的线索。",
+      "explanation": "感官线索帮助建立诗歌意境。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp01-review",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "poem-picture",
+      "contextText": "“草色遥看近却无”最符合哪幅插画？",
+      "prompt": "“草色遥看近却无”最符合哪幅插画？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "远处草地隐约泛绿，近看不明显"
+        },
+        {
+          "id": "b",
+          "label": "草地已成深绿森林"
+        },
+        {
+          "id": "c",
+          "label": "画面没有草地"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较远看和近看的差别。",
+      "explanation": "诗句写早春草色若有若无。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp02-understand",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "season-walk",
+      "contextText": "观察校园四季，记录春花、夏荫、秋叶和冬霜。按什么顺序整理？",
+      "prompt": "观察校园四季，记录春花、夏荫、秋叶和冬霜。按什么顺序整理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "春夏秋冬时间顺序"
+        },
+        {
+          "id": "b",
+          "label": "想到哪写到哪"
+        },
+        {
+          "id": "c",
+          "label": "按颜色随机排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "留意季节变化线索。",
+      "explanation": "时间顺序能呈现景物随季节变化。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp02-apply",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "garden-map",
+      "contextText": "介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "prompt": "介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从入口沿行走路线介绍"
+        },
+        {
+          "id": "b",
+          "label": "先写最远处再跳回入口"
+        },
+        {
+          "id": "c",
+          "label": "随机排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据观察路线组织空间顺序。",
+      "explanation": "按路线介绍，读者容易形成地图。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp02-transfer",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "weather-diary",
+      "contextText": "连续三天观察同一棵树，怎样记录更可比？",
+      "prompt": "连续三天观察同一棵树，怎样记录更可比？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每天固定时间和位置"
+        },
+        {
+          "id": "b",
+          "label": "每天换时间地点"
+        },
+        {
+          "id": "c",
+          "label": "只写最后一天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "尽量控制观察条件。",
+      "explanation": "固定条件让记录具有可比性。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp02-review",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "scenery-report",
+      "contextText": "景物报告写完后，怎样检查顺序？",
+      "prompt": "景物报告写完后，怎样检查顺序？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "确认时间或空间线索前后一致"
+        },
+        {
+          "id": "b",
+          "label": "打乱所有段落"
+        },
+        {
+          "id": "c",
+          "label": "删掉方位词"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "检查读者能否跟随观察路线。",
+      "explanation": "顺序一致，位置和变化才清楚。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp03-understand",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "moonlight-still",
+      "contextText": "“明月松间照”主要属于哪种描写？",
+      "prompt": "“明月松间照”主要属于哪种描写？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "较静态的景物画面"
+        },
+        {
+          "id": "b",
+          "label": "人物奔跑"
+        },
+        {
+          "id": "c",
+          "label": "天气突然变化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "看景物是否保持相对稳定。",
+      "explanation": "松林和月光构成较静态画面。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp03-apply",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "stream-motion",
+      "contextText": "“清泉石上流”中哪个词最明显表现动态？",
+      "prompt": "“清泉石上流”中哪个词最明显表现动态？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "清泉"
+        },
+        {
+          "id": "b",
+          "label": "石上"
+        },
+        {
+          "id": "c",
+          "label": "流"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "找表示动作或变化的词。",
+      "explanation": "“流”写出泉水运动状态。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp03-transfer",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "garden-birds",
+      "contextText": "先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "prompt": "先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "静态交代环境，动态带来变化和生机"
+        },
+        {
+          "id": "b",
+          "label": "两者无关"
+        },
+        {
+          "id": "c",
+          "label": "只保留动态"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较静态背景与动态事件。",
+      "explanation": "动静结合让画面既稳定又有变化。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp03-review",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "poem-edit",
+      "contextText": "“山谷很安静，忽然一只鸟飞过，树枝轻轻摇动。”包含什么？",
+      "prompt": "“山谷很安静，忽然一只鸟飞过，树枝轻轻摇动。”包含什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只有静态描写"
+        },
+        {
+          "id": "b",
+          "label": "静态环境与动态变化结合"
+        },
+        {
+          "id": "c",
+          "label": "只有心理描写"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找出环境状态和动作变化。",
+      "explanation": "安静山谷是背景，鸟飞和树摇是动态细节。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp04-understand",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "early-spring",
+      "contextText": "“草色遥看近却无”表现早春景物什么特点？",
+      "prompt": "“草色遥看近却无”表现早春景物什么特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "变化细微，远看隐约、近看不明显"
+        },
+        {
+          "id": "b",
+          "label": "草木非常茂密"
+        },
+        {
+          "id": "c",
+          "label": "树叶全黄"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较远看和近看。",
+      "explanation": "早春草色浅，季节变化刚开始。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp04-apply",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "season-change",
+      "contextText": "写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "prompt": "写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说树很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "按时间记录芽、叶和树冠变化"
+        },
+        {
+          "id": "c",
+          "label": "只写夏天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住不同时间点的可观察特征。",
+      "explanation": "按时间记录细节能表现变化过程。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp04-transfer",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "river-dawn",
+      "contextText": "描写河边从清晨到日出，哪组细节体现变化？",
+      "prompt": "描写河边从清晨到日出，哪组细节体现变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "河边一直很美"
+        },
+        {
+          "id": "b",
+          "label": "天色变亮、水面反光清晰、鸟声增多"
+        },
+        {
+          "id": "c",
+          "label": "只写河流名字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择随时间改变的光线和声音。",
+      "explanation": "多个感官细节共同表现清晨变化。"
+    },
+    {
+      "id": "ch4-zh5-u7-kp04-review",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "scenery-revision",
+      "contextText": "四季景物短文怎样修改才能突出变化？",
+      "prompt": "四季景物短文怎样修改才能突出变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每季都只写很美"
+        },
+        {
+          "id": "b",
+          "label": "分别写温度、颜色、声音和植物状态"
+        },
+        {
+          "id": "c",
+          "label": "删掉时间标记"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用可比较的细节表现变化。",
+      "explanation": "不同季节的具体特征让变化鲜明。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp01-understand",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "ancient-reading",
+      "contextText": "古人读书常强调反复诵读和认真思考。“读”与“思”怎样配合？",
+      "prompt": "古人读书常强调反复诵读和认真思考。“读”与“思”怎样配合？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只读得快"
+        },
+        {
+          "id": "b",
+          "label": "读后提出问题，再回到文本找依据"
+        },
+        {
+          "id": "c",
+          "label": "只记页码"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "阅读不仅接收信息，也要主动思考。",
+      "explanation": "读与思结合才能理解和检验想法。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp01-apply",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "study-plan",
+      "contextText": "读科普文章遇到不懂的词，怎样做？",
+      "prompt": "读科普文章遇到不懂的词，怎样做？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "跳过所有难词"
+        },
+        {
+          "id": "b",
+          "label": "联系上下文，再查词典并记录理解"
+        },
+        {
+          "id": "c",
+          "label": "放弃整篇文章"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把上下文推测和工具查证结合。",
+      "explanation": "先推测再查证，能主动解决障碍。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp01-transfer",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "new-book",
+      "contextText": "新书观点和你原来的想法不同，怎样阅读更深入？",
+      "prompt": "新书观点和你原来的想法不同，怎样阅读更深入？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只接受原来的想法"
+        },
+        {
+          "id": "b",
+          "label": "找作者理由和证据，再比较自己的经验"
+        },
+        {
+          "id": "c",
+          "label": "只看封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "理解作者依据，再形成判断。",
+      "explanation": "比较理由与证据，避免凭印象判断。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp01-review",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "reading-method",
+      "contextText": "读完一本书，哪种记录最有助于回顾？",
+      "prompt": "读完一本书，哪种记录最有助于回顾？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写日期"
+        },
+        {
+          "id": "b",
+          "label": "记录内容、疑问、喜欢的片段和思考"
+        },
+        {
+          "id": "c",
+          "label": "只抄目录"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "留下能帮助重新理解的阅读证据。",
+      "explanation": "内容、疑问和思考构成有用记录。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp02-understand",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "reading-memory",
+      "contextText": "文章按时间写作者从童年到成年读书经历，梳理时最重要的是？",
+      "prompt": "文章按时间写作者从童年到成年读书经历，梳理时最重要的是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按时间找关键事件和感受"
+        },
+        {
+          "id": "b",
+          "label": "数出现多少本书"
+        },
+        {
+          "id": "c",
+          "label": "只看篇幅"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "时间线帮助整理经历发展。",
+      "explanation": "关键事件和感受共同构成阅读经历。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp02-apply",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "author-timeline",
+      "contextText": "作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "prompt": "作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "作者一直没有变化"
+        },
+        {
+          "id": "b",
+          "label": "阅读从兴趣逐渐发展为主动探究"
+        },
+        {
+          "id": "c",
+          "label": "作者只喜欢封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "关注经历前后的变化。",
+      "explanation": "从兴趣到主动查资料体现阅读方式发展。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp02-transfer",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "interview-notes",
+      "contextText": "采访同学阅读经历，怎样整理记录？",
+      "prompt": "采访同学阅读经历，怎样整理记录？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按时间和主题分类并保留关键原话"
+        },
+        {
+          "id": "b",
+          "label": "打乱回答"
+        },
+        {
+          "id": "c",
+          "label": "只保留喜欢的部分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "尊重表达并按主题整理。",
+      "explanation": "有序整理能保留经历脉络。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp02-review",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "reading-biography",
+      "contextText": "概述作者读书经历，哪种结构完整？",
+      "prompt": "概述作者读书经历，哪种结构完整？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写结论"
+        },
+        {
+          "id": "b",
+          "label": "起因、关键经历、变化和阅读感受"
+        },
+        {
+          "id": "c",
+          "label": "只列书名"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把经历和感受放在发展线上。",
+      "explanation": "完整概述需要事件变化和作者感受。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp03-understand",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "personal-reading",
+      "contextText": "读书时容易被消息打断，哪项调整更有帮助？",
+      "prompt": "读书时容易被消息打断，哪项调整更有帮助？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "设定短而固定的阅读时段"
+        },
+        {
+          "id": "b",
+          "label": "等空闲很多再读"
+        },
+        {
+          "id": "c",
+          "label": "只换书封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "稳定的小习惯更容易坚持。",
+      "explanation": "固定时段和可执行目标有助持续阅读。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp03-apply",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "reading-routine",
+      "contextText": "计划一周读完一本书，哪种计划可执行？",
+      "prompt": "计划一周读完一本书，哪种计划可执行？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每天随意读"
+        },
+        {
+          "id": "b",
+          "label": "按章节分配每天阅读量并留回顾时间"
+        },
+        {
+          "id": "c",
+          "label": "第一天读完整本"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把大目标拆成小任务。",
+      "explanation": "合理分配并留回顾时间更现实。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp03-transfer",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "reading-difficulty",
+      "contextText": "一本书较难，连续几页看不懂，怎样处理？",
+      "prompt": "一本书较难，连续几页看不懂，怎样处理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "放弃所有阅读"
+        },
+        {
+          "id": "b",
+          "label": "标记疑问、查资料，换较易段落后再回来"
+        },
+        {
+          "id": "c",
+          "label": "只翻页"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "遇到困难时调整策略。",
+      "explanation": "标记、查证和分段阅读能降低难度。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp03-review",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "reading-reflection",
+      "contextText": "一个月后复盘阅读习惯，记录什么最有用？",
+      "prompt": "一个月后复盘阅读习惯，记录什么最有用？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "买了多少书"
+        },
+        {
+          "id": "b",
+          "label": "阅读时间、完成情况、困难和调整"
+        },
+        {
+          "id": "c",
+          "label": "书的价格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "复盘既看完成情况，也看障碍。",
+      "explanation": "记录行为和困难，才能改进。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-understand",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "book-recommend",
+      "contextText": "推荐一本书，哪种理由最有说服力？",
+      "prompt": "推荐一本书，哪种理由最有说服力？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "大家都说好"
+        },
+        {
+          "id": "b",
+          "label": "说明内容特点并举喜欢的具体片段"
+        },
+        {
+          "id": "c",
+          "label": "封面漂亮"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "理由要具体并帮助听众了解书。",
+      "explanation": "内容特点和片段比空泛评价有说服力。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-apply",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "book-club",
+      "contextText": "读书会推荐一本书，哪种顺序清楚？",
+      "prompt": "读书会推荐一本书，哪种顺序清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "书名、主要内容、适合读者、推荐理由"
+        },
+        {
+          "id": "b",
+          "label": "只报书名"
+        },
+        {
+          "id": "c",
+          "label": "只说结论"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按听众需要的信息组织。",
+      "explanation": "完整推荐包含书名、内容、读者和理由。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-transfer",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "audience-choice",
+      "contextText": "向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "prompt": "向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "书中的观察实验和自然现象"
+        },
+        {
+          "id": "b",
+          "label": "作者衣服"
+        },
+        {
+          "id": "c",
+          "label": "无关电影"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据听众兴趣选择相关内容。",
+      "explanation": "突出科学观察内容回应听众兴趣。"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-review",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "recommendation-edit",
+      "contextText": "推荐稿写完后，哪项修改最有价值？",
+      "prompt": "推荐稿写完后，哪项修改最有价值？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "删掉理由"
+        },
+        {
+          "id": "b",
+          "label": "补充具体例子并检查是否适合目标读者"
+        },
+        {
+          "id": "c",
+          "label": "增加感叹号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查证据和读者对象。",
+      "explanation": "例子和读者定位让推荐更可信。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp01-understand",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "ruin-front-view",
+      "contextText": "从前面观察石塔，主要记录什么？",
+      "prompt": "从前面观察石塔，主要记录什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "正面看到的宽和高方向轮廓"
+        },
+        {
+          "id": "b",
+          "label": "背面颜色"
+        },
+        {
+          "id": "c",
+          "label": "内部重量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "正视图表示从正面看到的形状。",
+      "explanation": "正视图反映宽和高方向的轮廓。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp01-apply",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ruin-top-view",
+      "contextText": "从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "prompt": "从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "石柱高度"
+        },
+        {
+          "id": "b",
+          "label": "石柱在地面上的位置和排列"
+        },
+        {
+          "id": "c",
+          "label": "石柱颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "俯视图相当于从正上方观察。",
+      "explanation": "俯视图能看出平面位置和排列。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp01-transfer",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "temple-left-view",
+      "contextText": "从左面观察建筑，怎样理解左视图？",
+      "prompt": "从左面观察建筑，怎样理解左视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从左侧看到的前后与高度关系"
+        },
+        {
+          "id": "b",
+          "label": "建筑用途"
+        },
+        {
+          "id": "c",
+          "label": "历史年代"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "固定在左侧观察方向。",
+      "explanation": "左视图展示左侧可见轮廓和层次。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp01-review",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "three-view-set",
+      "contextText": "为什么组合体常用前、上、左三个视图？",
+      "prompt": "为什么组合体常用前、上、左三个视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "一个方向包含全部信息"
+        },
+        {
+          "id": "b",
+          "label": "不同方向提供互补信息"
+        },
+        {
+          "id": "c",
+          "label": "三个图只是装饰"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "每个视图只展示立体的一部分。",
+      "explanation": "多个视图互相补充描述立体形状。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp02-understand",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "block-rebuild",
+      "contextText": "根据三视图还原组合体，先做什么？",
+      "prompt": "根据三视图还原组合体，先做什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "比较三个视图中方格位置和层数"
+        },
+        {
+          "id": "b",
+          "label": "只凭一个视图猜"
+        },
+        {
+          "id": "c",
+          "label": "忽略方格数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "三个视图必须同时满足。",
+      "explanation": "把位置层数与各方向轮廓对应起来。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp02-apply",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ruin-model",
+      "contextText": "正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "prompt": "正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左列两层、右列一层"
+        },
+        {
+          "id": "b",
+          "label": "左列一层、右列两层"
+        },
+        {
+          "id": "c",
+          "label": "只有一列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先满足高度，再检查占地。",
+      "explanation": "左两层右一层符合两个视图。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp02-transfer",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "museum-model",
+      "contextText": "只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "prompt": "只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先按俯视图定底层，再按正视图补高度并用左视图核对"
+        },
+        {
+          "id": "b",
+          "label": "只按正视图搭"
+        },
+        {
+          "id": "c",
+          "label": "随意增加方块"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确定占地，再确定高度。",
+      "explanation": "交叉核对能减少遗漏。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp02-review",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "model-check",
+      "contextText": "模型正视图一致但俯视图不一致，应该？",
+      "prompt": "模型正视图一致但俯视图不一致，应该？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "差不多即可"
+        },
+        {
+          "id": "b",
+          "label": "检查底层方块位置并按俯视图调整"
+        },
+        {
+          "id": "c",
+          "label": "删掉俯视图"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "模型必须符合全部给定视图。",
+      "explanation": "俯视图不一致说明占地布局有误。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp03-understand",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "ambiguous-cube",
+      "contextText": "正视图显示两列方块，高度分别2和1。能确定每列只有一排深度吗？",
+      "prompt": "正视图显示两列方块，高度分别2和1。能确定每列只有一排深度吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "能，正视图能看深度"
+        },
+        {
+          "id": "b",
+          "label": "不能，前后方向可能有不同排列"
+        },
+        {
+          "id": "c",
+          "label": "能，因为颜色相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "正视图没有展示前后深度。",
+      "explanation": "同一正视图可能对应不同深度布局。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp03-apply",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "multiple-models",
+      "contextText": "两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "prompt": "两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "视图一定画错"
+        },
+        {
+          "id": "b",
+          "label": "相同视图可能对应不止一种立体组合"
+        },
+        {
+          "id": "c",
+          "label": "模型必须一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "投影视图不一定唯一确定立体。",
+      "explanation": "不同结构可能产生相同外部视图。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp03-transfer",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "design-options",
+      "contextText": "两种模型都符合三视图，怎样进一步区分？",
+      "prompt": "两种模型都符合三视图，怎样进一步区分？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "增加侧面、剖面或尺寸信息"
+        },
+        {
+          "id": "b",
+          "label": "只看颜色"
+        },
+        {
+          "id": "c",
+          "label": "任意选一个说它唯一"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "需要更多约束信息。",
+      "explanation": "增加额外视图或尺寸能减少可能模型。"
+    },
+    {
+      "id": "ch4-ma5-u1-kp03-review",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "view-reasoning",
+      "contextText": "“正视图一样，两个组合体一定一样。”这句话？",
+      "prompt": "“正视图一样，两个组合体一定一样。”这句话？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "正确，正视图含全部信息"
+        },
+        {
+          "id": "b",
+          "label": "不正确，还要检查其他方向视图"
+        },
+        {
+          "id": "c",
+          "label": "正确，只要颜色相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用反例理解单一视图的信息有限。",
+      "explanation": "正视图没有包含全部空间信息。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp01-understand",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "math-connection",
+      "contextText": "长6米、宽4米的长方形花坛，求面积联系什么知识？",
+      "prompt": "长6米、宽4米的长方形花坛，求面积联系什么知识？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "图形面积与乘法"
+        },
+        {
+          "id": "b",
+          "label": "只有概率"
+        },
+        {
+          "id": "c",
+          "label": "只有时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把图形模型和计算联系起来。",
+      "explanation": "面积6×4，联系图形和乘法。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp01-apply",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "data-and-fraction",
+      "contextText": "全班20人，12人喜欢读诗。12/20表示什么？",
+      "prompt": "全班20人，12人喜欢读诗。12/20表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "喜欢读诗人数占全班人数的比例"
+        },
+        {
+          "id": "b",
+          "label": "全班身高"
+        },
+        {
+          "id": "c",
+          "label": "图形周长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把部分与整体关系表示为分数。",
+      "explanation": "12/20表达部分人数占总人数比例。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp01-transfer",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "mixed-problem",
+      "contextText": "步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "prompt": "步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "乘法、除法和数量关系"
+        },
+        {
+          "id": "b",
+          "label": "只用角度"
+        },
+        {
+          "id": "c",
+          "label": "只用概率"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从总量、每天工作量和天数找关系。",
+      "explanation": "120÷20=6，也可用20×6验算。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp01-review",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "math-map",
+      "contextText": "整理数学知识，哪种方法最能体现联系？",
+      "prompt": "整理数学知识，哪种方法最能体现联系？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每个公式单独背"
+        },
+        {
+          "id": "b",
+          "label": "用实际问题连接数量关系、运算和图形模型"
+        },
+        {
+          "id": "c",
+          "label": "只记页码"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "数学知识常在一个问题中共同使用。",
+      "explanation": "情境连接比孤立记忆更有迁移价值。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp02-understand",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "unknown-problem",
+      "contextText": "陌生问题没有直接告诉你用哪个公式，第一步做什么？",
+      "prompt": "陌生问题没有直接告诉你用哪个公式，第一步做什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "找已知条件和问题目标"
+        },
+        {
+          "id": "b",
+          "label": "猜答案"
+        },
+        {
+          "id": "c",
+          "label": "写随机公式"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先弄清已知、未知和数量关系。",
+      "explanation": "明确条件和目标后才能选择策略。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp02-apply",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "strategy-choice",
+      "contextText": "组合地面包含长方形和三角形，求总面积用什么策略？",
+      "prompt": "组合地面包含长方形和三角形，求总面积用什么策略？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分别求两部分面积再相加"
+        },
+        {
+          "id": "b",
+          "label": "把边长直接相加"
+        },
+        {
+          "id": "c",
+          "label": "只求最长边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择与图形结构相匹配的方法。",
+      "explanation": "分解基本图形，分别求面积再相加。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp02-transfer",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "explain-reasoning",
+      "contextText": "用两种方法算出同一结果，怎样说明可靠？",
+      "prompt": "用两种方法算出同一结果，怎样说明可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说我觉得对"
+        },
+        {
+          "id": "b",
+          "label": "展示步骤并用估算或逆运算检查"
+        },
+        {
+          "id": "c",
+          "label": "比较谁写得快"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "推理需要过程和检查证据。",
+      "explanation": "步骤与检验说明结果是否合理。"
+    },
+    {
+      "id": "ch4-ma5-u8-kp02-review",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "strategy-review",
+      "contextText": "做完陌生题后，怎样复盘最有价值？",
+      "prompt": "做完陌生题后，怎样复盘最有价值？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记答案"
+        },
+        {
+          "id": "b",
+          "label": "记录策略原因、关键步骤和检查方法"
+        },
+        {
+          "id": "c",
+          "label": "删掉题目"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "复盘方法有助于下次迁移。",
+      "explanation": "记录理由和检查方式能形成可复用经验。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp01-understand",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "tile-floor",
+      "contextText": "地砖之间无空隙、不重叠地铺满地面，叫什么？",
+      "prompt": "地砖之间无空隙、不重叠地铺满地面，叫什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "密铺"
+        },
+        {
+          "id": "b",
+          "label": "测周长"
+        },
+        {
+          "id": "c",
+          "label": "估时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "关注是否无缝隙、无重叠。",
+      "explanation": "密铺是图形无空隙、不重叠覆盖平面。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp01-apply",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "tile-pattern",
+      "contextText": "设计密铺图案最重要的条件是什么？",
+      "prompt": "设计密铺图案最重要的条件是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "拼接处严密衔接，不留空隙也不重叠"
+        },
+        {
+          "id": "b",
+          "label": "所有图形同色"
+        },
+        {
+          "id": "c",
+          "label": "必须都是长方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "检查顶点周围的角能否拼满一周。",
+      "explanation": "拼接角度和边缘必须严密衔接。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp01-transfer",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "mosaic-design",
+      "contextText": "用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "prompt": "用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "画重复单元并检查边和顶点能否无缝连接"
+        },
+        {
+          "id": "b",
+          "label": "只看是否漂亮"
+        },
+        {
+          "id": "c",
+          "label": "只数颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "重复单元和顶点拼接是重点。",
+      "explanation": "重复单元能连续衔接才能覆盖平面。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp01-review",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "tile-audit",
+      "contextText": "地砖设计图出现小缝隙，怎样修改？",
+      "prompt": "地砖设计图出现小缝隙，怎样修改？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "调整图形边长与角度使边缘严密衔接"
+        },
+        {
+          "id": "b",
+          "label": "把缝隙涂成背景色"
+        },
+        {
+          "id": "c",
+          "label": "忽略缝隙"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "密铺要求真正没有空隙。",
+      "explanation": "调整边和角的关系才能无缝拼接。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp02-understand",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "tree-interval",
+      "contextText": "直路两端都种树，中间有5个等距间隔，需要几棵树？",
+      "prompt": "直路两端都种树，中间有5个等距间隔，需要几棵树？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5棵"
+        },
+        {
+          "id": "b",
+          "label": "6棵"
+        },
+        {
+          "id": "c",
+          "label": "10棵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "两端都种树时棵数比间隔数多1。",
+      "explanation": "5个间隔对应6棵树。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp02-apply",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "school-path",
+      "contextText": "小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "prompt": "小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7棵"
+        },
+        {
+          "id": "b",
+          "label": "8棵"
+        },
+        {
+          "id": "c",
+          "label": "9棵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "间隔数加1。",
+      "explanation": "8+1=9棵。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp02-transfer",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "bridge-lights",
+      "contextText": "桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "prompt": "桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "11盏"
+        },
+        {
+          "id": "b",
+          "label": "12盏"
+        },
+        {
+          "id": "c",
+          "label": "13盏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把灯看作间隔端点，两端都计入。",
+      "explanation": "12个间隔对应13个端点位置。"
+    },
+    {
+      "id": "ch4-ma5-practice-kp02-review",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "tree-rule",
+      "contextText": "直线段两端都放标记物，有n个间隔，标记物数量是多少？",
+      "prompt": "直线段两端都放标记物，有n个间隔，标记物数量是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "n−1"
+        },
+        {
+          "id": "b",
+          "label": "n"
+        },
+        {
+          "id": "c",
+          "label": "n+1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "每个间隔由相邻两个端点形成。",
+      "explanation": "n个间隔需要n+1个端点标记物。"
     }
   ]
 }
