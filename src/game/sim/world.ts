@@ -175,7 +175,7 @@ export const TRIAL_OBSTACLES: Circle[] = [
   { x: -5, z: 13, r: 2.1 },
   { x: 5, z: -17, r: 2.4 },
   { x: 17, z: 13, r: 2.8 },
-  { x: 17, z: -18, r: 2.2 },
+  { x: -17, z: -18, r: 2.2 },
 ];
 
 export const CITY_OBSTACLES: Circle[] = [
