@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest";
+import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import starterPack from "./grade-5-starter.json";
 import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 
 const exercises = bossPack.exercises as Exercise[];
-const objectives = [
-  "ma5-u2-kp01", "ma5-u2-kp05", "ma5-u2-kp02", "ma5-u2-kp03", "ma5-u2-kp04",
-  "zh5-u1-kp01", "zh5-u1-kp03", "zh5-u1-kp05", "zh5-u1-kp02", "zh5-u1-kp04",
-  "en5-vocabulary-in-context", "en5-dialogue",
-];
+const chapter1 = campaign.chapters.find((item) => item.id === "ch1");
+const objectives = [...new Set(chapter1?.quests.flatMap((quest) => quest.activityObjectiveIds ?? []) ?? [])];
 
 describe("Chapter 1 Boss assessment content", () => {
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
