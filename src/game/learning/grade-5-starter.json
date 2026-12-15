@@ -8,17 +8,17 @@
       "objectiveId": "ma5-u2-kp01",
       "subject": "math",
       "phase": "understand",
-      "context": "bridge-materials",
-      "contextText": "工匠把一根木条平均分成10份，每份是0.1米。他取出其中3份。",
-      "prompt": "取出的木条一共长多少米？",
+      "context": "ch1-bridge-wood-units",
+      "contextText": "修桥时，木匠把一根木条平均分成10份，每份长0.1米。他先取出3份试拼桥面。",
+      "prompt": "这3份木条一共长多少米？",
       "choices": [
-        {
-          "id": "b",
-          "label": "0.3米"
-        },
         {
           "id": "a",
           "label": "0.03米"
+        },
+        {
+          "id": "b",
+          "label": "0.3米"
         },
         {
           "id": "c",
@@ -31,63 +31,63 @@
           "b"
         ]
       },
-      "hint": "把3个0.1相加，也可以写成0.1 × 3。",
-      "explanation": "0.1 × 3 = 0.3（米）。小数乘整数可以理解为几个相同小数相加。"
+      "hint": "把3个0.1米相加，也可以写成0.1×3。",
+      "explanation": "0.1×3=0.3（米）。小数乘整数表示几个相同的小数相加。"
     },
     {
       "id": "ma5-decimal-multiply-apply",
       "objectiveId": "ma5-u2-kp01",
       "subject": "math",
       "phase": "apply",
-      "context": "village-market",
-      "contextText": "木匠购买木条，每根2.4米，买了3根。",
-      "prompt": "一共购买了多少米木条？",
+      "context": "ch1-bridge-deck-length",
+      "contextText": "桥面需要铺设3根相同的护栏木条，每根长2.4米。",
+      "prompt": "3根护栏木条一共需要多少米？",
       "answer": {
         "kind": "number",
         "accepted": [
           7.2
         ]
       },
-      "hint": "可以把2.4米看成24个0.1米。",
-      "explanation": "2.4 × 3 = 7.2（米）。"
+      "hint": "用每根木条的长度乘以根数。",
+      "explanation": "2.4×3=7.2（米）。先按整数乘法计算，再根据因数的小数位数确定积的小数点。"
     },
     {
       "id": "ma5-decimal-multiply-transfer",
       "objectiveId": "ma5-u2-kp01",
       "subject": "math",
       "phase": "transfer",
-      "context": "forest-workshop",
-      "contextText": "庆典入口两侧要摆放花架，每个花架需要0.8米细木条，制作9个需要多少米？",
-      "prompt": "请独立计算总长度。",
+      "context": "ch1-festival-flower-racks",
+      "contextText": "庆典入口两侧要摆放花架，每个花架需要0.8米细木条，准备制作9个。",
+      "prompt": "制作这些花架一共需要多少米细木条？",
       "answer": {
         "kind": "number",
         "accepted": [
           7.2
         ]
       },
-      "hint": "想一想小数乘整数的意义。",
-      "explanation": "0.8 × 9 = 7.2（米）。这是换了数量和情境后的独立迁移题。"
+      "hint": "想一想小数乘整数表示什么。",
+      "explanation": "0.8×9=7.2（米）。换了数量和用途，仍然可以用小数乘整数解决。"
     },
     {
       "id": "zh5-observation-understand",
       "objectiveId": "zh5-u1-kp01",
       "subject": "chinese",
       "phase": "understand",
-      "context": "village-garden",
-      "contextText": "你在村庄花园观察一只小鸟。",
-      "prompt": "下面哪组信息最能帮助读者具体认识这只小鸟？",
+      "context": "ch1-east-bridge-inspection",
+      "contextText": "暴雨后，村长请你记录东桥的损坏情况，木匠要根据记录决定先修哪里。",
+      "prompt": "下面哪条记录最能帮助木匠准确找到问题？",
       "choices": [
         {
-          "id": "b",
-          "label": "羽毛呈灰褐色，停下时会轻轻摆动尾巴"
+          "id": "a",
+          "label": "桥看起来很旧，不太安全"
         },
         {
-          "id": "a",
-          "label": "它很可爱"
+          "id": "b",
+          "label": "东侧第二根桥墩底部有一道约20厘米的裂缝，水位已没过第一道刻痕"
         },
         {
           "id": "c",
-          "label": "我喜欢它"
+          "label": "河水很急，桥边有很多东西"
         }
       ],
       "answer": {
@@ -96,29 +96,29 @@
           "b"
         ]
       },
-      "hint": "想一想，哪些信息能让读者在脑海中看到小鸟？",
-      "explanation": "外形、动作等具体细节能让特点更清楚。"
+      "hint": "选择能说明具体位置、样子和变化的可观察细节。",
+      "explanation": "位置、裂缝长度和水位刻痕都能被核对，笼统评价无法指导维修。"
     },
     {
       "id": "zh5-observation-apply",
       "objectiveId": "zh5-u1-kp01",
       "subject": "chinese",
       "phase": "apply",
-      "context": "forest-notebook",
-      "contextText": "村庄记录员请你观察一只常在屋顶附近活动的松鼠。",
-      "prompt": "哪条观察记录最具体？",
+      "context": "ch1-market-roof-survey",
+      "contextText": "集市屋顶也被暴雨掀开一角，记录员请你把现场情况写给修缮小组。",
+      "prompt": "哪条观察记录最具体、最便于安排维修？",
       "choices": [
         {
           "id": "a",
-          "label": "松鼠很可爱"
+          "label": "屋顶坏了，大家快来修"
         },
         {
           "id": "b",
-          "label": "松鼠抱着松果啃食，蓬松的大尾巴轻轻摆动"
+          "label": "靠河一侧第三排瓦片缺了6块，木梁边缘有一道裂口"
         },
         {
           "id": "c",
-          "label": "我喜欢松鼠"
+          "label": "集市看起来不太好"
         }
       ],
       "answer": {
@@ -127,29 +127,29 @@
           "b"
         ]
       },
-      "hint": "具体写出外形或动作。",
-      "explanation": "动作和外形细节能让读者形成清晰画面。"
+      "hint": "用位置、数量和具体变化代替笼统判断。",
+      "explanation": "具体细节让没有到现场的人也能理解损坏的位置和程度。"
     },
     {
       "id": "zh5-observation-transfer",
       "objectiveId": "zh5-u1-kp01",
       "subject": "chinese",
       "phase": "transfer",
-      "context": "river-bank",
-      "contextText": "庆典前，你来到河边观察一只白鹭，想把它的特点记录下来。",
-      "prompt": "哪条记录更能体现白鹭的特点？",
+      "context": "ch1-caravan-route-marker",
+      "contextText": "商队返回时需要辨认河谷路标，你要把路边的情况写成清楚的记录。",
+      "prompt": "哪条记录最能帮助商队找到正确的岔路？",
       "choices": [
         {
           "id": "a",
-          "label": "白鹭很漂亮"
-        },
-        {
-          "id": "c",
-          "label": "我看见一只鸟"
+          "label": "前面有一条路"
         },
         {
           "id": "b",
-          "label": "白鹭站在浅水中，细长的腿几乎看不见"
+          "label": "石桥北侧的路标向右倾斜，旁边有一棵分成两枝的老柳树"
+        },
+        {
+          "id": "c",
+          "label": "这里风景很好"
         }
       ],
       "answer": {
@@ -158,8 +158,8 @@
           "b"
         ]
       },
-      "hint": "想想能不能用可观察的细节代替笼统评价。",
-      "explanation": "用姿态和外形细节描写，比单纯说漂亮更具体。"
+      "hint": "记录能被别人观察和核对的位置、形状与参照物。",
+      "explanation": "具体位置和明显参照物能帮助别人辨认路线。"
     },
     {
       "id": "zh5-observation-review",
@@ -214,21 +214,21 @@
       "objectiveId": "en5-vocabulary-in-context",
       "subject": "english",
       "phase": "understand",
-      "context": "village-shop",
-      "contextText": "商队的短讯写着：We have apples and bread.",
-      "prompt": "Which word means 苹果？",
+      "context": "ch1-caravan-distress-message",
+      "contextText": "记录员收到商队短讯：“We need food and water.” 你要先读懂他们最急需的东西。",
+      "prompt": "Which word means “水”？",
       "choices": [
+        {
+          "id": "a",
+          "label": "water"
+        },
         {
           "id": "b",
           "label": "bridge"
         },
         {
-          "id": "a",
-          "label": "apple"
-        },
-        {
           "id": "c",
-          "label": "window"
+          "label": "garden"
         }
       ],
       "answer": {
@@ -237,16 +237,16 @@
           "a"
         ]
       },
-      "hint": "先把题干中的中文词“苹果”对应到日常物品，再辨认商店里常见的英文名称。",
-      "explanation": "apple 表示苹果。"
+      "hint": "把单词放回整句，结合商队求援的情境判断。",
+      "explanation": "water 表示水。读懂整句能帮助你理解词语在任务中的意思。"
     },
     {
       "id": "en5-vocabulary-in-context-apply",
       "objectiveId": "en5-vocabulary-in-context",
       "subject": "english",
       "phase": "apply",
-      "context": "forest-trail",
-      "contextText": "商队回信中写着：Turn left at the river.",
+      "context": "ch1-caravan-route-instruction",
+      "contextText": "商队发来路线说明：“Turn left at the old bridge.”",
       "prompt": "这里的 left 表示哪个方向？",
       "choices": [
         {
@@ -268,29 +268,29 @@
           "a"
         ]
       },
-      "hint": "观察句子中的方向词：left 和 right 是一组相反的方向词。",
-      "explanation": "left 表示左边。"
+      "hint": "left 和 right 是一组相反的方向词。",
+      "explanation": "left 表示左边。结合路线说明理解方向词，才能帮助商队找到道路。"
     },
     {
       "id": "en5-vocabulary-in-context-transfer",
       "objectiveId": "en5-vocabulary-in-context",
       "subject": "english",
       "phase": "transfer",
-      "context": "camp-kitchen",
-      "contextText": "商队的补给清单上写着 water。",
-      "prompt": "water 是什么？",
+      "context": "ch1-caravan-water-check",
+      "contextText": "商队补给清单写着：“We have water, but we need food.”",
+      "prompt": "这条消息说明商队还需要什么？",
       "choices": [
         {
+          "id": "a",
+          "label": "food（食物）"
+        },
+        {
           "id": "b",
-          "label": "木头"
+          "label": "water（水）"
         },
         {
           "id": "c",
-          "label": "地图"
-        },
-        {
-          "id": "a",
-          "label": "水"
+          "label": "bridge（桥）"
         }
       ],
       "answer": {
@@ -299,8 +299,8 @@
           "a"
         ]
       },
-      "hint": "读一读清单中的英文单词，想想营地里最常见的饮用物是什么。",
-      "explanation": "water 表示水。"
+      "hint": "先找到 but 后面的内容，注意它表达的是转折后的需求。",
+      "explanation": "We have water, but we need food. 表示“我们有水，但是我们需要食物”。"
     },
     {
       "id": "en5-vocabulary-in-context-review",
@@ -586,17 +586,17 @@
       "objectiveId": "en5-dialogue",
       "subject": "english",
       "phase": "understand",
-      "context": "village-gate",
-      "contextText": "商队队长在短讯中向你问候：“Hello! How are you?”",
+      "context": "ch1-caravan-greeting-message",
+      "contextText": "商队队长在短讯开头写道：“Hello! How are you?”",
       "prompt": "“Hello! How are you?” 最合适的回应是什么？",
       "choices": [
         {
-          "id": "b",
-          "label": "It's a red bridge."
-        },
-        {
           "id": "a",
           "label": "I'm fine, thank you."
+        },
+        {
+          "id": "b",
+          "label": "It's a red bridge."
         },
         {
           "id": "c",
@@ -609,17 +609,17 @@
           "a"
         ]
       },
-      "hint": "对方问 How are you?，应回应自己的近况，而不是描述周围的物品。",
-      "explanation": "可以回答 I'm fine, thank you.。"
+      "hint": "对方在问候并询问近况，应回应自己的情况。",
+      "explanation": "I'm fine, thank you. 是对 How are you? 的自然回应。"
     },
     {
       "id": "en5-dialogue-apply",
       "objectiveId": "en5-dialogue",
       "subject": "english",
       "phase": "apply",
-      "context": "forest-camp",
-      "contextText": "你在驿站见到刚抵达的商队队长，需要礼貌地打招呼。",
-      "prompt": "选择一句自然的英文问候。",
+      "context": "ch1-caravan-signal-reply",
+      "contextText": "你通过驿站信号塔联系商队，想先礼貌地打招呼，再询问他们是否安全。",
+      "prompt": "哪一句最适合作为英文问候？",
       "choices": [
         {
           "id": "a",
@@ -640,18 +640,22 @@
           "a"
         ]
       },
-      "hint": "根据森林营地的见面情境，选择适合一天中见面时使用的问候语。",
-      "explanation": "Good morning! 是常见的早晨问候语。"
+      "hint": "选择真实交流中自然、礼貌的问候语。",
+      "explanation": "Good morning! 是常见的早晨问候语，适合开始对话。"
     },
     {
       "id": "en5-dialogue-transfer",
       "objectiveId": "en5-dialogue",
       "subject": "english",
       "phase": "transfer",
-      "context": "market-square",
-      "contextText": "商队回到集市，你遇到一位刚加入队伍的新伙伴。",
-      "prompt": "回应“Nice to meet you.”",
+      "context": "ch1-caravan-new-companion",
+      "contextText": "商队终于回到集市，你遇到一位第一次见面的新伙伴。对方说：“Nice to meet you.”",
+      "prompt": "你怎样自然地回应？",
       "choices": [
+        {
+          "id": "a",
+          "label": "Nice to meet you, too."
+        },
         {
           "id": "b",
           "label": "I have two apples."
@@ -659,10 +663,6 @@
         {
           "id": "c",
           "label": "It is Monday."
-        },
-        {
-          "id": "a",
-          "label": "Nice to meet you, too."
         }
       ],
       "answer": {
@@ -671,8 +671,8 @@
           "a"
         ]
       },
-      "hint": "Nice to meet you. 通常用相似句式回应；too 在这里表示“也”。",
-      "explanation": "Nice to meet you, too. 表示我也很高兴认识你。"
+      "hint": "Nice to meet you. 通常可以用相似句式回应，too 表示“也”。",
+      "explanation": "Nice to meet you, too. 表示“我也很高兴认识你”。"
     },
     {
       "id": "en5-dialogue-review",
@@ -7250,40 +7250,9 @@
       "objectiveId": "zh5-u1-kp02",
       "subject": "chinese",
       "phase": "understand",
-      "context": "peanut-essay",
-      "contextText": "《落花生》借花生朴实、不炫耀的特点表达做人道理。这属于哪种表达方式？",
-      "prompt": "《落花生》借花生朴实、不炫耀的特点表达做人道理。这属于哪种表达方式？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "借物喻理"
-        },
-        {
-          "id": "b",
-          "label": "按时间写景"
-        },
-        {
-          "id": "c",
-          "label": "只介绍植物外形"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "a"
-        ]
-      },
-      "hint": "把事物特点和作者想表达的道理联系起来。",
-      "explanation": "作者借花生的特点表达做人的道理。"
-    },
-    {
-      "id": "ch5-zh5-u1-kp02-apply",
-      "objectiveId": "zh5-u1-kp02",
-      "subject": "chinese",
-      "phase": "apply",
-      "context": "osmanthus-memory",
-      "contextText": "《桂花雨》写桂花香气和摇桂花的经历，表达对家乡的思念。主要是什么方式？",
-      "prompt": "《桂花雨》写桂花香气和摇桂花的经历，表达对家乡的思念。主要是什么方式？",
+      "context": "ch1-old-bridge-plaque-memory",
+      "contextText": "村长保存着一块旧桥牌，上面刻着许多村民的名字。看到它，他想起大家一起修桥的日子。",
+      "prompt": "如果文章借这块旧桥牌表达对村民互助的感激，主要运用了什么方式？",
       "choices": [
         {
           "id": "a",
@@ -7295,7 +7264,7 @@
         },
         {
           "id": "c",
-          "label": "说明制作步骤"
+          "label": "按时间介绍天气"
         }
       ],
       "answer": {
@@ -7304,29 +7273,29 @@
           "a"
         ]
       },
-      "hint": "想一想景物和作者情感之间的联系。",
-      "explanation": "桂花与童年经历承载着对家乡的感情。"
+      "hint": "想一想物品是否承载着人物经历和情感。",
+      "explanation": "旧桥牌不仅是一件物品，也承载着共同经历；借物抒情让情感有具体寄托。"
     },
     {
-      "id": "ch5-zh5-u1-kp02-transfer",
+      "id": "ch5-zh5-u1-kp02-apply",
       "objectiveId": "zh5-u1-kp02",
       "subject": "chinese",
-      "phase": "transfer",
-      "context": "favorite-object",
-      "contextText": "庆典故事角里，你想写一只旧风筝，它让你想起和爷爷一起制作的时光。",
-      "prompt": "你想写一只旧风筝，它让你想起和爷爷一起制作的时光。怎样写更能表达情感？",
+      "phase": "apply",
+      "context": "ch1-festival-notice-memory",
+      "contextText": "集市重开公告想邀请村民参加庆典，并表达大家互相帮助、一起重建村庄的感情。",
+      "prompt": "哪种写法更能借具体事物表达这份感情？",
       "choices": [
         {
           "id": "a",
-          "label": "只列出风筝的颜色"
+          "label": "只列出庆典的时间和地点"
         },
         {
           "id": "b",
-          "label": "写风筝的特点和与爷爷制作时的具体回忆"
+          "label": "写下旧桥牌上留下的名字，以及它见证的互助经历"
         },
         {
           "id": "c",
-          "label": "只写风筝价格"
+          "label": "只写庆典有多少张桌子"
         }
       ],
       "answer": {
@@ -7335,8 +7304,39 @@
           "b"
         ]
       },
-      "hint": "让物品特点与真实经历产生联系。",
-      "explanation": "物品细节和共同经历能自然表达情感。"
+      "hint": "让物品特点与真实经历、情感联系起来。",
+      "explanation": "旧桥牌和村民共同修桥的经历建立了联系，能自然表达感激与珍惜。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp02-transfer",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-festival-story-corner",
+      "contextText": "庆典故事角里，你想介绍一盏旧灯笼。它曾在暴雨夜为修桥的村民照亮道路。",
+      "prompt": "怎样介绍这盏旧灯笼，才能表达它对村庄的意义？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写灯笼的颜色和价格"
+        },
+        {
+          "id": "b",
+          "label": "写灯笼的样子，再讲它照亮修桥夜晚的经历和自己的感受"
+        },
+        {
+          "id": "c",
+          "label": "只写灯笼有多重"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先写物品特点，再联系它承载的经历与感情。",
+      "explanation": "具体物品与共同经历相连，情感表达就有了真实依托。"
     },
     {
       "id": "ch5-zh5-u1-kp02-review",
@@ -7374,52 +7374,21 @@
       "objectiveId": "zh5-u1-kp03",
       "subject": "chinese",
       "phase": "understand",
-      "context": "egret-description",
-      "contextText": "描写白鹭时，作者用简洁语言写外形，又对照其他鸟类突出特点。这体现什么？",
-      "prompt": "描写白鹭时，作者用简洁语言写外形，又对照其他鸟类突出特点。这体现什么？",
+      "context": "ch1-old-new-bridge-description",
+      "contextText": "记录员准备介绍修复前后的桥梁：一座桥面破损、栏杆倾斜，另一座桥面平整、栏杆牢固。",
+      "prompt": "如果想突出修复后的桥更稳固，怎样表达更有效？",
       "choices": [
         {
           "id": "a",
-          "label": "白描与对比"
+          "label": "只说新桥很好看"
         },
         {
           "id": "b",
-          "label": "夸张和拟人"
+          "label": "抓住桥面和栏杆的差异，把新旧两座桥作具体对比"
         },
         {
           "id": "c",
-          "label": "列数字"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "a"
-        ]
-      },
-      "hint": "白描简洁勾勒，对比突出差异。",
-      "explanation": "两种方法都能让特点更鲜明。"
-    },
-    {
-      "id": "ch5-zh5-u1-kp03-apply",
-      "objectiveId": "zh5-u1-kp03",
-      "subject": "chinese",
-      "phase": "apply",
-      "context": "bird-comparison",
-      "contextText": "你要向村民介绍两种常见的鸟，想突出其中一种体态轻巧。",
-      "prompt": "介绍两种鸟，想突出其中一种体态轻巧。怎样写更有效？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "只写它很漂亮"
-        },
-        {
-          "id": "b",
-          "label": "先写它的动作和外形，再与另一种鸟作适度比较"
-        },
-        {
-          "id": "c",
-          "label": "写很多无关背景"
+          "label": "写很多与桥无关的天气"
         }
       ],
       "answer": {
@@ -7428,29 +7397,60 @@
           "b"
         ]
       },
-      "hint": "选择与突出特点相关的细节。",
-      "explanation": "典型细节加对比能帮助读者感受差异。"
+      "hint": "对比要围绕同一特点，写出有意义的差异。",
+      "explanation": "选择可比较的细节，能让桥梁修复前后的变化更鲜明。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp03-apply",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch1-market-stall-comparison",
+      "contextText": "集市有两个摊位：一个已经整理整齐，另一个仍堆着被雨淋湿的货物。你要向村民说明差别。",
+      "prompt": "怎样写才能突出两个摊位整理情况的不同？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写其中一个摊位很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "选取货物摆放和地面干湿等细节，再作适度比较"
+        },
+        {
+          "id": "c",
+          "label": "把两个摊位的名字重复几遍"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先选出能表现同一特点的细节，再比较差异。",
+      "explanation": "围绕整理情况选择细节并作对照，比空泛评价更清楚。"
     },
     {
       "id": "ch5-zh5-u1-kp03-transfer",
       "objectiveId": "zh5-u1-kp03",
       "subject": "chinese",
       "phase": "transfer",
-      "context": "pet-observation",
-      "contextText": "村民把两只猫带到庆典现场，一只动作敏捷，一只安静。怎样避免描写变成简单罗列？",
-      "prompt": "你观察两只猫，一只动作敏捷，一只安静。怎样避免文章变成简单罗列？",
+      "context": "ch1-rebuild-team-contrast",
+      "contextText": "两支村民小队都在修复房屋：一队先清理危险瓦片，另一队先搬运家具。你要介绍他们的分工特点。",
+      "prompt": "怎样避免把两支小队写成简单的事项罗列？",
       "choices": [
         {
           "id": "a",
-          "label": "选取有代表性的动作，并通过对照呈现不同性格"
+          "label": "选取代表性动作，比较两队如何应对不同问题"
         },
         {
           "id": "b",
-          "label": "只写毛色"
+          "label": "只写队员衣服的颜色"
         },
         {
           "id": "c",
-          "label": "重复写它们很可爱"
+          "label": "反复说他们都很努力"
         }
       ],
       "answer": {
@@ -7459,8 +7459,8 @@
           "a"
         ]
       },
-      "hint": "用动作和对照呈现特点。",
-      "explanation": "典型动作比空泛形容更有表现力。"
+      "hint": "用典型行动和对照突出不同做法及其作用。",
+      "explanation": "具体行动与适度对比能让人物和团队特点更鲜明。"
     },
     {
       "id": "ch5-zh5-u1-kp03-review",
@@ -7498,21 +7498,21 @@
       "objectiveId": "zh5-u1-kp04",
       "subject": "chinese",
       "phase": "understand",
-      "context": "favorite-object-notes",
-      "contextText": "写心爱之物前，你观察它的形状、颜色、使用痕迹和陪伴经历。这样做的目的是什么？",
-      "prompt": "写心爱之物前，你观察它的形状、颜色、使用痕迹和陪伴经历。这样做的目的是什么？",
+      "context": "ch1-rebuild-report-materials",
+      "contextText": "村长要写一份重建报告，中心是“村民互相帮助，让村庄重新恢复生机”。",
+      "prompt": "下面哪组材料最能支持这份报告的中心？",
       "choices": [
         {
           "id": "a",
-          "label": "积累典型细节"
+          "label": "村民分工修桥、整理集市，并互相照看受损房屋的具体记录"
         },
         {
           "id": "b",
-          "label": "把文章写得越长越好"
+          "label": "村庄附近所有山峰的名称"
         },
         {
           "id": "c",
-          "label": "避免表达个人感受"
+          "label": "每个人最喜欢的颜色"
         }
       ],
       "answer": {
@@ -7521,60 +7521,29 @@
           "a"
         ]
       },
-      "hint": "观察帮助选择最能表现特点的细节。",
-      "explanation": "典型细节能支撑后续描写和情感表达。"
+      "hint": "材料要能说明报告的中心，而不是越多越好。",
+      "explanation": "与互助和重建直接相关的事实，才能有力支持报告中心。"
     },
     {
       "id": "ch5-zh5-u1-kp04-apply",
       "objectiveId": "zh5-u1-kp04",
       "subject": "chinese",
       "phase": "apply",
-      "context": "old-compass",
-      "contextText": "村民交给你一只旧指南针，想请你记录它最有特点的地方。",
-      "prompt": "你要写一只旧指南针，最值得选取哪些细节？",
+      "context": "ch1-market-reopening-notice",
+      "contextText": "商贩准备写集市重开公告，希望让村民知道哪些工作已经完成。",
+      "prompt": "下面哪组内容最适合选入公告，突出集市恢复的变化？",
       "choices": [
         {
           "id": "a",
-          "label": "只写它很旧"
+          "label": "摊位已清理、屋顶已修复、商贩重新备货的具体情况"
         },
         {
           "id": "b",
-          "label": "玻璃上的划痕、指针转动和第一次远行的回忆"
+          "label": "村民小时候去过哪些地方"
         },
         {
           "id": "c",
-          "label": "只写购买地点"
-        }
-      ],
-      "answer": {
-        "kind": "choice",
-        "accepted": [
-          "b"
-        ]
-      },
-      "hint": "选择能表现物品特点和意义的细节。",
-      "explanation": "外观、动作和回忆共同呈现指南针的意义。"
-    },
-    {
-      "id": "ch5-zh5-u1-kp04-transfer",
-      "objectiveId": "zh5-u1-kp04",
-      "subject": "chinese",
-      "phase": "transfer",
-      "context": "writing-plan",
-      "contextText": "准备在庆典故事角分享一件心爱物品，怎样安排段落更清楚？",
-      "prompt": "写一件心爱物品，怎样安排段落更清楚？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "先整体介绍，再写典型细节和相关经历，最后表达感受"
-        },
-        {
-          "id": "b",
-          "label": "随机排列细节"
-        },
-        {
-          "id": "c",
-          "label": "只写结尾"
+          "label": "附近每棵树的高度"
         }
       ],
       "answer": {
@@ -7583,8 +7552,39 @@
           "a"
         ]
       },
-      "hint": "从整体到细节，再回到情感。",
-      "explanation": "这样的结构让物品特点和个人感受自然连接。"
+      "hint": "选择与公告目的直接相关、能让读者了解变化的典型事实。",
+      "explanation": "典型材料围绕中心筛选，能让公告清楚、有重点。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp04-transfer",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-final-reconstruction-report",
+      "contextText": "庆典前，商贩请你把整个重建过程写进村庄档案，读者需要看清问题、行动和结果。",
+      "prompt": "哪种结构最适合这份重建报告？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按“暴雨造成的问题—现场证据—修复行动—重建结果”组织"
+        },
+        {
+          "id": "b",
+          "label": "把所有细节随机排列"
+        },
+        {
+          "id": "c",
+          "label": "只写最后庆典很热闹"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "围绕报告中心，按事件发展的逻辑组织典型材料。",
+      "explanation": "问题、证据、行动和结果形成清晰因果链，让报告有依据也容易理解。"
     },
     {
       "id": "ch5-zh5-u1-kp04-review",
@@ -7622,13 +7622,13 @@
       "objectiveId": "zh5-u1-kp05",
       "subject": "chinese",
       "phase": "understand",
-      "context": "class-rules",
-      "contextText": "班级准备制定公约，大家对课间活动有不同意见。第一步应该？",
-      "prompt": "班级准备制定公约，大家对课间活动有不同意见。第一步应该？",
+      "context": "ch1-village-rebuild-meeting",
+      "contextText": "村民开会讨论重建顺序：有人想先修集市，有人担心河边房屋更危险。",
+      "prompt": "要制定大家认可的重建公约，第一步应该怎么做？",
       "choices": [
         {
           "id": "a",
-          "label": "先听取不同意见并明确共同目标"
+          "label": "先听取不同意见，并明确共同目标"
         },
         {
           "id": "b",
@@ -7645,29 +7645,29 @@
           "a"
         ]
       },
-      "hint": "协商需要共同目标和充分倾听。",
-      "explanation": "先理解不同意见，才能形成大家认可的规则。"
+      "hint": "协商不是争输赢，要先听清每个人的理由。",
+      "explanation": "理解不同意见并找到共同目标，才能形成大家愿意执行的规则。"
     },
     {
       "id": "ch5-zh5-u1-kp05-apply",
       "objectiveId": "zh5-u1-kp05",
       "subject": "chinese",
       "phase": "apply",
-      "context": "class-meeting",
-      "contextText": "村民提出“先修集市”，另一位担心桥边房屋更危险。怎样协商？",
-      "prompt": "同学提出“课间可以跑步”，另一位担心走廊拥挤。怎样协商？",
+      "context": "ch1-repair-priority-agreement",
+      "contextText": "一组村民想先修集市，另一组认为桥边房屋更危险。村长请你协助制定维修顺序。",
+      "prompt": "哪种协商办法更合理？",
       "choices": [
         {
           "id": "a",
-          "label": "否定其中一方"
+          "label": "直接否定其中一方"
         },
         {
           "id": "b",
-          "label": "讨论安全地点和时间，形成具体规则"
+          "label": "先核对安全风险，再商量维修顺序、分工和完成时间"
         },
         {
           "id": "c",
-          "label": "不讨论直接投票"
+          "label": "不讨论，随机安排"
         }
       ],
       "answer": {
@@ -7676,29 +7676,29 @@
           "b"
         ]
       },
-      "hint": "把分歧转化为可以调整的方案。",
-      "explanation": "具体地点和时间能兼顾活动与安全。"
+      "hint": "把不同意见转化为可核对的条件和可执行的安排。",
+      "explanation": "依据风险和实际条件商量顺序、分工与时间，方案才公平且可执行。"
     },
     {
       "id": "ch5-zh5-u1-kp05-transfer",
       "objectiveId": "zh5-u1-kp05",
       "subject": "chinese",
       "phase": "transfer",
-      "context": "team-agreement",
-      "contextText": "庆典小组合作时，有人想先做海报，有人想先查资料。怎样达成约定？",
-      "prompt": "小组合作时有人想先做海报，有人想先查资料。怎样达成约定？",
+      "context": "ch1-festival-volunteer-plan",
+      "contextText": "庆典筹备时，有人想先搭舞台，有人想先布置摊位，还有人负责接待商队。",
+      "prompt": "怎样把大家的想法变成一份能执行的分工约定？",
       "choices": [
         {
           "id": "a",
-          "label": "说明任务目标，商量分工和先后顺序"
+          "label": "明确共同目标，再商量任务顺序、负责人和完成时间"
         },
         {
           "id": "b",
-          "label": "各自做自己的"
+          "label": "每个人只做自己喜欢的事"
         },
         {
           "id": "c",
-          "label": "让一人承担全部"
+          "label": "让一个人完成所有工作"
         }
       ],
       "answer": {
@@ -7707,8 +7707,8 @@
           "a"
         ]
       },
-      "hint": "协商要把目标转成分工和步骤。",
-      "explanation": "共同目标、分工和顺序让合作可执行。"
+      "hint": "约定要写清目标、分工和先后顺序。",
+      "explanation": "清楚的分工与时间安排能帮助团队协作完成庆典准备。"
     },
     {
       "id": "ch5-zh5-u1-kp05-review",
@@ -7746,9 +7746,9 @@
       "objectiveId": "ma5-u2-kp02",
       "subject": "math",
       "phase": "understand",
-      "context": "decimal-product",
-      "contextText": "2.4×1.5中，2.4有1位小数，1.5有1位小数。积有几位小数？",
-      "prompt": "2.4×1.5中，2.4有1位小数，1.5有1位小数。积有几位小数？",
+      "context": "ch1-festival-stage-area",
+      "contextText": "庆典舞台要铺一块长2.4米、宽1.5米的长方形地毯。",
+      "prompt": "计算地毯面积时，2.4×1.5的积通常有几位小数？",
       "choices": [
         {
           "id": "a",
@@ -7769,29 +7769,29 @@
           "b"
         ]
       },
-      "hint": "两个因数的小数位数相加。",
-      "explanation": "积通常有1+1=2位小数。"
+      "hint": "先数两个因数各有几位小数，再把位数相加。",
+      "explanation": "2.4和1.5各有1位小数，积通常有1+1=2位小数。"
     },
     {
       "id": "ch5-ma5-u2-kp02-apply",
       "objectiveId": "ma5-u2-kp02",
       "subject": "math",
       "phase": "apply",
-      "context": "paint-area",
-      "contextText": "一块长2.4米、宽1.5米的长方形画布，面积是多少平方米？",
-      "prompt": "一块长2.4米、宽1.5米的长方形画布，面积是多少平方米？",
+      "context": "ch1-festival-tent-floor",
+      "contextText": "庆典接待区要铺设长2.4米、宽1.5米的长方形地垫。",
+      "prompt": "这块地垫的面积是多少平方米？",
       "choices": [
         {
           "id": "a",
-          "label": "3.6"
+          "label": "3.6平方米"
         },
         {
           "id": "b",
-          "label": "0.36"
+          "label": "0.36平方米"
         },
         {
           "id": "c",
-          "label": "36"
+          "label": "36平方米"
         }
       ],
       "answer": {
@@ -7800,39 +7800,39 @@
           "a"
         ]
       },
-      "hint": "先按整数乘法计算，再确定小数点位置。",
-      "explanation": "2.4×1.5=3.60=3.6平方米。"
+      "hint": "长方形面积=长×宽，计算后别忘了写面积单位。",
+      "explanation": "2.4×1.5=3.60=3.6（平方米）。"
     },
     {
       "id": "ch5-ma5-u2-kp02-transfer",
       "objectiveId": "ma5-u2-kp02",
       "subject": "math",
       "phase": "transfer",
-      "context": "fabric-order",
-      "contextText": "庆典舞台布置需要布料，每米12.5元，购买2.4米需要多少钱？",
-      "prompt": "布料每米12.5元，买2.4米需要多少钱？",
+      "context": "ch1-caravan-shelter-canvas",
+      "contextText": "商队需要一块长3.6米、宽2.5米的防雨布，铺在临时休息区。",
+      "prompt": "这块防雨布能覆盖多少平方米？",
       "choices": [
         {
           "id": "a",
-          "label": "3元"
+          "label": "9平方米"
         },
         {
           "id": "b",
-          "label": "30元"
+          "label": "0.9平方米"
         },
         {
           "id": "c",
-          "label": "300元"
+          "label": "90平方米"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
-      "hint": "用单价乘数量，并估计结果约30元。",
-      "explanation": "12.5×2.4=30元。"
+      "hint": "用长乘宽，先估算结果应接近4×2.5。",
+      "explanation": "3.6×2.5=9（平方米）。换了材料和用途，仍然用小数乘法计算面积。"
     },
     {
       "id": "ch5-ma5-u2-kp02-review",
@@ -7870,21 +7870,21 @@
       "objectiveId": "ma5-u2-kp03",
       "subject": "math",
       "phase": "understand",
-      "context": "approximate-product",
-      "contextText": "一件商品12.8元，买3件。估算总价时可以把12.8看作？",
-      "prompt": "一件商品12.8元，买3件。估算总价时可以把12.8看作？",
+      "context": "ch1-festival-lantern-budget",
+      "contextText": "每串彩灯18.6元，庆典需要5串。商贩想先估算总价，看看100元预算是否接近。",
+      "prompt": "估算18.6×5时，把18.6看成哪个数比较合适？",
       "choices": [
         {
           "id": "a",
-          "label": "约13元"
+          "label": "约20"
         },
         {
           "id": "b",
-          "label": "约1元"
+          "label": "约2"
         },
         {
           "id": "c",
-          "label": "约130元"
+          "label": "约200"
         }
       ],
       "answer": {
@@ -7893,29 +7893,29 @@
           "a"
         ]
       },
-      "hint": "选择接近且便于口算的数。",
-      "explanation": "12.8接近13，3件约39元。"
+      "hint": "选择一个接近原数、又方便口算的整数。",
+      "explanation": "18.6接近20，20×5=100，可以先判断总价大约在100元附近。"
     },
     {
       "id": "ch5-ma5-u2-kp03-apply",
       "objectiveId": "ma5-u2-kp03",
       "subject": "math",
       "phase": "apply",
-      "context": "round-product",
-      "contextText": "计算3.76×2.4，结果保留两位小数。",
-      "prompt": "计算3.76×2.4，结果保留两位小数。",
+      "context": "ch1-market-purchase-budget",
+      "contextText": "商贩购买5箱修复用品，每箱18.6元，预算是100元。",
+      "prompt": "精确计算后，100元预算够不够？",
       "choices": [
         {
           "id": "a",
-          "label": "9.02"
+          "label": "够，18.6×5=93元"
         },
         {
           "id": "b",
-          "label": "9.024"
+          "label": "不够，18.6×5=186元"
         },
         {
           "id": "c",
-          "label": "9.03"
+          "label": "够，实际只要18元"
         }
       ],
       "answer": {
@@ -7924,29 +7924,29 @@
           "a"
         ]
       },
-      "hint": "先算出9.024，再看第三位小数。",
-      "explanation": "第三位是4，保留两位小数为9.02。"
+      "hint": "先估算，再算出准确总价与预算比较。",
+      "explanation": "18.6×5=93（元），93小于100，所以预算够用。"
     },
     {
       "id": "ch5-ma5-u2-kp03-transfer",
       "objectiveId": "ma5-u2-kp03",
       "subject": "math",
       "phase": "transfer",
-      "context": "budget-estimate",
-      "contextText": "庆典准备购买彩灯，每盒彩灯18.6元，买5盒。预算约100元够吗？",
-      "prompt": "每盒彩笔18.6元，买5盒。预算约100元够吗？",
+      "context": "ch1-festival-final-budget-audit",
+      "contextText": "庆典最后还需要6箱饮水，每箱17.8元，剩余预算是110元。",
+      "prompt": "先估算再核算，110元够支付这6箱饮水吗？",
       "choices": [
         {
           "id": "a",
-          "label": "够，实际约93元"
+          "label": "够，17.8×6=106.8元"
         },
         {
           "id": "b",
-          "label": "不够，实际约186元"
+          "label": "不够，约108元一定超过110元"
         },
         {
           "id": "c",
-          "label": "够，实际约18元"
+          "label": "刚好需要110元"
         }
       ],
       "answer": {
@@ -7955,8 +7955,8 @@
           "a"
         ]
       },
-      "hint": "先估算18.6×5。",
-      "explanation": "18.6×5=93元，100元够。"
+      "hint": "把17.8看成18估算，再计算准确结果。",
+      "explanation": "18×6=108，估算值接近110；准确计算17.8×6=106.8元，小于110元。"
     },
     {
       "id": "ch5-ma5-u2-kp03-review",
@@ -7994,21 +7994,21 @@
       "objectiveId": "ma5-u2-kp04",
       "subject": "math",
       "phase": "understand",
-      "context": "decimal-law",
-      "contextText": "3.6×2.5与2.5×3.6结果相同，体现什么运算律？",
-      "prompt": "3.6×2.5与2.5×3.6结果相同，体现什么运算律？",
+      "context": "ch1-market-price-cards",
+      "contextText": "商贩发现2.5×4.8和4.8×2.5的结果相同，想知道这能帮助怎样简化计算。",
+      "prompt": "交换两个因数的位置，积不变，体现什么运算律？",
       "choices": [
         {
           "id": "a",
-          "label": "交换律"
+          "label": "乘法交换律"
         },
         {
           "id": "b",
-          "label": "结合律"
+          "label": "乘法结合律"
         },
         {
           "id": "c",
-          "label": "分配律"
+          "label": "乘法分配律"
         }
       ],
       "answer": {
@@ -8017,17 +8017,17 @@
           "a"
         ]
       },
-      "hint": "交换两个因数，积不变。",
-      "explanation": "乘法交换律对小数乘法同样适用。"
+      "hint": "观察两个算式只是交换了因数的位置。",
+      "explanation": "交换两个因数的位置，积不变，这就是乘法交换律。"
     },
     {
       "id": "ch5-ma5-u2-kp04-apply",
       "objectiveId": "ma5-u2-kp04",
       "subject": "math",
       "phase": "apply",
-      "context": "decimal-group",
-      "contextText": "4×(2.5×0.8)可以怎样简便计算？",
-      "prompt": "4×(2.5×0.8)可以怎样简便计算？",
+      "context": "ch1-festival-supply-groups",
+      "contextText": "庆典每组需要4捆绳子，每捆2.5米；每捆绳子又分成0.8米一段进行装饰，计算时可以先组合容易计算的因数。",
+      "prompt": "4×(2.5×0.8)怎样简便计算？",
       "choices": [
         {
           "id": "a",
@@ -8048,29 +8048,29 @@
           "a"
         ]
       },
-      "hint": "利用乘法结合律重新分组。",
-      "explanation": "4×2.5=10，再乘0.8得8。"
+      "hint": "利用乘法结合律，先把4和2.5放在一起计算。",
+      "explanation": "(4×2.5)×0.8=10×0.8=8，重新分组后更容易口算。"
     },
     {
       "id": "ch5-ma5-u2-kp04-transfer",
       "objectiveId": "ma5-u2-kp04",
       "subject": "math",
       "phase": "transfer",
-      "context": "shopping-discount",
-      "contextText": "庆典桌椅装饰分两组购买：3件每件2.5元，另3件每件1.5元。哪种算式能简便计算？",
-      "prompt": "买3件商品，每件2.5元，另买3件每件1.5元。哪种算式能简便计算？",
+      "context": "ch1-festival-decoration-audit",
+      "contextText": "庆典装饰分两批采购：第一批3组，每组2.8米彩带；第二批也是3组，每组1.2米彩带。",
+      "prompt": "哪种算式能利用乘法分配律简便计算总长度？",
       "choices": [
         {
           "id": "a",
-          "label": "3×(2.5+1.5)"
+          "label": "3×(2.8+1.2)"
         },
         {
           "id": "b",
-          "label": "3×2.5×1.5"
+          "label": "3×2.8×1.2"
         },
         {
           "id": "c",
-          "label": "2.5+1.5+3"
+          "label": "2.8+1.2+3"
         }
       ],
       "answer": {
@@ -8079,8 +8079,8 @@
           "a"
         ]
       },
-      "hint": "相同数量可以先合并每件价格。",
-      "explanation": "3×(2.5+1.5)=3×4=12元。"
+      "hint": "两部分的组数相同，可以把相同的因数3提出来。",
+      "explanation": "3×2.8+3×1.2=3×(2.8+1.2)=3×4=12（米）。"
     },
     {
       "id": "ch5-ma5-u2-kp04-review",
@@ -8118,17 +8118,17 @@
       "objectiveId": "ma5-u2-kp05",
       "subject": "math",
       "phase": "understand",
-      "context": "real-decimal",
-      "contextText": "一瓶果汁1.25升，买4瓶。求总量用什么运算？",
-      "prompt": "一瓶果汁1.25升，买4瓶。求总量用什么运算？",
+      "context": "ch1-workshop-waterproof-cloth",
+      "contextText": "工坊要裁一块长1.25米、宽1.6米的防水布，先要算出布面的面积。",
+      "prompt": "计算这块防水布的面积，应该用哪种运算？",
       "choices": [
         {
           "id": "a",
-          "label": "加法或乘法"
+          "label": "乘法"
         },
         {
           "id": "b",
-          "label": "减法"
+          "label": "加法"
         },
         {
           "id": "c",
@@ -8141,29 +8141,29 @@
           "a"
         ]
       },
-      "hint": "相同数量重复相加可以用乘法。",
-      "explanation": "1.25×4表示4瓶的总量。"
+      "hint": "长方形面积等于长乘宽，两个长度都是小数。",
+      "explanation": "1.25×1.6表示长方形的长与宽相乘，是小数乘小数。"
     },
     {
       "id": "ch5-ma5-u2-kp05-apply",
       "objectiveId": "ma5-u2-kp05",
       "subject": "math",
       "phase": "apply",
-      "context": "travel-distance",
-      "contextText": "汽车每小时行驶62.5千米，行驶1.6小时。路程是多少千米？",
-      "prompt": "汽车每小时行驶62.5千米，行驶1.6小时。路程是多少千米？",
+      "context": "ch1-market-dried-fruit-order",
+      "contextText": "集市商贩出售干果，每千克8.5元。村民采购3.2千克作为庆典点心。",
+      "prompt": "这批干果一共需要多少钱？",
       "choices": [
         {
           "id": "a",
-          "label": "100"
+          "label": "27.2元"
         },
         {
           "id": "b",
-          "label": "10"
+          "label": "11.7元"
         },
         {
           "id": "c",
-          "label": "1000"
+          "label": "272元"
         }
       ],
       "answer": {
@@ -8172,29 +8172,29 @@
           "a"
         ]
       },
-      "hint": "路程=速度×时间。",
-      "explanation": "62.5×1.6=100千米。"
+      "hint": "总价=单价×数量，列式为8.5×3.2。",
+      "explanation": "8.5×3.2=27.2（元）。两个因数都是小数，先按整数乘法计算，再确定积的小数位数。"
     },
     {
       "id": "ch5-ma5-u2-kp05-transfer",
       "objectiveId": "ma5-u2-kp05",
       "subject": "math",
       "phase": "transfer",
-      "context": "craft-material",
-      "contextText": "每张庆典邀请卡需要0.35米装饰彩带，制作8张需要多少米？",
-      "prompt": "制作一件手工需要0.35米彩带，制作8件需要多少米？",
+      "context": "ch1-caravan-supply-weight",
+      "contextText": "商队带回一批修复材料，每米防水布重1.25千克，需要2.4米。",
+      "prompt": "这段防水布一共重多少千克？",
       "choices": [
         {
           "id": "a",
-          "label": "2.8"
+          "label": "3千克"
         },
         {
           "id": "b",
-          "label": "0.28"
+          "label": "2.9千克"
         },
         {
           "id": "c",
-          "label": "28"
+          "label": "30千克"
         }
       ],
       "answer": {
@@ -8203,8 +8203,8 @@
           "a"
         ]
       },
-      "hint": "用每件用量乘件数。",
-      "explanation": "0.35×8=2.8米。"
+      "hint": "用每米的重量乘以长度：1.25×2.4。",
+      "explanation": "1.25×2.4=3（千克）。把小数乘法用于新的材料计量情境。"
     },
     {
       "id": "ch5-ma5-u2-kp05-review",
