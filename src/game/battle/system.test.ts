@@ -38,6 +38,17 @@ describe("chapter Boss assessment", () => {
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS.slice(0, -1))).toEqual(initialBattleProgress);
   });
 
+  it("unlocks the City Colossus only after all seven city commissions", () => {
+    const cityQuestIds = getCampaignQuestsForChapter("ch3").map((quest) => quest.id);
+    expect(cityQuestIds).toHaveLength(7);
+    expect(getAvailableBosses(initialBattleProgress, cityQuestIds.slice(0, -1))).toEqual([]);
+    expect(startBoss(initialBattleProgress, "ch3-city-colossus", cityQuestIds.slice(0, -1))).toEqual(initialBattleProgress);
+    expect(getAvailableBosses(initialBattleProgress, cityQuestIds).map((boss) => boss.id))
+      .toEqual(["ch3-city-colossus", "ch3-city-colossus-advanced"]);
+    expect(startBoss(initialBattleProgress, "ch3-city-colossus", cityQuestIds))
+      .toMatchObject({ activeBossId: "ch3-city-colossus" });
+  });
+
   it("allows leaving an advanced Boss without recording a win or losing learning progress", () => {
     let progress = startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS);
     progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math", "transfer").progress;
