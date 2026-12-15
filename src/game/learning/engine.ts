@@ -34,14 +34,14 @@ export function evaluateAnswer(spec: AnswerSpec, raw: string): boolean {
   return spec.accepted.some((accepted) => normalize(accepted) === normalize(value));
 }
 
-export function createAttempt(exercise: Exercise, raw: string, at = Date.now()): LearningAttempt {
+export function createAttempt(exercise: Exercise, raw: string, at = Date.now(), correctOverride?: boolean): LearningAttempt {
   return {
     id: `${exercise.id}:${at}:${Math.random().toString(36).slice(2, 8)}`,
     exerciseId: exercise.id,
     objectiveId: exercise.objectiveId,
     subject: exercise.subject,
     phase: exercise.phase,
-    correct: evaluateAnswer(exercise.answer, raw),
+    correct: correctOverride ?? evaluateAnswer(exercise.answer, raw),
     answer: raw,
     attemptedAt: at,
     contextKey: exercise.context,
