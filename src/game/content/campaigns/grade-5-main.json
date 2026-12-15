@@ -52,9 +52,9 @@
   "chapters": [
     {
       "id": "ch1",
-      "title": "晨光村：远征启程",
+      "title": "晨光村：重建与庆典",
       "region": "晨光村与河谷",
-      "storyGoal": "暴雨损坏小桥，晨光村的交通、集市和通信陷入混乱。帮助村民修复家园、找回失联商队、制定重建公约并筹备庆典，逐步查明暴雨前山谷闪光的秘密。",
+      "storyGoal": "暴雨冲毁东桥，晨光村被河流分隔，集市停摆，驿站失联。你从修桥验收开始，协助村民调查损失、协商重建、恢复集市并筹备庆典；在寻找失联商队的过程中，逐渐发现暴雨前山谷里出现的异常闪光并非偶然。",
       "unlock": {
         "previousChapter": null
       },
@@ -95,9 +95,74 @@
           ]
         },
         {
+          "id": "ch1-english-first-contact",
+          "subject": "english",
+          "title": "驿站求援：读懂失联商队的短讯",
+          "learningGoals": [
+            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "activityObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "masteryGate": true,
+          "npcId": "keeper",
+          "storyBeat": "桥梁恢复通行后，驿站信号塔终于收到微弱讯息。失联商队用英语报告了自己的情况，你需要读懂问候和关键信息，确认他们是否安全。",
+          "dialogue": {
+            "intro": [
+              "桥修好了，可运送重建物资的商队仍然没有消息。驿站的信号灯突然闪了起来！",
+              "信号员收到一封简短的英文讯息。先读懂问候和关键词，再用简单英语确认对方的情况。"
+            ],
+            "prompt": "Read the message, understand the key words and greet the caravan.",
+            "completed": "你成功联系上商队了！他们暂时安全，但道路被山洪阻断，需要我们给出清楚的回复。"
+          },
+          "requiredActivityPhases": [
+            "understand",
+            "apply"
+          ]
+        },
+        {
+          "id": "ch1-english-caravan-reply",
+          "subject": "english",
+          "title": "驿站回信：帮助商队找到回村路线",
+          "learningGoals": [
+            "在新的交流情境中迁移常见词汇和问候表达，理解对方需求并作出恰当回应。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [],
+          "sourceLanguageObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "activityObjectiveIds": [
+            "en5-vocabulary-in-context",
+            "en5-dialogue"
+          ],
+          "requiredActivityPhases": [
+            "transfer"
+          ],
+          "masteryGate": true,
+          "npcId": "keeper",
+          "storyBeat": "商队再次发来讯息：他们需要确认饮水补给，也想知道如何礼貌地向接应村民打招呼。你要运用刚学会的英语完成回信。",
+          "dialogue": {
+            "intro": [
+              "商队已经收到你的第一封回信。他们又发来一条短讯，询问饮水补给，并向接应的村民表达问候。",
+              "这次没有现成范例，试着独立理解关键词，并选择自然、礼貌的回应。"
+            ],
+            "prompt": "Reply to the caravan. Understand the key word and choose a friendly response.",
+            "completed": "商队确认了补给需求，也收到了友好的问候。他们决定沿河谷小路返回晨光村。"
+          }
+        },
+        {
           "id": "ch1-chinese-observation",
           "subject": "chinese",
-          "title": "雨后村庄：整理观察记录",
+          "title": "雨后调查：整理村庄观察记录",
           "learningGoals": [
             "从具体细节认识事物特点，体会白描、对比等表达效果。"
           ],
@@ -115,14 +180,14 @@
           ],
           "masteryGate": true,
           "npcId": "scribe",
-          "storyBeat": "雨停后，村民发现屋顶、河岸和田地都有变化。你需要从观察材料中提取细节，写出有依据的记录。",
+          "storyBeat": "商队暂时安全，但村民还不知道哪些地方最需要修复。你要从屋顶、河岸和田地的观察记录中提取细节，帮助村长判断损失。",
           "dialogue": {
             "intro": [
-              "太好了，小桥重新连通了两岸。可是暴雨也给村庄留下了不少变化。",
-              "我收集了村民的观察记录，我们一起找出关键细节，再把它们整理成准确的村庄报告。"
+              "桥梁重新连通了两岸，但暴雨给村庄留下了不少变化。村长需要一份可靠的调查记录。",
+              "图书管理员收集了村民的观察材料。找出具体细节，比较不同描述，才能准确说明村庄发生了什么。"
             ],
-            "prompt": "请阅读观察材料，找出最能说明事物特点的细节。",
-            "completed": "这份观察记录有细节、有依据，村民终于知道哪些地方需要优先修复。"
+            "prompt": "阅读观察材料，选择有依据的细节，整理一份清楚的雨后记录。",
+            "completed": "调查记录完成了！村民终于知道哪些地方需要优先修复。"
           },
           "requiredActivityPhases": [
             "understand",
@@ -132,7 +197,7 @@
         {
           "id": "ch1-village-charter",
           "subject": "chinese",
-          "title": "重建公约：让村民一起商量",
+          "title": "重建议事：制定村庄互助公约",
           "learningGoals": [
             "围绕共同目标倾听不同意见，协商制定清晰、可执行的规则。"
           ],
@@ -148,13 +213,13 @@
           ],
           "masteryGate": true,
           "npcId": "scribe",
-          "storyBeat": "桥梁恢复通行后，村民需要共同决定修复顺序、公共区域使用规则和庆典分工。",
+          "storyBeat": "各家都急着修复自己的房屋和摊位，人手却有限。村民需要倾听不同意见，协商出公平、可执行的重建顺序。",
           "dialogue": {
             "intro": [
               "大家都想尽快修好自己的房子和摊位，可人手有限，意见也不一样。",
               "我们不能只顾自己。先听清每个人的理由，再围绕共同目标制定一份大家都能遵守的重建公约。"
             ],
-            "prompt": "请整理不同意见，选择合理的协商步骤并制定公约。",
+            "prompt": "整理不同意见，选择合理的协商步骤，制定互助公约。",
             "completed": "村民们认可了这份公约，修复工作终于有了清楚的分工。"
           },
           "requiredActivityPhases": [
@@ -165,7 +230,7 @@
         {
           "id": "ch1-festival-story",
           "subject": "chinese",
-          "title": "庆典筹备：写一份有说服力的公告",
+          "title": "庆典筹备：写一份有温度的公告",
           "learningGoals": [
             "理解借物抒情、借物喻理的表达方式，并观察典型细节介绍事物。"
           ],
@@ -183,14 +248,14 @@
           ],
           "masteryGate": true,
           "npcId": "scribe",
-          "storyBeat": "为了感谢帮助村庄的人们，村民决定举办庆典。你要从故事和实物中提炼特点，写出清楚、生动的公告。",
+          "storyBeat": "集市逐渐恢复，村民决定举办庆典感谢互相帮助的人们。你要观察一件承载回忆的物品，提炼特点，再写出清楚而有感染力的公告。",
           "dialogue": {
             "intro": [
-              "集市恢复了，大家决定举办一场小小的重建庆典。",
-              "图书管理员希望公告不只是告诉大家时间地点，还能讲清楚这场庆典为什么重要。你要观察一件承载回忆的物品，提炼特点，再把情感和理由表达出来。"
+              "集市即将重新开张，村民决定举办一场小小的重建庆典。",
+              "公告不只是时间和地点，还要让大家明白庆典为什么重要。观察一件承载回忆的物品，选取典型细节，把情感和理由表达出来。"
             ],
-            "prompt": "完成庆典公告：选取细节、组织内容并表达理由。",
-            "completed": "公告贴上了村庄广场，村民们都期待着庆典。"
+            "prompt": "选取典型细节，组织公告内容，并说明庆典的意义。",
+            "completed": "公告贴上了村庄广场，大家开始期待这场庆典。"
           },
           "requiredActivityPhases": [
             "understand",
@@ -198,9 +263,49 @@
           ]
         },
         {
+          "id": "ch1-chinese-reconstruction-report",
+          "subject": "chinese",
+          "title": "重建档案：整理一份有依据的村庄报告",
+          "learningGoals": [
+            "综合运用观察细节、对比表达、协商方法和借物抒情，整理一份清楚、有依据的重建报告。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp02",
+            "zh5-u1-kp03",
+            "zh5-u1-kp04",
+            "zh5-u1-kp05"
+          ],
+          "requiredActivityPhases": [
+            "transfer"
+          ],
+          "masteryGate": true,
+          "npcId": "scribe",
+          "storyBeat": "重建工作接近尾声，村长希望把这段经历记录下来。你要从观察、协商和庆典准备中提取证据，整理成一份村庄重建报告。",
+          "dialogue": {
+            "intro": [
+              "村庄逐渐恢复了往日的样子。村长想把大家共同努力的过程写进村庄档案。",
+              "这次要独立运用已经学过的表达方法：选取细节、突出特点、组织观点，也别忘了写出物品和经历承载的情感。"
+            ],
+            "prompt": "独立整理重建报告，让每一条记录都有细节、有依据。",
+            "completed": "重建报告归档了！村民们看见了彼此的努力，也更加期待庆典。"
+          }
+        },
+        {
           "id": "ch1-market-reconstruction",
           "subject": "math",
-          "title": "集市重开：核算修复预算",
+          "title": "集市重开：核算修复采购预算",
           "learningGoals": [
             "理解小数乘小数的积的小数位数，能估算并检验实际购物总价。"
           ],
@@ -218,13 +323,13 @@
           ],
           "masteryGate": true,
           "npcId": "merchant",
-          "storyBeat": "集市准备重新开张。木料、布料和食物都需要采购，村长请你核对小数乘法、估算和预算。",
+          "storyBeat": "重建工作进入下一步，商贩准备重新开张。木料、布料和食物都需要采购，你要核对单价、数量和预算，避免物资短缺。",
           "dialogue": {
             "intro": [
-              "重建工作进入下一步，集市也准备重新开张。",
-              "商贩给出的单价和数量都带有小数，先算出总价，再用估算检查预算是否合理。"
+              "集市终于要重新开张了！商贩整理出木料、布料和食物的采购清单。",
+              "单价和数量里藏着小数。先计算总价，再用估算检查预算是否合理。"
             ],
-            "prompt": "帮助商贩核对采购清单和预算。",
+            "prompt": "帮助商贩核对采购清单，计算总价并检查预算。",
             "completed": "采购预算核对完成，集市可以按计划恢复营业。"
           },
           "requiredActivityPhases": [
@@ -235,7 +340,7 @@
         {
           "id": "ch1-festival-plan",
           "subject": "math",
-          "title": "庆典布置：巧算物资数量",
+          "title": "庆典布置：巧算桌椅与装饰数量",
           "learningGoals": [
             "理解整数乘法运算律向小数乘法的推广，并用运算律简化实际计算。"
           ],
@@ -258,7 +363,7 @@
               "试着改变计算顺序，看看能不能用学过的运算律更快、更清楚地算出总量。"
             ],
             "prompt": "选择合适的运算方法，完成庆典物资清单。",
-            "completed": "庆典准备就绪！但驿站又收到一条来自山谷的异常信号，最后一节课也许会揭开它的秘密。"
+            "completed": "庆典布置方案完成了！最后还要核对一遍总账，确保每位村民都能参加庆典。"
           },
           "requiredActivityPhases": [
             "understand",
@@ -266,37 +371,44 @@
           ]
         },
         {
-          "id": "ch1-english-first-contact",
-          "subject": "english",
-          "title": "驿站来信：寻找失联商队",
+          "id": "ch1-math-festival-audit",
+          "subject": "math",
+          "title": "庆典总核算：复核最后一份物资清单",
           "learningGoals": [
-            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
+            "综合运用小数乘法、积的小数位数、估算检验和运算律，独立核对庆典物资总账。"
           ],
           "contentStatus": "draft",
-          "sourceUnitIds": [],
-          "sourceLanguageObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
+          "sourceUnitIds": [
+            "ma5-u2"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u2-kp01",
+            "ma5-u2-kp02",
+            "ma5-u2-kp03",
+            "ma5-u2-kp04",
+            "ma5-u2-kp05"
           ],
           "activityObjectiveIds": [
-            "en5-vocabulary-in-context",
-            "en5-dialogue"
+            "ma5-u2-kp01",
+            "ma5-u2-kp02",
+            "ma5-u2-kp03",
+            "ma5-u2-kp04",
+            "ma5-u2-kp05"
+          ],
+          "requiredActivityPhases": [
+            "transfer"
           ],
           "masteryGate": true,
-          "npcId": "keeper",
-          "storyBeat": "庆典物资已经备齐，驿站终于收到失联商队的英文短讯。你需要读懂问候和关键信息，确认他们安全并指引他们返回晨光村。",
+          "npcId": "merchant",
+          "storyBeat": "庆典前夕，商贩发现总账和仓库记录对不上。你需要独立核算木料、布料和食物的数量与费用，找出问题，确保物资够用。",
           "dialogue": {
             "intro": [
-              "庆典物资已经准备好了，可运送物资的商队还没有回来。",
-              "驿站终于收到一封英文短讯。先读懂他们的问候和关键信息，再用简单英语确认他们是否安全，并指引他们返回晨光村。"
+              "庆典前夕，商贩发现总账和仓库记录有一点差异。",
+              "请独立核算不同物资的数量和费用，再用估算与简便运算检查结果。"
             ],
-            "prompt": "Let's read the message, check that the caravan is safe and guide them home!",
-            "completed": "你成功联系上商队了！他们带来了庆典物资，也提到暴雨前曾看到山谷里出现奇怪的闪光。"
-          },
-          "requiredActivityPhases": [
-            "understand",
-            "apply"
-          ]
+            "prompt": "复核庆典总账，找出不合理的数量或费用。",
+            "completed": "总账核对无误！庆典物资已经准备齐全，晨光村终于可以迎来久违的欢聚。"
+          }
         }
       ]
     },
