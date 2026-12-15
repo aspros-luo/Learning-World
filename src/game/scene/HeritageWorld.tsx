@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { HERITAGE_INSCRIPTION, HERITAGE_NPCS } from "../sim/world";
+import { HERITAGE_COLUMNS, HERITAGE_INSCRIPTION, HERITAGE_NPCS } from "../sim/world";
 import type { HeritageNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -165,12 +165,9 @@ export function HeritageWorld() {
         <circleGeometry args={[5.5, 32]} />
         <meshStandardMaterial color="#d9c7a5" roughness={1} />
       </mesh>
-      <RuinColumn x={-18} z={-9} height={4.5} />
-      <RuinColumn x={-17} z={10} height={3.8} />
-      <RuinColumn x={-6} z={-15} height={5} />
-      <RuinColumn x={11} z={-14} height={4.2} />
-      <RuinColumn x={20} z={-8} height={3.7} />
-      <RuinColumn x={21} z={11} height={4.6} />
+      {HERITAGE_COLUMNS.map(({ x, z, height }) => (
+        <RuinColumn key={`${x}-${z}`} x={x} z={z} height={height} />
+      ))}
       <group position={[5, 0, -15]}>
         <mesh position={[0, 2, 0]} castShadow>
           <boxGeometry args={[7, 4, 1.2]} />
