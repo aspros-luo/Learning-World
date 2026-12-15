@@ -36,6 +36,13 @@ export const HERITAGE_NPCS = {
   "heritage-guide": { x: 12, z: 0, rot: -Math.PI / 2 },
 } as const;
 export const HERITAGE_INSCRIPTION = { x: -2, z: -4, rot: 0 };
+export const TRIAL_SPAWN = { x: -22, z: 0, rot: Math.PI / 2 };
+export const TRIAL_NPCS = {
+  "trial-archivist": { x: -12, z: 0, rot: Math.PI / 2 },
+  "trial-engineer": { x: 0, z: -10, rot: 0 },
+  "trial-envoy": { x: 11, z: 0, rot: -Math.PI / 2 },
+  "star-guardian": { x: 20, z: -10, rot: -Math.PI / 2 },
+} as const;
 export const FOREST_NPCS = {
   "forest-archivist": { x: -10, z: 0, rot: Math.PI / 2 },
   "forest-naturalist": { x: -3, z: -7, rot: 0 },
@@ -52,6 +59,7 @@ export const INTERACTABLES = {
   "city-blueprint-board": CITY_BLUEPRINT_BOARD,
   ...HERITAGE_NPCS,
   "heritage-inscription": HERITAGE_INSCRIPTION,
+  ...TRIAL_NPCS,
 } as const;
 
 export const HOUSES: House[] = [
@@ -159,6 +167,14 @@ export const HERITAGE_OBSTACLES: Circle[] = [
   ...HERITAGE_STRUCTURES,
   ...Object.values(HERITAGE_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: HERITAGE_INSCRIPTION.x, z: HERITAGE_INSCRIPTION.z, r: 1.5 },
+];
+
+export const TRIAL_OBSTACLES: Circle[] = [
+  ...Object.values(TRIAL_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
+  { x: -5, z: 13, r: 2.1 },
+  { x: 5, z: -17, r: 2.4 },
+  { x: 17, z: 13, r: 2.8 },
+  { x: 17, z: -18, r: 2.2 },
 ];
 
 export const CITY_OBSTACLES: Circle[] = [
