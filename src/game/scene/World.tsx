@@ -496,6 +496,80 @@ function VillageMarket() {
   );
 }
 
+function VillageStoryMilestones() {
+  const completedQuestIds = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.completedQuestIds ?? [],
+  );
+  const caravanReturned = completedQuestIds.includes("ch1-english-caravan-reply");
+  const festivalAnnounced = completedQuestIds.includes("ch1-festival-story");
+  const festivalPlanned = completedQuestIds.includes("ch1-festival-plan");
+
+  return (
+    <group>
+      {festivalAnnounced && (
+        <group position={[25, 0, 2.2]}>
+          <mesh position={[0, 1.15, 0]} castShadow>
+            <boxGeometry args={[1.9, 1.7, 0.16]} />
+            <meshStandardMaterial color="#80502f" />
+          </mesh>
+          <mesh position={[0, 1.18, 0.1]}>
+            <boxGeometry args={[1.55, 1.35, 0.035]} />
+            <meshStandardMaterial color="#f5e7c8" />
+          </mesh>
+          <mesh position={[0, 2.08, 0]}>
+            <boxGeometry args={[2.05, 0.18, 0.2]} />
+            <meshStandardMaterial color="#bd7542" />
+          </mesh>
+          <Html position={[0, 2.65, 0]} center distanceFactor={13} zIndexRange={[4, 0]}>
+            <div className="world-label">晨光村重建庆典公告</div>
+          </Html>
+        </group>
+      )}
+      {festivalPlanned && (
+        <group position={[21.2, 0, 5.2]}>
+          {[-1, 0, 1].map((offset, index) => (
+            <group key={offset} position={[offset * 1.05, 3.25, 0]}>
+              <mesh rotation-z={index === 1 ? 0 : 0.12}>
+                <boxGeometry args={[0.7, 0.62, 0.05]} />
+                <meshStandardMaterial color={["#e77b9a", "#f2c84b", "#7dc6db"][index] ?? "#f2c84b"} />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      )}
+      {caravanReturned && (
+        <group position={[22.5, 0, 10.8]}>
+          <mesh position={[0, 0.78, 0]} castShadow receiveShadow>
+            <boxGeometry args={[2.1, 0.92, 1.25]} />
+            <meshStandardMaterial color="#98633a" flatShading />
+          </mesh>
+          <mesh position={[0, 1.38, 0]} castShadow>
+            <boxGeometry args={[1.75, 0.42, 1.08]} />
+            <meshStandardMaterial color="#c18a4e" flatShading />
+          </mesh>
+          {[-0.68, 0.68].flatMap((x) => [-0.66, 0.66].map((z) => (
+            <mesh key={`${x}-${z}`} position={[x, 0.42, z]} rotation-x={Math.PI / 2} castShadow>
+              <cylinderGeometry args={[0.34, 0.34, 0.16, 12]} />
+              <meshStandardMaterial color="#493a2d" />
+            </mesh>
+          )))}
+          <mesh position={[0, 1.92, -0.1]}>
+            <boxGeometry args={[0.12, 1.15, 0.12]} />
+            <meshStandardMaterial color="#80502f" />
+          </mesh>
+          <mesh position={[0.42, 2.18, -0.1]} rotation-z={-0.18}>
+            <boxGeometry args={[0.82, 0.48, 0.04]} />
+            <meshStandardMaterial color="#e9d6a8" />
+          </mesh>
+          <Html position={[0, 2.75, 0]} center distanceFactor={13} zIndexRange={[4, 0]}>
+            <div className="world-label">失联商队已平安抵达</div>
+          </Html>
+        </group>
+      )}
+    </group>
+  );
+}
+
 function StormAltar() {
   const campaign = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
@@ -677,6 +751,7 @@ export function World() {
       <VillageRecordsStation />
       <Landmark />
       <VillageMarket />
+      <VillageStoryMilestones />
       <StormAltar />
       <Npc id="chief" />
       <Npc id="librarian" />
