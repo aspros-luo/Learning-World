@@ -8,8 +8,8 @@ import { CityWorld } from "./CityWorld";
 import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
-import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STREAM, TREES, WELL, type House } from "../sim/world";
+import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STORM_ALTAR, STREAM, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -432,6 +432,39 @@ function VillageMarket() {
   );
 }
 
+function StormAltar() {
+  const campaign = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
+  );
+  const defeatedBossIds = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.battleProgress.defeatedBossIds ?? [],
+  );
+  const allLessonsComplete = getCampaignQuestsForChapter("ch1").every((quest) =>
+    campaign.completedQuestIds.includes(quest.id),
+  );
+  const bothBossModesDefeated = ["ch1-bridge-guardian", "ch1-storm-guardian-advanced"].every((id) => defeatedBossIds.includes(id));
+  const label = bothBossModesDefeated ? "风暴已平息" : allLessonsComplete ? "风暴试炼场" : "沉睡的风暴核心";
+  return (
+    <group position={[STORM_ALTAR.x, 0, STORM_ALTAR.z]}>
+      <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[1.3, 1.5, 0.56, 8]} />
+        <meshStandardMaterial color="#59616d" roughness={0.9} flatShading />
+      </mesh>
+      <mesh position={[0, 0.62, 0]} castShadow>
+        <cylinderGeometry args={[1.02, 1.2, 0.18, 8]} />
+        <meshStandardMaterial color="#7b8490" metalness={0.25} roughness={0.62} />
+      </mesh>
+      <mesh position={[0, 0.73, 0]} rotation-x={Math.PI / 2}>
+        <torusGeometry args={[1.08, 0.045, 8, 40]} />
+        <meshStandardMaterial color={bothBossModesDefeated ? "#9eb7b0" : "#8a9bbd"} emissive={bothBossModesDefeated ? "#415e58" : "#34476c"} emissiveIntensity={0.25} />
+      </mesh>
+      <Html position={[0, 1.25, 0]} center distanceFactor={14} zIndexRange={[4, 0]}>
+        <div className="world-label">{label}</div>
+      </Html>
+    </group>
+  );
+}
+
 function Npc({ id }: { id: CharacterId }) {
   const p = NPCS[id];
   const stage = useGame((s) => s.stage);
@@ -578,6 +611,7 @@ export function World() {
       <Well />
       <Landmark />
       <VillageMarket />
+      <StormAltar />
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />
