@@ -50,7 +50,7 @@ describe("Knowledge Forest interactables", () => {
   it("keeps the first forest route clear from the spawn to the archivist", () => {
     let position = { x: FOREST_SPAWN.x, z: FOREST_SPAWN.z };
     for (let x = FOREST_SPAWN.x + 0.5; x <= FOREST_NPCS["forest-archivist"].x; x += 0.5) {
-      position = resolveMove(position.x, position.z, x, 0, true, FOREST_OBSTACLES);
+      position = resolveMove(position.x, position.z, x, 0, true, FOREST_OBSTACLES, false);
       expect(position).toEqual({ x, z: 0 });
     }
   });
