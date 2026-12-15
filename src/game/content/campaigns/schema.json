@@ -162,7 +162,8 @@
                 "subject",
                 "title",
                 "learningGoals",
-                "contentStatus"
+                "contentStatus",
+                "requiredActivityPhases"
               ],
               "properties": {
                 "id": {
@@ -234,7 +235,8 @@
                       "review"
                     ]
                   },
-                  "uniqueItems": true
+                  "uniqueItems": true,
+                  "minItems": 1
                 },
                 "requiredClueIds": {
                   "type": "array",
