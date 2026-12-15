@@ -61,21 +61,21 @@ describe("village campaign flow", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
   });
 
-  it("enters the forest only after all village lessons and the chapter Boss", () => {
+  it("advances to the next chapter only after all lessons and a Boss victory", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
         ...profile,
         campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
       })),
     }));
-    useGame.getState().enterForestExpedition();
+    useGame.getState().advanceToNextChapter();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
         ...profile, campaignProgress: { ...profile.campaignProgress, bossClearedChapterIds: ["ch1"] },
       })),
     }));
-    useGame.getState().enterForestExpedition();
+    useGame.getState().advanceToNextChapter();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
     expect(useGame.getState().pos).toMatchObject({ x: FOREST_SPAWN.x, z: FOREST_SPAWN.z });
   });

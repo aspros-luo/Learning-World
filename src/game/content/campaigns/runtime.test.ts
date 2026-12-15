@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   activateChapter, completeFinalTrial, completeQuest, getCampaignQuests, getCampaignQuestsForChapter,
-  getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
+  getNextCampaignChapterId, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
   isChapterUnlocked, isQuestActivityComplete, isQuestAvailable, markCampaignBossDefeated,
   markCampaignBridgeCrossed, startQuest,
 } from "./runtime";
@@ -18,6 +18,12 @@ const ready = (objectiveId: string): ObjectiveProgress => ({
 });
 
 describe("campaign runtime", () => {
+  it("derives chapter progression from campaign order", () => {
+    expect(["ch1", "ch2", "ch3", "ch4"].map(getNextCampaignChapterId)).toEqual(["ch2", "ch3", "ch4", "ch5"]);
+    expect(getNextCampaignChapterId("ch5")).toBeUndefined();
+    expect(getNextCampaignChapterId("unknown")).toBeUndefined();
+  });
+
   it("defines one linear Chapter 1 story that teaches all three subjects without repeated NPC visits", () => {
     expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
       "ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report",

@@ -6,7 +6,7 @@ import {
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
-import { getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
+import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -33,6 +33,7 @@ interface GameState extends Saved {
   enterCityExpedition: () => void;
   enterHeritageExpedition: () => void;
   enterFinalTrialExpedition: () => void;
+  advanceToNextChapter: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
@@ -128,6 +129,17 @@ export const useGame = create<GameState>()(
           nearby: null, dialog: null,
           resetNonce: state.resetNonce + 1,
         }));
+      },
+      advanceToNextChapter: () => {
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile || profile.campaignProgress.activeQuestId
+          || !isChapterComplete(profile.campaignProgress, profile.campaignProgress.activeChapterId)) return;
+        const nextChapterId = getNextCampaignChapterId(profile.campaignProgress.activeChapterId);
+        if (nextChapterId === "ch2") get().enterForestExpedition();
+        else if (nextChapterId === "ch3") get().enterCityExpedition();
+        else if (nextChapterId === "ch4") get().enterHeritageExpedition();
+        else if (nextChapterId === "ch5") get().enterFinalTrialExpedition();
       },
       startCampaignQuest: (questId) => {
         const profileState = useProfiles.getState();

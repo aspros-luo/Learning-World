@@ -8,7 +8,7 @@ import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learni
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
 import {
-  getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
+  getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -69,7 +69,7 @@ export function LearningStudio() {
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
   const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
-  const nextChapterId = ({ ch1: "ch2", ch2: "ch3", ch3: "ch4", ch4: "ch5" } as Record<string, string>)[campaignProgress.activeChapterId];
+  const nextChapterId = getNextCampaignChapterId(campaignProgress.activeChapterId);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextCampaignQuest = getNextCampaignQuest(campaignProgress);
   const nextWaypoint = getQuestWaypoint({
@@ -274,12 +274,7 @@ export function LearningStudio() {
   };
 
   const continueToNextChapter = () => {
-    const chapterId = useProfiles.getState().profiles.find((item) => item.id === activeId)?.campaignProgress.activeChapterId;
-    const game = useGame.getState();
-    if (chapterId === "ch1") game.enterForestExpedition();
-    else if (chapterId === "ch2") game.enterCityExpedition();
-    else if (chapterId === "ch3") game.enterHeritageExpedition();
-    else if (chapterId === "ch4") game.enterFinalTrialExpedition();
+    useGame.getState().advanceToNextChapter();
     close();
   };
 

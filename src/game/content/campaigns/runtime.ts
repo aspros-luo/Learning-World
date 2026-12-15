@@ -74,6 +74,11 @@ export function getCampaignChapterTitle(chapterId: string): string {
   return campaign.chapters.find((chapter) => chapter.id === chapterId)?.title ?? "未知区域";
 }
 
+export function getNextCampaignChapterId(chapterId: string): string | undefined {
+  const index = campaign.chapters.findIndex((chapter) => chapter.id === chapterId);
+  return index >= 0 ? campaign.chapters[index + 1]?.id : undefined;
+}
+
 export function getNextCampaignQuest(progress: CampaignProgress, chapterId = progress.activeChapterId): CampaignQuestDefinition | undefined {
   return getCampaignQuestsForChapter(chapterId).find((quest) => !progress.completedQuestIds.includes(quest.id));
 }

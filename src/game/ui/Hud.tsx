@@ -4,7 +4,7 @@ import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
-import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -196,7 +196,7 @@ function QuestTracker() {
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
   const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
-  const nextChapterId = ({ ch1: "ch2", ch2: "ch3", ch3: "ch4", ch4: "ch5" } as Record<string, string>)[campaignProgress.activeChapterId];
+  const nextChapterId = getNextCampaignChapterId(campaignProgress.activeChapterId);
   const completedCount = campaignQuests.filter((quest) => campaignProgress.completedQuestIds.includes(quest.id)).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const nextQuest = getNextCampaignQuest(campaignProgress);
@@ -213,13 +213,7 @@ function QuestTracker() {
         ? campaignProgress.activeChapterId === "ch5" ? "五年级远征已完成" : `本章已通关，准备进入${getCampaignChapterTitle(nextChapterId ?? "ch5")}`
         : "本章主线课程已完成。选择基础或进阶 Boss，击败它进入下一章";
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
-  const enterNextChapter = () => {
-    const game = useGame.getState();
-    if (campaignProgress.activeChapterId === "ch1") game.enterForestExpedition();
-    else if (campaignProgress.activeChapterId === "ch2") game.enterCityExpedition();
-    else if (campaignProgress.activeChapterId === "ch3") game.enterHeritageExpedition();
-    else if (campaignProgress.activeChapterId === "ch4") game.enterFinalTrialExpedition();
-  };
+  const enterNextChapter = () => useGame.getState().advanceToNextChapter();
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
       <button className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
