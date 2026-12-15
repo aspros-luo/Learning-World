@@ -85,7 +85,8 @@ export function LearningStudio() {
     && battleProgress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
-  const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossObjectiveIds;
+  const handbookObjectiveIds = Object.keys(profile?.record.objectives ?? {});
+  const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossId ? activeBossObjectiveIds : handbookObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest?.subject ?? null;
   useEffect(() => {
     const record = profile?.record ?? emptyLearningRecord;
@@ -112,14 +113,14 @@ export function LearningStudio() {
         setSelected(nextBossExercise.id);
       }
     } else {
-      const next = nextExercise(exercises.filter((item) => item.subject === subject), record, subject);
+      const next = nextExercise(exercises.filter((item) => item.subject === subject && learningObjectiveIds.includes(item.objectiveId)), record, subject);
       if (next) setSelected(next.id);
     }
     setAnswer("");
     setFeedback(null);
     setBattleFeedback(null);
     setShowHint(false);
-  }, [activeQuest?.id, activeBossId, activeId]);
+  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|")]);
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
@@ -128,7 +129,7 @@ export function LearningStudio() {
       exercise.subject === subject &&
       (activeQuest
         ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
-        : learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)) &&
+        : learningObjectiveIds.includes(exercise.objectiveId)) &&
       (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(exercise.objectiveId)) &&
       (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase) &&
       canAttemptExercise(exercise, record),
@@ -136,7 +137,7 @@ export function LearningStudio() {
   }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), profile?.record]);
   const subjectExercises = exercises.filter((exercise) =>
     exercise.subject === subject &&
-    (learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)) &&
+    learningObjectiveIds.includes(exercise.objectiveId) &&
     (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
   const record = profile?.record ?? emptyLearningRecord;
@@ -344,7 +345,7 @@ export function LearningStudio() {
                 {available.length === 0 && (
                   <p className="p-3 text-sm text-muted-foreground">
                     {subjectExercises.length === 0
-                      ? "这部分学习内容还在整理中。"
+                      ? "完成相关主线课程后，已学知识会收录在这里，方便随时查阅和巩固。"
                       : waitingForReview
                         ? "今天的学习阶段已经完成。等到复习时间，再回来巩固这些知识吧！"
                         : "暂时没有可用练习，请稍后再试。"}
