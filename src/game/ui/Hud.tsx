@@ -202,7 +202,6 @@ function QuestTracker() {
   const waypoint = getQuestWaypoint({
     ...p,
     crossedBridge: campaignProgress.crossedBridge,
-    lighthouseBriefed: campaignProgress.lighthouseBriefed,
   }, campaignProgress);
   const campaignObjective = activeQuest
     ? `完成本节主线课程：${activeQuest.title}`
