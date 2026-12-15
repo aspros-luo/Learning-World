@@ -30,12 +30,27 @@ export function BossAvatar() {
   const boss = activeBoss ?? availableBosses.find((item) => item.chapterId === chapterId);
   const avatar = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh>(null);
+  const lastHit = useRef(battle?.totalCorrectHits ?? 0);
+  const lastSkill = useRef(battle?.totalSkillsUsed ?? 0);
+  const hitPulseAt = useRef(-10);
+  const skillPulseAt = useRef(-10);
 
   useFrame(({ clock }) => {
     const time = clock.elapsedTime;
+    if (battle && battle.totalCorrectHits !== lastHit.current) {
+      lastHit.current = battle.totalCorrectHits;
+      hitPulseAt.current = time;
+    }
+    if (battle && battle.totalSkillsUsed !== lastSkill.current) {
+      lastSkill.current = battle.totalSkillsUsed;
+      skillPulseAt.current = time;
+    }
     if (avatar.current) {
+      const hitPulse = Math.max(0, 1 - (time - hitPulseAt.current) * 2.4);
+      const skillPulse = Math.max(0, 1 - (time - skillPulseAt.current) * 1.5);
       avatar.current.position.y = 0.22 + Math.sin(time * 1.8) * 0.16;
-      avatar.current.rotation.y = Math.sin(time * 0.45) * 0.18;
+      avatar.current.rotation.y = Math.sin(time * 0.45) * 0.18 + hitPulse * 0.5 + skillPulse * 0.9;
+      avatar.current.scale.setScalar(1 + hitPulse * 0.2 + skillPulse * 0.32);
     }
     if (ring.current) ring.current.rotation.z = time * 0.7;
   });
