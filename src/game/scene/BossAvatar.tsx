@@ -9,12 +9,14 @@ import { STORM_ALTAR } from "../sim/world";
 const bossColors: Record<string, string> = {
   "ch1-bridge-guardian": "#9b8063",
   "ch1-storm-guardian-advanced": "#6572c5",
-  "ch2-thorn-guardian": "#5f9b57",
   "ch2-forest-warden": "#347b54",
-  "grade5-midterm-guardian": "#b88745",
+  "ch2-forest-warden-advanced": "#6ca86f",
   "ch3-city-colossus": "#658ba8",
+  "ch3-city-colossus-advanced": "#8ab8d8",
   "ch4-echo-keeper": "#9b7bb8",
+  "ch4-echo-keeper-advanced": "#c0a2d7",
   "grade5-final-guardian": "#78a9dc",
+  "grade5-final-guardian-advanced": "#b0d8f4",
 };
 
 export function BossAvatar() {
