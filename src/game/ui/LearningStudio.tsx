@@ -38,6 +38,7 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   const [base, setBase] = useState(8);
   const [height, setHeight] = useState(5);
   const [upperBase, setUpperBase] = useState(4);
+  const [triangleHeight, setTriangleHeight] = useState(3);
   const [gridSide, setGridSide] = useState(1);
   const [gridCount, setGridCount] = useState(18);
   useEffect(() => {
@@ -45,6 +46,7 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
     setBase(objectiveId === "ma5-u6-kp02" ? 10 : 8);
     setHeight(objectiveId === "ma5-u6-kp02" ? 6 : 5);
     setUpperBase(4);
+    setTriangleHeight(3);
     setGridSide(1);
     setGridCount(18);
   }, [objectiveId]);
@@ -85,7 +87,7 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   const area = objectiveId === "ma5-u6-kp01" ? base * height
     : objectiveId === "ma5-u6-kp02" ? base * height / 2
       : objectiveId === "ma5-u6-kp03" ? (upperBase + base) * height / 2
-        : objectiveId === "ma5-u6-kp04" ? base * height + base * 3 / 2
+        : objectiveId === "ma5-u6-kp04" ? base * height + base * triangleHeight / 2
           : gridSide * gridSide * gridCount;
   const formula = objectiveId === "ma5-u6-kp01" ? "底 × 高"
     : objectiveId === "ma5-u6-kp02" ? "底 × 高 ÷ 2"
@@ -146,11 +148,11 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
         ))}
         {objectiveId === "ma5-u6-kp04" && (
           <g>
-            <rect x="35" y="30" width="145" height="90" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
-            <polygon points="35,30 95,30 35,85" fill={transformed ? "#f1c879" : "#7eae70"} stroke="#365c70" strokeWidth="1.5" />
-            <path d="M35 85 L95 30" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />
-            {transformed && <path d="M95 30 L95 120" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />}
-            <text x="140" y="82" textAnchor="middle" fontSize="10" fill="#244451">分块计算</text>
+            <rect x="35" y="62" width="150" height="58" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <polygon points="35,62 185,62 110,22" fill={transformed ? "#f1c879" : "#7eae70"} stroke="#365c70" strokeWidth="2" />
+            {transformed && <path d="M35 62 L185 62" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />}
+            <text x="110" y="98" textAnchor="middle" fontSize="10" fill="#244451">长方形</text>
+            <text x="110" y="50" textAnchor="middle" fontSize="9" fill="#244451">三角形</text>
           </g>
         )}
         {objectiveId === "ma5-u6-kp05" && (
@@ -177,6 +179,11 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
         {objectiveId !== "ma5-u6-kp05" && (
           <label className="block">{objectiveId === "ma5-u6-kp04" ? "宽" : "高"}：{height} 米
             <input className="mt-1 w-full" type="range" min="1" max="12" step="0.5" value={height} onChange={(event) => setHeight(Number(event.target.value))} />
+          </label>
+        )}
+        {objectiveId === "ma5-u6-kp04" && (
+          <label className="block col-span-2">三角形的高：{triangleHeight} 米
+            <input className="mt-1 w-full" type="range" min="1" max="12" step="0.5" value={triangleHeight} onChange={(event) => setTriangleHeight(Number(event.target.value))} />
           </label>
         )}
         {objectiveId === "ma5-u6-kp05" && (
