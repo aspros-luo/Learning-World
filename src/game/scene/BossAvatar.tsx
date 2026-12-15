@@ -26,7 +26,8 @@ export function BossAvatar() {
         : chapterId === "ch4" ? [15, 0, 4]
           : [0, 0, 12];
   const activeBoss = getBoss(battle?.activeBossId);
-  const boss = activeBoss ?? getAvailableBosses(battle ?? { defeatedBossIds: [] }, completed)[0];
+  const availableBosses = getAvailableBosses(battle ?? { defeatedBossIds: [] }, completed);
+  const boss = activeBoss ?? availableBosses.find((item) => item.chapterId === chapterId);
   const avatar = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh>(null);
 
