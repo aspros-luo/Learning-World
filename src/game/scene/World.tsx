@@ -440,15 +440,13 @@ function StormAltar() {
   const campaign = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
   );
-  const defeatedBossIds = useProfiles((state) =>
-    state.profiles.find((profile) => profile.id === state.activeProfileId)?.battleProgress.defeatedBossIds ?? [],
-  );
   const allLessonsComplete = getCampaignQuestsForChapter("ch1").every((quest) =>
     campaign.completedQuestIds.includes(quest.id),
   );
-  const bothBossModesDefeated = ["ch1-bridge-guardian", "ch1-storm-guardian-advanced"].every((id) => defeatedBossIds.includes(id));
-  const label = bothBossModesDefeated ? "风暴已平息" : "沉睡的风暴核心";
-  const showLabel = !allLessonsComplete || bothBossModesDefeated;
+  // Campaign progress is the canonical chapter-clear state; either difficulty is enough.
+  const bossDefeated = campaign.bossClearedChapterIds.includes("ch1");
+  const label = bossDefeated ? "风暴已平息" : "沉睡的风暴核心";
+  const showLabel = !allLessonsComplete || bossDefeated;
   return (
     <group position={[STORM_ALTAR.x, 0, STORM_ALTAR.z]}>
       <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
@@ -461,7 +459,7 @@ function StormAltar() {
       </mesh>
       <mesh position={[0, 0.73, 0]} rotation-x={Math.PI / 2}>
         <torusGeometry args={[1.08, 0.045, 8, 40]} />
-        <meshStandardMaterial color={bothBossModesDefeated ? "#9eb7b0" : "#8a9bbd"} emissive={bothBossModesDefeated ? "#415e58" : "#34476c"} emissiveIntensity={0.25} />
+        <meshStandardMaterial color={bossDefeated ? "#9eb7b0" : "#8a9bbd"} emissive={bossDefeated ? "#415e58" : "#34476c"} emissiveIntensity={0.25} />
       </mesh>
       {showLabel && (
         <Html position={[0, 1.05, 2.15]} center distanceFactor={14} zIndexRange={[4, 0]}>

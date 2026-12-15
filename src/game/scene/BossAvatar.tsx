@@ -4,6 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useProfiles } from "../learning/profiles";
 import { getAvailableBosses, getBoss, getBossPhase } from "../battle/system";
+import { isChapterComplete } from "../content/campaigns/runtime";
 import { STORM_ALTAR } from "../sim/world";
 
 const bossColors: Record<string, string> = {
@@ -31,7 +32,8 @@ export function BossAvatar() {
           : [0, 0, 12];
   const activeBoss = getBoss(battle?.activeBossId);
   const availableBosses = getAvailableBosses(battle ?? { defeatedBossIds: [] }, completed);
-  const boss = activeBoss ?? availableBosses.find((item) => item.chapterId === chapterId);
+  const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, chapterId);
+  const boss = activeBoss ?? (chapterComplete ? undefined : availableBosses.find((item) => item.chapterId === chapterId));
   const avatar = useRef<THREE.Group>(null);
   const ring = useRef<THREE.Mesh>(null);
   const lastHit = useRef(battle?.totalCorrectHits ?? 0);
