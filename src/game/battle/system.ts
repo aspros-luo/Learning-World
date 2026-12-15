@@ -15,6 +15,7 @@ export interface BossDefinition {
   rewardXp: number;
   rewardCoins: number;
   assessmentScope?: "required-commissions" | "whole-chapter";
+  assessmentChapterIds?: string[];
   requiredSubjects: Subject[];
   minimumUniqueObjectives: number;
   /** Chapter objective IDs are derived from the official campaign, not duplicated here. */
@@ -73,6 +74,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     id: "grade5-midterm-guardian", chapterId: "ch2", title: "时序监察者", subtitle: "五年级上半程综合试炼",
     tier: "midterm", requiredQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 160, rewardXp: 120, rewardCoins: 50,
     requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 10,
+    assessmentChapterIds: ["ch1", "ch2"],
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节训练",
@@ -88,6 +90,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合终极试炼",
     tier: "final", requiredQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"], maxHealth: 220, rewardXp: 200, rewardCoins: 100,
     requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 15,
+    assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
   },
 ];
 
@@ -134,9 +137,7 @@ export function getAvailableBosses(progress: Pick<BattleProgress, "defeatedBossI
 export function getBossObjectiveIds(bossId: string | null | undefined): string[] {
   const boss = getBoss(bossId);
   if (!boss) return [];
-  const chapters = boss.tier === "midterm" ? ["ch1", "ch2"]
-    : boss.tier === "final" ? ["ch1", "ch2", "ch3", "ch4", "ch5"]
-      : [boss.chapterId];
+  const chapters = boss.assessmentChapterIds ?? [boss.chapterId];
   // Assessments use mapped curriculum source objectives, not the smaller representative subset used to gate story progression.
   const chapterQuests = chapters.flatMap(getCampaignQuestsForChapter);
   const scopedQuests = boss.assessmentScope === "required-commissions"
