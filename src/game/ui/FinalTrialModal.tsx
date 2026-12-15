@@ -34,7 +34,7 @@ const QUESTIONS = [
     answer: 1,
     explanation: "东路安全且符合英语指令；4×18=72，80−72=8，因此应保留8个备用晶体。"
   }
-] as const;;
+] as const;
 
 export function FinalTrialModal() {
   const open = useGame((state) => state.finalTrialOpen);
