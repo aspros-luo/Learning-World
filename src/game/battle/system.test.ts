@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 import {
-  BOSS_CATALOG, abandonBoss, getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
+  BOSS_CATALOG, abandonBoss, getAvailableBosses, getBoss, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
   recordIncorrectBattleAnswer, startBoss, useBattleSkill,
 } from "./system";
 
@@ -49,8 +49,8 @@ describe("chapter Boss assessment", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
     const first = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math");
     const second = recordCorrectBattleAnswer(first.progress, "ma5-u2-kp05", "math");
-    expect(first.feedback).toMatchObject({ damage: 8, combo: 1, energy: 15, bossHealth: 82 });
-    expect(second.feedback).toMatchObject({ damage: 10, combo: 2, energy: 30, bossHealth: 72 });
+    expect(first.feedback).toMatchObject({ damage: 8, combo: 1, energy: 15, bossHealth: 102 });
+    expect(second.feedback).toMatchObject({ damage: 10, combo: 2, energy: 30, bossHealth: 92 });
   });
 
   it("moves the Boss through readable phases as health falls", () => {
@@ -68,7 +68,7 @@ describe("chapter Boss assessment", () => {
     for (const [id, subject] of [
       ["ma5-u2-kp01", "math"], ["ma5-u2-kp05", "math"], ["zh5-u1-kp01", "chinese"],
       ["zh5-u1-kp03", "chinese"], ["en5-vocabulary-in-context", "english"],
-      ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"],
+      ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"], ["zh5-u1-kp02", "chinese"],
     ] as const) {
       const result = recordCorrectBattleAnswer(progress, id, subject);
       progress = result.progress;
