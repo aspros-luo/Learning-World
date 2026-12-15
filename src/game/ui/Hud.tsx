@@ -167,6 +167,8 @@ function BattlePanel() {
             <span className="text-xs text-muted-foreground">自由选择难度</span>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">基础或进阶任选其一；击败后即可开启下一章。</p>
+          {availableBosses[0]?.scenarioTitle && <p className="mt-3 text-sm font-semibold text-foreground">{availableBosses[0].scenarioTitle}</p>}
+          {availableBosses[0]?.scenarioDescription && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availableBosses[0].scenarioDescription}</p>}
           {availableBosses.map((boss) => (
             <div key={boss.id} className="mt-2 rounded-xl bg-muted p-3">
               <div className="flex items-center justify-between gap-2">
@@ -174,8 +176,6 @@ function BattlePanel() {
                 <span className="text-xs font-bold text-primary">{boss.difficulty === "advanced" ? "进阶难度" : boss.difficulty === "basic" ? "基础难度" : "遭遇战"}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle} · {boss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
-              {boss.scenarioTitle && <p className="mt-2 text-xs font-semibold text-foreground">{boss.scenarioTitle}</p>}
-              {boss.scenarioDescription && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{boss.scenarioDescription}</p>}
               <button className="btn-primary mt-2 w-full" onClick={() => { startBoss(boss.id); openLearning(true); }}>开始挑战</button>
             </div>
           ))}
