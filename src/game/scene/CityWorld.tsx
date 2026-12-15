@@ -210,6 +210,18 @@ function CityPlaza({ surveyed, rebuilt, agreed }: { surveyed: boolean; rebuilt: 
   );
 }
 
+
+function CityPath({ ax, az, bx, bz }: { ax: number; az: number; bx: number; bz: number }) {
+  const length = Math.hypot(bx - ax, bz - az);
+  const angle = Math.atan2(bx - ax, bz - az);
+  return (
+    <mesh position={[(ax + bx) / 2, 0.035, (az + bz) / 2]} rotation={[-Math.PI / 2, 0, angle]}>
+      <planeGeometry args={[1.8, length]} />
+      <meshStandardMaterial color="#e8d6ad" roughness={1} />
+    </mesh>
+  );
+}
+
 function CityRelay({ connected }: { connected: boolean }) {
   return (
     <group position={[CITY_RELAY.x, 0, CITY_RELAY.z]}>
@@ -299,6 +311,7 @@ export function CityWorld() {
         </group>
       ))}
       <CityPlaza surveyed={plazaSurveyed} rebuilt={plazaRebuilt} agreed={communityAgreed} />
+      <CityPath ax={CITY_NPCS["city-ambassador"].x} az={CITY_NPCS["city-ambassador"].z} bx={CITY_RELAY.x} bz={CITY_RELAY.z} />
       <CityRelay connected={relayConnected} />
       <BlueprintBoard available={blueprintAvailable} />
       <CityNpc id="city-scribe" title="城市记录官" robe="#5f7fae" available={isNextFor("city-scribe")} />
