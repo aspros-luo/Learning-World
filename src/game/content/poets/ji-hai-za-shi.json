@@ -55,6 +55,12 @@
     }
   ],
   "verification": "textbook-mapping-pending",
-  "sources": [],
+  "sources": [
+    {
+      "label": "古文岛：己亥杂诗",
+      "url": "https://www.gushiwen.cn/shiwenv_838d9b401572.aspx",
+      "purpose": "poem-text"
+    }
+  ],
   "challenges": []
 }
