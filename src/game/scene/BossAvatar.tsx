@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useProfiles } from "../learning/profiles";
 import { getAvailableBosses, getBoss, getBossPhase } from "../battle/system";
 import { isChapterComplete } from "../content/campaigns/runtime";
-import { STORM_ALTAR } from "../sim/world";
+import { FOREST_GUARDIAN, STORM_ALTAR } from "../sim/world";
 
 const bossColors: Record<string, string> = {
   "ch1-bridge-guardian": "#9b8063",
@@ -26,7 +26,7 @@ export function BossAvatar() {
   const completed = profile?.campaignProgress.completedQuestIds ?? [];
   const chapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
   const position: [number, number, number] = chapterId === "ch1" ? [STORM_ALTAR.x, 0, STORM_ALTAR.z]
-    : chapterId === "ch2" ? [10, 0, -13]
+    : chapterId === "ch2" ? [FOREST_GUARDIAN.x, 0, FOREST_GUARDIAN.z]
       : chapterId === "ch3" ? [15, 0, 4]
         : chapterId === "ch4" ? [15, 0, 4]
           : [0, 0, 12];
