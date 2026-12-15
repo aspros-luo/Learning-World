@@ -38,14 +38,14 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   const [base, setBase] = useState(8);
   const [height, setHeight] = useState(5);
   const [upperBase, setUpperBase] = useState(4);
-  const [gridSide, setGridSide] = useState(0.5);
+  const [gridSide, setGridSide] = useState(1);
   const [gridCount, setGridCount] = useState(18);
   useEffect(() => {
     setTransformed(false);
-    setBase(8);
-    setHeight(5);
+    setBase(objectiveId === "ma5-u6-kp02" ? 10 : 8);
+    setHeight(objectiveId === "ma5-u6-kp02" ? 6 : 5);
     setUpperBase(4);
-    setGridSide(0.5);
+    setGridSide(1);
     setGridCount(18);
   }, [objectiveId]);
   const lessons: Record<string, { title: string; before: string; after: string; action: string }> = {
