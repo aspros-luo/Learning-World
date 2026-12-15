@@ -35,7 +35,8 @@ export function Player() {
     if (!g) return;
     const s = useGame.getState();
     const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || s.paused || s.celebrate || s.help;
-    const repaired = s.stage === "solved";\n    const activeChapterId = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId)?.campaignProgress.activeChapterId ?? "ch1";
+    const repaired = s.stage === "solved";
+    const activeChapterId = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId)?.campaignProgress.activeChapterId ?? "ch1";
 
     let ix = 0, iz = 0;
     if (!frozen) {
@@ -54,10 +55,11 @@ export function Player() {
     const moving = Math.hypot(mx, mz) > 0.05;
 
     if (moving) {
-      const activeChapterId = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId)?.campaignProgress.activeChapterId ?? "ch1";
       const next = activeChapterId === "ch2"
         ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, FOREST_OBSTACLES)
-        : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
+        : activeChapterId === "ch3"
+          ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, CITY_OBSTACLES)
+          : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
       playerLive.x = next.x; playerLive.z = next.z;
       const target = Math.atan2(mx, mz);
       let d = target - playerLive.rot;
@@ -86,16 +88,17 @@ export function Player() {
     const profilesState = useProfiles.getState();
     const learner = profilesState.profiles.find((profile) => profile.id === profilesState.activeProfileId);
     const campaignProgress = learner?.campaignProgress;
-    const activeChapterId = campaignProgress?.activeChapterId ?? "ch1";
     let near: NpcId | null = null;
     let best = INTERACT_RANGE;
     (Object.keys(INTERACTABLES) as NpcId[]).forEach((id) => {
       const forestNpc = id.startsWith("forest-");
-      if ((activeChapterId === "ch2") !== forestNpc) return;
+      const cityNpc = id.startsWith("city-");
+      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : forestNpc || cityNpc) return;
       if (id === "observation-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation")) return;
       if (id === "supply-crates" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest")) return;
       if (id === "signal-beacon" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message")) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
+      if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
       const n = INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
