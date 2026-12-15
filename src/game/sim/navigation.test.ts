@@ -18,7 +18,7 @@ describe("guided campaign navigation", () => {
     const solved = { ...initialProgress, stage: "solved" as const };
     let campaign = { ...initialCampaignProgress, crossedBridge: true };
     const quests = getCampaignQuests();
-    expect(getQuestWaypoint(solved, campaign)).toMatchObject({ ...NPCS.chief, label: "找村长：修桥验收：算清木料" });
+    expect(getQuestWaypoint(solved, campaign)).toMatchObject({ ...NPCS.carpenter, label: "找木匠：修桥验收：算清木料" });
     for (const quest of quests) {
       expect(getQuestWaypoint(solved, campaign)?.label).toContain(quest.title);
       campaign = startQuest(campaign, quest.id);

@@ -25,9 +25,9 @@ describe("bridge repair and village story rules", () => {
     expect(objectiveText({ ...completeChallenge(initialProgress), crossedBridge: true })).toContain("委托");
   });
 
-  it("introduces the first mainline lesson directly from the village chief", () => {
-    const dialog = getDialog("chief", "solved", { ...initialCampaignProgress, crossedBridge: true });
-    expect(dialog.name).toBe("村长");
+  it("introduces the first mainline lesson directly from the carpenter on the far bank", () => {
+    const dialog = getDialog("carpenter", "solved", { ...initialCampaignProgress, crossedBridge: true });
+    expect(dialog.name).toBe("木匠");
     expect(dialog.lines.join(" ")).toContain("木料");
     expect(dialog.choices[0]?.action).toBe("startVillageQuest");
   });
