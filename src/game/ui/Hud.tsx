@@ -82,6 +82,7 @@ function TopBar() {
 }
 
 function BattlePanel() {
+  const [collapsed, setCollapsed] = useState(true);
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const startBoss = useProfiles((state) => state.startBoss);
   const useSkill = useProfiles((state) => state.useBattleSkill);
@@ -98,11 +99,20 @@ function BattlePanel() {
     && progress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((subject) => progress.coveredSubjects.includes(subject));
   const latestDefeated = progress.defeatedBossIds[progress.defeatedBossIds.length - 1];
+  useEffect(() => { if (progress.activeBossId) setCollapsed(false); }, [progress.activeBossId]);
   if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
 
   return (
     <section className="panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(310px,calc(100vw-24px))] overflow-y-auto" aria-label="章节训练挑战">
-      {activeBoss ? (
+      <button
+        className="flex min-h-10 w-full items-center justify-between gap-2 text-sm font-bold"
+        aria-expanded={!collapsed}
+        onClick={() => setCollapsed((value) => !value)}
+      >
+        <span>{activeBoss ? "⚔️ " + activeBoss.title + " · " + progress.bossHealth + "/" + activeBoss.maxHealth : "⚔️ 章节训练（" + availableBosses.length + "）"}</span>
+        <span>{collapsed ? "展开" : "收起"}</span>
+      </button>
+      {!collapsed && (activeBoss ? (
         <>
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -163,7 +173,7 @@ function BattlePanel() {
             <p className="mt-2 text-sm text-success">🏆 已击败 {getBoss(latestDefeated)?.title ?? "章节守护者"}！累计获得 ⭐ {progress.earnedXp} XP、🪙 {progress.earnedCoins} 金币。</p>
           )}
         </>
-      )}
+      ))}
     </section>
   );
 }
