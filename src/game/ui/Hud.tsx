@@ -150,7 +150,7 @@ function BattlePanel() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">答对学习挑战会造成伤害并积累能量；答错只会中断连击，不扣除生命或能量。</p>
+          <p className="mt-2 text-xs text-muted-foreground">答对学习挑战会造成伤害并积累能量；答错通常中断连击，知识护盾可以抵消一次。</p>
           <p className="mt-2 text-xs font-semibold text-success">累计战斗奖励：⭐ {progress.earnedXp} XP · 🪙 {progress.earnedCoins} 金币</p>
         </>
       ) : (
