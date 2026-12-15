@@ -57,7 +57,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "forest-workshop",
-      "contextText": "森林工坊每件木制品需要0.8米细木条，制作9件需要多少米？",
+      "contextText": "庆典入口两侧要摆放花架，每个花架需要0.8米细木条，制作9个需要多少米？",
       "prompt": "请独立计算总长度。",
       "answer": {
         "kind": "number",
@@ -105,7 +105,7 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "forest-notebook",
-      "contextText": "森林管理员请你记录一只松鼠。",
+      "contextText": "村庄记录员请你观察一只常在屋顶附近活动的松鼠。",
       "prompt": "哪条观察记录最具体？",
       "choices": [
         {
@@ -136,7 +136,7 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "river-bank",
-      "contextText": "你来到河边，看到一只白鹭。",
+      "contextText": "庆典前，你来到河边观察一只白鹭，想把它的特点记录下来。",
       "prompt": "哪条记录更能体现白鹭的特点？",
       "choices": [
         {
@@ -215,7 +215,7 @@
       "subject": "english",
       "phase": "understand",
       "context": "village-shop",
-      "contextText": "你在商店看到苹果和面包。",
+      "contextText": "商队的短讯写着：We have apples and bread.",
       "prompt": "Which word means 苹果？",
       "choices": [
         {
@@ -246,7 +246,7 @@
       "subject": "english",
       "phase": "apply",
       "context": "forest-trail",
-      "contextText": "森林路牌写着“Turn left at the tree.”",
+      "contextText": "商队回信中写着：Turn left at the river.",
       "prompt": "这里的 left 表示哪个方向？",
       "choices": [
         {
@@ -277,7 +277,7 @@
       "subject": "english",
       "phase": "transfer",
       "context": "camp-kitchen",
-      "contextText": "营地清单上写着 water。",
+      "contextText": "商队的补给清单上写着 water。",
       "prompt": "water 是什么？",
       "choices": [
         {
@@ -587,7 +587,7 @@
       "subject": "english",
       "phase": "understand",
       "context": "village-gate",
-      "contextText": "一位新伙伴向你挥手微笑。",
+      "contextText": "商队队长在短讯中向你问候：“Hello! How are you?”",
       "prompt": "“Hello! How are you?” 最合适的回应是什么？",
       "choices": [
         {
@@ -618,7 +618,7 @@
       "subject": "english",
       "phase": "apply",
       "context": "forest-camp",
-      "contextText": "你在森林营地遇到一位同伴。",
+      "contextText": "你在驿站见到刚抵达的商队队长，需要礼貌地打招呼。",
       "prompt": "选择一句自然的英文问候。",
       "choices": [
         {
@@ -649,7 +649,7 @@
       "subject": "english",
       "phase": "transfer",
       "context": "market-square",
-      "contextText": "你在集市遇到一位新朋友。",
+      "contextText": "商队回到集市，你遇到一位刚加入队伍的新伙伴。",
       "prompt": "回应“Nice to meet you.”",
       "choices": [
         {
@@ -7313,7 +7313,7 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "favorite-object",
-      "contextText": "你想写一只旧风筝，它让你想起和爷爷一起制作的时光。怎样写更能表达情感？",
+      "contextText": "庆典故事角里，你想写一只旧风筝，它让你想起和爷爷一起制作的时光。",
       "prompt": "你想写一只旧风筝，它让你想起和爷爷一起制作的时光。怎样写更能表达情感？",
       "choices": [
         {
@@ -7406,7 +7406,7 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "bird-comparison",
-      "contextText": "介绍两种鸟，想突出其中一种体态轻巧。怎样写更有效？",
+      "contextText": "你要向村民介绍两种常见的鸟，想突出其中一种体态轻巧。",
       "prompt": "介绍两种鸟，想突出其中一种体态轻巧。怎样写更有效？",
       "choices": [
         {
@@ -7437,7 +7437,7 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "pet-observation",
-      "contextText": "你观察两只猫，一只动作敏捷，一只安静。怎样避免文章变成简单罗列？",
+      "contextText": "村民把两只猫带到庆典现场，一只动作敏捷，一只安静。怎样避免描写变成简单罗列？",
       "prompt": "你观察两只猫，一只动作敏捷，一只安静。怎样避免文章变成简单罗列？",
       "choices": [
         {
@@ -7530,7 +7530,7 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "old-compass",
-      "contextText": "你要写一只旧指南针，最值得选取哪些细节？",
+      "contextText": "村民交给你一只旧指南针，想请你记录它最有特点的地方。",
       "prompt": "你要写一只旧指南针，最值得选取哪些细节？",
       "choices": [
         {
@@ -7561,7 +7561,7 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "writing-plan",
-      "contextText": "写一件心爱物品，怎样安排段落更清楚？",
+      "contextText": "准备在庆典故事角分享一件心爱物品，怎样安排段落更清楚？",
       "prompt": "写一件心爱物品，怎样安排段落更清楚？",
       "choices": [
         {
@@ -7654,7 +7654,7 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "class-meeting",
-      "contextText": "同学提出“课间可以跑步”，另一位担心走廊拥挤。怎样协商？",
+      "contextText": "村民提出“先修集市”，另一位担心桥边房屋更危险。怎样协商？",
       "prompt": "同学提出“课间可以跑步”，另一位担心走廊拥挤。怎样协商？",
       "choices": [
         {
@@ -7685,7 +7685,7 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "team-agreement",
-      "contextText": "小组合作时有人想先做海报，有人想先查资料。怎样达成约定？",
+      "contextText": "庆典小组合作时，有人想先做海报，有人想先查资料。怎样达成约定？",
       "prompt": "小组合作时有人想先做海报，有人想先查资料。怎样达成约定？",
       "choices": [
         {
@@ -7809,7 +7809,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "fabric-order",
-      "contextText": "布料每米12.5元，买2.4米需要多少钱？",
+      "contextText": "庆典舞台布置需要布料，每米12.5元，购买2.4米需要多少钱？",
       "prompt": "布料每米12.5元，买2.4米需要多少钱？",
       "choices": [
         {
@@ -7933,7 +7933,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "budget-estimate",
-      "contextText": "每盒彩笔18.6元，买5盒。预算约100元够吗？",
+      "contextText": "庆典准备购买彩灯，每盒彩灯18.6元，买5盒。预算约100元够吗？",
       "prompt": "每盒彩笔18.6元，买5盒。预算约100元够吗？",
       "choices": [
         {
@@ -8057,7 +8057,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "shopping-discount",
-      "contextText": "买3件商品，每件2.5元，另买3件每件1.5元。哪种算式能简便计算？",
+      "contextText": "庆典桌椅装饰分两组购买：3件每件2.5元，另3件每件1.5元。哪种算式能简便计算？",
       "prompt": "买3件商品，每件2.5元，另买3件每件1.5元。哪种算式能简便计算？",
       "choices": [
         {
@@ -8181,7 +8181,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "craft-material",
-      "contextText": "制作一件手工需要0.35米彩带，制作8件需要多少米？",
+      "contextText": "每张庆典邀请卡需要0.35米装饰彩带，制作8张需要多少米？",
       "prompt": "制作一件手工需要0.35米彩带，制作8件需要多少米？",
       "choices": [
         {
