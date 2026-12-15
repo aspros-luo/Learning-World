@@ -140,7 +140,7 @@ export function LearningStudio() {
       canAttemptExercise(exercise, record),
     );
   }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record]);
-  const sourceExercises = activeBoss ? bossExercises : exercises;
+  const sourceExercises = activeBoss ? activeBossExercises : exercises;
   const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
     learningObjectiveIds.includes(exercise.objectiveId) &&
