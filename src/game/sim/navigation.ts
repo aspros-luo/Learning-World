@@ -1,4 +1,4 @@
-import { getCampaignQuestsForChapter, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+import { getCampaignQuestsForChapter, getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
 import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES, TRIAL_NPCS } from "./world";
 
@@ -58,32 +58,16 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     if (nextQuest?.id === "ch2-english-world") return { ...FOREST_NPCS["forest-scout"], label: "找森林向导" };
     return null;
   }
-  if (progress.stage === "none") return { ...NPCS.chief, label: "找村长" };
-  if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员" };
+  if (progress.stage === "none") return { ...NPCS.chief, label: "找村长，了解暴雨后的麻烦" };
+  if (progress.stage === "accepted") return { ...NPCS.librarian, label: "找图书管理员，查看修桥线索" };
   if (progress.stage === "clue") return null;
+  if (!campaign.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过修好的小桥" };
+  if (isChapterComplete(campaign, "ch1")) return { ...NPCS.keeper, label: "找驿站联络员，开启知识森林远征" };
 
-  if (!campaign.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过小桥" };
-  if (!campaign.lighthouseBriefed) return { ...NPCS.keeper, label: "找灯塔守望者" };
-
-  const chineseDone = campaign.completedQuestIds.includes("ch1-chinese-observation");
-  const mathDone = campaign.completedQuestIds.includes("ch1-math-number-tools");
-  const englishDone = campaign.completedQuestIds.includes("ch1-english-first-contact");
-  const clues = campaign.collectedClueIds;
-
-  if (!chineseDone) {
-    return clues.includes("village-observation")
-      ? { ...NPCS.librarian, label: "找图书管理员" }
-      : { ...OBSERVATION_BOARD, label: "收集观察线索" };
-  }
-  if (!mathDone) {
-    return clues.includes("supply-manifest")
-      ? { ...NPCS.chief, label: "找村长清点物资" }
-      : { ...SUPPLY_CRATES, label: "寻找远征物资" };
-  }
-  if (!englishDone) {
-    return clues.includes("distant-message")
-      ? { ...NPCS.keeper, label: "返回灯塔" }
-      : { ...SIGNAL_BEACON, label: "接收远方讯息" };
-  }
-  return { ...NPCS.keeper, label: "找灯塔守望者，开启知识森林远征" };
+  const nextVillageQuest = getNextCampaignQuest(campaign, "ch1");
+  if (!nextVillageQuest) return null; // All lessons are complete; the chapter Boss is the next activity.
+  const npcId = nextVillageQuest.npcId ?? "chief";
+  const npc = NPCS[npcId];
+  const npcLabel = npcId === "chief" ? "村长" : npcId === "librarian" ? "图书管理员" : "驿站联络员";
+  return { ...npc, label: `找${npcLabel}：${nextVillageQuest.title}` };
 }

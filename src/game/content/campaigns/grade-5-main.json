@@ -25,25 +25,6 @@
   ],
   "explorationClues": [
     {
-      "id": "village-observation",
-      "title": "村庄观察线索",
-      "requiredCompletedQuestIds": []
-    },
-    {
-      "id": "supply-manifest",
-      "title": "远征物资清单",
-      "requiredCompletedQuestIds": [
-        "ch1-chinese-observation"
-      ]
-    },
-    {
-      "id": "distant-message",
-      "title": "远方伙伴讯息",
-      "requiredCompletedQuestIds": [
-        "ch1-math-number-tools"
-      ]
-    },
-    {
       "id": "forest-pattern-observation",
       "title": "森林规律观察线索",
       "chapterId": "ch2",
@@ -73,7 +54,7 @@
       "id": "ch1",
       "title": "晨光村：远征启程",
       "region": "晨光村与河谷",
-      "storyGoal": "修复村庄交通，认识大陆的规则，建立探索队伍。",
+      "storyGoal": "暴雨损坏小桥，晨光村的交通、集市和通信陷入混乱。帮助村民修复家园、找回失联商队、制定重建公约并筹备庆典，逐步查明暴雨前山谷闪光的秘密。",
       "unlock": {
         "previousChapter": null
       },
@@ -90,68 +71,76 @@
           "masteryGate": false
         },
         {
-          "id": "ch1-chinese-observation",
-          "subject": "chinese",
-          "title": "观察者的笔记",
-          "learningGoals": [
-            "观察细节并用清晰、有顺序的语言表达"
-          ],
-          "contentStatus": "draft",
-          "sourceUnitIds": [
-            "zh5-u1"
-          ],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [
-            "zh5-u1-kp01",
-            "zh5-u1-kp02",
-            "zh5-u1-kp03",
-            "zh5-u1-kp04",
-            "zh5-u1-kp05"
-          ],
-          "activityObjectiveIds": [
-            "zh5-u1-kp01"
-          ],
-          "requiredClueIds": [
-            "village-observation"
-          ]
-        },
-        {
           "id": "ch1-math-number-tools",
           "subject": "math",
-          "title": "修桥物资清点",
+          "title": "修桥验收：算清木料",
           "learningGoals": [
-            "用本册已学数与运算知识解决真实数量问题"
+            "理解小数乘法的算理，能用估算检验木料总量是否合理。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
             "ma5-u2"
           ],
-          "masteryGate": true,
           "sourceKnowledgePointIds": [
             "ma5-u2-kp01",
-            "ma5-u2-kp02",
-            "ma5-u2-kp03",
-            "ma5-u2-kp04",
             "ma5-u2-kp05"
           ],
           "activityObjectiveIds": [
-            "ma5-u2-kp01"
+            "ma5-u2-kp01",
+            "ma5-u2-kp05"
           ],
-          "requiredClueIds": [
-            "supply-manifest"
-          ]
+          "masteryGate": true,
+          "npcId": "chief",
+          "storyBeat": "暴雨后的第一件事是确认桥梁能否安全通行。村长拿来木料清单，请你核算用料并检查结果。",
+          "dialogue": {
+            "intro": [
+              "桥面已经修复，但还不能马上开放。木匠发现木料账目有些混乱。",
+              "每块木板的长度和数量都写在清单里，我们需要算出总长度，再判断准备得够不够。"
+            ],
+            "prompt": "请打开学习手册，完成木料核算。",
+            "completed": "木料数量核对清楚了！桥梁可以正式开放，村民终于能恢复往来。"
+          }
+        },
+        {
+          "id": "ch1-chinese-observation",
+          "subject": "chinese",
+          "title": "雨后村庄：整理观察记录",
+          "learningGoals": [
+            "从具体细节认识事物特点，体会白描、对比等表达效果。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp03"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp01",
+            "zh5-u1-kp03"
+          ],
+          "masteryGate": true,
+          "npcId": "librarian",
+          "storyBeat": "雨停后，村民发现屋顶、河岸和田地都有变化。你需要从观察材料中提取细节，写出有依据的记录。",
+          "dialogue": {
+            "intro": [
+              "太好了，小桥重新连通了两岸。可是暴雨也给村庄留下了不少变化。",
+              "我收集了村民的观察记录，我们一起找出关键细节，再把它们整理成准确的村庄报告。"
+            ],
+            "prompt": "请阅读观察材料，找出最能说明事物特点的细节。",
+            "completed": "这份观察记录有细节、有依据，村民终于知道哪些地方需要优先修复。"
+          }
         },
         {
           "id": "ch1-english-first-contact",
           "subject": "english",
-          "title": "与新伙伴打招呼",
+          "title": "驿站来信：寻找失联商队",
           "learningGoals": [
-            "在游戏情境中理解并使用英语完成真实沟通任务；语言目标独立于剧情目标验收"
+            "在真实交流情境中理解常见词汇，并用简单对话回应问候。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [],
-          "masteryGate": true,
-          "sourceKnowledgePointIds": [],
           "sourceLanguageObjectiveIds": [
             "en5-vocabulary-in-context",
             "en5-dialogue"
@@ -160,9 +149,137 @@
             "en5-vocabulary-in-context",
             "en5-dialogue"
           ],
-          "requiredClueIds": [
-            "distant-message"
-          ]
+          "masteryGate": true,
+          "npcId": "keeper",
+          "storyBeat": "村口驿站收到一封来自外地商队的英文短讯。你需要读懂问候和关键信息，向对方确认身份与情况。",
+          "dialogue": {
+            "intro": [
+              "驿站的信号终于恢复了！不过刚收到的消息是英文写的。",
+              "一支运送庆典物资的商队在暴雨后失去了联系。先读懂他们的问候，再用简单英语回应，确认他们是否安全。"
+            ],
+            "prompt": "Let's read the message and reply to our new friends!",
+            "completed": "你成功联系上商队了！他们带来了庆典物资，也提到暴雨前曾看到山谷里出现奇怪的闪光。"
+          }
+        },
+        {
+          "id": "ch1-village-charter",
+          "subject": "chinese",
+          "title": "重建公约：让村民一起商量",
+          "learningGoals": [
+            "围绕共同目标倾听不同意见，协商制定清晰、可执行的规则。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp05"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp05"
+          ],
+          "masteryGate": true,
+          "npcId": "chief",
+          "storyBeat": "桥梁恢复通行后，村民需要共同决定修复顺序、公共区域使用规则和庆典分工。",
+          "dialogue": {
+            "intro": [
+              "大家都想尽快修好自己的房子和摊位，可人手有限，意见也不一样。",
+              "我们不能只顾自己。先听清每个人的理由，再围绕共同目标制定一份大家都能遵守的重建公约。"
+            ],
+            "prompt": "请整理不同意见，选择合理的协商步骤并制定公约。",
+            "completed": "村民们认可了这份公约，修复工作终于有了清楚的分工。"
+          }
+        },
+        {
+          "id": "ch1-market-reconstruction",
+          "subject": "math",
+          "title": "集市重开：核算修复预算",
+          "learningGoals": [
+            "理解小数乘小数的积的小数位数，能估算并检验实际购物总价。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u2"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u2-kp02",
+            "ma5-u2-kp03"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u2-kp02",
+            "ma5-u2-kp03"
+          ],
+          "masteryGate": true,
+          "npcId": "chief",
+          "storyBeat": "集市准备重新开张。木料、布料和食物都需要采购，村长请你核对小数乘法、估算和预算。",
+          "dialogue": {
+            "intro": [
+              "重建工作进入下一步，集市也准备重新开张。",
+              "商贩给出的单价和数量都带有小数，先算出总价，再用估算检查预算是否合理。"
+            ],
+            "prompt": "帮助商贩核对采购清单和预算。",
+            "completed": "采购预算核对完成，集市可以按计划恢复营业。"
+          }
+        },
+        {
+          "id": "ch1-festival-story",
+          "subject": "chinese",
+          "title": "庆典筹备：写一份有说服力的公告",
+          "learningGoals": [
+            "理解借物抒情、借物喻理的表达方式，并观察典型细节介绍事物。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "zh5-u1"
+          ],
+          "sourceKnowledgePointIds": [
+            "zh5-u1-kp02",
+            "zh5-u1-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u1-kp02",
+            "zh5-u1-kp04"
+          ],
+          "masteryGate": true,
+          "npcId": "librarian",
+          "storyBeat": "为了感谢帮助村庄的人们，村民决定举办庆典。你要从故事和实物中提炼特点，写出清楚、生动的公告。",
+          "dialogue": {
+            "intro": [
+              "集市恢复了，大家决定举办一场小小的重建庆典。",
+              "图书管理员希望公告不只是告诉大家时间地点，还能讲清楚这场庆典为什么重要。你要观察一件承载回忆的物品，提炼特点，再把情感和理由表达出来。"
+            ],
+            "prompt": "完成庆典公告：选取细节、组织内容并表达理由。",
+            "completed": "公告贴上了村庄广场，村民们都期待着庆典。"
+          }
+        },
+        {
+          "id": "ch1-festival-plan",
+          "subject": "math",
+          "title": "庆典布置：巧算物资数量",
+          "learningGoals": [
+            "理解整数乘法运算律向小数乘法的推广，并用运算律简化实际计算。"
+          ],
+          "contentStatus": "draft",
+          "sourceUnitIds": [
+            "ma5-u2"
+          ],
+          "sourceKnowledgePointIds": [
+            "ma5-u2-kp04"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u2-kp04"
+          ],
+          "masteryGate": true,
+          "npcId": "chief",
+          "storyBeat": "庆典需要布置相同规格的桌椅和装饰。你要运用小数乘法的运算律，设计高效的计算方案。",
+          "dialogue": {
+            "intro": [
+              "庆典场地需要摆放桌椅和装饰。每一组布置都相同，直接逐个计算会很麻烦。",
+              "试着改变计算顺序，看看能不能用学过的运算律更快、更清楚地算出总量。"
+            ],
+            "prompt": "选择合适的运算方法，完成庆典物资清单。",
+            "completed": "庆典准备就绪！但驿站又收到一条来自山谷的异常信号，最后一节课也许会揭开它的秘密。"
+          }
         }
       ]
     },

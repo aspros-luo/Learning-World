@@ -13,6 +13,9 @@ export interface CampaignQuestDefinition {
   activityObjectiveIds?: string[];
   requiredClueIds?: string[];
   masteryGate?: boolean;
+  npcId?: "chief" | "librarian" | "keeper";
+  storyBeat?: string;
+  dialogue?: { intro: string[]; prompt: string; completed: string };
 }
 
 export interface CampaignClueDefinition {
@@ -35,6 +38,7 @@ export interface CampaignProgress {
   collectedClueIds: string[];
   activeChapterId: string;
   finalTrialCompleted: boolean;
+  completedChapterBossIds: string[];
 }
 
 export const initialCampaignProgress: CampaignProgress = {
@@ -45,6 +49,7 @@ export const initialCampaignProgress: CampaignProgress = {
   collectedClueIds: [],
   activeChapterId: "ch1",
   finalTrialCompleted: false,
+  completedChapterBossIds: [],
 };
 
 export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignProgress {
@@ -72,10 +77,22 @@ export function getCampaignChapterTitle(chapterId: string): string {
   return campaign.chapters.find((chapter) => chapter.id === chapterId)?.title ?? "未知区域";
 }
 
+export function getNextCampaignQuest(progress: CampaignProgress, chapterId = progress.activeChapterId): CampaignQuestDefinition | undefined {
+  return getCampaignQuestsForChapter(chapterId).find((quest) => !progress.completedQuestIds.includes(quest.id));
+}
+
 export function isChapterComplete(progress: CampaignProgress, chapterId: string): boolean {
   const quests = getCampaignQuestsForChapter(chapterId);
   const questsComplete = quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
-  return chapterId === "ch5" ? questsComplete && progress.finalTrialCompleted : questsComplete;
+  const bossDefeated = progress.completedChapterBossIds?.includes(chapterId) ?? false;
+  return questsComplete && (bossDefeated || (chapterId === "ch5" && progress.finalTrialCompleted));
+}
+
+export function markCampaignBossDefeated(progress: CampaignProgress, chapterId: string): CampaignProgress {
+  const quests = getCampaignQuestsForChapter(chapterId);
+  const questsComplete = quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
+  if (progress.activeChapterId !== chapterId || !questsComplete || progress.completedChapterBossIds.includes(chapterId)) return progress;
+  return { ...progress, completedChapterBossIds: [...progress.completedChapterBossIds, chapterId] };
 }
 
 export function completeFinalTrial(progress: CampaignProgress): CampaignProgress {
@@ -86,7 +103,7 @@ export function completeFinalTrial(progress: CampaignProgress): CampaignProgress
   const completedQuestIds = progress.completedQuestIds.includes("ch5-final-mastery")
     ? progress.completedQuestIds
     : [...progress.completedQuestIds, "ch5-final-mastery"];
-  return { ...progress, finalTrialCompleted: true, completedQuestIds };
+  return { ...progress, finalTrialCompleted: true, completedQuestIds, completedChapterBossIds: progress.completedChapterBossIds.includes("ch5") ? progress.completedChapterBossIds : [...progress.completedChapterBossIds, "ch5"] };
 }
 
 export function isChapterUnlocked(progress: CampaignProgress, chapterId: string): boolean {
@@ -124,7 +141,7 @@ export function isCampaignClueAvailable(progress: CampaignProgress, clueId: stri
   if (!clue || progress.collectedClueIds.includes(clueId)) return false;
   const chapterId = clue.chapterId ?? "ch1";
   if (progress.activeChapterId !== chapterId) return false;
-  if (chapterId === "ch1" && (!progress.crossedBridge || !progress.lighthouseBriefed)) return false;
+  if (chapterId === "ch1" && !progress.crossedBridge) return false;
   const satisfiedByCompletedQuest = getCampaignQuestsForChapter(chapterId).some((quest) =>
     quest.requiredClueIds?.includes(clueId) && progress.completedQuestIds.includes(quest.id),
   );
@@ -153,7 +170,7 @@ export function isQuestAvailable(progress: CampaignProgress, questId: string): b
   const index = quests.findIndex((quest) => quest.id === questId);
   if (index < 0 || progress.completedQuestIds.includes(questId)) return false;
   if (!isChapterUnlocked(progress, progress.activeChapterId)) return false;
-  if (progress.activeChapterId === "ch1" && (!progress.crossedBridge || !progress.lighthouseBriefed)) return false;
+  if (progress.activeChapterId === "ch1" && !progress.crossedBridge) return false;
   if (progress.activeQuestId && progress.activeQuestId !== questId) return false;
   const requiredClues = quests[index]?.requiredClueIds ?? [];
   if (!requiredClues.every((clueId) => progress.collectedClueIds.includes(clueId))) return false;

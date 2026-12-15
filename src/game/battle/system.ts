@@ -2,6 +2,7 @@ import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 import type { Subject } from "../learning/types";
 
 export type BossTier = "chapter" | "midterm" | "final";
+export type BossDifficulty = "basic" | "advanced";
 
 export interface BossDefinition {
   id: string;
@@ -9,6 +10,7 @@ export interface BossDefinition {
   title: string;
   subtitle: string;
   tier: BossTier;
+  difficulty?: BossDifficulty;
   /** Main-line commissions that must be completed before this assessment appears. */
   requiredQuestIds: string[];
   maxHealth: number;
@@ -57,9 +59,16 @@ export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; description: 
 
 export const BOSS_CATALOG: BossDefinition[] = [
   {
-    id: "ch1-bridge-guardian", chapterId: "ch1", title: "断桥守卫", subtitle: "第一次连击训练",
-    tier: "chapter", requiredQuestIds: ["ch1-chinese-observation"], maxHealth: 60, rewardXp: 40, rewardCoins: 15,
-    assessmentScope: "required-commissions", requiredSubjects: ["chinese"], minimumUniqueObjectives: 4,
+    id: "ch1-bridge-guardian", chapterId: "ch1", title: "断桥守卫", subtitle: "晨光村综合课堂 · 基础挑战",
+    tier: "chapter", difficulty: "basic",
+    requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan"],
+    maxHealth: 90, rewardXp: 70, rewardCoins: 30, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 6,
+  },
+  {
+    id: "ch1-storm-guardian-advanced", chapterId: "ch1", title: "风暴回响者", subtitle: "晨光村综合课堂 · 进阶挑战",
+    tier: "chapter", difficulty: "advanced",
+    requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan"],
+    maxHealth: 145, rewardXp: 130, rewardCoins: 60, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 10,
   },
   {
     id: "ch2-thorn-guardian", chapterId: "ch2", title: "荆棘巡林者", subtitle: "森林探索中的首次遭遇",
@@ -67,30 +76,53 @@ export const BOSS_CATALOG: BossDefinition[] = [
     assessmentScope: "required-commissions", requiredSubjects: ["chinese"], minimumUniqueObjectives: 3,
   },
   {
-    id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节训练",
-    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 90, rewardXp: 60, rewardCoins: 20,
-    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 6,
+    id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
+    tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"],
+    maxHealth: 100, rewardXp: 75, rewardCoins: 28, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 6,
+  },
+  {
+    id: "ch2-forest-warden-advanced", chapterId: "ch2", title: "远古森林之心", subtitle: "知识森林章节课堂 · 进阶挑战",
+    tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"],
+    maxHealth: 155, rewardXp: 135, rewardCoins: 55, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12,
   },
   {
     id: "grade5-midterm-guardian", chapterId: "ch2", title: "时序监察者", subtitle: "五年级上半程综合试炼",
-    tier: "midterm", requiredQuestIds: ["ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact", "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 160, rewardXp: 120, rewardCoins: 50,
-    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 10,
-    assessmentChapterIds: ["ch1", "ch2"],
+    tier: "midterm", requiredQuestIds: [
+      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan",
+      "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+    ], maxHealth: 180, rewardXp: 140, rewardCoins: 60,
+    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 10, assessmentChapterIds: ["ch1", "ch2"],
   },
   {
-    id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节训练",
-    tier: "chapter", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"], maxHealth: 110, rewardXp: 80, rewardCoins: 30,
-    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 7,
+    id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
+    tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"],
+    maxHealth: 115, rewardXp: 85, rewardCoins: 32, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 7,
   },
   {
-    id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节训练",
-    tier: "chapter", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"], maxHealth: 130, rewardXp: 100, rewardCoins: 40,
-    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8,
+    id: "ch3-city-colossus-advanced", chapterId: "ch3", title: "城市核心机神", subtitle: "智慧之城章节课堂 · 进阶挑战",
+    tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"],
+    maxHealth: 175, rewardXp: 150, rewardCoins: 65, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12,
   },
   {
-    id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合终极试炼",
-    tier: "final", requiredQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"], maxHealth: 220, rewardXp: 200, rewardCoins: 100,
-    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 15,
+    id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节课堂 · 基础挑战",
+    tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"],
+    maxHealth: 135, rewardXp: 105, rewardCoins: 42, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8,
+  },
+  {
+    id: "ch4-echo-keeper-advanced", chapterId: "ch4", title: "文明回响巨像", subtitle: "诗与文明章节课堂 · 进阶挑战",
+    tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"],
+    maxHealth: 195, rewardXp: 170, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 15,
+  },
+  {
+    id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合课堂 · 基础挑战",
+    tier: "final", difficulty: "basic", requiredQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"],
+    maxHealth: 220, rewardXp: 200, rewardCoins: 100, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 15,
+    assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
+  },
+  {
+    id: "grade5-final-guardian-advanced", chapterId: "ch5", title: "星辰知识守护者·终极形态", subtitle: "五年级全年综合课堂 · 进阶挑战",
+    tier: "final", difficulty: "advanced", requiredQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"],
+    maxHealth: 300, rewardXp: 350, rewardCoins: 180, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 28,
     assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
   },
 ];

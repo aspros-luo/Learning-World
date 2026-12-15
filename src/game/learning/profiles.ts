@@ -1,12 +1,12 @@
 import { create } from "zustand";
-import { initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
+import { getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord, Subject } from "./types";
 import {
   activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
-  markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
+  markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
 export interface LearnerProfile {
@@ -59,15 +59,41 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const collectedClueIds = legacyProgress.collectedClueIds ?? [];
       const completedQuestIds = legacyProgress.completedQuestIds ?? [];
       const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
+      const battleProgress: BattleProgress = {
+        ...initialBattleProgress,
+        ...(profile.battleProgress ?? {}),
+        completedObjectiveIds: profile.battleProgress?.completedObjectiveIds ?? [],
+        coveredSubjects: profile.battleProgress?.coveredSubjects ?? [],
+        defeatedBossIds: profile.battleProgress?.defeatedBossIds ?? [],
+        shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
+      };
+      const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
+      const chapterOrder = ["ch1", "ch2", "ch3", "ch4", "ch5"];
+      const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
+      const completedChapterBossIds = new Set<string>(legacyProgress.completedChapterBossIds ?? []);
+      // Preserve chapter handoffs already earned by legacy saves.
+      for (const chapterId of chapterOrder.slice(0, activeIndex)) completedChapterBossIds.add(chapterId);
+      for (const bossId of battleProgress.defeatedBossIds) {
+        const chapterId = getBoss(bossId)?.chapterId;
+        if (chapterId) completedChapterBossIds.add(chapterId);
+      }
+      if (legacyProgress.finalTrialCompleted) completedChapterBossIds.add("ch5");
+      const migratedCompletedQuestIds = [...completedQuestIds];
+      if (activeIndex > 0) {
+        for (const id of ["ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan"]) {
+          if (!migratedCompletedQuestIds.includes(id)) migratedCompletedQuestIds.push(id);
+        }
+      }
       const campaignProgress = {
         ...initialCampaignProgress,
         ...legacyProgress,
         crossedBridge: legacyProgress.crossedBridge ?? hasCampaignProgress,
         lighthouseBriefed: legacyProgress.lighthouseBriefed ?? hasCampaignProgress,
-        completedQuestIds,
+        completedQuestIds: migratedCompletedQuestIds,
         collectedClueIds,
-        activeChapterId: legacyProgress.activeChapterId ?? "ch1",
+        activeChapterId,
         finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
+        completedChapterBossIds: [...completedChapterBossIds],
       };
       const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
         ? campaignProgress
@@ -76,13 +102,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
-      return { ...profile, campaignProgress: normalizedProgress, battleProgress: {
-          ...initialBattleProgress,
-          ...(profile.battleProgress ?? {}),
-          completedObjectiveIds: profile.battleProgress?.completedObjectiveIds ?? [],
-          coveredSubjects: profile.battleProgress?.coveredSubjects ?? [],
-          shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
-        } };
+      return { ...profile, campaignProgress: normalizedProgress, battleProgress };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
   };
@@ -189,7 +209,8 @@ export const useProfiles = create<ProfileState>()(
             if (profile.id !== state.activeProfileId) return profile;
             const result = applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject);
             feedback = result.feedback;
-            return { ...profile, battleProgress: result.progress };
+            const chapterId = result.feedback?.defeated ? getBoss(profile.battleProgress.activeBossId)?.chapterId : undefined;
+            return { ...profile, battleProgress: result.progress, campaignProgress: chapterId ? markCampaignBossDefeated(profile.campaignProgress, chapterId) : profile.campaignProgress };
           }),
         }));
         return feedback;
@@ -206,7 +227,10 @@ export const useProfiles = create<ProfileState>()(
             if (profile.id !== state.activeProfileId) return profile;
             const applied = applyBattleSkill(profile.battleProgress, skillId);
             result = { damage: applied.damage, used: applied.used };
-            return { ...profile, battleProgress: applied.progress };
+            const activeBossId = profile.battleProgress.activeBossId;
+            const chapterId = activeBossId && applied.progress.defeatedBossIds.includes(activeBossId) && !profile.battleProgress.defeatedBossIds.includes(activeBossId)
+              ? getBoss(activeBossId)?.chapterId : undefined;
+            return { ...profile, battleProgress: applied.progress, campaignProgress: chapterId ? markCampaignBossDefeated(profile.campaignProgress, chapterId) : profile.campaignProgress };
           }),
         }));
         return result;
