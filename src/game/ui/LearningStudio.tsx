@@ -35,6 +35,7 @@ function getPendingQuestStep(
 
 function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   const [transformed, setTransformed] = useState(false);
+  useEffect(() => setTransformed(false), [objectiveId]);
   const lessons: Record<string, { title: string; before: string; after: string; action: string }> = {
     "ma5-u6-kp01": {
       title: "平行四边形：剪拼成长方形",
@@ -98,9 +99,9 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
         ))}
         {objectiveId === "ma5-u6-kp02" && (transformed ? (
           <g>
-            <polygon points="35,115 115,115 75,35" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
-            <polygon points="115,115 195,115 155,35" fill="#f1c879" stroke="#8d6834" strokeWidth="2" />
-            <text x="115" y="137" textAnchor="middle" fontSize="10" fill="currentColor">两个相同三角形</text>
+            <rect x="35" y="35" width="150" height="80" fill="#9cc8db" stroke="#365c70" strokeWidth="2" />
+            <path d="M35 35 L185 115" stroke="#8d6834" strokeDasharray="4 3" strokeWidth="2" />
+            <text x="110" y="82" textAnchor="middle" fontSize="10" fill="#244451">两个相同三角形</text>
           </g>
         ) : (
           <g>
