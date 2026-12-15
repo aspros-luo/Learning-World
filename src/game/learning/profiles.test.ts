@@ -55,6 +55,29 @@ describe("learner profile campaign progress", () => {
     expect(migrated.profiles[0]?.battleProgress).toEqual(initialBattleProgress);
   });
 
+  it("fills new battle coverage fields when migrating an earlier battle save", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        battleProgress: {
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: 24,
+          combo: 2,
+          energy: 30,
+          defeatedBossIds: [],
+          totalCorrectHits: 2,
+          totalSkillsUsed: 0,
+          earnedXp: 0,
+          earnedCoins: 0,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.battleProgress.completedObjectiveIds).toEqual([]);
+    expect(migrated.profiles[0]?.battleProgress.coveredSubjects).toEqual([]);
+    expect(migrated.profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
+  });
+
   it("keeps battle progress isolated between learners", () => {
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
