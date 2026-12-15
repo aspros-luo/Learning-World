@@ -82,7 +82,7 @@ export const useGame = create<GameState>()(
       startFinalTrial: () => {
         const state = useProfiles.getState();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
-        if (!profile || profile.campaignProgress.activeChapterId !== "ch5"
+        if (!profile || profile.campaignProgress.activeChapterId !== "ch5" || profile.campaignProgress.finalTrialCompleted
           || !isChapterComplete({ ...profile.campaignProgress, finalTrialCompleted: true }, "ch5")) return;
         set({ finalTrialOpen: true, dialog: null });
       },
