@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSTACLES, SPAWN, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, SPAWN, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -15,6 +15,14 @@ describe("Morninglight Village interactables", () => {
     expect(OBSTACLES.some((item) => item.x === -3.6 && item.z === 4.8)).toBe(false);
     expect(OBSTACLES.some((item) => item.x === -10 && item.z === 4.5)).toBe(false);
     expect(OBSTACLES.some((item) => item.x === 23 && item.z === -3)).toBe(false);
+  });
+
+  it("reserves collision-safe space for the village market stalls", () => {
+    for (const stall of MARKET_STALLS) {
+      expect(OBSTACLES).toContainEqual({ x: stall.x, z: stall.z, r: stall.r });
+      expect(Math.abs(stall.x)).toBeLessThan(30);
+      expect(Math.abs(stall.z)).toBeLessThan(30);
+    }
   });
 
   it("keeps the three story NPCs inside the playable village", () => {
