@@ -55,6 +55,12 @@
     }
   ],
   "verification": "textbook-mapping-pending",
-  "sources": [],
+  "sources": [
+    {
+      "label": "古文岛：枫桥夜泊",
+      "url": "https://www.gushiwen.cn/shiwenv_6fb73f607ad3.aspx",
+      "purpose": "poem-text"
+    }
+  ],
   "challenges": []
 }
