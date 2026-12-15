@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { migrateProfileState, useProfiles } from "./profiles";
-import { initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignQuestsForChapter as requireCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
 
@@ -117,6 +117,37 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
     expect(migrated.profiles[0]?.campaignProgress.bossClearedChapterIds).toContain("ch1");
     expect(migrated.profiles[0]?.campaignProgress.completedQuestIds).toEqual(expect.arrayContaining(CH1_QUEST_IDS));
+  });
+
+  it("preserves partial Chapter 3 progress and learning evidence when restoring a legacy save", () => {
+    const previousQuestIds = ["ch1", "ch2"].flatMap((chapterId) =>
+      requireCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+    );
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch3",
+          completedQuestIds: ["ch3-exhibit-features", "ch3-accurate-explanations"],
+        },
+        battleProgress: {
+          ...initialBattleProgress,
+          completedObjectiveIds: ["zh5-u5-kp01"],
+          totalCorrectHits: 3,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    const restored = migrated.profiles[0]!;
+    expect(restored.campaignProgress.activeChapterId).toBe("ch3");
+    expect(restored.campaignProgress.completedQuestIds).toEqual(expect.arrayContaining([
+      ...previousQuestIds, "ch3-exhibit-features", "ch3-accurate-explanations",
+    ]));
+    expect(restored.campaignProgress.bossClearedChapterIds).toEqual(expect.arrayContaining(["ch1", "ch2"]));
+    expect(restored.campaignProgress.bossClearedChapterIds).not.toContain("ch3");
+    expect(restored.battleProgress.completedObjectiveIds).toEqual(["zh5-u5-kp01"]);
+    expect(restored.battleProgress.totalCorrectHits).toBe(3);
   });
 
   it("auto-completes a transfer lesson when the learner already has the required evidence", () => {
