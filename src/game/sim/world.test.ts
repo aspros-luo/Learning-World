@@ -60,8 +60,8 @@ describe("Morninglight Village interactables", () => {
   });
 
   it("keeps the market-to-Boss route clear around the station landmark", () => {
-    const first = STORM_ALTAR_ROUTE[0];
-    const second = STORM_ALTAR_ROUTE[1];
+    const first = STORM_ALTAR_ROUTE[0]!;
+    const second = STORM_ALTAR_ROUTE[1]!;
     const length = Math.hypot(second.x - first.x, second.z - first.z);
     let position = {
       x: first.x + (second.x - first.x) / length * 1.3,
@@ -69,6 +69,7 @@ describe("Morninglight Village interactables", () => {
     };
     for (let segment = 1; segment < STORM_ALTAR_ROUTE.length; segment++) {
       const targetPoint = STORM_ALTAR_ROUTE[segment];
+      if (!targetPoint) continue;
       const distance = Math.hypot(targetPoint.x - position.x, targetPoint.z - position.z);
       const steps = Math.ceil(distance / 0.35);
       const start = { ...position };
