@@ -187,13 +187,13 @@ export function LearningStudio() {
     && hasReviewExercises
     && !hasDueReview;
   const exercise = available.find((item) => item.id === selected) ?? (activeQuest ? recommendedExercise : available[0]);
+  const isMainlineFirstTeaching = !!activeQuest && exercise?.phase === "understand";
   useEffect(() => {
     setAnswer("");
     setFeedback(null);
     setShowHint(false);
-    // "Understand" is the first-teaching phase: show the knowledge explanation before the exercise.
-    setKnowledgeCardOpen(!!activeQuest && exercise?.phase === "understand");
-  }, [exercise?.id, activeId, activeQuest?.id]);
+    setKnowledgeCardOpen(isMainlineFirstTeaching);
+  }, [exercise?.id, activeId, activeQuest?.id, isMainlineFirstTeaching]);
 
   useEffect(() => {
     if (activeQuest?.id || activeBossId) setBattleFeedback(null);
@@ -450,16 +450,28 @@ export function LearningStudio() {
                   )}
                   {!activeBoss && knowledgeCard && (
                     <div className="mt-3">
-                      <button className="btn-secondary text-sm" onClick={() => setKnowledgeCardOpen(!knowledgeCardOpen)}>
-                        {knowledgeCardOpen ? "收起知识卡" : "📖 查看知识卡"}
-                      </button>
-                      {knowledgeCardOpen && (
-                        <section className="mt-2 rounded-xl border border-primary/20 bg-muted p-3" aria-label={knowledgeCard.title}>
-                          <h3 className="font-semibold">{knowledgeCard.title}</h3>
+                      {isMainlineFirstTeaching ? (
+                        <section className="rounded-xl border-2 border-primary/30 bg-muted p-3" aria-label={`本节知识：${knowledgeCard.title}`}>
+                          <p className="text-xs font-bold tracking-wide text-secondary-foreground">本节知识讲解 · 先理解，再练习</p>
+                          <h3 className="mt-1 font-semibold">{knowledgeCard.title}</h3>
                           <p className="mt-2 text-sm">{knowledgeCard.summary}</p>
                           <p className="mt-2 text-sm"><strong>记住：</strong>{knowledgeCard.remember}</p>
                           <p className="mt-2 text-sm text-muted-foreground"><strong>例子：</strong>{knowledgeCard.example}</p>
                         </section>
+                      ) : (
+                        <>
+                          <button className="btn-secondary text-sm" onClick={() => setKnowledgeCardOpen(!knowledgeCardOpen)}>
+                            {knowledgeCardOpen ? "收起知识卡" : "📖 查看知识卡"}
+                          </button>
+                          {knowledgeCardOpen && (
+                            <section className="mt-2 rounded-xl border border-primary/20 bg-muted p-3" aria-label={knowledgeCard.title}>
+                              <h3 className="font-semibold">{knowledgeCard.title}</h3>
+                              <p className="mt-2 text-sm">{knowledgeCard.summary}</p>
+                              <p className="mt-2 text-sm"><strong>记住：</strong>{knowledgeCard.remember}</p>
+                              <p className="mt-2 text-sm text-muted-foreground"><strong>例子：</strong>{knowledgeCard.example}</p>
+                            </section>
+                          )}
+                        </>
                       )}
                     </div>
                   )}
