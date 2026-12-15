@@ -1,4 +1,4 @@
-import { getCampaignQuestsForChapter, getQuestObjectiveIds } from "../content/campaigns/runtime";
+import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 
 export type BossTier = "chapter" | "midterm" | "final";
 
@@ -100,8 +100,12 @@ export function getBossObjectiveIds(bossId: string | null | undefined): string[]
   const chapters = boss.tier === "midterm" ? ["ch1", "ch2"]
     : boss.tier === "final" ? ["ch1", "ch2", "ch3", "ch4", "ch5"]
       : [boss.chapterId];
+  // Assessments use every mapped curriculum source objective, not only the small representative subset required by the story.
   return [...new Set(chapters.flatMap((chapterId) =>
-    getCampaignQuestsForChapter(chapterId).flatMap(getQuestObjectiveIds),
+    getCampaignQuestsForChapter(chapterId).flatMap((quest) => [
+      ...(quest.sourceKnowledgePointIds ?? []),
+      ...(quest.sourceLanguageObjectiveIds ?? []),
+    ]),
   ))];
 }
 
