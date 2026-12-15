@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { completeQuest, initialCampaignProgress, startQuest } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { CITY_BLUEPRINT_BOARD, CITY_NPCS, HERITAGE_INSCRIPTION, HERITAGE_NPCS, FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_NPCS, HERITAGE_INSCRIPTION, HERITAGE_NPCS, TRIAL_NPCS, FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 describe("quest world navigation", () => {
   it("guides a new player to the chief and then to the librarian", () => {
@@ -130,6 +130,28 @@ describe("quest world navigation", () => {
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch4-english-culture"] };
     expect(getQuestWaypoint(solved, complete)).toBeNull();
+  });
+
+  it("routes the final chapter through all three commissions and the star guardian", () => {
+    const ch5 = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch5",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
+      ],
+    };
+    const solved = { ...initialProgress, stage: "solved" as const };
+    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["trial-archivist"], label: "找星辰档案员" });
+    const chineseDone = { ...ch5, completedQuestIds: [...ch5.completedQuestIds, "ch5-chinese-synthesis"] };
+    expect(getQuestWaypoint(solved, chineseDone)).toMatchObject(TRIAL_NPCS["trial-engineer"]);
+    const mathDone = { ...chineseDone, completedQuestIds: [...chineseDone.completedQuestIds, "ch5-math-synthesis"] };
+    expect(getQuestWaypoint(solved, mathDone)).toMatchObject(TRIAL_NPCS["trial-envoy"]);
+    const englishDone = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch5-english-synthesis"] };
+    expect(getQuestWaypoint(solved, englishDone)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: "接受星辰最终试炼" });
+    expect(getQuestWaypoint(solved, { ...englishDone, finalTrialCompleted: true })).toBeNull();
   });
 
   it("does not show a world waypoint while the original math modal is active", () => {
