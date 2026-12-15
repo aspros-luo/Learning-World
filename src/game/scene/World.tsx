@@ -9,7 +9,7 @@ import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
-import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
+import { BRIDGE, CARAVAN_ARRIVAL, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
 
@@ -538,7 +538,7 @@ function VillageStoryMilestones() {
         </group>
       )}
       {caravanReturned && (
-        <group position={[22.5, 0, 10.8]}>
+        <group position={[CARAVAN_ARRIVAL.x, 0, CARAVAN_ARRIVAL.z]}>
           <mesh position={[0, 0.78, 0]} castShadow receiveShadow>
             <boxGeometry args={[2.1, 0.92, 1.25]} />
             <meshStandardMaterial color="#98633a" flatShading />
