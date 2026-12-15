@@ -20,7 +20,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     return { ...TRIAL_NPCS["star-guardian"], label: "接受星辰最终试炼" };
   }
   if (campaign.activeChapterId === "ch4") {
-    if (isChapterComplete(campaign, "ch4")) return null;
+    if (isChapterComplete(campaign, "ch4")) return { ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导，开启星辰最终试炼" };
     const nextQuest = getCampaignQuestsForChapter("ch4").find((quest) =>
       !campaign.completedQuestIds.includes(quest.id),
     );
@@ -33,7 +33,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     return null;
   }
   if (campaign.activeChapterId === "ch3") {
-    if (isChapterComplete(campaign, "ch3")) return null;
+    if (isChapterComplete(campaign, "ch3")) return { ...CITY_NPCS["city-ambassador"], label: "找国际交流使者，开启诗与文明远征" };
     const nextQuest = getCampaignQuestsForChapter("ch3").find((quest) =>
       !campaign.completedQuestIds.includes(quest.id),
     );
@@ -46,7 +46,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     return null;
   }
   if (campaign.activeChapterId === "ch2") {
-    if (isChapterComplete(campaign, "ch2")) return null;
+    if (isChapterComplete(campaign, "ch2")) return { ...FOREST_NPCS["forest-scout"], label: "找森林向导，开启智慧之城远征" };
     const nextQuest = getCampaignQuestsForChapter("ch2").find((quest) =>
       !campaign.completedQuestIds.includes(quest.id),
     );
