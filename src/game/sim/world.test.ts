@@ -91,7 +91,7 @@ describe("Wisdom City interactables", () => {
     expect(INTERACTABLES["city-blueprint-board"]).toEqual(CITY_BLUEPRINT_BOARD);
     let position = { x: CITY_SPAWN.x, z: CITY_SPAWN.z };
     for (let x = CITY_SPAWN.x + 0.5; x <= CITY_NPCS["city-scribe"].x - 1.3; x += 0.5) {
-      position = resolveMove(position.x, position.z, x, 0, true, CITY_OBSTACLES);
+      position = resolveMove(position.x, position.z, x, 0, true, CITY_OBSTACLES, false);
       expect(position).toEqual({ x, z: 0 });
     }
   });
