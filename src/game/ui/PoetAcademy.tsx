@@ -25,7 +25,7 @@ export function PoetAcademy() {
           <article className="panel poet-panel">
             <header className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-sm font-bold tracking-widest text-secondary-foreground">POET'S ACADEMY · 五年级上册</p>
+                <p className="text-sm font-bold tracking-widest text-secondary-foreground">POET'S ACADEMY · 五年级诗词专题</p>
                 <h2 className="font-display mt-1 text-3xl text-primary">{lesson.title}</h2>
                 <p className="mt-1 text-base text-muted-foreground">{lesson.subtitle}</p>
               </div>
