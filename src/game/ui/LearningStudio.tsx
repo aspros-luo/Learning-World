@@ -9,7 +9,7 @@ import {
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
-import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, type BattleSkillId } from "../battle/system";
+import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, type BattleSkillId } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
@@ -21,6 +21,7 @@ export function LearningStudio() {
   const [selected, setSelected] = useState(exercises[0]?.id ?? "");
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
+  const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [newName, setNewName] = useState("");
   const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
@@ -65,6 +66,7 @@ export function LearningStudio() {
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
   const activeBoss = getBoss(activeBossId);
   const battleProgress = profile?.battleProgress;
+  const battlePhase = battleProgress ? getBossPhase(battleProgress) : null;
   const battleCoverageReady = !!activeBoss && !!battleProgress
     && battleProgress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
@@ -102,6 +104,7 @@ export function LearningStudio() {
     }
     setAnswer("");
     setFeedback(null);
+    setBattleFeedback(null);
     setShowHint(false);
   }, [activeQuest?.id, activeBossId, activeId]);
 
@@ -200,14 +203,21 @@ export function LearningStudio() {
     if (!exercise || !answer.trim()) return;
     const correct = submit(exercise, answer);
     setFeedback(correct ? "correct" : "wrong");
+    setBattleFeedback(null);
     if (activeBossId) {
       if (correct) {
-        recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject);
+        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject);
+        if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
+        else if (hit?.defeated) setBattleFeedback("🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。");
+        else if (hit) setBattleFeedback("命中！造成 " + hit.damage + " 点伤害 · " + hit.combo + " 连击 · 能量 " + hit.energy + "/100 · 已覆盖 " + hit.objectiveCount + " 个不同目标。");
         const latestBattle = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
         if (latestBattle && !latestBattle.activeBossId && latestBattle.defeatedBossIds.includes(activeBossId)) {
           setCompletedQuestTitle("击败守护者！战斗胜利");
         }
-      } else recordIncorrectBattleAnswer();
+      } else {
+        recordIncorrectBattleAnswer();
+        setBattleFeedback("这次没有命中，连击暂时中断。生命和能量不会扣除，再想一想！");
+      }
     }
     if (!correct || !activeQuest || !profile) return;
 
@@ -369,6 +379,7 @@ export function LearningStudio() {
                         <strong>⚔️ {activeBoss.title}</strong>
                         <span className="text-xs">生命 {battleProgress.bossHealth}/{activeBoss.maxHealth}</span>
                       </div>
+                      {battlePhase && <p className="mt-1 text-xs font-semibold text-secondary-foreground">{battlePhase.title}：{battlePhase.description}</p>}
                       <div className="mt-2 flex items-center justify-between text-xs">
                         <span>⚡ {battleProgress.combo} 连击</span>
                         <span>能量 {battleProgress.energy}/100</span>
@@ -381,7 +392,8 @@ export function LearningStudio() {
                             className="btn-secondary px-1 py-2 text-xs"
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
-                              useBattleSkill(id);
+                              const result = useBattleSkill(id);
+                              if (result.used) setBattleFeedback("✨ " + skill.title + "造成 " + result.damage + " 点伤害！");
                               const latest = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
                               if (latest && !latest.activeBossId && latest.defeatedBossIds.includes(activeBoss.id)) {
                                 setCompletedQuestTitle("击败守护者！战斗胜利");
@@ -403,6 +415,7 @@ export function LearningStudio() {
                         <button key={choice.id} className={answer === choice.id ? "btn-primary text-left" : "btn-secondary text-left"} onClick={() => {
                           setAnswer(choice.id);
                           setFeedback(null);
+                          setBattleFeedback(null);
                         }}>
                           {choice.id.toUpperCase()}. {choice.label}
                         </button>
@@ -412,6 +425,7 @@ export function LearningStudio() {
                     <input className="learning-answer mt-4" value={answer} onChange={(event) => {
                       setAnswer(event.target.value);
                       setFeedback(null);
+                      setBattleFeedback(null);
                     }} placeholder="写下你的答案" />
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -429,6 +443,7 @@ export function LearningStudio() {
                     <button className="btn-secondary" onClick={() => setShowHint(!showHint)}>{showHint ? "收起提示" : "给我提示"}</button>
                   </div>
                   {showHint && <p className="feedback mt-3">💡 {exercise.hint}</p>}
+                  {battleFeedback && <p className="feedback mt-3" role="status">{battleFeedback}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
                       {feedback === "correct" ? "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。" : "这次还不正确，看看提示，再试一次。"}
