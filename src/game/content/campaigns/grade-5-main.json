@@ -946,7 +946,7 @@
           "subject": "math",
           "title": "遗迹测绘：从不同方向观察建筑",
           "learningGoals": [
-            "从前面、上面、左面观察组合体，并根据视图还原组合体。"
+            "从不同方向观察组合体，根据平面图还原结构，并理解同一组视图可能对应不同组合体。"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
@@ -954,11 +954,13 @@
           ],
           "sourceKnowledgePointIds": [
             "ma5-u1-kp01",
-            "ma5-u1-kp02"
+            "ma5-u1-kp02",
+            "ma5-u1-kp03"
           ],
           "activityObjectiveIds": [
             "ma5-u1-kp01",
-            "ma5-u1-kp02"
+            "ma5-u1-kp02",
+            "ma5-u1-kp03"
           ],
           "requiredActivityPhases": [
             "understand",
@@ -972,7 +974,7 @@
               "观测台的外形很复杂，只看一个方向容易判断错误。",
               "分别从前面、上面和左面观察，再用不同方向的平面图形还原建筑。"
             ],
-            "prompt": "从不同方向观察组合体，并根据平面图还原结构。",
+            "prompt": "分别从前面、上面和左面观察，再用不同方向的平面图形还原建筑。注意：相同视图也可能对应不同组合体。",
             "completed": "你还原了观测台结构，找到了通往内殿的路径。"
           }
         },
