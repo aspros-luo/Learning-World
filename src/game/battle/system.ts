@@ -96,12 +96,18 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredPhase: "apply", assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply",
+    scenarioTitle: "城市中继站修复战",
+    scenarioDescription: "齿轮巨像控制了中继站核心。你需要交替完成展品说明辨析、公共空间面积测绘、亲情文本比较和英语导览，逐步解除核心锁定。每次正确回答都会削弱装置，同时要覆盖语文、数学和英语三科。",
+    assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
     maxHealth: 125, rewardXp: 95, rewardCoins: 36, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 7,
   },
   {
     id: "ch3-city-colossus-advanced", chapterId: "ch3", title: "齿轮巨像·核心形态", subtitle: "智慧之城章节课堂 · 进阶挑战",
-    tier: "chapter", difficulty: "advanced", assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
+    tier: "chapter", difficulty: "advanced",
+    scenarioTitle: "中继站核心校准 · 独立迁移",
+    scenarioDescription: "核心形态不会重复基础挑战的题面。你将在全新的城市设施、家庭沟通和访问计划中独立选择说明方法、推导面积、比较情感表达并读取英文信息。",
+    assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
     maxHealth: 180, rewardXp: 160, rewardCoins: 70, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
   },
   {
