@@ -70,6 +70,12 @@ export const WELL = { x: -6, z: 2.5 };
 export const LANDMARK = { x: 19, z: -3 };
 export const STORM_ALTAR = { x: 26, z: -8, r: 1.35 };
 export const STORM_ALTAR_APPROACH = { x: STORM_ALTAR.x - STORM_ALTAR.r - PLAYER_RADIUS - 0.4, z: STORM_ALTAR.z };
+export const STORM_ALTAR_ROUTE = [
+  { x: NPCS.merchant.x, z: NPCS.merchant.z },
+  { x: NPCS.merchant.x, z: STORM_ALTAR_APPROACH.z + 2 },
+  { x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z + 2 },
+  STORM_ALTAR_APPROACH,
+] as const;
 export const MARKET_STALLS = [
   { x: 19.2, z: 6.2, r: 1.15 },
   { x: 23.2, z: 6.2, r: 1.15 },
@@ -95,6 +101,7 @@ function onPath(x: number, z: number, pad: number) {
     { ax: 16.2, az: -3, bx: 14.8, bz: 3 },
     { ax: 14.8, az: 3, bx: 13.2, bz: -4.2 },
     { ax: 17, az: -2, bx: 19, bz: -3 },
+    ...STORM_ALTAR_ROUTE.slice(0, -1).map((point, index) => ({ ax: point.x, az: point.z, bx: STORM_ALTAR_ROUTE[index + 1].x, bz: STORM_ALTAR_ROUTE[index + 1].z })),
   ];
   for (const path of paths) {
     const dx = path.bx - path.ax, dz = path.bz - path.az;
