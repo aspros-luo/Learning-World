@@ -343,7 +343,7 @@ function VillageWorkshop() {
           <meshStandardMaterial color={index === 1 ? "#c18a4e" : "#b47a40"} flatShading />
         </mesh>
       ))}
-      <mesh position={[-1.15, 0.35, -0.72]} rotation-z={Math.PI / 2} castShadow>
+      <mesh position={[-0.55, 0.35, -0.45]} rotation-z={Math.PI / 2} castShadow>
         <cylinderGeometry args={[0.34, 0.34, 1.2, 10]} />
         <meshStandardMaterial color="#9a6638" flatShading />
       </mesh>
