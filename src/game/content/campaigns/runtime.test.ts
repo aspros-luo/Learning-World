@@ -100,6 +100,7 @@ describe("campaign runtime", () => {
       const progress = {
         ...initialCampaignProgress,
         activeChapterId: chapterId,
+        crossedBridge: true,
         completedQuestIds: [...previousChapterIds],
         bossClearedChapterIds: [...clearedChapters],
       };
