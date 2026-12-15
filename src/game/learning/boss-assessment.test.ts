@@ -17,26 +17,26 @@ describe("Boss assessment selection", () => {
   it("uses the dedicated pool only when it covers the entire chapter scope", () => {
     const config = { difficulty: "basic" as const, requiredPhase: "apply" as const };
     expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, assessmentExercises).usesDedicatedPool).toBe(true);
-    const incompletePool = assessmentExercises.filter((exercise: any) => exercise.objectiveId !== chapter1Objectives[0]);
-    expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises as any, incompletePool).usesDedicatedPool).toBe(false);
+    const incompletePool = assessmentExercises.filter((exercise) => exercise.objectiveId !== chapter1Objectives[0]);
+    expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, incompletePool).usesDedicatedPool).toBe(false);
   });
 
   it("advances through the declared interleaved objective order for each difficulty", () => {
     const basic = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: interleavedOrder };
     const advanced = { difficulty: "advanced" as const, requiredPhase: "transfer" as const, assessmentObjectiveOrder: interleavedOrder };
-    const firstBasic = getNextBossAssessmentExercise(basic, chapter1Objectives, [], courseExercises as any, assessmentExercises as any);
-    const firstAdvanced = getNextBossAssessmentExercise(advanced, chapter1Objectives, [], courseExercises as any, assessmentExercises as any);
+    const firstBasic = getNextBossAssessmentExercise(basic, chapter1Objectives, [], courseExercises, assessmentExercises);
+    const firstAdvanced = getNextBossAssessmentExercise(advanced, chapter1Objectives, [], courseExercises, assessmentExercises);
     expect(firstBasic?.id).toBe("ch1-boss-basic-ma5-u2-kp01");
     expect(firstAdvanced?.id).toBe("ch1-boss-advanced-ma5-u2-kp01");
-    const next = getNextBossAssessmentExercise(basic, chapter1Objectives, ["ma5-u2-kp01"], courseExercises as any, assessmentExercises as any);
+    const next = getNextBossAssessmentExercise(basic, chapter1Objectives, ["ma5-u2-kp01"], courseExercises, assessmentExercises);
     expect(next?.objectiveId).toBe("zh5-u1-kp01");
   });
 
   it("falls back to phase-specific course exercises for chapters without a complete dedicated pool", () => {
     const config = { difficulty: "basic" as const, requiredPhase: "apply" as const };
-    const pool = resolveBossAssessmentPool(config, chapter2Objectives, courseExercises as any, assessmentExercises as any);
+    const pool = resolveBossAssessmentPool(config, chapter2Objectives, courseExercises, assessmentExercises);
     expect(pool.usesDedicatedPool).toBe(false);
-    const next = getNextBossAssessmentExercise(config, chapter2Objectives, [], courseExercises as any, assessmentExercises as any);
+    const next = getNextBossAssessmentExercise(config, chapter2Objectives, [], courseExercises, assessmentExercises);
     expect(next?.objectiveId).toBe(chapter2Objectives[0]);
     expect(next?.phase).toBe("apply");
   });
