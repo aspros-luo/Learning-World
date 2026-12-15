@@ -394,13 +394,17 @@ export function LearningStudio() {
 
             {!completedQuestTitle && waitingForReview && (
               <p className="mt-3 rounded-xl bg-muted p-3 text-sm text-muted-foreground" role="status">
-                今天的学习阶段已经完成。到期复习出现后再回来巩固；你也可以在下方重做已开放的阶段。
+                今天的练习已经完成。你仍可以在左侧查阅已学知识卡，等到复习时间再回来巩固。
               </p>
             )}
 
             {!completedQuestTitle && <div className="learning-body">
               <aside className="learning-list">
-                <p className="px-3 pb-2 text-xs text-muted-foreground">按“理解 → 情境应用 → 独立迁移 → 到期复习”的顺序逐步解锁。</p>
+                <p className="px-3 pb-2 text-xs text-muted-foreground">
+                  {activeQuest || activeBossId
+                    ? "按“理解 → 情境应用 → 独立迁移 → 到期复习”的顺序逐步解锁。"
+                    : "选择一个已学知识点查看知识卡；有可用练习时，可以在本页继续巩固。"}
+                </p>
                 {activeQuest || activeBossId ? available.map((item) => (
                   <button key={item.id} className={exercise?.id === item.id ? "learning-item selected" : "learning-item"} onClick={() => {
                     setSelected(item.id);
