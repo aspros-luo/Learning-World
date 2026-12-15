@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_RELAY, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove } from "./world";
+import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_COLOSSUS_ARENA, CITY_NPCS, CITY_OBSTACLES, CITY_RELAY, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -367,6 +367,29 @@ describe("Wisdom City interactables", () => {
     const to = {
       x: CITY_RELAY.x - (CITY_RELAY.x - start.x) / distance * (CITY_RELAY.r + PLAYER_RADIUS + 0.2),
       z: CITY_RELAY.z - (CITY_RELAY.z - start.z) / distance * (CITY_RELAY.r + PLAYER_RADIUS + 0.2),
+    };
+    let position = { ...from };
+    const steps = Math.ceil(Math.hypot(to.x - from.x, to.z - from.z) / 0.3);
+    for (let step = 1; step <= steps; step++) {
+      const ratio = step / steps;
+      const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
+      position = resolveMove(position.x, position.z, target.x, target.z, true, CITY_OBSTACLES, false);
+      expect(position.x).toBeCloseTo(target.x);
+      expect(position.z).toBeCloseTo(target.z);
+    }
+  });
+
+  it("reserves the Colossus arena and keeps the final approach walkable", () => {
+    expect(CITY_OBSTACLES).toContainEqual({ x: CITY_COLOSSUS_ARENA.x, z: CITY_COLOSSUS_ARENA.z, r: CITY_COLOSSUS_ARENA.r });
+    const start = CITY_NPCS["city-ambassador"];
+    const distance = Math.hypot(CITY_COLOSSUS_ARENA.x - start.x, CITY_COLOSSUS_ARENA.z - start.z);
+    const from = {
+      x: start.x + (CITY_COLOSSUS_ARENA.x - start.x) / distance * 1.3,
+      z: start.z + (CITY_COLOSSUS_ARENA.z - start.z) / distance * 1.3,
+    };
+    const to = {
+      x: CITY_COLOSSUS_ARENA.x - (CITY_COLOSSUS_ARENA.x - start.x) / distance * (CITY_COLOSSUS_ARENA.r + PLAYER_RADIUS + 0.2),
+      z: CITY_COLOSSUS_ARENA.z - (CITY_COLOSSUS_ARENA.z - start.z) / distance * (CITY_COLOSSUS_ARENA.r + PLAYER_RADIUS + 0.2),
     };
     let position = { ...from };
     const steps = Math.ceil(Math.hypot(to.x - from.x, to.z - from.z) / 0.3);
