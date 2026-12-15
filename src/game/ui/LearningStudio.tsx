@@ -37,6 +37,7 @@ export function LearningStudio() {
   const [subject, setSubject] = useState<Subject>("math");
   const [selected, setSelected] = useState(exercises[0]?.id ?? "");
   const [answer, setAnswer] = useState("");
+  const [rubricChecks, setRubricChecks] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
@@ -205,6 +206,7 @@ export function LearningStudio() {
   const isMainlineFirstTeaching = !!activeQuest && exercise?.phase === "understand";
   useEffect(() => {
     setAnswer("");
+    setRubricChecks([]);
     setFeedback(null);
     setShowHint(false);
     setKnowledgeCardOpen(isMainlineFirstTeaching);
@@ -224,6 +226,7 @@ export function LearningStudio() {
 
   const resetAnswer = () => {
     setAnswer("");
+    setRubricChecks([]);
     setFeedback(null);
     setBattleFeedback(null);
     setShowHint(false);
@@ -251,7 +254,10 @@ export function LearningStudio() {
 
   const handleSubmit = () => {
     if (!exercise || !answer.trim()) return;
-    const correct = submit(exercise, answer);
+    const rubricComplete = exercise.responseRubric
+      ? exercise.responseRubric.criteria.every((criterion) => rubricChecks.includes(criterion.id))
+      : undefined;
+    const correct = submit(exercise, answer, rubricComplete);
     setFeedback(correct ? "correct" : "wrong");
     setBattleFeedback(null);
     if (activeBossId) {
@@ -518,7 +524,37 @@ export function LearningStudio() {
                   )}
                   <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
-                  {exercise.choices ? (
+                  {exercise.responseRubric ? (
+                    <div className="mt-4 space-y-3">
+                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的复述（建议 2–4 句话）</label>
+                      <textarea id="learning-response" className="learning-answer min-h-32 w-full resize-y" rows={4} value={answer} onChange={(event) => {
+                        setAnswer(event.target.value);
+                        setFeedback(null);
+                        setBattleFeedback(null);
+                      }} placeholder="先说故事发生了什么，再写人物做了什么，最后说结果……" />
+                      <div className="rounded-xl border border-border p-3">
+                        <p className="text-sm font-bold">🧭 对照表达清单自我检查</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{exercise.responseRubric.intro}</p>
+                        <div className="mt-2 space-y-2">
+                          {exercise.responseRubric.criteria.map((criterion) => (
+                            <label key={criterion.id} className="flex items-start gap-2 text-sm">
+                              <input type="checkbox" checked={rubricChecks.includes(criterion.id)} onChange={(event) => {
+                                setRubricChecks((current) => event.target.checked ? [...current, criterion.id] : current.filter((id) => id !== criterion.id));
+                                setFeedback(null);
+                              }} />
+                              <span>{criterion.label}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                      {feedback === "correct" && (
+                        <div className="rounded-xl bg-muted p-3 text-sm">
+                          <p className="font-semibold">参考表达（不是唯一答案）</p>
+                          <p className="mt-1">{exercise.responseRubric.exemplar}</p>
+                        </div>
+                      )}
+                    </div>
+                  ) : exercise.choices ? (
                     <div className="mt-4 grid gap-2">
                       {exercise.choices.map((choice) => (
                         <button key={choice.id} className={answer === choice.id ? "btn-primary text-left" : "btn-secondary text-left"} onClick={() => {
@@ -538,7 +574,7 @@ export function LearningStudio() {
                     }} placeholder="写下你的答案" />
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct"} onClick={handleSubmit}>
+                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct" || (!!exercise.responseRubric && exercise.responseRubric.criteria.some((criterion) => !rubricChecks.includes(criterion.id)))} onClick={handleSubmit}>
                       {feedback === "correct" ? "已记录 ✓" : "提交答案"}
                     </button>
                     {feedback === "correct" && recommendedExercise && recommendedExercise.id !== exercise.id && (
@@ -555,7 +591,7 @@ export function LearningStudio() {
                   {battleFeedback && <p className="feedback mt-3" role="status">{battleFeedback}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
-                      {feedback === "correct" ? "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。" : "这次还不正确，看看提示，再试一次。"}
+                      {feedback === "correct" ? (exercise.responseRubric ? "表达任务已完成自检。清单帮助你检查结构与细节，但不代表系统已经自动判断了全文质量；可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? "先补充内容，并逐项对照清单检查；如果某项不符合，就修改后再提交。" : "这次还不正确，看看提示，再试一次。"}
                       <p className="mt-1 text-sm">{exercise.explanation}</p>
                       {feedback === "correct" && activeQuest && isQuestActivityComplete(
                         activeQuest,
@@ -568,7 +604,7 @@ export function LearningStudio() {
                       学习证据：{progress.successfulPhases.length}/4 个阶段 · {progress.distinctContexts.length} 个不同情境 · 下次复习：{progress.dueAt ? new Date(progress.dueAt).toLocaleDateString() : "待安排"}
                     </p>
                   )}
-                  <p className="mt-4 text-xs text-muted-foreground">当前为示范内容包；题目和开放式评价仍需扩充。语文开放表达不会被简单的字符串匹配判定掌握。</p>
+                  <p className="mt-4 text-xs text-muted-foreground">开放表达采用结构清单自评，不用固定句子匹配；系统记录的是任务完成与阶段练习证据，不会把自评冒充为自动作文评分。</p>
                 </section>
               )}
               {!exercise && !activeQuest && !activeBossId && knowledgeCard && (
