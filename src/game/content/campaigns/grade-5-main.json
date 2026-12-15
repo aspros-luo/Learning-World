@@ -739,7 +739,7 @@
               "队长发来英文路线指令。先按顺序读懂地点、方向和行动，再用简单英语确认商队的位置，让救援队能够安全会合。"
             ],
             "prompt": "Read the instructions, follow the route and use a simple sentence to tell the rescue team where the caravan is.",
-            "completed": "The rescue team understood your directions and reached the caravan safely. The forest beacon now shines steadily. A second signal fragment appears, pointing toward the relay station in Wisdom City."
+            "completed": "The rescue team understood your directions and reached the caravan safely. The forest beacon now shines steadily. 第二枚信号铭片从信标核心升起，指向智慧之城的中继站。"
           }
         }
       ]
