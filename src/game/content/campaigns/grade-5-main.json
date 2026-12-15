@@ -58,6 +58,14 @@
       "requiredCompletedQuestIds": [
         "ch3-chinese-expression"
       ]
+    },
+    {
+      "id": "heritage-inscription-observation",
+      "title": "文明遗迹碑文线索",
+      "chapterId": "ch4",
+      "requiredCompletedQuestIds": [
+        "ch4-poetry-academy"
+      ]
     }
   ],
   "chapters": [
@@ -373,6 +381,10 @@
             "zh5-u8-kp02",
             "zh5-u8-kp03",
             "zh5-u8-kp04"
+          ],
+          "activityObjectiveIds": [
+            "zh5-u4-kp01",
+            "zh5-u7-kp01"
           ]
         },
         {
@@ -380,7 +392,7 @@
           "subject": "math",
           "title": "遗迹测绘记录",
           "learningGoals": [
-            "收集、整理和解释数据，选择合适方法解决问题"
+            "从不同方向观察组合体，整理遗迹图案，并用密铺与间隔模型解决实际问题"
           ],
           "contentStatus": "draft",
           "sourceUnitIds": [
@@ -397,6 +409,13 @@
             "ma5-u8-kp02",
             "ma5-practice-kp01",
             "ma5-practice-kp02"
+          ],
+          "activityObjectiveIds": [
+            "ma5-u1-kp01",
+            "ma5-practice-kp01"
+          ],
+          "requiredClueIds": [
+            "heritage-inscription-observation"
           ]
         },
         {
@@ -411,6 +430,10 @@
           "masteryGate": true,
           "sourceKnowledgePointIds": [],
           "sourceLanguageObjectiveIds": [
+            "en5-reading",
+            "en5-vocabulary-in-context"
+          ],
+          "activityObjectiveIds": [
             "en5-reading",
             "en5-vocabulary-in-context"
           ]
