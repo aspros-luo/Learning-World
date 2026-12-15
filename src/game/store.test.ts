@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { initialCampaignProgress } from "./content/campaigns/runtime";
 
@@ -15,6 +15,8 @@ afterEach(() => {
     started: false,
     dialog: null,
     learningOpen: false,
+    poetAcademyOpen: false,
+    finalTrialOpen: false,
     mathOpen: false,
     paused: false,
     help: false,
@@ -332,6 +334,51 @@ describe("bridge-to-lighthouse runtime handoff", () => {
       expect(profile.record.attempts[0]?.id).toBe(`preserved-${profile.id}`);
     }
     expect(useProfiles.getState().activeProfileId).toBe(secondId);
+  });
+
+  it("enters the final trial only after the heritage chapter is complete", () => {
+    const completed = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch4",
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
+      ],
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: completed })),
+    }));
+    const nonce = useGame.getState().resetNonce;
+    useGame.getState().dialogAction("enterFinalTrial");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch5");
+    expect(useGame.getState().pos).toEqual({ x: TRIAL_SPAWN.x, z: TRIAL_SPAWN.z, rot: TRIAL_SPAWN.rot });
+    expect(useGame.getState().resetNonce).toBe(nonce + 1);
+  });
+
+  it("opens and completes the final challenge only after all three final commissions", () => {
+    const incomplete = { ...initialCampaignProgress, activeChapterId: "ch5" };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: incomplete })),
+    }));
+    useGame.getState().startFinalTrial();
+    expect(useGame.getState().finalTrialOpen).toBe(false);
+
+    const complete = {
+      ...incomplete,
+      completedQuestIds: ["ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis"],
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: complete })),
+    }));
+    useGame.getState().startFinalTrial();
+    expect(useGame.getState().finalTrialOpen).toBe(true);
+    useGame.getState().completeFinalTrial();
+    expect(useGame.getState().finalTrialOpen).toBe(false);
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(true);
   });
 
   it("opens the keeper briefing on the live bridge-crossing event", () => {
