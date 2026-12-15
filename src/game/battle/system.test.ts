@@ -54,6 +54,18 @@ describe("chapter Boss assessment", () => {
     expect(getBoss("ch1-bridge-guardian")?.scenarioTitle).toBe(getBoss("ch1-storm-guardian-advanced")?.scenarioTitle);
   });
 
+  it("interleaves the three subjects so the basic Boss samples all of them early", () => {
+    const basicOrder = getBoss("ch1-bridge-guardian")?.assessmentObjectiveOrder ?? [];
+    const advancedOrder = getBoss("ch1-storm-guardian-advanced")?.assessmentObjectiveOrder ?? [];
+    expect(basicOrder).toHaveLength(12);
+    expect(advancedOrder).toEqual(basicOrder);
+    const firstEight = basicOrder.slice(0, 8);
+    expect(firstEight.filter((id) => id.startsWith("ma5-"))).toHaveLength(3);
+    expect(firstEight.filter((id) => id.startsWith("zh5-"))).toHaveLength(3);
+    expect(firstEight.filter((id) => id.startsWith("en5-"))).toHaveLength(2);
+    expect(new Set(basicOrder)).toEqual(new Set(getBossObjectiveIds("ch1-bridge-guardian")));
+  });
+
   it("uses all twelve selected objectives for the Chapter 1 assessment", () => {
     expect(getBossObjectiveIds("ch1-bridge-guardian")).toHaveLength(12);
     expect(getBossObjectiveIds("ch1-storm-guardian-advanced")).toEqual(getBossObjectiveIds("ch1-bridge-guardian"));
