@@ -28,7 +28,8 @@ interface GameState extends Saved {
   setLearningOpen: (open: boolean) => void;
   startCampaignQuest: (questId: string) => void;
   enterForestExpedition: () => void;
-  enterCityExpedition: () => void;\n  enterHeritageExpedition: () => void;
+  enterCityExpedition: () => void;
+  enterHeritageExpedition: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
@@ -175,7 +176,10 @@ export const useGame = create<GameState>()(
           startForestEnglishQuest: "ch2-english-world",
           startCityChineseQuest: "ch3-chinese-expression",
           startCityMathQuest: "ch3-math-modeling",
-          startCityEnglishQuest: "ch3-english-cooperation",\n          startHeritageChineseQuest: "ch4-poetry-academy",\n          startHeritageMathQuest: "ch4-math-data",\n          startHeritageEnglishQuest: "ch4-english-culture",
+          startCityEnglishQuest: "ch3-english-cooperation",
+          startHeritageChineseQuest: "ch4-poetry-academy",
+          startHeritageMathQuest: "ch4-math-data",
+          startHeritageEnglishQuest: "ch4-english-culture",
         } as const;
         if (a in campaignQuestByAction) {
           const questId = campaignQuestByAction[a as keyof typeof campaignQuestByAction];
@@ -189,7 +193,8 @@ export const useGame = create<GameState>()(
             recordSupplies: "supply-manifest",
             recordSignal: "distant-message",
             recordForestPattern: "forest-pattern-observation",
-            recordCityBlueprint: "city-blueprint-observation",\n            recordHeritageInscription: "heritage-inscription-observation",
+            recordCityBlueprint: "city-blueprint-observation",
+            recordHeritageInscription: "heritage-inscription-observation",
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
