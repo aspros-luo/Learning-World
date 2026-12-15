@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { poetLessons } from "../content/poets";
 import { useProfiles } from "../learning/profiles";
+import { useGame } from "../store";
 
 export function PoetAcademy() {
   const [open, setOpen] = useState(false);
@@ -9,6 +10,7 @@ export function PoetAcademy() {
   const activeChapterId = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeChapterId ?? "ch1",
   );
+  useEffect(() => { if (activeChapterId !== "ch4") setOpen(false); }, [activeChapterId, setOpen]);
   const lessons = poetLessons.filter((item) => item.gradeBand === "5-6");
   const lesson = lessons.find((item) => item.id === selectedId) ?? lessons[0];
   if (activeChapterId !== "ch4" || !lesson) return null;
