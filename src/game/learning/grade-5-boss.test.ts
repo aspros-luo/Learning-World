@@ -1,0 +1,36 @@
+import { describe, expect, it } from "vitest";
+import bossPack from "./grade-5-boss.json";
+import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
+
+const exercises = bossPack.exercises as Exercise[];
+const objectives = [
+  "ma5-u2-kp01", "ma5-u2-kp05", "ma5-u2-kp02", "ma5-u2-kp03", "ma5-u2-kp04",
+  "zh5-u1-kp01", "zh5-u1-kp03", "zh5-u1-kp05", "zh5-u1-kp02", "zh5-u1-kp04",
+  "en5-vocabulary-in-context", "en5-dialogue",
+];
+
+describe("Chapter 1 Boss assessment content", () => {
+  it("keeps assessment-only variants separate from the regular learning handbook", () => {
+    expect(exercises).toHaveLength(24);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(24);
+    expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
+  });
+
+  it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
+    for (const objectiveId of objectives) {
+      const variants = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(variants).toHaveLength(2);
+      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"] satisfies AssessmentDifficulty[]);
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply" satisfies LearningPhase);
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer" satisfies LearningPhase);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+    }
+  });
+
+  it("covers Chinese, Math, and English in both Boss difficulties", () => {
+    for (const difficulty of ["basic", "advanced"] as const) {
+      const subjects = new Set(exercises.filter((exercise) => exercise.assessmentDifficulty === difficulty).map((exercise) => exercise.subject));
+      expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
+    }
+  });
+});
