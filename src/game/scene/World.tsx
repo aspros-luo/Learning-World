@@ -71,6 +71,11 @@ function Paths() {
       <PathStrip ax={-18} az={0} bx={STREAM.xMin - 0.8} bz={0} w={2.6} />
       <PathStrip ax={STREAM.xMax + 0.8} az={0} bx={LANDMARK.x - 2} bz={LANDMARK.z + 1} w={2.4} />
       <PathStrip ax={-4} az={0} bx={-10.5} bz={-7} w={2} />
+      <PathStrip ax={8.2} az={0} bx={10.5} bz={2.8} w={1.8} />
+      <PathStrip ax={10.5} az={2.8} bx={13.2} bz={-7.2} w={1.8} />
+      <PathStrip ax={13.2} az={-7.2} bx={16.2} bz={-3} w={1.8} />
+      <PathStrip ax={16.2} az={-3} bx={15.2} bz={6.2} w={1.8} />
+      <PathStrip ax={15.2} az={6.2} bx={13.2} bz={-7.2} w={1.8} />
       <PathStrip ax={17} az={-2} bx={19} bz={-3} w={1.8} />
       <PathStrip ax={-4} az={0} bx={-3} bz={-4} w={1.8} />
       <mesh position={[-4, 0.025, 0.5]} rotation-x={-Math.PI / 2} receiveShadow>
@@ -367,8 +372,8 @@ function Npc({ id }: { id: CharacterId }) {
       nextQuest?.npcId === id || (isChapterComplete(campaignProgress, "ch1") && id === "keeper")
     );
   const isChief = id === "chief";
-  const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : "驿站联络员";
-  const robe = isChief ? "#c0553a" : "#7a5bc7";
+  const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : id === "keeper" ? "驿站联络员" : id === "carpenter" ? "木匠" : id === "scribe" ? "村庄记录员" : "集市商贩";
+  const robe = isChief ? "#c0553a" : id === "carpenter" ? "#a66c38" : id === "merchant" ? "#3f947a" : "#7a5bc7";
   return (
     <group position={[p.x, 0, p.z]} rotation-y={p.rot}>
       <mesh position={[0, 0.65, 0]} castShadow>
@@ -499,6 +504,9 @@ export function World() {
       <Npc id="chief" />
       <Npc id="librarian" />
       <Npc id="keeper" />
+      <Npc id="carpenter" />
+      <Npc id="scribe" />
+      <Npc id="merchant" />
     </group>
   );
 }
