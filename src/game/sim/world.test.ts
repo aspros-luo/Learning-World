@@ -95,7 +95,7 @@ describe("Morninglight Village interactables", () => {
           x: start.x + (targetPoint.x - start.x) * ratio,
           z: start.z + (targetPoint.z - start.z) * ratio,
         };
-        position = resolveMove(position.x, position.z, target.x, target.z, true, OBSTACLES, false);
+        position = resolveMove(position.x, position.z, target.x, target.z, true, getVillageObstacles(true), false);
         expect(position.x).toBeCloseTo(target.x);
         expect(position.z).toBeCloseTo(target.z);
       }
