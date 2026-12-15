@@ -22,6 +22,7 @@ export const NPCS = {
 
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
 export const FOREST_PATTERN_STONE = { x: 5, z: -4, rot: 0 };
+export const FOREST_GUARDIAN = { x: 10, z: -13 };
 export const CITY_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
 export const CITY_NPCS = {
   "city-scribe": { x: -10, z: 0, rot: Math.PI / 2 },
