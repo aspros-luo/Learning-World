@@ -34,9 +34,9 @@ export function Player() {
     const g = root.current;
     if (!g) return;
     const s = useGame.getState();
-    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || s.paused || s.celebrate || s.help;
-    const repaired = s.stage === "solved";
     const activeChapterId = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId)?.campaignProgress.activeChapterId ?? "ch1";
+    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || (s.poetAcademyOpen && activeChapterId === "ch4") || s.paused || s.celebrate || s.help;
+    const repaired = s.stage === "solved";
 
     let ix = 0, iz = 0;
     if (!frozen) {
