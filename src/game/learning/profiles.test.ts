@@ -119,7 +119,7 @@ describe("learner profile progress", () => {
     for (const [id, subject] of [
       ["ma5-u2-kp01", "math"], ["ma5-u2-kp05", "math"], ["zh5-u1-kp01", "chinese"],
       ["zh5-u1-kp03", "chinese"], ["en5-vocabulary-in-context", "english"],
-      ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"], ["zh5-u1-kp02", "chinese"],
+      ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"], ["zh5-u1-kp02", "chinese"], ["zh5-u1-kp02", "chinese"],
     ] as const) useProfiles.getState().recordCorrectBattleAnswer(id, subject);
     expect(useProfiles.getState().profiles[0]?.campaignProgress.bossClearedChapterIds).toContain("ch1");
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(true);
