@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
+import { abandonBoss as abandonActiveBoss, getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord, Subject } from "./types";
@@ -34,6 +34,7 @@ interface ProfileState {
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
+  abandonBoss: () => void;
   recordCorrectBattleAnswer: (objectiveId: string, subject: Subject) => BattleFeedback | null;
   recordIncorrectBattleAnswer: () => void;
   useBattleSkill: (skillId: BattleSkillId) => { damage: number; used: boolean };
@@ -70,14 +71,14 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
       const chapterOrder = ["ch1", "ch2", "ch3", "ch4", "ch5"];
       const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
-      const completedChapterBossIds = new Set<string>(legacyProgress.completedChapterBossIds ?? []);
+      const bossClearedChapterIds = new Set<string>(legacyProgress.bossClearedChapterIds ?? []);
       // Preserve chapter handoffs already earned by legacy saves.
-      for (const chapterId of chapterOrder.slice(0, activeIndex)) completedChapterBossIds.add(chapterId);
+      for (const chapterId of chapterOrder.slice(0, activeIndex)) bossClearedChapterIds.add(chapterId);
       for (const bossId of battleProgress.defeatedBossIds) {
         const chapterId = getBoss(bossId)?.chapterId;
-        if (chapterId) completedChapterBossIds.add(chapterId);
+        if (chapterId) bossClearedChapterIds.add(chapterId);
       }
-      if (legacyProgress.finalTrialCompleted) completedChapterBossIds.add("ch5");
+      if (legacyProgress.finalTrialCompleted) bossClearedChapterIds.add("ch5");
       const migratedCompletedQuestIds = [...completedQuestIds];
       if (activeIndex > 0) {
         for (const id of ["ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan"]) {
@@ -93,7 +94,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         collectedClueIds,
         activeChapterId,
         finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
-        completedChapterBossIds: [...completedChapterBossIds],
+        bossClearedChapterIds: [...bossClearedChapterIds],
       };
       const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
         ? campaignProgress
@@ -200,6 +201,11 @@ export const useProfiles = create<ProfileState>()(
           ? profile.campaignProgress.activeQuestId || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
             ? profile
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
+          : profile),
+      })),
+      abandonBoss: () => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, battleProgress: abandonActiveBoss(profile.battleProgress) }
           : profile),
       })),
       recordCorrectBattleAnswer: (objectiveId, subject) => {

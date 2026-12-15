@@ -38,7 +38,7 @@ export interface CampaignProgress {
   collectedClueIds: string[];
   activeChapterId: string;
   finalTrialCompleted: boolean;
-  completedChapterBossIds: string[];
+  bossClearedChapterIds: string[];
 }
 
 export const initialCampaignProgress: CampaignProgress = {
@@ -49,7 +49,7 @@ export const initialCampaignProgress: CampaignProgress = {
   collectedClueIds: [],
   activeChapterId: "ch1",
   finalTrialCompleted: false,
-  completedChapterBossIds: [],
+  bossClearedChapterIds: [],
 };
 
 export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignProgress {
@@ -84,15 +84,15 @@ export function getNextCampaignQuest(progress: CampaignProgress, chapterId = pro
 export function isChapterComplete(progress: CampaignProgress, chapterId: string): boolean {
   const quests = getCampaignQuestsForChapter(chapterId);
   const questsComplete = quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
-  const bossDefeated = progress.completedChapterBossIds?.includes(chapterId) ?? false;
+  const bossDefeated = progress.bossClearedChapterIds?.includes(chapterId) ?? false;
   return questsComplete && (bossDefeated || (chapterId === "ch5" && progress.finalTrialCompleted));
 }
 
 export function markCampaignBossDefeated(progress: CampaignProgress, chapterId: string): CampaignProgress {
   const quests = getCampaignQuestsForChapter(chapterId);
   const questsComplete = quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
-  if (progress.activeChapterId !== chapterId || !questsComplete || progress.completedChapterBossIds.includes(chapterId)) return progress;
-  return { ...progress, completedChapterBossIds: [...progress.completedChapterBossIds, chapterId] };
+  if (progress.activeChapterId !== chapterId || !questsComplete || progress.bossClearedChapterIds.includes(chapterId)) return progress;
+  return { ...progress, bossClearedChapterIds: [...progress.bossClearedChapterIds, chapterId] };
 }
 
 export function completeFinalTrial(progress: CampaignProgress): CampaignProgress {
@@ -103,7 +103,7 @@ export function completeFinalTrial(progress: CampaignProgress): CampaignProgress
   const completedQuestIds = progress.completedQuestIds.includes("ch5-final-mastery")
     ? progress.completedQuestIds
     : [...progress.completedQuestIds, "ch5-final-mastery"];
-  return { ...progress, finalTrialCompleted: true, completedQuestIds, completedChapterBossIds: progress.completedChapterBossIds.includes("ch5") ? progress.completedChapterBossIds : [...progress.completedChapterBossIds, "ch5"] };
+  return { ...progress, finalTrialCompleted: true, completedQuestIds, bossClearedChapterIds: progress.bossClearedChapterIds.includes("ch5") ? progress.bossClearedChapterIds : [...progress.bossClearedChapterIds, "ch5"] };
 }
 
 export function isChapterUnlocked(progress: CampaignProgress, chapterId: string): boolean {

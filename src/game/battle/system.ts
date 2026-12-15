@@ -186,6 +186,21 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
   };
 }
 
+/** Leaves the current difficulty without marking a win; learning evidence and rewards remain intact. */
+export function abandonBoss(progress: BattleProgress): BattleProgress {
+  if (!progress.activeBossId) return progress;
+  return {
+    ...progress,
+    activeBossId: null,
+    bossHealth: 0,
+    combo: 0,
+    energy: 0,
+    shieldCharges: 0,
+    completedObjectiveIds: [],
+    coveredSubjects: [],
+  };
+}
+
 /** A wrong answer pauses the combo but never drains health, energy, or earned rewards. */
 export function recordIncorrectBattleAnswer(progress: BattleProgress): BattleProgress {
   if (!progress.activeBossId) return progress;
