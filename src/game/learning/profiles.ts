@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleProgress, type BattleSkillId } from "../battle/system";
+import { initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord, Subject } from "./types";
@@ -34,9 +34,9 @@ interface ProfileState {
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
-  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject) => void;
+  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject) => BattleFeedback | null;
   recordIncorrectBattleAnswer: () => void;
-  useBattleSkill: (skillId: BattleSkillId) => void;
+  useBattleSkill: (skillId: BattleSkillId) => { damage: number; used: boolean };
 }
 
 const defaultProfile: LearnerProfile = {
@@ -182,21 +182,35 @@ export const useProfiles = create<ProfileState>()(
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),
       })),
-      recordCorrectBattleAnswer: (objectiveId, subject) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, battleProgress: applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject).progress }
-          : profile),
-      })),
+      recordCorrectBattleAnswer: (objectiveId, subject) => {
+        let feedback: BattleFeedback | null = null;
+        set((state) => ({
+          profiles: state.profiles.map((profile) => {
+            if (profile.id !== state.activeProfileId) return profile;
+            const result = applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject);
+            feedback = result.feedback;
+            return { ...profile, battleProgress: result.progress };
+          }),
+        }));
+        return feedback;
+      },
       recordIncorrectBattleAnswer: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, battleProgress: applyIncorrectBattleAnswer(profile.battleProgress) }
           : profile),
       })),
-      useBattleSkill: (skillId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, battleProgress: applyBattleSkill(profile.battleProgress, skillId).progress }
-          : profile),
-      })),
+      useBattleSkill: (skillId) => {
+        let result: { damage: number; used: boolean } = { damage: 0, used: false };
+        set((state) => ({
+          profiles: state.profiles.map((profile) => {
+            if (profile.id !== state.activeProfileId) return profile;
+            const applied = applyBattleSkill(profile.battleProgress, skillId);
+            result = { damage: applied.damage, used: applied.used };
+            return { ...profile, battleProgress: applied.progress };
+          }),
+        }));
+        return result;
+      },
     }),
     {
       name: "learning-world-profiles-v1",
