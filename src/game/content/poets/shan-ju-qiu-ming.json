@@ -61,6 +61,12 @@
     }
   ],
   "verification": "textbook-mapping-pending",
-  "sources": [],
+  "sources": [
+    {
+      "label": "古文岛：山居秋暝",
+      "url": "https://www.gushiwen.cn/shiwenv_44ba4afb80db.aspx",
+      "purpose": "poem-text"
+    }
+  ],
   "challenges": []
 }
