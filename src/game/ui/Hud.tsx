@@ -93,6 +93,9 @@ function BattlePanel() {
   const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds);
   if (!activeBoss && profile.campaignProgress.activeQuestId) return null;
   const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
+  const coverageReady = !!activeBoss
+    && progress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
+    && activeBoss.requiredSubjects.every((subject) => progress.coveredSubjects.includes(subject));
   const latestDefeated = progress.defeatedBossIds[progress.defeatedBossIds.length - 1];
   if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
 
@@ -120,13 +123,14 @@ function BattlePanel() {
           </div>
           <p className="mt-2 text-xs text-muted-foreground">有效知识目标：{progress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</p>
           <p className="text-xs text-muted-foreground">学科覆盖：{activeBoss.requiredSubjects.map((subject) => `${subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语"}${progress.coveredSubjects.includes(subject) ? " ✓" : " ·"}`).join("　")}</p>
+          {!coverageReady && <p className="text-xs font-semibold text-secondary-foreground">还需要覆盖更多不同知识目标和学科，才能完成最后一击。</p>}
           <button className="btn-primary mt-3 w-full" onClick={() => openLearning(true)}>继续挑战学习</button>
           <div className="mt-2 grid grid-cols-3 gap-1">
             {skills.map(([id, skill]) => (
               <button
                 key={id}
                 className="btn-secondary px-1 py-2 text-xs"
-                disabled={progress.energy < skill.cost}
+                disabled={progress.energy < skill.cost || (progress.bossHealth <= skill.damage && !coverageReady)}
                 onClick={() => useSkill(id)}
                 title={`${skill.title}：消耗 ${skill.cost} 能量`}
               >
