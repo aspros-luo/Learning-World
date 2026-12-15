@@ -25,3 +25,12 @@ export interface ObjectiveProgress {
 export interface LearningRecord {
  schemaVersion:1; attempts:LearningAttempt[]; objectives:Record<string,ObjectiveProgress>;
 }
+
+export interface KnowledgeCard {
+  objectiveId: string;
+  subject: Subject;
+  title: string;
+  summary: string;
+  remember: string;
+  example: string;
+}
