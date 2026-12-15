@@ -13,6 +13,7 @@ export interface BossDefinition {
   maxHealth: number;
   rewardXp: number;
   rewardCoins: number;
+  assessmentScope?: "required-commissions" | "whole-chapter";
   /** Chapter objective IDs are derived from the official campaign, not duplicated here. */
 }
 
@@ -48,6 +49,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-bridge-guardian", chapterId: "ch1", title: "断桥守卫", subtitle: "第一次连击训练",
     tier: "chapter", requiredQuestIds: ["ch1-chinese-observation"], maxHealth: 60, rewardXp: 40, rewardCoins: 15,
+    assessmentScope: "required-commissions",
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节训练",
@@ -100,13 +102,15 @@ export function getBossObjectiveIds(bossId: string | null | undefined): string[]
   const chapters = boss.tier === "midterm" ? ["ch1", "ch2"]
     : boss.tier === "final" ? ["ch1", "ch2", "ch3", "ch4", "ch5"]
       : [boss.chapterId];
-  // Assessments use every mapped curriculum source objective, not only the small representative subset required by the story.
-  return [...new Set(chapters.flatMap((chapterId) =>
-    getCampaignQuestsForChapter(chapterId).flatMap((quest) => [
-      ...(quest.sourceKnowledgePointIds ?? []),
-      ...(quest.sourceLanguageObjectiveIds ?? []),
-    ]),
-  ))];
+  // Assessments use mapped curriculum source objectives, not the smaller representative subset used to gate story progression.
+  const chapterQuests = chapters.flatMap(getCampaignQuestsForChapter);
+  const scopedQuests = boss.assessmentScope === "required-commissions"
+    ? chapterQuests.filter((quest) => boss.requiredQuestIds.includes(quest.id))
+    : chapterQuests;
+  return [...new Set(scopedQuests.flatMap((quest) => [
+    ...(quest.sourceKnowledgePointIds ?? []),
+    ...(quest.sourceLanguageObjectiveIds ?? []),
+  ]))];
 }
 
 export function startBoss(progress: BattleProgress, bossId: string, completedQuestIds: string[]): BattleProgress {
