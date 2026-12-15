@@ -54,6 +54,19 @@ describe("campaign runtime", () => {
     for (const id of activityIds) expect(available.has(id), id).toBe(true);
   });
 
+  it("declares explicit completion phases for every mainline lesson", () => {
+    for (const chapter of campaignData.chapters) {
+      for (const quest of chapter.quests) {
+        expect(quest.requiredActivityPhases.length, quest.id).toBeGreaterThan(0);
+        if (quest.requiredActivityPhases.includes("transfer")) {
+          expect(quest.requiredActivityPhases, quest.id).toEqual(["transfer"]);
+        } else {
+          expect(quest.requiredActivityPhases, quest.id).toEqual(["understand", "apply"]);
+        }
+      }
+    }
+  });
+
   it("uses transfer-only mainline lessons to apply previously taught knowledge in new story situations", () => {
     const transferQuests = getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.length === 1 && quest.requiredActivityPhases[0] === "transfer");
     expect(transferQuests.map((quest) => quest.id)).toEqual([
@@ -112,11 +125,13 @@ describe("campaign runtime", () => {
     expect(progress.collectedClueIds).toEqual([]);
   });
 
-  it("requires understanding evidence for every declared activity objective, not mastery", () => {
+  it("requires every declared lesson phase for every activity objective, not long-term mastery", () => {
     const quest = getCampaignQuests().find((item) => item.id === "ch1-math-number-tools")!;
     const ids = getQuestObjectiveIds(quest);
     const understandOnly = (objectiveId: string): ObjectiveProgress => ({ ...ready(objectiveId), successfulPhases: ["understand"] });
+    const applyOnly = (objectiveId: string): ObjectiveProgress => ({ ...ready(objectiveId), successfulPhases: ["apply"] });
     expect(isQuestActivityComplete(quest, Object.fromEntries(ids.map((id) => [id, understandOnly(id)])))).toBe(false);
+    expect(isQuestActivityComplete(quest, Object.fromEntries(ids.map((id) => [id, applyOnly(id)])))).toBe(false);
     expect(isQuestActivityComplete(quest, Object.fromEntries(ids.map((id) => [id, ready(id)])))).toBe(true);
   });
 
