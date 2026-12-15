@@ -6,12 +6,13 @@ export type CharacterId = "chief" | "librarian" | "keeper";
 export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-scout";
 export type CityNpcId = "city-scribe" | "city-engineer" | "city-ambassador";
 export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-guide";
-export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
+export type TrialNpcId = "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
+export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
   | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
   | "recordObservation" | "recordSupplies" | "recordSignal"
-  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "startHeritageChineseQuest" | "startHeritageMathQuest" | "startHeritageEnglishQuest" | "recordHeritageInscription" | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
+  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "startHeritageChineseQuest" | "startHeritageMathQuest" | "startHeritageEnglishQuest" | "recordHeritageInscription" | "startTrialChineseQuest" | "startTrialMathQuest" | "startTrialEnglishQuest" | "startFinalTrial" | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -90,6 +91,29 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
   const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
+  if (progress && npc === "trial-archivist") {
+    const done = completed("ch5-chinese-synthesis");
+    return done
+      ? { name: "星辰档案员", lines: ["全年阅读与表达档案已经整理完成。你学会了从材料中寻找证据，也能把信息组织成清楚的表达。"], choices: [{ label: "前往资源调度台", action: "close" }] }
+      : { name: "星辰档案员", lines: ["欢迎来到星辰试炼场。这里收集了你一路上的观察、阅读和表达记录。最终挑战不会只问你记住了什么，而是要你在新的情境里找到证据、作出判断。", "先完成智慧档案终章，整理一份有依据的调查报告吧。"], choices: [{ label: "领取语文综合委托", action: "startTrialChineseQuest" }] };
+  }
+  if (progress && npc === "trial-engineer") {
+    const done = completed("ch5-math-synthesis");
+    return done
+      ? { name: "资源调度工程师", lines: ["资源方案已经复核完成。你能够把实际问题转化成数量关系，计算后再检查结果是否合理。"], choices: [{ label: "前往交流平台", action: "close" }] }
+      : { name: "资源调度工程师", lines: ["大陆各地送来了资源需求。你需要综合数量、图形和运算信息，制定一份可执行的调度方案。", "请完成资源总调度委托。"], choices: [{ label: "领取数学综合委托", action: "startTrialMathQuest" }] };
+  }
+  if (progress && npc === "trial-envoy") {
+    const done = completed("ch5-english-synthesis");
+    return done
+      ? { name: "远征交流使者", lines: ["成果发布材料准备好了。你能读懂任务说明、组织句子，并向伙伴清楚介绍解决方案。"], choices: [{ label: "前往星辰守护者处", action: "close" }] }
+      : { name: "远征交流使者", lines: ["The explorers are waiting for your report. 请读懂任务要求，组织关键信息，再用简单清楚的英语介绍远征成果。"], choices: [{ label: "领取英语综合委托", action: "startTrialEnglishQuest" }] };
+  }
+  if (progress && npc === "star-guardian") {
+    return progress.finalTrialCompleted
+      ? { name: "星辰守护者", lines: ["知识之光重新点亮了！你完成了语文调查、数学调度和英语交流，也在全新的情境中综合运用所学。", "五年级远征到这里告一段落。真正的学习仍会继续：回到学习手册，按计划完成延迟复习，让今天的能力留得更久。"], choices: [{ label: "完成五年级远征", action: "close" }] }
+      : { name: "星辰守护者", lines: ["三项远征委托已经完成。最后一道星辰试炼会把阅读判断、数学建模和英语理解放进同一个新情境。", "这是一项剧情综合应用挑战，不会直接替代学习手册里的四阶段练习与掌握度确认。准备好了吗？"], choices: [{ label: "开始最终试炼", action: "startFinalTrial" }] };
+  }
   if (progress && npc === "heritage-inscription") {
     const recorded = !!progress.collectedClueIds.includes("heritage-inscription-observation");
     return recorded
