@@ -11,7 +11,7 @@ export interface CampaignQuestDefinition {
   sourceKnowledgePointIds?: string[];
   sourceLanguageObjectiveIds?: string[];
   activityObjectiveIds?: string[];
-  requiredActivityPhases?: Array<"understand" | "apply" | "transfer" | "review">;
+  requiredActivityPhases: Array<"understand" | "apply" | "transfer" | "review">;
   requiredClueIds?: string[];
   masteryGate?: boolean;
   npcId?: "chief" | "librarian" | "keeper" | "carpenter" | "scribe" | "merchant" | "forest-archivist" | "forest-naturalist" | "forest-scout" | "city-scribe" | "city-engineer" | "city-ambassador" | "heritage-poet" | "heritage-surveyor" | "heritage-guide" | "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
@@ -152,7 +152,7 @@ export function isQuestActivityComplete(
   objectives: Record<string, ObjectiveProgress>,
 ): boolean {
   const objectiveIds = getQuestObjectiveIds(quest);
-  const requiredPhases = quest.requiredActivityPhases ?? ["understand"];
+  const requiredPhases = quest.requiredActivityPhases;
   return objectiveIds.length > 0 && objectiveIds.every((id) =>
     requiredPhases.every((phase) => objectives[id]?.successfulPhases.includes(phase)),
   );
