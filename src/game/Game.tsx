@@ -3,7 +3,7 @@ import { Hud } from "./ui/Hud";
 import { useGame } from "./store";
 import { input, playerLive } from "./input";
 import { useProfiles } from "./learning/profiles";
-import { CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, SPAWN } from "./sim/world";
+import { CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 
 const GameWorld = lazy(() => import("./scene/GameWorld"));
 
@@ -48,7 +48,7 @@ export default function Game() {
     previousProfileId.current = activeProfileId;
     const profile = useProfiles.getState().profiles.find((item) => item.id === activeProfileId);
     const chapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
-    const spawn = chapterId === "ch2" ? FOREST_SPAWN : chapterId === "ch3" ? CITY_SPAWN : chapterId === "ch4" ? HERITAGE_SPAWN : SPAWN;
+    const spawn = chapterId === "ch2" ? FOREST_SPAWN : chapterId === "ch3" ? CITY_SPAWN : chapterId === "ch4" ? HERITAGE_SPAWN : chapterId === "ch5" ? TRIAL_SPAWN : SPAWN;
     useGame.setState((state) => ({
       pos: { x: spawn.x, z: spawn.z, rot: spawn.rot },
       nearby: null,
