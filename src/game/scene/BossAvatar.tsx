@@ -1,0 +1,90 @@
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { Html } from "@react-three/drei";
+import * as THREE from "three";
+import { useProfiles } from "../learning/profiles";
+import { getAvailableBosses, getBoss, getBossPhase } from "../battle/system";
+
+const bossColors: Record<string, string> = {
+  "ch1-bridge-guardian": "#9b8063",
+  "ch2-thorn-guardian": "#5f9b57",
+  "ch2-forest-warden": "#347b54",
+  "grade5-midterm-guardian": "#b88745",
+  "ch3-city-colossus": "#658ba8",
+  "ch4-echo-keeper": "#9b7bb8",
+  "grade5-final-guardian": "#78a9dc",
+};
+
+export function BossAvatar() {
+  const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
+  const battle = profile?.battleProgress;
+  const completed = profile?.campaignProgress.completedQuestIds ?? [];
+  const chapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
+  const position: [number, number, number] = chapterId === "ch1" ? [12, 0, -10]
+    : chapterId === "ch2" ? [10, 0, -13]
+      : chapterId === "ch3" ? [15, 0, 4]
+        : chapterId === "ch4" ? [15, 0, 4]
+          : [0, 0, 12];
+  const activeBoss = getBoss(battle?.activeBossId);
+  const boss = activeBoss ?? getAvailableBosses(battle ?? { defeatedBossIds: [] }, completed)[0];
+  const avatar = useRef<THREE.Group>(null);
+  const ring = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    const time = clock.elapsedTime;
+    if (avatar.current) {
+      avatar.current.position.y = 0.22 + Math.sin(time * 1.8) * 0.16;
+      avatar.current.rotation.y = Math.sin(time * 0.45) * 0.18;
+    }
+    if (ring.current) ring.current.rotation.z = time * 0.7;
+  });
+
+  if (!boss) return null;
+  const color = bossColors[boss.id] ?? "#8d83bd";
+  const health = activeBoss ? battle?.bossHealth ?? boss.maxHealth : boss.maxHealth;
+  const phase = battle ? getBossPhase(battle) : null;
+
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.08, 0]} rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[1.45, 2.05, 40]} />
+        <meshBasicMaterial color={color} transparent opacity={0.42} side={THREE.DoubleSide} />
+      </mesh>
+      <group ref={avatar}>
+        <mesh position={[0, 1.65, 0]} castShadow>
+          <dodecahedronGeometry args={[1.12, 1]} />
+          <meshStandardMaterial color={color} roughness={0.48} metalness={0.18} flatShading emissive={color} emissiveIntensity={activeBoss ? 0.28 : 0.12} />
+        </mesh>
+        <mesh position={[0, 2.9, 0]} castShadow>
+          <octahedronGeometry args={[0.62, 0]} />
+          <meshStandardMaterial color="#f7e6a1" emissive="#e4b94e" emissiveIntensity={activeBoss ? 1.25 : 0.7} />
+        </mesh>
+        <mesh position={[0, 1.55, 0.92]}>
+          <sphereGeometry args={[0.22, 12, 10]} />
+          <meshStandardMaterial color="#fff4c2" emissive="#fff0a6" emissiveIntensity={1.2} />
+        </mesh>
+        <mesh position={[-1.12, 1.7, 0]} rotation-z={0.38} castShadow>
+          <capsuleGeometry args={[0.28, 0.9, 4, 8]} />
+          <meshStandardMaterial color={color} flatShading />
+        </mesh>
+        <mesh position={[1.12, 1.7, 0]} rotation-z={-0.38} castShadow>
+          <capsuleGeometry args={[0.28, 0.9, 4, 8]} />
+          <meshStandardMaterial color={color} flatShading />
+        </mesh>
+        <mesh ref={ring} position={[0, 1.7, 0]} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[1.55, 0.055, 8, 48]} />
+          <meshStandardMaterial color="#f4d77b" emissive="#d8a83b" emissiveIntensity={0.65} metalness={0.55} />
+        </mesh>
+      </group>
+      <Html position={[0, 4.1, 0]} center distanceFactor={11} zIndexRange={[5, 0]}>
+        <div className="world-label world-label-near whitespace-nowrap text-center">
+          <strong>⚔️ {boss.title}</strong>
+          <div className="text-xs">{activeBoss ? (phase?.title ?? "挑战中") : "等待挑战"}</div>
+          <div className="mt-1 h-1.5 w-28 overflow-hidden rounded-full bg-black/20">
+            <div className="h-full rounded-full bg-red-500" style={{ width: `${(health / boss.maxHealth) * 100}%` }} />
+          </div>
+        </div>
+      </Html>
+    </group>
+  );
+}
