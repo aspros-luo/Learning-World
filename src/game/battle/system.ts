@@ -60,6 +60,11 @@ export const BOSS_CATALOG: BossDefinition[] = [
     assessmentScope: "required-commissions", requiredSubjects: ["chinese"], minimumUniqueObjectives: 4,
   },
   {
+    id: "ch2-thorn-guardian", chapterId: "ch2", title: "荆棘巡林者", subtitle: "森林探索中的首次遭遇",
+    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading"], maxHealth: 45, rewardXp: 35, rewardCoins: 12,
+    assessmentScope: "required-commissions", requiredSubjects: ["chinese"], minimumUniqueObjectives: 3,
+  },
+  {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节训练",
     tier: "chapter", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 90, rewardXp: 60, rewardCoins: 20,
     requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 6,
