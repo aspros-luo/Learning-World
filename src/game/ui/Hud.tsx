@@ -7,7 +7,7 @@ import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
-import { BATTLE_SKILLS, getAvailableBosses, getBoss, type BattleSkillId } from "../battle/system";
+import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
@@ -93,6 +93,7 @@ function BattlePanel() {
   const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds);
   if (!activeBoss && profile.campaignProgress.activeQuestId) return null;
   const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
+  const battlePhase = getBossPhase(progress);
   const coverageReady = !!activeBoss
     && progress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((subject) => progress.coveredSubjects.includes(subject));
@@ -108,6 +109,7 @@ function BattlePanel() {
               <p className="text-xs font-bold text-muted-foreground">⚔️ 正在挑战</p>
               <h2 className="font-display text-lg text-primary">{activeBoss.title}</h2>
               <p className="text-xs text-muted-foreground">{activeBoss.subtitle}</p>
+              {battlePhase && <p className="text-xs font-semibold text-secondary-foreground">{battlePhase.title}</p>}
             </div>
             <span className="chip">{activeBoss.tier === "midterm" ? "期中试炼" : activeBoss.tier === "final" ? "期末试炼" : "章节训练"}</span>
           </div>
