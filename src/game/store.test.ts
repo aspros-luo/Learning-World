@@ -3,11 +3,12 @@ import { useGame } from "./store";
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { initialCampaignProgress } from "./content/campaigns/runtime";
+import { initialBattleProgress } from "./battle/system";
 
 afterEach(() => {
   useGame.persist.clearStorage();
   useProfiles.persist.clearStorage();
-  useProfiles.setState({ profiles: [{ id: "learner-default", name: "小小探险家", createdAt: 0, record: { schemaVersion: 1, attempts: [], objectives: {} }, campaignProgress: initialCampaignProgress }], activeProfileId: "learner-default" });
+  useProfiles.setState({ profiles: [{ id: "learner-default", name: "小小探险家", createdAt: 0, record: { schemaVersion: 1, attempts: [], objectives: {} }, campaignProgress: initialCampaignProgress, battleProgress: initialBattleProgress }], activeProfileId: "learner-default" });
   useGame.setState({
     stage: "none",
     crossedBridge: false,
