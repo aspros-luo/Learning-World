@@ -4,12 +4,13 @@ import { isChapterComplete, isFirstChapterComplete, type CampaignProgress } from
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
 export type CharacterId = "chief" | "librarian" | "keeper";
 export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-scout";
-export type NpcId = CharacterId | ForestNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone";
+export type CityNpcId = "city-scribe" | "city-engineer" | "city-ambassador";
+export type NpcId = CharacterId | ForestNpcId | CityNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "briefed"
   | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
   | "recordObservation" | "recordSupplies" | "recordSignal"
-  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "enterForest" | "close";
+  | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "enterForest" | "enterCity" | "close";
 
 export const CORRECT_ANSWER = 4;
 export const REWARD_XP = 20;
@@ -88,6 +89,33 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
   const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
+  if (progress && npc === "city-blueprint-board") {
+    const recorded = !!progress.collectedClueIds.includes("city-blueprint-observation");
+    return recorded
+      ? { name: "城市规划图", lines: ["规划图已经记录完成。工程师正在等你一起计算公共广场的铺地面积。"], choices: [{ label: "去找城市工程师", action: "close" }] }
+      : { name: "城市规划图", lines: ["规划图上标出了公共广场、花坛和服务站。你发现，介绍一张规划图时，先说明它要解决什么问题，再挑选关键尺寸和特征，别人才能看懂。", "记录这条规划线索，交给城市工程师吧！"], choices: [{ label: "记录规划线索", action: "recordCityBlueprint" }] };
+  }
+  if (progress && npc === "city-scribe") {
+    const done = completed("ch3-chinese-expression");
+    return done
+      ? { name: "城市记录官", lines: ["城市展览说明和居民来信都整理好了。你能抓住说明对象的特点，也能从具体场景和细节中理解情感。"], choices: [{ label: "继续探索城市", action: "close" }] }
+      : { name: "城市记录官", lines: ["欢迎来到智慧之城！城市展览馆要更新说明牌：读者需要知道展品是什么、有什么关键特征，以及这些信息从哪里来。", "另外，居民来信里藏着不同的情感。请先完成两份学习记录，再来帮我整理展览。"], choices: [{ label: "领取城市故事委托", action: "startCityChineseQuest" }] };
+  }
+  if (progress && npc === "city-engineer") {
+    const done = completed("ch3-math-modeling");
+    return done
+      ? { name: "城市工程师", lines: ["公共广场的铺地方案已经算清楚了。你能把图形拆分、选择合适的面积方法，并说明计算依据。"], choices: [{ label: "继续探索城市", action: "close" }] }
+      : { name: "城市工程师", lines: ["我们要为公共广场铺设地砖。规划图里有平行四边形、三角形和组合区域。先把图形转化成容易计算的形状，再决定需要多少材料。", "请帮我完成广场测绘委托。"], choices: [{ label: "领取城市测绘委托", action: "startCityMathQuest" }] };
+  }
+  if (progress && npc === "city-ambassador" && isChapterComplete(progress, "ch3")) {
+    return { name: "国际交流使者", lines: ["太好了！你完成了城市故事、广场测绘和国际交流三项委托。你不仅解决了问题，也学会了把信息清楚地传递给别人。", "下一段旅程将通往诗与文明的遗迹。"], choices: [{ label: "结束智慧之城远征", action: "close" }] };
+  }
+  if (progress && npc === "city-ambassador") {
+    const done = completed("ch3-english-cooperation");
+    return done
+      ? { name: "国际交流使者", lines: ["交流记录已经完成。你读懂了来访团队的简短说明，也能在对话中询问信息、回应需求。"], choices: [{ label: "完成城市远征", action: "close" }] }
+      : { name: "国际交流使者", lines: ["Hello! 一支国际访问团队来到智慧之城。他们需要看懂城市导览卡，也要和居民确认路线、设施与时间。", "请完成导览阅读和情境对话，帮助大家顺利参观。"], choices: [{ label: "领取国际交流委托", action: "startCityEnglishQuest" }] };
+  }
   if (progress && npc === "forest-pattern-stone") {
     const recorded = !!progress.collectedClueIds.includes("forest-pattern-observation");
     return recorded
