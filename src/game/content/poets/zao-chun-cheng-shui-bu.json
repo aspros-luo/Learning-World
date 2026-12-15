@@ -57,6 +57,12 @@
     }
   ],
   "verification": "textbook-mapping-pending",
-  "sources": [],
+  "sources": [
+    {
+      "label": "古文岛：早春呈水部张十八员外",
+      "url": "https://www.gushiwen.cn/shiwenv_7e09f12b287c.aspx",
+      "purpose": "poem-text"
+    }
+  ],
   "challenges": []
 }
