@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
-import { initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS } from "../sim/world";
 import type { CityNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -153,11 +153,9 @@ function BlueprintBoard({ available }: { available: boolean }) {
 export function CityWorld() {
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const progress = profile?.campaignProgress ?? initialCampaignProgress;
-  const chineseDone = progress.completedQuestIds.includes("ch3-chinese-expression");
-  const mathDone = progress.completedQuestIds.includes("ch3-math-modeling");
-  const englishDone = progress.completedQuestIds.includes("ch3-english-cooperation");
-  const blueprintRecorded = progress.collectedClueIds.includes("city-blueprint-observation");
+  const nextQuest = getNextCampaignQuest(progress);
   const active = progress.activeQuestId;
+  const isNextFor = (npcId: string) => !active && nextQuest?.npcId === npcId;
   return (
     <group>
       <CityWaypoint />
@@ -196,10 +194,10 @@ export function CityWorld() {
           </mesh>
         </group>
       ))}
-      <BlueprintBoard available={chineseDone && !blueprintRecorded && !active} />
-      <CityNpc id="city-scribe" title="城市记录官" robe="#5f7fae" available={!chineseDone && !active} />
-      <CityNpc id="city-engineer" title="城市工程师" robe="#548d75" available={chineseDone && blueprintRecorded && !mathDone && !active} />
-      <CityNpc id="city-ambassador" title="国际交流使者" robe="#b77b4f" available={(mathDone && !englishDone && !active) || isChapterComplete(progress, "ch3")} />
+      <BlueprintBoard available={false} />
+      <CityNpc id="city-scribe" title="城市记录官" robe="#5f7fae" available={isNextFor("city-scribe")} />
+      <CityNpc id="city-engineer" title="城市工程师" robe="#548d75" available={isNextFor("city-engineer")} />
+      <CityNpc id="city-ambassador" title="国际交流使者" robe="#b77b4f" available={isNextFor("city-ambassador") || isChapterComplete(progress, "ch3")} />
       {isChapterComplete(progress, "ch3") && (
         <Html position={[12, 3.2, 0]} center distanceFactor={14}>
           <div className="world-label world-label-near">✓ 智慧之城远征完成</div>

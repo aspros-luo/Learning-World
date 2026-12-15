@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
-import { initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { HERITAGE_COLUMNS, HERITAGE_INSCRIPTION, HERITAGE_NPCS } from "../sim/world";
 import type { HeritageNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
@@ -137,11 +137,9 @@ function InscriptionStone({ available }: { available: boolean }) {
 export function HeritageWorld() {
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const progress = profile?.campaignProgress ?? initialCampaignProgress;
-  const chineseDone = progress.completedQuestIds.includes("ch4-poetry-academy");
-  const mathDone = progress.completedQuestIds.includes("ch4-math-data");
-  const englishDone = progress.completedQuestIds.includes("ch4-english-culture");
-  const inscriptionRecorded = progress.collectedClueIds.includes("heritage-inscription-observation");
+  const nextQuest = getNextCampaignQuest(progress);
   const active = progress.activeQuestId;
+  const isNextFor = (npcId: string) => !active && nextQuest?.npcId === npcId;
   return (
     <group>
       <HeritageWaypoint />
@@ -175,10 +173,10 @@ export function HeritageWorld() {
         </mesh>
         {[-2.5, 2.5].map((x) => <RuinColumn key={x} x={x} z={0} height={3.6} />)}
       </group>
-      <InscriptionStone available={chineseDone && !inscriptionRecorded && !active} />
-      <HeritageNpc id="heritage-poet" title="诗文讲习师" robe="#8a6c9f" available={!chineseDone && !active} />
-      <HeritageNpc id="heritage-surveyor" title="遗迹测绘员" robe="#668c83" available={chineseDone && inscriptionRecorded && !mathDone && !active} />
-      <HeritageNpc id="heritage-guide" title="文明遗迹向导" robe="#b77b4f" available={(mathDone && !englishDone && !active) || isChapterComplete(progress, "ch4")} />
+      <InscriptionStone available={false} />
+      <HeritageNpc id="heritage-poet" title="诗文讲习师" robe="#8a6c9f" available={isNextFor("heritage-poet")} />
+      <HeritageNpc id="heritage-surveyor" title="遗迹测绘员" robe="#668c83" available={isNextFor("heritage-surveyor")} />
+      <HeritageNpc id="heritage-guide" title="文明遗迹向导" robe="#b77b4f" available={isNextFor("heritage-guide") || isChapterComplete(progress, "ch4")} />
       {isChapterComplete(progress, "ch4") && (
         <Html position={[12, 3.2, 0]} center distanceFactor={14}>
           <div className="world-label world-label-near">✓ 诗与文明远征完成</div>

@@ -51,11 +51,8 @@ export const FOREST_NPCS = {
 export const INTERACTABLES = {
   ...NPCS,
   ...FOREST_NPCS,
-  "forest-pattern-stone": FOREST_PATTERN_STONE,
   ...CITY_NPCS,
-  "city-blueprint-board": CITY_BLUEPRINT_BOARD,
   ...HERITAGE_NPCS,
-  "heritage-inscription": HERITAGE_INSCRIPTION,
   ...TRIAL_NPCS,
 } as const;
 

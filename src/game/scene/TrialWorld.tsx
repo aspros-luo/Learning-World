@@ -4,7 +4,7 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
-import { initialCampaignProgress } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
 import { TRIAL_NPCS } from "../sim/world";
 import type { TrialNpcId } from "../sim/quest";
@@ -76,11 +76,10 @@ function TrialPath({ ax, az, bx, bz, width = 2.4 }: { ax: number; az: number; bx
 export function TrialWorld() {
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const progress = profile?.campaignProgress ?? initialCampaignProgress;
-  const chineseDone = progress.completedQuestIds.includes("ch5-chinese-synthesis");
-  const mathDone = progress.completedQuestIds.includes("ch5-math-synthesis");
-  const englishDone = progress.completedQuestIds.includes("ch5-english-synthesis");
+  const nextQuest = getNextCampaignQuest(progress);
   const active = progress.activeQuestId;
-  const allCommissionsDone = chineseDone && mathDone && englishDone;
+  const isNextFor = (npcId: string) => !active && nextQuest?.npcId === npcId;
+  const bossReady = !nextQuest && !active && !isChapterComplete(progress, "ch5");
   return (
     <group>
       <TrialWaypoint />
@@ -100,10 +99,10 @@ export function TrialWorld() {
         <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[2.7, 3.2, 0.4, 8]} /><meshStandardMaterial color="#82769d" flatShading /></mesh>
         <Html position={[0, 4.2, 0]} center distanceFactor={13}><div className="world-label world-label-landmark">✦ 星辰试炼之门 ✦</div></Html>
       </group>
-      <TrialCharacter id="trial-archivist" title="星辰档案员" robe="#587ca8" available={!chineseDone && !active} />
-      <TrialCharacter id="trial-engineer" title="资源调度工程师" robe="#668d82" available={chineseDone && !mathDone && !active} />
-      <TrialCharacter id="trial-envoy" title="远征交流使者" robe="#a47aaf" available={mathDone && !englishDone && !active} />
-      <TrialCharacter id="star-guardian" title="星辰守护者" robe="#b48c4d" available={allCommissionsDone && !progress.finalTrialCompleted && !active} />
+      <TrialCharacter id="trial-archivist" title="星辰档案员" robe="#587ca8" available={isNextFor("trial-archivist")} />
+      <TrialCharacter id="trial-engineer" title="资源调度工程师" robe="#668d82" available={isNextFor("trial-engineer")} />
+      <TrialCharacter id="trial-envoy" title="远征交流使者" robe="#a47aaf" available={isNextFor("trial-envoy")} />
+      <TrialCharacter id="star-guardian" title="星辰守护者" robe="#b48c4d" available={bossReady || isChapterComplete(progress, "ch5")} />
       {progress.finalTrialCompleted && <Html position={[20, 4.6, -18]} center distanceFactor={13}><div className="world-label world-label-near">✓ 五年级远征完成</div></Html>}
     </group>
   );
