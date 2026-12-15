@@ -1,28 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSERVATION_BOARD, OBSTACLES, SIGNAL_BEACON, SPAWN, SUPPLY_CRATES, resolveMove } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_OBSTACLES, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, NPCS, OBSTACLES, SPAWN, resolveMove } from "./world";
 
 describe("Morninglight Village interactables", () => {
-  it("places the observation board within reach of the village spawn", () => {
-    const distance = Math.hypot(OBSERVATION_BOARD.x - SPAWN.x, OBSERVATION_BOARD.z - SPAWN.z);
-    expect(distance).toBeLessThan(INTERACT_RANGE);
-    expect(INTERACTABLES["observation-board"]).toEqual(OBSERVATION_BOARD);
-    expect(INTERACTABLES["supply-crates"]).toEqual(SUPPLY_CRATES);
-    expect(INTERACTABLES["signal-beacon"]).toEqual(SIGNAL_BEACON);
+  it("keeps only story NPCs as village interaction targets", () => {
+    expect(INTERACTABLES.chief).toEqual(NPCS.chief);
+    expect(INTERACTABLES.librarian).toEqual(NPCS.librarian);
+    expect(INTERACTABLES.keeper).toEqual(NPCS.keeper);
+    expect(INTERACTABLES).not.toHaveProperty("observation-board");
+    expect(INTERACTABLES).not.toHaveProperty("supply-crates");
+    expect(INTERACTABLES).not.toHaveProperty("signal-beacon");
   });
 
-  it("keeps the observation board distinct from the village chief", () => {
-    const distance = Math.hypot(OBSERVATION_BOARD.x - NPCS.chief.x, OBSERVATION_BOARD.z - NPCS.chief.z);
-    expect(distance).toBeGreaterThan(INTERACT_RANGE);
+  it("removes invisible collision obstacles left by the retired clue stations", () => {
+    expect(OBSTACLES.some((item) => item.x === -3.6 && item.z === 4.8)).toBe(false);
+    expect(OBSTACLES.some((item) => item.x === -10 && item.z === 4.5)).toBe(false);
+    expect(OBSTACLES.some((item) => item.x === 23 && item.z === -3)).toBe(false);
   });
 
-  it("places the later clues within the playable world and protects them from walking through", () => {
-    expect(Math.abs(SUPPLY_CRATES.x)).toBeLessThan(30);
-    expect(Math.abs(SIGNAL_BEACON.x)).toBeLessThan(30);
-    expect(OBSTACLES).toContainEqual({ x: SUPPLY_CRATES.x, z: SUPPLY_CRATES.z, r: 0.7 });
-    expect(OBSTACLES).toContainEqual({ x: SIGNAL_BEACON.x, z: SIGNAL_BEACON.z, r: 0.55 });
-  });
-  it("includes the observation board in world collision obstacles", () => {
-    expect(OBSTACLES).toContainEqual({ x: OBSERVATION_BOARD.x, z: OBSERVATION_BOARD.z, r: 0.45 });
+  it("keeps the three story NPCs inside the playable village", () => {
+    for (const npc of Object.values(NPCS)) {
+      expect(Math.abs(npc.x)).toBeLessThan(30);
+      expect(Math.abs(npc.z)).toBeLessThan(30);
+      expect(OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+    }
   });
 });
 describe("Knowledge Forest interactables", () => {

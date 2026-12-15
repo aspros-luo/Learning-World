@@ -1,6 +1,6 @@
 import { getCampaignQuestsForChapter, getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES, TRIAL_NPCS } from "./world";
+import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, TRIAL_NPCS } from "./world";
 
 export interface QuestWaypoint {
   x: number;

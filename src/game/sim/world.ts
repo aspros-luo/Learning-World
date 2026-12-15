@@ -17,9 +17,6 @@ export const NPCS = {
   keeper: { x: 16.2, z: -3, rot: -Math.PI / 2 },
 } as const;
 
-export const OBSERVATION_BOARD = { x: -3.6, z: 4.8, rot: 0 };
-export const SUPPLY_CRATES = { x: -10, z: 4.5, rot: 0 };
-export const SIGNAL_BEACON = { x: 23, z: -3, rot: 0 };
 export const FOREST_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
 export const FOREST_PATTERN_STONE = { x: 5, z: -4, rot: 0 };
 export const CITY_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
@@ -82,27 +79,22 @@ function rng(seed: number) {
 function onPath(x: number, z: number, pad: number) {
   if (Math.abs(z) < 1.6 + pad && x > -18 && x < 26) return true;
   const paths = [
-    { ax: -4, az: 0, bx: -3.6, bz: 4.8 },
-    { ax: -4, az: 0, bx: -10, bz: 4.5 },
-    { ax: 17, az: -2, bx: 23, bz: -3 },
+    { ax: -4, az: 0, bx: -10.5, bz: -7 },
+    { ax: 17, az: -2, bx: 19, bz: -3 },
   ];
   for (const path of paths) {
     const dx = path.bx - path.ax, dz = path.bz - path.az;
     const t = Math.max(0, Math.min(1, ((x - path.ax) * dx + (z - path.az) * dz) / (dx * dx + dz * dz)));
     if (Math.hypot(x - (path.ax + t * dx), z - (path.az + t * dz)) < 1.1 + pad) return true;
   }
-  // plaza -> library diagonal
-  const ax = -4, az = 0, bx = -10.5, bz = -7;
-  const dx = bx - ax, dz = bz - az;
-  const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
-  return Math.hypot(x - (ax + t * dx), z - (az + t * dz)) < 1.3 + pad;
+  return false;
 }
 
 function keepClear(x: number, z: number, pad: number, placed: Prop[], gap: number) {
   if (onPath(x, z, pad)) return false;
   if (x > STREAM.xMin - 1.6 - pad && x < STREAM.xMax + 1.6 + pad) return false;
   for (const h of HOUSES) if (Math.hypot(x - h.x, z - h.z) < 4 * h.s + pad) return false;
-  const spots = [NPCS.chief, NPCS.librarian, NPCS.keeper, OBSERVATION_BOARD, SUPPLY_CRATES, SIGNAL_BEACON, SPAWN, WELL];
+  const spots = [NPCS.chief, NPCS.librarian, NPCS.keeper, SPAWN, WELL];
   for (const s of spots) if (Math.hypot(x - s.x, z - s.z) < 3 + pad) return false;
   if (Math.hypot(x - LANDMARK.x, z - LANDMARK.z) < 5 + pad) return false;
   for (const p of placed) if (Math.hypot(x - p.x, z - p.z) < gap) return false;
@@ -201,9 +193,6 @@ export const OBSTACLES: Circle[] = [
   { x: NPCS.chief.x, z: NPCS.chief.z, r: 0.6 },
   { x: NPCS.librarian.x, z: NPCS.librarian.z, r: 0.6 },
   { x: NPCS.keeper.x, z: NPCS.keeper.z, r: 0.6 },
-  { x: OBSERVATION_BOARD.x, z: OBSERVATION_BOARD.z, r: 0.45 },
-  { x: SUPPLY_CRATES.x, z: SUPPLY_CRATES.z, r: 0.7 },
-  { x: SIGNAL_BEACON.x, z: SIGNAL_BEACON.z, r: 0.55 },
   { x: WELL.x, z: WELL.z, r: 1.1 },
   { x: LANDMARK.x, z: LANDMARK.z, r: 2.2 },
 ];
