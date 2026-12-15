@@ -165,8 +165,8 @@ export function CityWorld() {
         <planeGeometry args={[64, 64]} />
         <meshStandardMaterial color="#c9c8b5" roughness={1} />
       </mesh>
-      <mesh position={[-7, 0.025, 0]} rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[24, 3.2]} />
+      <mesh position={[-1, 0.025, 0]} rotation-x={-Math.PI / 2}>
+        <planeGeometry args={[40, 3.2]} />
         <meshStandardMaterial color="#e8d6ad" roughness={1} />
       </mesh>
       <mesh position={[5, 0.03, -4]} rotation-x={-Math.PI / 2} rotation-z={0.55}>
