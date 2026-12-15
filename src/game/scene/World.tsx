@@ -73,9 +73,9 @@ function Paths() {
       <PathStrip ax={-4} az={0} bx={-10.5} bz={-7} w={2} />
       <PathStrip ax={8.2} az={0} bx={10.5} bz={2.8} w={1.8} />
       <PathStrip ax={10.5} az={2.8} bx={13.2} bz={-4.2} w={1.8} />
-      <PathStrip ax={13.2} az={-7.2} bx={16.2} bz={-3} w={1.8} />
+      <PathStrip ax={13.2} az={-4.2} bx={16.2} bz={-3} w={1.8} />
       <PathStrip ax={16.2} az={-3} bx={14.8} bz={3} w={1.8} />
-      <PathStrip ax={15.2} az={6.2} bx={13.2} bz={-4.2} w={1.8} />
+      <PathStrip ax={14.8} az={3} bx={13.2} bz={-4.2} w={1.8} />
       <PathStrip ax={17} az={-2} bx={19} bz={-3} w={1.8} />
       <PathStrip ax={-4} az={0} bx={-3} bz={-4} w={1.8} />
       <mesh position={[-4, 0.025, 0.5]} rotation-x={-Math.PI / 2} receiveShadow>

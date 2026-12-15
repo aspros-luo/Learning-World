@@ -84,10 +84,10 @@ function onPath(x: number, z: number, pad: number) {
   const paths = [
     { ax: -4, az: 0, bx: -10.5, bz: -7 },
     { ax: 8.2, az: 0, bx: 10.5, bz: 2.8 },
-    { ax: 10.5, az: 2.8, bx: 13.2, bz: -7.2 },
-    { ax: 13.2, az: -7.2, bx: 16.2, bz: -3 },
-    { ax: 16.2, az: -3, bx: 15.2, bz: 6.2 },
-    { ax: 15.2, az: 6.2, bx: 13.2, bz: -7.2 },
+    { ax: 10.5, az: 2.8, bx: 13.2, bz: -4.2 },
+    { ax: 13.2, az: -4.2, bx: 16.2, bz: -3 },
+    { ax: 16.2, az: -3, bx: 14.8, bz: 3 },
+    { ax: 14.8, az: 3, bx: 13.2, bz: -4.2 },
     { ax: 17, az: -2, bx: 19, bz: -3 },
   ];
   for (const path of paths) {
