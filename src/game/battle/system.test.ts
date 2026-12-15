@@ -49,6 +49,18 @@ describe("battle progression", () => {
     expect(wrong).toMatchObject({ bossHealth: hit.bossHealth, energy: hit.energy, combo: 0 });
   });
 
+  it("lets the knowledge shield protect one mistake without losing a combo", () => {
+    let progress = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
+    progress = recordCorrectBattleAnswer(progress, "zh5-u1-kp01", "chinese").progress;
+    progress = recordCorrectBattleAnswer(progress, "zh5-u1-kp02", "chinese").progress;
+    const shield = useBattleSkill(progress, "knowledgeShield");
+    expect(shield.used).toBe(true);
+    expect(shield.progress).toMatchObject({ energy: 0, shieldCharges: 1, combo: 2 });
+    const protectedMistake = recordIncorrectBattleAnswer(shield.progress);
+    expect(protectedMistake).toMatchObject({ shieldCharges: 0, combo: 2 });
+    expect(recordIncorrectBattleAnswer(protectedMistake).combo).toBe(0);
+  });
+
   it("requires energy for skills and records a defeated boss exactly once", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
     const unavailable = useBattleSkill(started, "finalBurst");
