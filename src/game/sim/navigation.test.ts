@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { completeQuest, initialCampaignProgress, startQuest } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { CITY_BLUEPRINT_BOARD, CITY_NPCS, HERITAGE_INSCRIPTION, HERITAGE_NPCS, FOREST_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 describe("quest world navigation", () => {
   it("guides a new player to the chief and then to the librarian", () => {
@@ -105,6 +105,30 @@ describe("quest world navigation", () => {
     const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch3-math-modeling"] };
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...CITY_NPCS["city-ambassador"], label: "找国际交流使者" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch3-english-cooperation"] };
+    expect(getQuestWaypoint(solved, complete)).toBeNull();
+  });
+
+  it("routes chapter four through the poem, inscription, surveyor and heritage guide", () => {
+    const chapterFour = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch4",
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
+      ],
+    };
+    const solved = { ...initialProgress, stage: "solved" as const };
+    expect(getQuestWaypoint(solved, chapterFour)).toMatchObject({ ...HERITAGE_NPCS["heritage-poet"], label: "找诗文讲习师" });
+    const chineseDone = { ...chapterFour, completedQuestIds: [...chapterFour.completedQuestIds, "ch4-poetry-academy"] };
+    expect(getQuestWaypoint(solved, chineseDone)).toMatchObject({ ...HERITAGE_INSCRIPTION, label: "阅读文明遗迹碑文" });
+    const clueRecorded = { ...chineseDone, collectedClueIds: ["heritage-inscription-observation"] };
+    expect(getQuestWaypoint(solved, clueRecorded)).toMatchObject({ ...HERITAGE_NPCS["heritage-surveyor"], label: "找遗迹测绘员" });
+    const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch4-math-data"] };
+    expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导" });
+    const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch4-english-culture"] };
     expect(getQuestWaypoint(solved, complete)).toBeNull();
   });
 
