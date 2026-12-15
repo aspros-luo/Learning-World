@@ -33,7 +33,7 @@ BOSS encounters are currently optional and do not block the main campaign. This 
 3. An objective can contribute only once per encounter; repeating it cannot farm damage, combo, energy, or rewards.
 4. A wrong answer resets combo only. It does not remove health, energy, objective evidence, or earned rewards.
 5. A BOSS victory requires the configured number of distinct objectives and coverage of every required subject.
-6. Skills spend energy and deal configured damage. They can accelerate a victory but cannot bypass objective/subject coverage.
+6. Skills spend energy and have distinct roles: Lightning Strike deals burst damage, Knowledge Shield protects one combo from a wrong answer, and Final Burst deals heavy damage. Skills cannot bypass objective/subject coverage.
 7. Health thresholds provide three readable phases: opening, guarded, and final.
 8. Battle progress, defeated BOSS IDs, and accumulated battle rewards are stored per learner, not in the shared world save.
 
