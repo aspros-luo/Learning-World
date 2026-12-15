@@ -82,7 +82,7 @@ describe("quest world navigation", () => {
     const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch2-math-patterns"] };
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...FOREST_NPCS["forest-scout"], label: "找森林向导" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch2-english-world"] };
-    expect(getQuestWaypoint(solved, complete)).toBeNull();
+    expect(getQuestWaypoint(solved, complete)).toMatchObject({ label: "找森林向导，开启智慧之城远征" });
   });
 
   it("routes chapter three through the city story, blueprint clue, engineer and ambassador", () => {
@@ -105,7 +105,7 @@ describe("quest world navigation", () => {
     const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch3-math-modeling"] };
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...CITY_NPCS["city-ambassador"], label: "找国际交流使者" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch3-english-cooperation"] };
-    expect(getQuestWaypoint(solved, complete)).toBeNull();
+    expect(getQuestWaypoint(solved, complete)).toMatchObject({ label: "找国际交流使者，开启诗与文明远征" });
   });
 
   it("routes chapter four through the poem, inscription, surveyor and heritage guide", () => {
@@ -129,7 +129,7 @@ describe("quest world navigation", () => {
     const mathDone = { ...clueRecorded, completedQuestIds: [...clueRecorded.completedQuestIds, "ch4-math-data"] };
     expect(getQuestWaypoint(solved, mathDone)).toMatchObject({ ...HERITAGE_NPCS["heritage-guide"], label: "找文明遗迹向导" });
     const complete = { ...mathDone, completedQuestIds: [...mathDone.completedQuestIds, "ch4-english-culture"] };
-    expect(getQuestWaypoint(solved, complete)).toBeNull();
+    expect(getQuestWaypoint(solved, complete)).toMatchObject({ label: "找文明遗迹向导，开启星辰最终试炼" });
   });
 
   it("routes the final chapter through all three commissions and the star guardian", () => {
