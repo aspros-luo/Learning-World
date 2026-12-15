@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord, Subject } from "./types";
 import {
-  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest,
+  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
   markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
@@ -80,9 +80,11 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       }
       if (legacyProgress.finalTrialCompleted) bossClearedChapterIds.add("ch5");
       const migratedCompletedQuestIds = [...completedQuestIds];
-      if (activeIndex > 0) {
-        for (const id of ["ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan"]) {
-          if (!migratedCompletedQuestIds.includes(id)) migratedCompletedQuestIds.push(id);
+      // If an old save has already entered a later chapter, preserve that handoff
+      // by marking all reworked quests in earlier chapters as completed.
+      for (const completedChapterId of chapterOrder.slice(0, activeIndex)) {
+        for (const quest of getCampaignQuestsForChapter(completedChapterId)) {
+          if (!migratedCompletedQuestIds.includes(quest.id)) migratedCompletedQuestIds.push(quest.id);
         }
       }
       const campaignProgress = {
