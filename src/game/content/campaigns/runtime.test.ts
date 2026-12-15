@@ -297,11 +297,10 @@ describe("campaign runtime", () => {
     expect(new Set(sourceObjectiveIds).size).toBe(15);
     expect(activityObjectiveIds.every((id) => sourceObjectiveIds.includes(id))).toBe(true);
     for (const objectiveId of sourceObjectiveIds) {
-        const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
-        expect(exerciseIds.has(objectiveId), objectiveId).toBe(true);
-        expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
-        expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
-      }
+      const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(exerciseIds.has(objectiveId), objectiveId).toBe(true);
+      expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+      expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
     }
     expect(activityObjectiveIds).toHaveLength(5);
   });
