@@ -44,11 +44,13 @@ describe("Grade 5 starter-pack integrity", () => {
     expect(retelling.answer.kind).toBe("text");
     expect(retelling.answer.kind === "text" ? retelling.answer.accepted : []).toEqual([]);
     expect(retelling.responseRubric?.criteria).toHaveLength(4);
+    expect(retelling.responseRubric?.minimumCharacters).toBe(30);
     expect(new Set(retelling.responseRubric?.criteria.map((item) => item.id)).size).toBe(4);
     expect(retelling.responseRubric?.exemplar).toContain("勇士");
     expect(retelling.choices).toBeUndefined();
     expect(summary.answer.kind).toBe("text");
     expect(summary.responseRubric?.criteria).toHaveLength(4);
+    expect(summary.responseRubric?.minimumCharacters).toBe(40);
     expect(summary.contextText).toContain("小松鼠");
     expect(summary.choices).toBeUndefined();
   });
