@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { abandonBoss as abandonActiveBoss, getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
-import type { Exercise, LearningRecord, Subject } from "./types";
+import type { Exercise, LearningPhase, LearningRecord, Subject } from "./types";
 import {
   activateChapter, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
@@ -34,7 +34,7 @@ interface ProfileState {
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
   abandonBoss: () => void;
-  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject) => BattleFeedback | null;
+  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase) => BattleFeedback | null;
   recordIncorrectBattleAnswer: () => void;
   useBattleSkill: (skillId: BattleSkillId) => { damage: number; used: boolean };
 }
@@ -209,12 +209,12 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, battleProgress: abandonActiveBoss(profile.battleProgress) }
           : profile),
       })),
-      recordCorrectBattleAnswer: (objectiveId, subject) => {
+      recordCorrectBattleAnswer: (objectiveId, subject, phase) => {
         let feedback: BattleFeedback | null = null;
         set((state) => ({
           profiles: state.profiles.map((profile) => {
             if (profile.id !== state.activeProfileId) return profile;
-            const result = applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject);
+            const result = applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject, phase);
             feedback = result.feedback;
             const chapterId = result.feedback?.defeated ? getBoss(profile.battleProgress.activeBossId)?.chapterId : undefined;
             return { ...profile, battleProgress: result.progress, campaignProgress: chapterId ? markCampaignBossDefeated(profile.campaignProgress, chapterId) : profile.campaignProgress };
