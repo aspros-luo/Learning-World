@@ -69,7 +69,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     id: "ch1-storm-guardian-advanced", chapterId: "ch1", title: "风暴回响者", subtitle: "晨光村综合课堂 · 进阶挑战（12项独立迁移）",
     tier: "chapter", difficulty: "advanced",
     requiredQuestIds: ["ch1-math-number-tools", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
-    maxHealth: 180, rewardXp: 160, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12,, requiredPhase: "transfer"
+    maxHealth: 180, rewardXp: 160, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
@@ -79,7 +79,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch2-forest-warden-advanced", chapterId: "ch2", title: "远古森林之心", subtitle: "知识森林章节课堂 · 进阶挑战",
     tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch2-archive-search", "ch2-forest-symmetry", "ch2-english-visitor-message", "ch2-trail-investigation", "ch2-signal-pattern-design", "ch2-folk-story", "ch2-seed-supply-model", "ch2-story-memory", "ch2-chance-trial"],
-    maxHealth: 170, rewardXp: 155, rewardCoins: 65, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18,, requiredPhase: "transfer"
+    maxHealth: 170, rewardXp: 155, rewardCoins: 65, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
@@ -111,7 +111,8 @@ export const BOSS_CATALOG: BossDefinition[] = [
     id: "grade5-final-guardian-advanced", chapterId: "ch5", title: "星辰知识守护者·终极形态", subtitle: "五年级全年综合课堂 · 进阶挑战",
     tier: "final", difficulty: "advanced", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
     maxHealth: 360, rewardXp: 400, rewardCoins: 220, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 60,
-    assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],, requiredPhase: "transfer"
+    requiredPhase: "transfer",
+    assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
   },
 ];
 
