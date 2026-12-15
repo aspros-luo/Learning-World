@@ -59,7 +59,7 @@ export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; description: 
 
 export const BOSS_CATALOG: BossDefinition[] = [
   {
-    id: "ch1-bridge-guardian", chapterId: "ch1", title: "断桥守卫", subtitle: "晨光村综合课堂 · 基础挑战",
+    id: "ch1-bridge-guardian", chapterId: "ch1", title: "暴雨守卫", subtitle: "晨光村综合课堂 · 基础挑战",
     tier: "chapter", difficulty: "basic",
     requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan"],
     maxHealth: 90, rewardXp: 70, rewardCoins: 30, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 6,
