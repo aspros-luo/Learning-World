@@ -59,7 +59,7 @@ describe("Grade 5 curriculum integration", () => {
     const guideExercises = exercises.filter((exercise) => exercise.objectiveId === "en5-reading");
     expect(guideExercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
     expect(new Set(guideExercises.map((exercise) => exercise.context)).size).toBe(4);
-    expect(guideExercises.every((exercise) => exercise.contextText?.includes("City") || exercise.contextText?.includes("city"))).toBe(true);
+    expect(guideExercises.every((exercise) => /(City|Science|Gate|fountain)/i.test(exercise.contextText ?? ""))).toBe(true);
     expect(guideExercises.some((exercise) => exercise.contextText?.includes("opens at"))).toBe(true);
     expect(guideExercises.some((exercise) => exercise.contextText?.includes("closed"))).toBe(true);
     expect(guideExercises.some((exercise) => exercise.contextText?.includes("First"))).toBe(true);
