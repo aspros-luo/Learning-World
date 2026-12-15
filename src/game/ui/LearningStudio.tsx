@@ -197,9 +197,12 @@ export function LearningStudio() {
     && !hasUnfinishedPhase
     && hasReviewExercises
     && !hasDueReview;
+  const handbookExercise = selectedHandbookObjectiveId
+    ? nextExercise(available.filter((item) => item.objectiveId === selectedHandbookObjectiveId), record, subject)
+    : undefined;
   const exercise = activeQuest || activeBossId
     ? available.find((item) => item.id === selected) ?? (activeQuest ? recommendedExercise : available[0])
-    : available.find((item) => item.objectiveId === selectedHandbookObjectiveId);
+    : handbookExercise;
   const isMainlineFirstTeaching = !!activeQuest && exercise?.phase === "understand";
   useEffect(() => {
     setAnswer("");
@@ -408,14 +411,13 @@ export function LearningStudio() {
                   </button>
                 )) : handbookCards.map((card) => {
                   const objectiveProgress = record.objectives[card.objectiveId];
-                  const nextExerciseForCard = available.find((item) => item.objectiveId === card.objectiveId);
+                  const nextExerciseForCard = nextExercise(available.filter((item) => item.objectiveId === card.objectiveId), record, subject);
                   return (
                     <button
                       key={card.objectiveId}
                       className={selectedHandbookCard?.objectiveId === card.objectiveId ? "learning-item selected" : "learning-item"}
                       onClick={() => {
                         setSelectedHandbookObjectiveId(card.objectiveId);
-                        setSelected(nextExerciseForCard?.id ?? "");
                         setKnowledgeCardOpen(false);
                         resetAnswer();
                       }}
