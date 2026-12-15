@@ -1,6 +1,6 @@
 import { getCampaignQuestsForChapter, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { BRIDGE, FOREST_NPCS, FOREST_PATTERN_STONE, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
 
 export interface QuestWaypoint {
   x: number;
@@ -11,6 +11,19 @@ export interface QuestWaypoint {
 /** Resolves the next physical destination from story and per-learner campaign state. */
 export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
   if (campaign.activeQuestId) return null;
+  if (campaign.activeChapterId === "ch3") {
+    if (isChapterComplete(campaign, "ch3")) return null;
+    const nextQuest = getCampaignQuestsForChapter("ch3").find((quest) =>
+      !campaign.completedQuestIds.includes(quest.id),
+    );
+    if (nextQuest?.id === "ch3-chinese-expression") return { ...CITY_NPCS["city-scribe"], label: "找城市记录官" };
+    if (nextQuest?.id === "ch3-math-modeling" && !campaign.collectedClueIds.includes("city-blueprint-observation")) {
+      return { ...CITY_BLUEPRINT_BOARD, label: "查看城市规划图" };
+    }
+    if (nextQuest?.id === "ch3-math-modeling") return { ...CITY_NPCS["city-engineer"], label: "找城市工程师" };
+    if (nextQuest?.id === "ch3-english-cooperation") return { ...CITY_NPCS["city-ambassador"], label: "找国际交流使者" };
+    return null;
+  }
   if (campaign.activeChapterId === "ch2") {
     if (isChapterComplete(campaign, "ch2")) return null;
     const nextQuest = getCampaignQuestsForChapter("ch2").find((quest) =>
