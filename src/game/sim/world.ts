@@ -182,7 +182,17 @@ export const TRIAL_OBSTACLES: Circle[] = [
   { x: -17, z: -18, r: 2.2 },
 ];
 
+export const CITY_BUILDINGS = [
+  { x: -18, z: -9, r: 3, width: 5, height: 4.4, color: "#e7d8bd", roof: "#547eb6" },
+  { x: -17, z: 10, r: 2.8, width: 4.5, height: 3.8, color: "#e8d6b8", roof: "#c77b4c" },
+  { x: -6, z: -15, r: 3, width: 5.2, height: 4.8, color: "#e6dfc9", roof: "#6a9b79" },
+  { x: 11, z: -14, r: 3.1, width: 5.5, height: 5.2, color: "#e4d9c5", roof: "#8d76b4" },
+  { x: 20, z: -8, r: 2.7, width: 4.6, height: 4.1, color: "#e8d6b8", roof: "#c77b4c" },
+  { x: 21, z: 11, r: 3, width: 5.5, height: 5, color: "#e6dfc9", roof: "#547eb6" },
+] as const;
+
 export const CITY_OBSTACLES: Circle[] = [
+  ...CITY_BUILDINGS.map(({ x, z, r }) => ({ x, z, r })),
   ...Object.values(CITY_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 },
 ];
