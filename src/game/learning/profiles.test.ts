@@ -75,6 +75,7 @@ describe("learner profile campaign progress", () => {
     });
     expect(migrated.profiles[0]?.battleProgress.completedObjectiveIds).toEqual([]);
     expect(migrated.profiles[0]?.battleProgress.coveredSubjects).toEqual([]);
+    expect(migrated.profiles[0]?.battleProgress.shieldCharges).toBe(0);
     expect(migrated.profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
   });
 
