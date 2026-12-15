@@ -64,7 +64,7 @@ describe("battle progression", () => {
       bossHealth: 1,
       energy: 100,
       completedObjectiveIds: Array.from({ length: 10 }, (_, index) => `midterm-objective-${index}`),
-      coveredSubjects: ["chinese", "math"] as const,
+      coveredSubjects: ["chinese", "math"] as ("chinese" | "math")[],
     };
     const skill = useBattleSkill(nearlyReady, "finalBurst");
     expect(skill.used).toBe(true);
