@@ -7,11 +7,9 @@ export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-sco
 export type CityNpcId = "city-scribe" | "city-engineer" | "city-ambassador";
 export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-guide";
 export type TrialNpcId = "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
-export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
+export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
-  | "accept" | "later" | "startMath" | "briefed" | "startVillageQuest"
-  | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
-  | "recordObservation" | "recordSupplies" | "recordSignal"
+  | "accept" | "later" | "startMath" | "startVillageQuest"
   | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "startHeritageChineseQuest" | "startHeritageMathQuest" | "startHeritageEnglishQuest" | "recordHeritageInscription" | "startTrialChineseQuest" | "startTrialMathQuest" | "startTrialEnglishQuest" | "startFinalTrial" | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
 
 export const CORRECT_ANSWER = 4;

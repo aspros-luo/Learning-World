@@ -214,9 +214,6 @@ export const useGame = create<GameState>()(
           return;
         }
         const campaignQuestByAction = {
-          startChineseQuest: "ch1-chinese-observation",
-          startMathQuest: "ch1-math-number-tools",
-          startEnglishQuest: "ch1-english-first-contact",
           startForestChineseQuest: "ch2-chinese-reading",
           startForestMathQuest: "ch2-math-patterns",
           startForestEnglishQuest: "ch2-english-world",
@@ -236,11 +233,8 @@ export const useGame = create<GameState>()(
           set({ dialog: null });
           return;
         }
-        if (a === "recordObservation" || a === "recordSupplies" || a === "recordSignal" || a === "recordForestPattern" || a === "recordCityBlueprint" || a === "recordHeritageInscription") {
+        if (a === "recordForestPattern" || a === "recordCityBlueprint" || a === "recordHeritageInscription") {
           const clueByAction = {
-            recordObservation: "village-observation",
-            recordSupplies: "supply-manifest",
-            recordSignal: "distant-message",
             recordForestPattern: "forest-pattern-observation",
             recordCityBlueprint: "city-blueprint-observation",
             recordHeritageInscription: "heritage-inscription-observation",
@@ -248,14 +242,7 @@ export const useGame = create<GameState>()(
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
         } else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
-        else if (a === "briefed" && s.stage === "solved") {
-          const profileState = useProfiles.getState();
-          const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-          if (profile?.campaignProgress.crossedBridge) {
-            profileState.briefCampaign();
-            set({ lighthouseBriefed: true, dialog: null });
-          } else set({ dialog: null });
-        } else if (a === "startMath") {
+else if (a === "startMath") {
           set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
       },
