@@ -4,6 +4,7 @@ import type {Exercise} from "./types";
 const exercise=(phase:Exercise["phase"],context:string):Exercise=>({id:`e-${phase}-${context}`,objectiveId:"ma-decimal-multiply",subject:"math",phase,context,prompt:"2.4 × 3 = ?",answer:{kind:"number",accepted:[7.2]},hint:"把2.4看作24个十分之一。",explanation:"24个十分之一乘3是72个十分之一，即7.2。"});
 describe("learning engine",()=>{
 it("checks numeric, choice and normalized text answers",()=>{expect(evaluateAnswer({kind:"number",accepted:[7.2],tolerance:.01},"7.20")).toBe(true);expect(evaluateAnswer({kind:"choice",accepted:["b"]},"a")).toBe(false);expect(evaluateAnswer({kind:"text",accepted:["Hello"]}," hello ")).toBe(true);});
+it("allows an explicitly completed response rubric without pretending to parse free-form meaning",()=>{const writing:Exercise={...exercise("apply","forest-story"),answer:{kind:"text",accepted:[]},responseRubric:{intro:"检查故事是否讲清楚。",criteria:[{id:"order",label:"顺序清楚"}],exemplar:"示例表达。"}};expect(createAttempt(writing,"勇士救了小鸟。",1000).correct).toBe(false);expect(createAttempt(writing,"勇士救了小鸟。",1000,true).correct).toBe(true);});
 it("does not confuse game rewards or one correct answer with mastery",()=>{const a=createAttempt(exercise("understand","garden"),"7.2",1000);const r=recordAttempt(emptyLearningRecord,a);expect(r.objectives["ma-decimal-multiply"]?.status).toBe("review");expect(r.objectives["ma-decimal-multiply"]?.masteredAt).toBeNull();});
 it("recommends an unlocked phase even when content is not ordered by phase",()=>{
  const understand=exercise("understand","garden");
