@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { ForestWorld } from "./ForestWorld";
 import { CityWorld } from "./CityWorld";
+import { HeritageWorld } from "./HeritageWorld";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isCampaignClueAvailable, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
@@ -589,6 +590,7 @@ export function World() {
   );
   if (activeChapterId === "ch2") return <ForestWorld />;
   if (activeChapterId === "ch3") return <CityWorld />;
+  if (activeChapterId === "ch4") return <HeritageWorld />;
   return (
     <group>
       <Ground />
