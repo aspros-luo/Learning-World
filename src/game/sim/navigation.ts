@@ -1,6 +1,6 @@
 import { getCampaignQuestsForChapter, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES } from "./world";
+import { BRIDGE, CITY_BLUEPRINT_BOARD, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, OBSERVATION_BOARD, SIGNAL_BEACON, SUPPLY_CRATES, TRIAL_NPCS } from "./world";
 
 export interface QuestWaypoint {
   x: number;
@@ -11,6 +11,14 @@ export interface QuestWaypoint {
 /** Resolves the next physical destination from story and per-learner campaign state. */
 export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress): QuestWaypoint | null {
   if (campaign.activeQuestId) return null;
+  if (campaign.activeChapterId === "ch5") {
+    if (campaign.finalTrialCompleted) return null;
+    const nextQuest = getCampaignQuestsForChapter("ch5").find((quest) => !campaign.completedQuestIds.includes(quest.id));
+    if (nextQuest?.id === "ch5-chinese-synthesis") return { ...TRIAL_NPCS["trial-archivist"], label: "找星辰档案员" };
+    if (nextQuest?.id === "ch5-math-synthesis") return { ...TRIAL_NPCS["trial-engineer"], label: "找资源调度工程师" };
+    if (nextQuest?.id === "ch5-english-synthesis") return { ...TRIAL_NPCS["trial-envoy"], label: "找远征交流使者" };
+    return { ...TRIAL_NPCS["star-guardian"], label: "接受星辰最终试炼" };
+  }
   if (campaign.activeChapterId === "ch4") {
     if (isChapterComplete(campaign, "ch4")) return null;
     const nextQuest = getCampaignQuestsForChapter("ch4").find((quest) =>
