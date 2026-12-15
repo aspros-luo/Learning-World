@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
+import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
@@ -14,6 +15,7 @@ import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, type BattleS
 
 const exercises = pack.exercises as unknown as Exercise[];
 const bossExercises = bossPack.exercises as unknown as Exercise[];
+const knowledgeCards = knowledgePack.cards as KnowledgeCard[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
 const phaseNames: Record<LearningPhase, string> = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
 
@@ -37,6 +39,7 @@ export function LearningStudio() {
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
+  const [knowledgeCardOpen, setKnowledgeCardOpen] = useState(false);
   const [newName, setNewName] = useState("");
   const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
 
@@ -177,6 +180,7 @@ export function LearningStudio() {
     setAnswer("");
     setFeedback(null);
     setShowHint(false);
+    setKnowledgeCardOpen(false);
   }, [exercise?.id, activeId]);
 
   useEffect(() => {
@@ -184,6 +188,7 @@ export function LearningStudio() {
   }, [activeQuest?.id, activeBossId, activeId]);
 
   const progress = profile?.record.objectives[exercise?.objectiveId ?? ""];
+  const knowledgeCard = exercise ? knowledgeCards.find((card) => card.objectiveId === exercise.objectiveId) : undefined;
   const masteredCount = profile
     ? Object.values(profile.record.objectives).filter((item) => item.status === "mastered").length
     : 0;
@@ -252,6 +257,7 @@ export function LearningStudio() {
     setOpen(false);
     setLearningOpen(false);
     setCompletedQuestTitle(null);
+    setKnowledgeCardOpen(false);
     resetAnswer();
   };
 
@@ -417,6 +423,21 @@ export function LearningStudio() {
                       </div>
                       <p className="mt-1 text-xs text-muted-foreground">每个知识目标只计入一次；期中、期末挑战还要求覆盖语文、数学和英语。</p>
                     </section>
+                  )}
+                  {!activeBoss && knowledgeCard && (
+                    <div className="mt-3">
+                      <button className="btn-secondary text-sm" onClick={() => setKnowledgeCardOpen(!knowledgeCardOpen)}>
+                        {knowledgeCardOpen ? "收起知识卡" : "📖 查看知识卡"}
+                      </button>
+                      {knowledgeCardOpen && (
+                        <section className="mt-2 rounded-xl border border-primary/20 bg-muted p-3" aria-label={knowledgeCard.title}>
+                          <h3 className="font-semibold">{knowledgeCard.title}</h3>
+                          <p className="mt-2 text-sm">{knowledgeCard.summary}</p>
+                          <p className="mt-2 text-sm"><strong>记住：</strong>{knowledgeCard.remember}</p>
+                          <p className="mt-2 text-sm text-muted-foreground"><strong>例子：</strong>{knowledgeCard.example}</p>
+                        </section>
+                      )}
+                    </div>
                   )}
                   <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
