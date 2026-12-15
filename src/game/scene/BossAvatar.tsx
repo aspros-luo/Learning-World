@@ -4,9 +4,11 @@ import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useProfiles } from "../learning/profiles";
 import { getAvailableBosses, getBoss, getBossPhase } from "../battle/system";
+import { STORM_ALTAR } from "../sim/world";
 
 const bossColors: Record<string, string> = {
   "ch1-bridge-guardian": "#9b8063",
+  "ch1-storm-guardian-advanced": "#6572c5",
   "ch2-thorn-guardian": "#5f9b57",
   "ch2-forest-warden": "#347b54",
   "grade5-midterm-guardian": "#b88745",
@@ -20,7 +22,7 @@ export function BossAvatar() {
   const battle = profile?.battleProgress;
   const completed = profile?.campaignProgress.completedQuestIds ?? [];
   const chapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
-  const position: [number, number, number] = chapterId === "ch1" ? [12, 0, -10]
+  const position: [number, number, number] = chapterId === "ch1" ? [STORM_ALTAR.x, 0, STORM_ALTAR.z]
     : chapterId === "ch2" ? [10, 0, -13]
       : chapterId === "ch3" ? [15, 0, 4]
         : chapterId === "ch4" ? [15, 0, 4]
