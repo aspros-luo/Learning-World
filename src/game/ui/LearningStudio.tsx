@@ -98,10 +98,15 @@ export function LearningStudio() {
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
       const nextBossExercise = nextExercise(
-        exercises.filter((item) => activeBossObjectiveIds.includes(item.objectiveId) && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId)),
+        exercises.filter((item) => activeBossObjectiveIds.includes(item.objectiveId)
+          && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
+          && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId)),
         record,
         subject,
-      ) ?? exercises.find((item) => activeBossObjectiveIds.includes(item.objectiveId) && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId) && canAttemptExercise(item, record));
+      ) ?? exercises.find((item) => activeBossObjectiveIds.includes(item.objectiveId)
+        && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
+        && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId)
+        && canAttemptExercise(item, record));
       if (nextBossExercise) {
         setSubject(nextBossExercise.subject);
         setSelected(nextBossExercise.id);
@@ -125,12 +130,14 @@ export function LearningStudio() {
         ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
         : learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)) &&
       (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(exercise.objectiveId)) &&
+      (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase) &&
       canAttemptExercise(exercise, record),
     );
   }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), profile?.record]);
   const subjectExercises = exercises.filter((exercise) =>
     exercise.subject === subject &&
-    (learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)),
+    (learningObjectiveIds.length === 0 || learningObjectiveIds.includes(exercise.objectiveId)) &&
+    (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
   const record = profile?.record ?? emptyLearningRecord;
   const recommendedExercise = useMemo(() => {
