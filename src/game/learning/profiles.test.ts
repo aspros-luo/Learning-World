@@ -102,13 +102,14 @@ describe("learner profile progress", () => {
         campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
       })),
     }));
+    const recordBefore = useProfiles.getState().profiles[0]!.record;
     useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
     useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math");
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-storm-guardian-advanced");
     useProfiles.getState().abandonBoss();
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
     expect(useProfiles.getState().profiles[0]?.battleProgress.defeatedBossIds).toEqual([]);
-    expect(useProfiles.getState().profiles[0]?.record.objectives["ma5-u2-kp01"]).toBeDefined();
+    expect(useProfiles.getState().profiles[0]?.record).toEqual(recordBefore);
     useProfiles.getState().startBoss("ch1-bridge-guardian");
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
   });

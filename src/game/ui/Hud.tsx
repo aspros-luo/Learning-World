@@ -213,7 +213,10 @@ function QuestTracker() {
       : nextChapterQuest?.id === "ch2-english-world" ? "去找森林向导，完成访客记录"
         : "知识森林的本次远征已完成";
   const villageNpcName = nextChapterQuest?.npcId === "librarian" ? "图书管理员"
-    : nextChapterQuest?.npcId === "keeper" ? "驿站联络员" : "村长";
+    : nextChapterQuest?.npcId === "keeper" ? "驿站联络员"
+      : nextChapterQuest?.npcId === "carpenter" ? "木匠"
+        : nextChapterQuest?.npcId === "scribe" ? "村庄记录员"
+          : nextChapterQuest?.npcId === "merchant" ? "集市商贩" : "村长";
   const campaignObjective = activeQuest
     ? `完成主线课程：${activeQuest.title}`
     : chapterComplete
