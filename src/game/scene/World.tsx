@@ -436,11 +436,14 @@ function StormGuardian() {
   const campaign = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress ?? initialCampaignProgress,
   );
+  const defeatedBossIds = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.battleProgress.defeatedBossIds ?? [],
+  );
   const allLessonsComplete = getCampaignQuestsForChapter("ch1").every((quest) =>
     campaign.completedQuestIds.includes(quest.id),
   );
-  const defeated = isChapterComplete(campaign, "ch1");
-  const awakened = allLessonsComplete && !defeated;
+  const bothBossModesDefeated = ["ch1-bridge-guardian", "ch1-storm-guardian-advanced"].every((id) => defeatedBossIds.includes(id));
+  const awakened = allLessonsComplete && !bothBossModesDefeated;
   const orb = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (!orb.current) return;
@@ -474,7 +477,7 @@ function StormGuardian() {
         )}
       </group>
       <Html position={[0, 4.15, 0]} center distanceFactor={14} zIndexRange={[5, 0]}>
-        <div className="world-label">{awakened ? "⚡ 暴雨守卫 · 章节 Boss" : defeated ? "风暴已平息" : "沉睡的风暴核心"}</div>
+        <div className="world-label">{awakened ? "⚡ 暴雨守卫 · 章节 Boss" : "风暴已平息"}</div>
       </Html>
     </group>
   );
