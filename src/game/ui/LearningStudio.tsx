@@ -6,6 +6,7 @@ import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, KnowledgeCard, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
+import { calculateCityArea } from "../learning/city-geometry";
 import { useGame } from "../store";
 import {
   getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
@@ -84,11 +85,7 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   };
   const lesson = lessons[objectiveId];
   if (!lesson) return null;
-  const area = objectiveId === "ma5-u6-kp01" ? base * height
-    : objectiveId === "ma5-u6-kp02" ? base * height / 2
-      : objectiveId === "ma5-u6-kp03" ? (upperBase + base) * height / 2
-        : objectiveId === "ma5-u6-kp04" ? base * height + base * triangleHeight / 2
-          : gridSide * gridSide * gridCount;
+  const area = calculateCityArea(objectiveId, { base, height, upperBase, triangleHeight, gridSide, gridCount }) ?? 0;
   const formula = objectiveId === "ma5-u6-kp01" ? "底 × 高"
     : objectiveId === "ma5-u6-kp02" ? "底 × 高 ÷ 2"
       : objectiveId === "ma5-u6-kp03" ? "(上底 + 下底) × 高 ÷ 2"
