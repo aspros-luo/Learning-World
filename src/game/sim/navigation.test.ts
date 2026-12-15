@@ -4,7 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { CITY_NPCS, FOREST_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
+import { CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
 
 describe("guided campaign navigation", () => {
   it("guides a new player through the bridge repair opening", () => {
@@ -91,6 +91,30 @@ describe("guided campaign navigation", () => {
     expect(isCampaignClueAvailable(collected, "city-blueprint-observation")).toBe(false);
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, collected))
       .toMatchObject({ ...CITY_NPCS["city-scribe"], label: expect.stringContaining(cityQuests[1]!.title) });
+  });
+
+  it("guides the learner to the City Colossus only after all seven city commissions", () => {
+    const previousQuests = ["ch1", "ch2"].flatMap(getCampaignQuestsForChapter);
+    const cityQuests = getCampaignQuestsForChapter("ch3");
+    const base = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch3",
+      bossClearedChapterIds: ["ch1", "ch2"],
+      completedQuestIds: previousQuests.map((quest) => quest.id),
+    };
+    const beforeFinalLesson = {
+      ...base,
+      completedQuestIds: [...base.completedQuestIds, ...cityQuests.slice(0, -1).map((quest) => quest.id)],
+    };
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, beforeFinalLesson))
+      .toMatchObject({ ...CITY_NPCS["city-ambassador"], label: expect.stringContaining(cityQuests[cityQuests.length - 1]!.title) });
+    const allLessonsComplete = {
+      ...base,
+      completedQuestIds: [...base.completedQuestIds, ...cityQuests.map((quest) => quest.id)],
+    };
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, allLessonsComplete))
+      .toMatchObject({ ...CITY_COLOSSUS_ARENA, label: "前往齿轮巨像，选择基础或进阶挑战" });
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, markCampaignBossDefeated(allLessonsComplete, "ch3"))).toBeNull();
   });
 
   it("keeps the final guardian as the final chapter waypoint until its Boss is defeated", () => {
