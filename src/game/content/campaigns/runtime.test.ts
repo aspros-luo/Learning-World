@@ -360,7 +360,7 @@ describe("campaign runtime", () => {
     const quests = getCampaignQuestsForChapter("ch5");
     const exerciseObjectives = new Set(starterExercises.map((exercise) => exercise.objectiveId));
     const activityIds = quests.flatMap((quest) => getQuestObjectiveIds(quest));
-    expect(activityIds).toHaveLength(6);
+    expect(activityIds).toEqual(["zh5-u1-kp02", "ma5-u3-kp01", "en5-expression"]);
     for (const objectiveId of activityIds) {
       const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
       expect(exerciseObjectives.has(objectiveId), objectiveId).toBe(true);
