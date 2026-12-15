@@ -48,8 +48,9 @@ describe("battle progression", () => {
   });
 
   it("provides distinct assessment scope for chapter, midterm, and final bosses", () => {
-    expect(getBossObjectiveIds("ch1-bridge-guardian").length).toBeGreaterThan(0);
+    expect(getBossObjectiveIds("ch1-bridge-guardian")).toHaveLength(5);
     expect(getBossObjectiveIds("grade5-midterm-guardian")).toEqual(expect.arrayContaining(getBossObjectiveIds("ch1-bridge-guardian")));
+    expect(getBossObjectiveIds("grade5-final-guardian")).toHaveLength(74);
     expect(getBossObjectiveIds("grade5-final-guardian").length).toBeGreaterThan(getBossObjectiveIds("grade5-midterm-guardian").length);
   });
 
