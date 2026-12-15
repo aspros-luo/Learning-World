@@ -32,7 +32,7 @@ describe("bridge repair and village story rules", () => {
     expect(dialog.choices[0]?.action).toBe("startChapterQuest");
   });
 
-  it("moves to the librarian after the first math lesson without a clue-board detour", () => {
+  it("moves to the village record station after the first math lesson without a clue-board detour", () => {
     const ready = { ...initialCampaignProgress, crossedBridge: true };
     const progress = completeQuest(startQuest(ready, "ch1-math-number-tools"), "ch1-math-number-tools");
     const dialog = getDialog("scribe", "solved", progress);
