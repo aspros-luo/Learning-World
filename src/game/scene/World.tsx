@@ -387,13 +387,13 @@ function MarketStall({ x, z, index, open, festivalReady }: {
           {[-0.65, 0, 0.65].map((px, i) => (
             <mesh key={px} position={[px, 1.08, 0]} castShadow>
               <sphereGeometry args={[0.22, 10, 8]} />
-              <meshStandardMaterial color={["#d95b42", "#e6b94f", "#79a84b"][i]} flatShading />
+              <meshStandardMaterial color={["#d95b42", "#e6b94f", "#79a84b"][i] ?? "#d95b42"} flatShading />
             </mesh>
           ))}
           {festivalReady && [-0.8, 0, 0.8].map((px, i) => (
             <mesh key={px} position={[px, 2.85, 0.12]} castShadow>
               <octahedronGeometry args={[0.16, 0]} />
-              <meshStandardMaterial color={["#f2c84b", "#e77b9a", "#7dc6db"][i]} emissive={["#f2c84b", "#e77b9a", "#7dc6db"][i]} emissiveIntensity={0.35} />
+              <meshStandardMaterial color={["#f2c84b", "#e77b9a", "#7dc6db"][i] ?? "#f2c84b"} emissive={["#f2c84b", "#e77b9a", "#7dc6db"][i] ?? "#f2c84b"} emissiveIntensity={0.35} />
             </mesh>
           ))}
         </>
@@ -416,14 +416,14 @@ function VillageMarket() {
   return (
     <group>
       {MARKET_STALLS.map((stall, index) => (
-        <MarketStall key={index} {...stall} index={index} open={marketOpen} festivalReady={festivalReady} />
+        <MarketStall key={index} x={stall.x} z={stall.z} index={index} open={marketOpen} festivalReady={festivalReady} />
       ))}
       {festivalReady && (
         <group position={[21.2, 0, 8.1]}>
           {[-1, 0, 1].map((offset, index) => (
             <mesh key={offset} position={[offset * 0.75, 2.1 + (index % 2) * 0.2, 0]} castShadow>
               <octahedronGeometry args={[0.18, 0]} />
-              <meshStandardMaterial color={["#f2c84b", "#e77b9a", "#7dc6db"][index]} emissive={["#f2c84b", "#e77b9a", "#7dc6db"][index]} emissiveIntensity={0.4} />
+              <meshStandardMaterial color={["#f2c84b", "#e77b9a", "#7dc6db"][index] ?? "#f2c84b"} emissive={["#f2c84b", "#e77b9a", "#7dc6db"][index] ?? "#f2c84b"} emissiveIntensity={0.4} />
             </mesh>
           ))}
         </group>
