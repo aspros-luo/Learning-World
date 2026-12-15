@@ -29,7 +29,7 @@ describe("bridge repair and village story rules", () => {
     const dialog = getDialog("carpenter", "solved", { ...initialCampaignProgress, crossedBridge: true });
     expect(dialog.name).toBe("木匠");
     expect(dialog.lines.join(" ")).toContain("木料");
-    expect(dialog.choices[0]?.action).toBe("startVillageQuest");
+    expect(dialog.choices[0]?.action).toBe("startChapterQuest");
   });
 
   it("moves to the librarian after the first math lesson without a clue-board detour", () => {

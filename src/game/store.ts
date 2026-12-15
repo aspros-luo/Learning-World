@@ -205,10 +205,10 @@ export const useGame = create<GameState>()(
           s.startFinalTrial();
           return;
         }
-        if (a === "startVillageQuest") {
+        if (a === "startChapterQuest") {
           const profileState = useProfiles.getState();
           const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-          const nextQuest = profile ? getNextCampaignQuest(profile.campaignProgress, "ch1") : undefined;
+          const nextQuest = profile ? getNextCampaignQuest(profile.campaignProgress) : undefined;
           if (nextQuest) s.startCampaignQuest(nextQuest.id);
           set({ dialog: null });
           return;

@@ -9,7 +9,7 @@ export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-gu
 export type TrialNpcId = "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
 export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
-  | "accept" | "later" | "startMath" | "startVillageQuest"
+  | "accept" | "later" | "startMath" | "startChapterQuest"
   | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "startHeritageChineseQuest" | "startHeritageMathQuest" | "startHeritageEnglishQuest" | "recordHeritageInscription" | "startTrialChineseQuest" | "startTrialMathQuest" | "startTrialEnglishQuest" | "startFinalTrial" | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
 
 export const CORRECT_ANSWER = 4;
@@ -82,6 +82,61 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
   const progress = campaignProgress;
   const completed = (id: string) => !!progress?.completedQuestIds.includes(id);
 
+  const chapterNpcNames: Record<string, string> = {
+    "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导",
+    "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者",
+    "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导",
+    "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者",
+  };
+  const chapterNpcIds: Record<string, string[]> = {
+    ch2: ["forest-archivist", "forest-naturalist", "forest-scout"],
+    ch3: ["city-scribe", "city-engineer", "city-ambassador"],
+    ch4: ["heritage-poet", "heritage-surveyor", "heritage-guide"],
+    ch5: ["trial-archivist", "trial-engineer", "trial-envoy"],
+  };
+  const chapterHandoffs: Record<string, { npcId: string; name: string; lines: string[]; action: DialogAction }> = {
+    ch2: { npcId: "forest-scout", name: "森林向导", lines: ["森林信标已经修复，失联商队也安全离开了。", "城市中继站收到了森林信号，下一段线索指向智慧之城。"], action: "enterCity" },
+    ch3: { npcId: "city-ambassador", name: "国际交流使者", lines: ["城市中继站重新连接，居民也找回了协作的办法。", "遗迹坐标已经解码，下一站是诗与文明的古老遗迹。"], action: "enterHeritage" },
+    ch4: { npcId: "heritage-guide", name: "文明遗迹向导", lines: ["古代观测台已经恢复，星辰网络的起源终于清楚了。", "最后的坐标指向星辰试炼场，全年远征即将迎来最后一节课。"], action: "enterFinalTrial" },
+  };
+
+  if (progress && chapterNpcIds[progress.activeChapterId]?.includes(npc)) {
+    const chapterId = progress.activeChapterId;
+    const names = chapterNpcNames;
+    const handoff = chapterHandoffs[chapterId];
+    if (isChapterComplete(progress, chapterId) && handoff?.npcId === npc) {
+      return { name: handoff.name, lines: handoff.lines, choices: [{ label: "前往下一章", action: handoff.action }] };
+    }
+    const nextQuest = getNextCampaignQuest(progress);
+    if (progress.activeQuestId) {
+      return {
+        name: names[npc] ?? "任务伙伴",
+        lines: ["先完成手上的课程吧！学习手册会记录你的学习进度，完成后我们再继续远征。"],
+        choices: [{ label: "我会继续完成", action: "close" }],
+      };
+    }
+    if (!nextQuest) {
+      return {
+        name: names[npc] ?? "任务伙伴",
+        lines: ["本章所有主线课程都完成了！现在是最后一节课，请打开章节挑战，自由选择基础或进阶 Boss。"],
+        choices: [{ label: "打开 Boss 挑战", action: "close" }],
+      };
+    }
+    const targetNpc = nextQuest.npcId;
+    if (npc !== targetNpc) {
+      return {
+        name: names[npc] ?? "任务伙伴",
+        lines: [`当前主线是“${nextQuest.title}”。跟随黄色指引去找${targetNpc ? names[targetNpc] ?? "任务伙伴" : "下一位伙伴"}吧！`],
+        choices: [{ label: "知道了", action: "close" }],
+      };
+    }
+    return {
+      name: names[npc] ?? "任务伙伴",
+      lines: [...(nextQuest.dialogue?.intro ?? [nextQuest.storyBeat ?? nextQuest.title]), nextQuest.dialogue?.prompt ?? "一起完成这项委托吧！"],
+      choices: [{ label: "开始这节课", action: "startChapterQuest" }],
+    };
+  }
+
   if (progress && npc === "trial-archivist") {
     const done = completed("ch5-chinese-synthesis");
     return done
@@ -101,9 +156,11 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
       : { name: "远征交流使者", lines: ["The explorers are waiting for your report. 请读懂任务要求，组织关键信息，再用简单清楚的英语介绍远征成果。"], choices: [{ label: "领取英语综合委托", action: "startTrialEnglishQuest" }] };
   }
   if (progress && npc === "star-guardian") {
-    return isChapterComplete(progress, "ch5")
-      ? { name: "星辰守护者", lines: ["你击败了星辰知识守护者！五年级远征到这里告一段落。真正的学习仍会继续：回到学习手册，按计划完成延迟复习，让今天的能力留得更久。"], choices: [{ label: "完成五年级远征", action: "close" }] }
-      : { name: "星辰守护者", lines: ["全年学习委托已经完成。最后一节课就是综合 Boss：你可以自由选择基础或进阶版本，击败其中一个就能完成五年级远征。"], choices: [{ label: "打开 Boss 挑战", action: "close" }] };
+    if (isChapterComplete(progress, "ch5")) return { name: "星辰守护者", lines: ["你击败了星辰知识守护者！五年级远征到这里告一段落。真正的学习仍会继续：回到学习手册，按计划完成延迟复习，让今天的能力留得更久。"], choices: [{ label: "完成五年级远征", action: "close" }] };
+    const nextQuest = getNextCampaignQuest(progress, "ch5");
+    return nextQuest
+      ? { name: "星辰守护者", lines: [`远征档案还差最后几项。先完成“${nextQuest.title}”，再来迎接最后一节课。`], choices: [{ label: "继续完成主线", action: "close" }] }
+      : { name: "星辰守护者", lines: ["全年主线课程已经完成。最后一节课就是综合 Boss：你可以自由选择基础或进阶版本，击败其中一个就能完成五年级远征。"], choices: [{ label: "打开 Boss 挑战", action: "close" }] };
   }
   if (progress && npc === "heritage-inscription") {
     const recorded = !!progress.collectedClueIds.includes("heritage-inscription-observation");
