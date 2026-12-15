@@ -47,7 +47,6 @@ describe("campaign runtime", () => {
 
   it("teaches all twelve selected Chapter 1 objectives in mainline activities", () => {
     const activityIds = getCampaignQuests().flatMap(getQuestObjectiveIds);
-    expect(new Set(activityIds).size).toBe(12);
     expect(getCampaignQuests()).toHaveLength(10);
     expect(getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.includes("transfer"))).toHaveLength(3);
     expect(new Set(activityIds).size).toBe(12);
@@ -78,6 +77,20 @@ describe("campaign runtime", () => {
         expect(new Set(items.map((exercise) => exercise.context)).size).toBe(4);
       }
     }
+  });
+
+  it("requires the declared transfer phase for a transfer lesson", () => {
+    const quest = getCampaignQuests().find((item) => item.id === "ch1-english-caravan-reply")!;
+    const understandAndApply = (objectiveId: string): ObjectiveProgress => ({
+      ...ready(objectiveId), subject: "english", successfulPhases: ["understand", "apply"],
+    });
+    const transferred = (objectiveId: string): ObjectiveProgress => ({
+      ...understandAndApply(objectiveId), successfulPhases: ["understand", "apply", "transfer"],
+    });
+    const incomplete = Object.fromEntries(getQuestObjectiveIds(quest).map((id) => [id, understandAndApply(id)]));
+    const complete = Object.fromEntries(getQuestObjectiveIds(quest).map((id) => [id, transferred(id)]));
+    expect(isQuestActivityComplete(quest, incomplete)).toBe(false);
+    expect(isQuestActivityComplete(quest, complete)).toBe(true);
   });
 
   it("unlocks the village story in order after the bridge is crossed without clue detours", () => {
