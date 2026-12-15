@@ -64,3 +64,9 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
   if (!npcId || !CAMPAIGN_NPCS[npcId]) return null;
   return { ...CAMPAIGN_NPCS[npcId], label: `找${NPC_LABELS[npcId] ?? "任务伙伴"}：${nextQuest.title}` };
 }
+
+
+/** The City Colossus can only be challenged after the player reaches its arena. */
+export function isWithinCityColossusReach(position: { x: number; z: number }, radius = 3.2): boolean {
+  return Math.hypot(position.x - CITY_COLOSSUS_ARENA.x, position.z - CITY_COLOSSUS_ARENA.z) <= radius;
+}
