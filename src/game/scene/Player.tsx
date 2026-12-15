@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, TRIAL_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
@@ -61,7 +61,9 @@ export function Player() {
           ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, CITY_OBSTACLES, false)
           : activeChapterId === "ch4"
             ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, HERITAGE_OBSTACLES, false)
-            : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
+            : activeChapterId === "ch5"
+              ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, TRIAL_OBSTACLES, false)
+              : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
       playerLive.x = next.x; playerLive.z = next.z;
       const target = Math.atan2(mx, mz);
       let d = target - playerLive.rot;
@@ -96,7 +98,8 @@ export function Player() {
       const forestNpc = id.startsWith("forest-");
       const cityNpc = id.startsWith("city-");
       const heritageNpc = id.startsWith("heritage-");
-      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : forestNpc || cityNpc || heritageNpc) return;
+      const trialNpc = id.startsWith("trial-") || id === "star-guardian";
+      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : forestNpc || cityNpc || heritageNpc || trialNpc) return;
       if (id === "observation-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation")) return;
       if (id === "supply-crates" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest")) return;
       if (id === "signal-beacon" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message")) return;
