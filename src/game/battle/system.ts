@@ -63,7 +63,7 @@ export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; description: 
 export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-bridge-guardian", chapterId: "ch1", title: "暴雨守卫", subtitle: "晨光村综合课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredPhase: "apply",
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply", scenarioTitle: "风暴救援行动", scenarioDescription: "风暴守卫封住了山谷出口。你需要读懂村庄调查记录和互助公约，理解商队发来的英文求援讯息，再核算木料与补给，帮助商队安全返回。语文、英语和数学会在同一场救援中交替发挥作用。",
     requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"],
     maxHealth: 110, rewardXp: 80, rewardCoins: 35, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8,
   },
