@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
+import bossPack from "../learning/grade-5-boss.json";
 import type { Exercise, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
@@ -12,6 +13,7 @@ import { getQuestWaypoint } from "../sim/navigation";
 import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, type BattleSkillId } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
+const bossExercises = bossPack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
 const phaseNames: Record<LearningPhase, string> = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
 
@@ -98,16 +100,16 @@ export function LearningStudio() {
         : undefined;
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
-      const nextBossExercise = nextExercise(
-        exercises.filter((item) => activeBossObjectiveIds.includes(item.objectiveId)
-          && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
-          && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId)),
-        record,
-        subject,
-      ) ?? exercises.find((item) => activeBossObjectiveIds.includes(item.objectiveId)
-        && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
-        && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId)
-        && canAttemptExercise(item, record));
+      const orderedObjectiveIds = activeBoss?.assessmentObjectiveOrder ?? activeBossObjectiveIds;
+      const nextObjectiveId = orderedObjectiveIds.find((id) =>
+        !profile?.battleProgress.completedObjectiveIds.includes(id),
+      );
+      const nextBossExercise = bossExercises.find((item) =>
+        item.objectiveId === nextObjectiveId
+        && item.assessmentDifficulty === activeBoss?.difficulty
+        && item.phase === activeBoss?.requiredPhase
+        && canAttemptExercise(item, record),
+      );
       if (nextBossExercise) {
         setSubject(nextBossExercise.subject);
         setSelected(nextBossExercise.id);
@@ -120,13 +122,15 @@ export function LearningStudio() {
     setFeedback(null);
     setBattleFeedback(null);
     setShowHint(false);
-  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|")]);
+  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|"), profile?.record]);
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
     const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, record.objectives) : null;
-    return exercises.filter((exercise) =>
+    const sourceExercises = activeBoss ? bossExercises : exercises;
+    return sourceExercises.filter((exercise) =>
       exercise.subject === subject &&
+      (!activeBoss || exercise.assessmentDifficulty === activeBoss.difficulty) &&
       (activeQuest
         ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
         : learningObjectiveIds.includes(exercise.objectiveId)) &&
@@ -135,9 +139,11 @@ export function LearningStudio() {
       canAttemptExercise(exercise, record),
     );
   }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), profile?.record]);
-  const subjectExercises = exercises.filter((exercise) =>
+  const sourceExercises = activeBoss ? bossExercises : exercises;
+  const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
     learningObjectiveIds.includes(exercise.objectiveId) &&
+    (!activeBoss || exercise.assessmentDifficulty === activeBoss.difficulty) &&
     (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
   const record = profile?.record ?? emptyLearningRecord;
@@ -192,8 +198,9 @@ export function LearningStudio() {
     const nextAvailableExercise = activeQuest && pendingStep
       ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, currentRecord))
       : nextExercise(
-          exercises.filter((item) => item.subject === nextSubject
+          (activeBoss ? bossExercises : exercises).filter((item) => item.subject === nextSubject
             && learningObjectiveIds.includes(item.objectiveId)
+            && (!activeBoss || item.assessmentDifficulty === activeBoss.difficulty)
             && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
             && (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))),
           currentRecord,
@@ -323,7 +330,7 @@ export function LearningStudio() {
                 <button
                   key={item}
                   className={subject === item ? "btn-primary" : "btn-secondary"}
-                  disabled={!!activeQuestSubject && item !== activeQuestSubject}
+                  disabled={!!activeBossId || (!!activeQuestSubject && item !== activeQuestSubject)}
                   onClick={() => changeSubject(item)}
                   title={activeQuestSubject && item !== activeQuestSubject ? "请先完成当前学习委托" : undefined}
                 >
