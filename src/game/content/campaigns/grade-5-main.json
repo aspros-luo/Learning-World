@@ -148,14 +148,14 @@
           ],
           "masteryGate": true,
           "npcId": "scribe",
-          "storyBeat": "村庄记录员整理雨后记录时，发现一张被雨水打湿的商队短讯。你需要读懂其中的问候和关键信息，确认商队是否安全。",
+          "storyBeat": "村庄记录员整理雨后记录时，发现一张被雨水打湿的商队短讯。你要读懂其中的问候和关键信息，确认商队是否安全；短讯末尾还提到暴雨前山谷深处出现过一道异常闪光。",
           "dialogue": {
             "intro": [
               "整理记录时，我在湿透的木箱里发现了一张纸条。上面有几句英文，落款是失联商队。",
               "我们先读懂他们的问候和关键词，确认他们是否安全，再决定怎样回复。"
             ],
             "prompt": "Read the message. Find the key words and understand the caravan's situation.",
-            "completed": "短讯里说商队暂时安全，但被山洪困在河谷另一侧。我们需要通过驿站给他们回信。"
+            "completed": "短讯里说商队暂时安全，但被山洪困在河谷另一侧。他们还提到暴雨前山谷深处出现过一道不寻常的闪光。我们需要通过驿站给他们回信。"
           },
           "requiredActivityPhases": [
             "understand",
@@ -198,7 +198,7 @@
         {
           "id": "ch1-english-caravan-reply",
           "subject": "english",
-          "title": "驿站回信：帮助商队找到回村路线",
+          "title": "驿站回信：确认补给并回应商队",
           "learningGoals": [
             "在新的交流情境中迁移常见词汇和问候表达，理解对方需求并作出恰当回应。"
           ],
@@ -217,14 +217,14 @@
           ],
           "masteryGate": true,
           "npcId": "keeper",
-          "storyBeat": "商队再次发来讯息：他们需要确认饮水补给，也想知道如何礼貌地向接应村民打招呼。你要运用刚学会的英语完成回信。",
+          "storyBeat": "商队回信询问补给，队长也向你问候。你需要读懂清单中的关键词，并用礼貌的英语回应，让双方建立联系，为商队返村做好准备。",
           "dialogue": {
             "intro": [
-              "商队已经收到你的第一封回信。他们又发来一条短讯，询问饮水补给，并向接应的村民表达问候。",
-              "这次没有现成范例，试着独立理解关键词，并选择自然、礼貌的回应。"
+              "驿站联络员收到商队的第二条讯息：“We have water, but we need food.” 队长也向你问候。",
+              "先读懂补给清单中的关键词，再选择自然、礼貌的回应。清楚的沟通能帮助商队做好返村准备。"
             ],
-            "prompt": "Reply to the caravan. Understand the key word and choose a friendly response.",
-            "completed": "商队确认了补给需求，也收到了友好的问候。他们决定沿河谷小路返回晨光村。"
+            "prompt": "Reply to the caravan. Confirm what they need and answer the greeting politely.",
+            "completed": "你确认了商队还需要食物，也用礼貌的问候回复了队长。驿站重新建立了联系，商队决定沿河谷小路安全返回晨光村。"
           }
         },
         {
