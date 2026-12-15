@@ -4,7 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { FOREST_NPCS, NPCS, STORM_ALTAR, TRIAL_NPCS } from "./world";
+import { FOREST_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
 
 describe("guided campaign navigation", () => {
   it("guides a new player through the bridge repair opening", () => {
@@ -25,7 +25,7 @@ describe("guided campaign navigation", () => {
       expect(getQuestWaypoint(solved, campaign)).toBeNull();
       campaign = completeQuest(campaign, quest.id);
     }
-    expect(getQuestWaypoint(solved, campaign)).toMatchObject({ x: STORM_ALTAR.x - 2.2, z: STORM_ALTAR.z, label: "前往风暴核心，选择 Boss 难度" });
+    expect(getQuestWaypoint(solved, campaign)).toMatchObject({ x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" });
     expect(campaign.collectedClueIds).toEqual([]);
     expect(getQuestWaypoint(solved, markCampaignBossDefeated(campaign, "ch1"))).toMatchObject({
       ...NPCS.keeper, label: "找驿站联络员，开启知识森林远征",
