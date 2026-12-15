@@ -80,6 +80,7 @@ describe("guided campaign navigation", () => {
     };
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, campaign))
       .toMatchObject({ ...CITY_NPCS["city-scribe"], label: expect.stringContaining(cityQuests[0]!.title) });
+    campaign = startQuest(campaign, cityQuests[0]!.id);
     campaign = completeQuest(campaign, cityQuests[0]!.id);
     expect(isCampaignClueAvailable(campaign, "city-blueprint-observation")).toBe(true);
     // The optional board must not interrupt the three-lesson visit to the same NPC.
