@@ -496,20 +496,6 @@
       "context": "ch2-forest-position-sentence-apply",
       "contextText": "救援队只收到简短讯息。你需要用一个完整英语句子告诉他们：商队在古树附近。",
       "prompt": "请用英语写出“商队在古树旁”。",
-      "choices": [
-        {
-          "id": "b",
-          "label": "These am bird."
-        },
-        {
-          "id": "a",
-          "label": "This is a bird."
-        },
-        {
-          "id": "c",
-          "label": "It are bird."
-        }
-      ],
       "answer": {
         "kind": "text",
         "accepted": [
