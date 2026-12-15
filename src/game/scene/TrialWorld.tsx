@@ -94,7 +94,7 @@ export function TrialWorld() {
       <StarPillar x={-5} z={13} height={5.2} color="#6b9bd6" />
       <StarPillar x={5} z={-17} height={4.4} color="#9a80d4" />
       <StarPillar x={17} z={13} height={5.8} color="#5cabc1" />
-      <StarPillar x={17} z={-18} height={4.8} color="#d5a45b" />
+      <StarPillar x={-17} z={-18} height={4.8} color="#d5a45b" />
       <group position={[20, 0, -18]}>
         <mesh position={[0, 2.3, 0]} castShadow><torusGeometry args={[2.2, 0.35, 8, 6]} /><meshStandardMaterial color="#e4c875" metalness={0.35} roughness={0.45} /></mesh>
         <mesh position={[0, 0.2, 0]}><cylinderGeometry args={[2.7, 3.2, 0.4, 8]} /><meshStandardMaterial color="#82769d" flatShading /></mesh>
