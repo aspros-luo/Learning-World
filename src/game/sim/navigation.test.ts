@@ -3,7 +3,7 @@ import {
   collectCampaignClue, completeQuest, getCampaignQuests, getCampaignQuestsForChapter, initialCampaignProgress, isCampaignClueAvailable, markCampaignBossDefeated, startQuest,
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
-import { getQuestWaypoint } from "./navigation";
+import { getQuestWaypoint, isWithinCityColossusReach } from "./navigation";
 import { CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
 
 describe("guided campaign navigation", () => {
@@ -91,6 +91,13 @@ describe("guided campaign navigation", () => {
     expect(isCampaignClueAvailable(collected, "city-blueprint-observation")).toBe(false);
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, collected))
       .toMatchObject({ ...CITY_NPCS["city-scribe"], label: expect.stringContaining(cityQuests[1]!.title) });
+  });
+
+  it("requires physical arrival at the City Colossus arena before starting the chapter challenge", () => {
+    expect(isWithinCityColossusReach({ x: CITY_COLOSSUS_ARENA.x, z: CITY_COLOSSUS_ARENA.z })).toBe(true);
+    expect(isWithinCityColossusReach({ x: CITY_COLOSSUS_ARENA.x - 2.2, z: CITY_COLOSSUS_ARENA.z })).toBe(true);
+    expect(isWithinCityColossusReach({ x: CITY_NPCS["city-ambassador"].x, z: CITY_NPCS["city-ambassador"].z })).toBe(false);
+    expect(isWithinCityColossusReach({ x: -18, z: 0 })).toBe(false);
   });
 
   it("guides the learner to the City Colossus only after all seven city commissions", () => {
