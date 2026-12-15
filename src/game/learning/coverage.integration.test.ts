@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import campaign from "../content/campaigns/grade-5-main.json";
+import curriculum from "../content/curriculum/grade-5.json";
+import starterPack from "./grade-5-starter.json";
+import knowledgePack from "./grade-5-knowledge-cards.json";
+import bossPack from "./grade-5-boss.json";
+import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
+import { resolveBossAssessmentPool } from "./boss-assessment";
+import type { Exercise } from "./types";
+
+const exercises = starterPack.exercises as unknown as Exercise[];
+const assessments = bossPack.exercises as unknown as Exercise[];
+const chapter2 = campaign.chapters.find((chapter) => chapter.id === "ch2")!;
+const chapter2ObjectiveIds = [...new Set(chapter2.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+
+describe("Grade 5 curriculum integration", () => {
+  it("keeps all 74 curriculum objectives connected to campaign, exercises and handbook cards", () => {
+    const curriculumIds = curriculum.subjects.flatMap((subject) => [
+      ...subject.units.flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
+      ...(subject.languageObjectives ?? []).map((objective) => objective.id),
+    ]);
+    const campaignIds = [...new Set(campaign.chapters.flatMap((chapter) =>
+      chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
+    ))];
+    expect(curriculumIds).toHaveLength(74);
+    expect(campaignIds).toHaveLength(74);
+    expect(new Set(knowledgePack.cards.map((card) => card.objectiveId))).toEqual(new Set(curriculumIds));
+    expect(new Set(exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(curriculumIds));
+  });
+
+  it("provides four distinct learning phases and contexts for every mapped objective", () => {
+    const phases = ["understand", "apply", "transfer", "review"];
+    const objectiveIds = new Set(exercises.map((exercise) => exercise.objectiveId));
+    for (const objectiveId of objectiveIds) {
+      const items = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(items.map((exercise) => exercise.phase).sort(), objectiveId).toEqual([...phases].sort());
+      expect(new Set(items.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+    }
+  });
+
+  it("keeps the Forest Guardian's two difficulties tied to the complete Chapter 2 scope", () => {
+    expect(chapter2.quests).toHaveLength(9);
+    expect(chapter2ObjectiveIds).toHaveLength(22);
+    for (const bossId of ["ch2-forest-warden", "ch2-forest-warden-advanced"]) {
+      const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+      const objectiveIds = getBossObjectiveIds(bossId);
+      expect(new Set(objectiveIds)).toEqual(new Set(chapter2ObjectiveIds));
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
+      expect(pool.usesDedicatedPool).toBe(true);
+      expect(pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase)).toHaveLength(22);
+    }
+  });
+});
