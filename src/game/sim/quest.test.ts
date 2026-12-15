@@ -35,9 +35,9 @@ describe("bridge repair and village story rules", () => {
   it("moves to the librarian after the first math lesson without a clue-board detour", () => {
     const ready = { ...initialCampaignProgress, crossedBridge: true };
     const progress = completeQuest(startQuest(ready, "ch1-math-number-tools"), "ch1-math-number-tools");
-    const dialog = getDialog("librarian", "solved", progress);
-    expect(dialog.name).toBe("图书管理员");
-    expect(dialog.choices[0]?.action).toBe("startVillageQuest");
+    const dialog = getDialog("scribe", "solved", progress);
+    expect(dialog.name).toBe("村庄记录员");
+    expect(dialog.choices[0]?.action).toBe("startChapterQuest");
     expect(dialog.lines.join(" ")).toContain("观察记录");
   });
 
@@ -45,6 +45,22 @@ describe("bridge repair and village story rules", () => {
     const dialog = getDialog("keeper", "solved", { ...initialCampaignProgress, crossedBridge: true });
     expect(dialog.lines.join(" ")).toContain("修桥验收");
     expect(dialog.choices[0]?.action).toBe("close");
+  });
+
+  it("uses campaign metadata to sequence all expanded forest lessons at the correct NPC", () => {
+    const forestQuests = getCampaignQuestsForChapter("ch2");
+    let progress = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch2",
+      bossClearedChapterIds: ["ch1"],
+      completedQuestIds: getCampaignQuests().map((quest) => quest.id),
+    };
+    for (const quest of forestQuests) {
+      const dialog = getDialog(quest.npcId as "forest-archivist" | "forest-naturalist" | "forest-scout", "solved", progress);
+      expect(dialog.choices[0]?.action).toBe("startChapterQuest");
+      progress = completeQuest(startQuest(progress, quest.id), quest.id);
+    }
+    expect(progress.completedQuestIds).toEqual(expect.arrayContaining(forestQuests.map((quest) => quest.id)));
   });
 
   it("makes the Boss the last lesson after all seven mainline commissions", () => {

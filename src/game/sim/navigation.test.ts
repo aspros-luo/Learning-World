@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  completeQuest, getCampaignQuests, initialCampaignProgress, markCampaignBossDefeated, startQuest,
+  completeQuest, getCampaignQuests, getCampaignQuestsForChapter, initialCampaignProgress, markCampaignBossDefeated, startQuest,
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
@@ -42,14 +42,18 @@ describe("guided campaign navigation", () => {
       ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
       completedQuestIds: getCampaignQuests().map((quest) => quest.id),
     };
+    const firstForestQuest = getCampaignQuestsForChapter("ch2")[0]!;
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, ch2))
-      .toMatchObject({ ...FOREST_NPCS["forest-archivist"], label: "找森林档案员" });
+      .toMatchObject({ ...FOREST_NPCS["forest-archivist"], label: expect.stringContaining(firstForestQuest.title) });
   });
 
   it("does not hand off from Chapter 2 until its Boss is defeated", () => {
     const ch2 = {
       ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
-      completedQuestIds: [...getCampaignQuests().map((quest) => quest.id), "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"],
+      completedQuestIds: [
+        ...getCampaignQuests().map((quest) => quest.id),
+        ...getCampaignQuestsForChapter("ch2").map((quest) => quest.id),
+      ],
     };
     const solved = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(solved, ch2)).toBeNull();
@@ -61,17 +65,13 @@ describe("guided campaign navigation", () => {
   it("keeps the final guardian as the final chapter waypoint until its Boss is defeated", () => {
     const ch5 = {
       ...initialCampaignProgress, activeChapterId: "ch5",
-      completedQuestIds: [
-        ...getCampaignQuests().map((quest) => quest.id),
-        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
-        "ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation",
-        "ch4-poetry-academy", "ch4-math-data", "ch4-english-culture",
-        "ch5-chinese-synthesis", "ch5-math-synthesis", "ch5-english-synthesis",
-      ],
+      completedQuestIds: ["ch1", "ch2", "ch3", "ch4", "ch5"].flatMap((chapterId) =>
+        getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+      ),
       bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4"],
     };
     const solved = { ...initialProgress, stage: "solved" as const };
-    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: "接受星辰最终试炼" });
+    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: expect.stringContaining("Boss") });
     expect(getQuestWaypoint(solved, markCampaignBossDefeated(ch5, "ch5"))).toBeNull();
   });
 });

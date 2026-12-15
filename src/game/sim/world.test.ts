@@ -31,7 +31,7 @@ describe("Knowledge Forest interactables", () => {
     expect(INTERACTABLES["forest-archivist"]).toEqual(FOREST_NPCS["forest-archivist"]);
     expect(INTERACTABLES["forest-naturalist"]).toEqual(FOREST_NPCS["forest-naturalist"]);
     expect(INTERACTABLES["forest-scout"]).toEqual(FOREST_NPCS["forest-scout"]);
-    expect(INTERACTABLES["forest-pattern-stone"]).toEqual(FOREST_PATTERN_STONE);
+    expect(INTERACTABLES).not.toHaveProperty("forest-pattern-stone");
   });
 
   it("protects forest guides from being walked through", () => {
@@ -126,7 +126,7 @@ describe("Heritage Ruins interactables", () => {
     expect(INTERACTABLES["heritage-poet"]).toEqual(HERITAGE_NPCS["heritage-poet"]);
     expect(INTERACTABLES["heritage-surveyor"]).toEqual(HERITAGE_NPCS["heritage-surveyor"]);
     expect(INTERACTABLES["heritage-guide"]).toEqual(HERITAGE_NPCS["heritage-guide"]);
-    expect(INTERACTABLES["heritage-inscription"]).toEqual(HERITAGE_INSCRIPTION);
+    expect(INTERACTABLES).not.toHaveProperty("heritage-inscription");
     let position = { x: HERITAGE_SPAWN.x, z: HERITAGE_SPAWN.z };
     for (let x = HERITAGE_SPAWN.x + 0.5; x <= HERITAGE_NPCS["heritage-poet"].x - 1.3; x += 0.5) {
       position = resolveMove(position.x, position.z, x, 0, true, HERITAGE_OBSTACLES, false);
@@ -213,7 +213,7 @@ describe("Wisdom City interactables", () => {
     expect(INTERACTABLES["city-scribe"]).toEqual(CITY_NPCS["city-scribe"]);
     expect(INTERACTABLES["city-engineer"]).toEqual(CITY_NPCS["city-engineer"]);
     expect(INTERACTABLES["city-ambassador"]).toEqual(CITY_NPCS["city-ambassador"]);
-    expect(INTERACTABLES["city-blueprint-board"]).toEqual(CITY_BLUEPRINT_BOARD);
+    expect(INTERACTABLES).not.toHaveProperty("city-blueprint-board");
     let position = { x: CITY_SPAWN.x, z: CITY_SPAWN.z };
     for (let x = CITY_SPAWN.x + 0.5; x <= CITY_NPCS["city-scribe"].x - 1.3; x += 0.5) {
       position = resolveMove(position.x, position.z, x, 0, true, CITY_OBSTACLES, false);

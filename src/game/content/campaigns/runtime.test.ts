@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
-  activateChapter, collectCampaignClue, completeFinalTrial, completeQuest, getCampaignClues,
-  getCampaignQuests, getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress,
-  isCampaignClueAvailable, isChapterComplete, isChapterUnlocked, isQuestActivityComplete,
-  isQuestAvailable, markCampaignBossDefeated, markCampaignBridgeCrossed, startQuest,
+  activateChapter, completeFinalTrial, completeQuest, getCampaignQuests, getCampaignQuestsForChapter,
+  getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
+  isChapterUnlocked, isQuestActivityComplete, isQuestAvailable, markCampaignBossDefeated,
+  markCampaignBridgeCrossed, startQuest,
 } from "./runtime";
 import type { Exercise, ObjectiveProgress } from "../../learning/types";
 import starterPack from "../../learning/grade-5-starter.json";
@@ -90,18 +90,24 @@ describe("campaign runtime", () => {
     expect(activateChapter(defeated, "ch2").activeChapterId).toBe("ch2");
   });
 
-  it("keeps later chapter clue gates local to their own story", () => {
-    const forest = {
-      ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
-      completedQuestIds: [...getCampaignQuests().map((quest) => quest.id), "ch2-chinese-reading"],
-    };
-    expect(isCampaignClueAvailable(forest, "forest-pattern-observation")).toBe(true);
-    const recorded = collectCampaignClue(forest, "forest-pattern-observation");
-    expect(recorded.collectedClueIds).toContain("forest-pattern-observation");
-    expect(isQuestAvailable(recorded, "ch2-math-patterns")).toBe(true);
-    expect(getCampaignClues().map((clue) => clue.id)).toEqual([
-      "forest-pattern-observation", "city-blueprint-observation", "heritage-inscription-observation",
-    ]);
+  it("routes every chapter through its ordered lessons without optional clue gates", () => {
+    const previousChapterIds: string[] = [];
+    const clearedChapters: string[] = [];
+    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
+      const quests = getCampaignQuestsForChapter(chapterId);
+      expect(quests.length).toBeGreaterThan(0);
+      expect(quests.every((quest) => (quest.requiredClueIds ?? []).length === 0)).toBe(true);
+      const progress = {
+        ...initialCampaignProgress,
+        activeChapterId: chapterId,
+        completedQuestIds: [...previousChapterIds],
+        bossClearedChapterIds: [...clearedChapters],
+      };
+      expect(getNextCampaignQuest(progress)?.id).toBe(quests[0]?.id);
+      expect(isQuestAvailable(progress, quests[0]!.id)).toBe(true);
+      previousChapterIds.push(...quests.map((quest) => quest.id));
+      clearedChapters.push(chapterId);
+    }
   });
 
   it("requires the chapter Boss for Chapters 2–4 as well", () => {
@@ -129,6 +135,11 @@ describe("campaign runtime", () => {
       .filter((quest) => quest.subject !== "integrated")
       .flatMap((quest) => [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])])));
     expect(sourceIds.size).toBe(74);
+    const activityIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests
+      .filter((quest) => quest.subject !== "integrated")
+      .flatMap((quest) => quest.activityObjectiveIds ?? [])));
+    expect(activityIds.size).toBe(74);
+    for (const id of sourceIds) expect(activityIds.has(id), `mainline teaching missing: ${id}`).toBe(true);
     for (const id of sourceIds) {
       expect(curriculumIds.has(id), id).toBe(true);
       const items = exercises.filter((exercise) => exercise.objectiveId === id);

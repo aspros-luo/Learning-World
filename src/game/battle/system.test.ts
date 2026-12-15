@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 import {
   abandonBoss, getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
   recordIncorrectBattleAnswer, startBoss, useBattleSkill,
@@ -89,8 +90,9 @@ describe("chapter Boss assessment", () => {
   });
 
   it("keeps later chapter and full-year Boss scopes distinct", () => {
-    expect(getAvailableBosses(initialBattleProgress, ["ch2-chinese-reading"])).toEqual([]);
-    expect(getAvailableBosses(initialBattleProgress, ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"])
+    const ch2QuestIds = getCampaignQuestsForChapter("ch2").map((quest) => quest.id);
+    expect(getAvailableBosses(initialBattleProgress, ch2QuestIds.slice(0, -1))).toEqual([]);
+    expect(getAvailableBosses(initialBattleProgress, ch2QuestIds)
       .map((boss) => boss.id)).toEqual(["ch2-forest-warden", "ch2-forest-warden-advanced"]);
     expect(getBossObjectiveIds("grade5-final-guardian")).toHaveLength(74);
     expect(getBossObjectiveIds("grade5-final-guardian-advanced")).toHaveLength(74);
