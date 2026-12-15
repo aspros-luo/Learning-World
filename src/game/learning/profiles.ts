@@ -81,6 +81,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
           ...(profile.battleProgress ?? {}),
           completedObjectiveIds: profile.battleProgress?.completedObjectiveIds ?? [],
           coveredSubjects: profile.battleProgress?.coveredSubjects ?? [],
+          shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
         } };
     }),
     activeProfileId: saved.activeProfileId ?? defaultProfile.id,
@@ -213,7 +214,7 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 7,
+      version: 8,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
       partialize: (state) => ({
         profiles: state.profiles,
