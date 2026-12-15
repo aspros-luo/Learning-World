@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  getAvailableBosses, getBossObjectiveIds, initialBattleProgress, recordCorrectBattleAnswer,
+  getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
   recordIncorrectBattleAnswer, startBoss, useBattleSkill,
 } from "./system";
 
@@ -29,6 +29,17 @@ describe("battle progression", () => {
     const second = recordCorrectBattleAnswer(first.progress, "zh5-u1-kp02", "chinese");
     expect(first.feedback).toMatchObject({ damage: 8, combo: 1, energy: 15, bossHealth: 52 });
     expect(second.feedback).toMatchObject({ damage: 10, combo: 2, energy: 30, bossHealth: 42 });
+  });
+
+  it("moves the boss through readable battle phases as its health falls", () => {
+    let progress = startBoss(initialBattleProgress, "ch1-bridge-guardian", ["ch1-chinese-observation"]);
+    expect(getBossPhase(progress)?.id).toBe("opening");
+    progress = recordCorrectBattleAnswer(progress, "zh5-u1-kp01", "chinese").progress;
+    progress = recordCorrectBattleAnswer(progress, "zh5-u1-kp02", "chinese").progress;
+    progress = recordCorrectBattleAnswer(progress, "zh5-u1-kp03", "chinese").progress;
+    expect(getBossPhase(progress)?.id).toBe("guarded");
+    progress = recordCorrectBattleAnswer(progress, "zh5-u1-kp04", "chinese").progress;
+    expect(getBossPhase(progress)?.id).toBe("final");
   });
 
   it("lets learners recover from mistakes without losing health or energy", () => {
