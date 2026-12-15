@@ -96,12 +96,12 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
-    tier: "chapter", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
+    tier: "chapter", difficulty: "basic", requiredPhase: "apply", assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
     maxHealth: 125, rewardXp: 95, rewardCoins: 36, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 7,
   },
   {
     id: "ch3-city-colossus-advanced", chapterId: "ch3", title: "齿轮巨像·核心形态", subtitle: "智慧之城章节课堂 · 进阶挑战",
-    tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
+    tier: "chapter", difficulty: "advanced", assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
     maxHealth: 180, rewardXp: 160, rewardCoins: 70, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
   },
   {
