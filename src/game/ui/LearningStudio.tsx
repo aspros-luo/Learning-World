@@ -19,7 +19,7 @@ function getPendingQuestStep(
   quest: NonNullable<ReturnType<typeof getCampaignQuest>>,
   objectives: Record<string, ObjectiveProgress | undefined>,
 ): { objectiveId: string; phase: "understand" | "apply" | "transfer" | "review" } | null {
-  const phases: LearningPhase[] = quest.requiredActivityPhases ?? ["understand"];
+  const phases: LearningPhase[] = quest.requiredActivityPhases;
   for (const phase of phases) {
     const objectiveId = getQuestObjectiveIds(quest).find((id) => !objectives[id]?.successfulPhases.includes(phase));
     if (objectiveId) return { objectiveId, phase };
@@ -74,7 +74,7 @@ export function LearningStudio() {
     lighthouseBriefed: campaignProgress.lighthouseBriefed,
   }, campaignProgress);
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
-  const activeQuestPhases: LearningPhase[] = activeQuest?.requiredActivityPhases ?? ["understand"];
+  const activeQuestPhases: LearningPhase[] = activeQuest?.requiredActivityPhases ?? ["understand", "apply"];
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
   const battleActive = !!activeBossId;
