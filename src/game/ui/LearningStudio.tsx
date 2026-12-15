@@ -9,6 +9,7 @@ import {
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
+import { getBossObjectiveIds } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
@@ -43,6 +44,8 @@ export function LearningStudio() {
   const select = useProfiles((s) => s.selectProfile);
   const add = useProfiles((s) => s.addProfile);
   const submit = useProfiles((s) => s.submit);
+  const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
+  const recordIncorrectBattleAnswer = useProfiles((s) => s.recordIncorrectBattleAnswer);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
@@ -57,11 +60,14 @@ export function LearningStudio() {
     lighthouseBriefed: campaignProgress.lighthouseBriefed,
   }, campaignProgress);
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
+  const activeBossId = profile?.battleProgress.activeBossId ?? null;
+  const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
+  const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossObjectiveIds;
   const activeQuestSubject: Subject | null = activeQuest && activeQuest.subject !== "integrated" ? activeQuest.subject : null;
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   useEffect(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    if (activeQuest && activeQuestSubject) {
+    if (learningObjectiveIds.length > 0) {
       setSubject(activeQuestSubject);
       const objectiveIds = getQuestObjectiveIds(activeQuest);
       const pendingObjectiveId = objectiveIds.find((id) =>
@@ -82,22 +88,22 @@ export function LearningStudio() {
     setAnswer("");
     setFeedback(null);
     setShowHint(false);
-  }, [activeQuest?.id, activeId]);
+  }, [activeQuest?.id, activeBossId, activeId]);
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    const pendingQuestObjectiveId = activeQuestSubject
-      ? activeObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
+    const pendingQuestObjectiveId = learningObjectiveIds.length > 0
+      ? learningObjectiveIds.find((id) => !record.objectives[id]?.successfulPhases.includes("understand"))
       : undefined;
     return exercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeQuestSubject
+      (learningObjectiveIds.length === 0
         || (pendingQuestObjectiveId
           ? exercise.objectiveId === pendingQuestObjectiveId && exercise.phase === "understand"
-          : activeObjectiveIds.includes(exercise.objectiveId))) &&
+          : learningObjectiveIds.includes(exercise.objectiveId))) &&
       canAttemptExercise(exercise, record),
     );
-  }, [subject, activeQuest?.id, activeObjectiveIds.join("|"), activeQuestSubject, profile?.record]);
+  }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), activeQuestSubject, profile?.record]);
   const subjectExercises = exercises.filter((exercise) =>
     exercise.subject === subject &&
     (!activeQuest || activeObjectiveIds.includes(exercise.objectiveId)),
@@ -107,7 +113,7 @@ export function LearningStudio() {
     // During a multi-objective commission, finish each declared understanding activity
     // before sending the learner deeper into another objective's phases.
     if (activeQuest && activeQuestSubject) {
-      const pendingObjectiveId = activeObjectiveIds.find((id) =>
+      const pendingObjectiveId = learningObjectiveIds.find((id) =>
         !record.objectives[id]?.successfulPhases.includes("understand"),
       );
       if (pendingObjectiveId) {
@@ -119,7 +125,7 @@ export function LearningStudio() {
       }
     }
     return nextExercise(subjectExercises, record, subject);
-  }, [subjectExercises, record, activeQuest?.id, activeObjectiveIds.join("|"), subject]);
+  }, [subjectExercises, record, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), subject]);
   const hasUnfinishedPhase = subjectExercises.some((item) =>
     item.phase !== "review"
     && !record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase)
@@ -176,6 +182,10 @@ export function LearningStudio() {
     if (!exercise || !answer.trim()) return;
     const correct = submit(exercise, answer);
     setFeedback(correct ? "correct" : "wrong");
+    if (activeBossId) {
+      if (correct) recordCorrectBattleAnswer();
+      else recordIncorrectBattleAnswer();
+    }
     if (!correct || !activeQuest || !profile) return;
 
     const latestProfile = useProfiles.getState().profiles.find((item) => item.id === activeId);
