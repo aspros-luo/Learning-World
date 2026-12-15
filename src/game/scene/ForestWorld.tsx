@@ -165,7 +165,7 @@ export function ForestWorld() {
       </group>
       <ForestNpc id="forest-archivist" title="森林档案员" robe="#6b8cbd" available={!chineseDone && !active} />
       <ForestNpc id="forest-naturalist" title="自然观察员" robe="#548c58" available={chineseDone && patternClueRecorded && !mathDone && !active} />
-      <ForestNpc id="forest-scout" title="森林向导" robe="#bd8750" available={mathDone && !englishDone && !active} />
+      <ForestNpc id="forest-scout" title="森林向导" robe="#bd8750" available={(mathDone && !englishDone && !active) || isChapterComplete(progress, "ch2")} />
       {isChapterComplete(progress, "ch2") && (
         <Html position={[1.5, 3.2, 5]} center distanceFactor={14}>
           <div className="world-label world-label-near">✓ 森林远征完成</div>
