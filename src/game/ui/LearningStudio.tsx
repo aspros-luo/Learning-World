@@ -93,7 +93,7 @@ export function LearningStudio() {
     && battleProgress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
-  // Chapter 1 has a dedicated, fresh assessment pack; later chapters fall back to their phase-specific course exercises until their variants are authored.
+  // Every chapter Boss resolves its own assessment pool when available; course exercises are only a deliberate fallback.
   const activeBossPool = activeBoss
     ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, exercises, bossExercises)
     : null;
