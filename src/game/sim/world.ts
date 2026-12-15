@@ -31,6 +31,7 @@ export const CITY_NPCS = {
 } as const;
 export const CITY_BLUEPRINT_BOARD = { x: -2, z: -4, rot: 0 };
 export const CITY_RELAY = { x: 6, z: 8, r: 1.6 };
+export const CITY_COLOSSUS_ARENA = { x: 15, z: 4, r: 1.5 };
 export const HERITAGE_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
 export const HERITAGE_NPCS = {
   "heritage-poet": { x: -10, z: 0, rot: Math.PI / 2 },
@@ -215,6 +216,7 @@ export const CITY_OBSTACLES: Circle[] = [
   ...Object.values(CITY_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 },
   { x: CITY_RELAY.x, z: CITY_RELAY.z, r: CITY_RELAY.r },
+  { x: CITY_COLOSSUS_ARENA.x, z: CITY_COLOSSUS_ARENA.z, r: CITY_COLOSSUS_ARENA.r },
 ];
 
 export const OBSTACLES: Circle[] = [
