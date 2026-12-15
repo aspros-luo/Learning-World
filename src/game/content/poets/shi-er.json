@@ -56,6 +56,12 @@
     }
   ],
   "verification": "textbook-mapping-pending",
-  "sources": [],
+  "sources": [
+    {
+      "label": "古文岛：示儿",
+      "url": "https://www.gushiwen.cn/shiwenv_966c8a76211f.aspx",
+      "purpose": "poem-text"
+    }
+  ],
   "challenges": []
 }
