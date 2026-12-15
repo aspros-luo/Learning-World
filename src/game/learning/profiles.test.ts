@@ -78,6 +78,23 @@ describe("learner profile campaign progress", () => {
     expect(migrated.profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
   });
 
+  it("records a correct distinct objective as a learner-specific battle hit", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+        ? { ...profile, campaignProgress: { ...profile.campaignProgress, completedQuestIds: ["ch1-chinese-observation"] } }
+        : profile),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    const feedback = useProfiles.getState().recordCorrectBattleAnswer("zh5-u1-kp01", "chinese");
+    const progress = useProfiles.getState().profiles[0]?.battleProgress;
+    expect(feedback).toMatchObject({ damage: 8, combo: 1, energy: 15, objectiveCount: 1 });
+    expect(progress).toMatchObject({
+      activeBossId: "ch1-bridge-guardian",
+      completedObjectiveIds: ["zh5-u1-kp01"],
+      coveredSubjects: ["chinese"],
+    });
+  });
+
   it("keeps battle progress isolated between learners", () => {
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
