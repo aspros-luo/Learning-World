@@ -1,7 +1,7 @@
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 import type { Subject } from "../learning/types";
 
-export type BossTier = "chapter" | "midterm" | "final";
+export type BossTier = "chapter" | "final";
 export type BossDifficulty = "basic" | "advanced";
 
 export interface BossDefinition {
@@ -16,7 +16,6 @@ export interface BossDefinition {
   maxHealth: number;
   rewardXp: number;
   rewardCoins: number;
-  assessmentScope?: "required-commissions" | "whole-chapter";
   assessmentChapterIds?: string[];
   requiredSubjects: Subject[];
   minimumUniqueObjectives: number;
@@ -161,10 +160,7 @@ export function getBossObjectiveIds(bossId: string | null | undefined): string[]
   const chapters = boss.assessmentChapterIds ?? [boss.chapterId];
   // Assessments use mapped curriculum source objectives, not the smaller representative subset used to gate story progression.
   const chapterQuests = chapters.flatMap(getCampaignQuestsForChapter);
-  const scopedQuests = boss.assessmentScope === "required-commissions"
-    ? chapterQuests.filter((quest) => boss.requiredQuestIds.includes(quest.id))
-    : chapterQuests;
-  return [...new Set(scopedQuests.flatMap((quest) => [
+  return [...new Set(chapterQuests.flatMap((quest) => [
     ...(quest.sourceKnowledgePointIds ?? []),
     ...(quest.sourceLanguageObjectiveIds ?? []),
   ]))];

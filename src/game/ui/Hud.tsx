@@ -88,11 +88,14 @@ function BattlePanel() {
   const useSkill = useProfiles((state) => state.useBattleSkill);
   const openLearning = useGame((state) => state.setLearningOpen);
   const progress = profile?.battleProgress;
-  useEffect(() => { if (progress?.activeBossId) setCollapsed(false); }, [progress?.activeBossId]);
+  const activeBoss = progress ? getBoss(progress.activeBossId) : undefined;
+  const availableBosses = profile && progress
+    ? getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId)
+    : [];
+  useEffect(() => {
+    if (progress?.activeBossId || availableBosses.length > 0) setCollapsed(false);
+  }, [progress?.activeBossId, availableBosses.length]);
   if (!profile || !progress) return null;
-
-  const activeBoss = getBoss(progress.activeBossId);
-  const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId);
   if (!activeBoss && profile.campaignProgress.activeQuestId) return null;
   const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
   const battlePhase = getBossPhase(progress);
@@ -109,7 +112,7 @@ function BattlePanel() {
         aria-expanded={!collapsed}
         onClick={() => setCollapsed((value) => !value)}
       >
-        <span>{activeBoss ? "⚔️ " + activeBoss.title + " · " + progress.bossHealth + "/" + activeBoss.maxHealth : "⚔️ 章节训练（" + availableBosses.length + "）"}</span>
+        <span>{activeBoss ? "⚔️ " + activeBoss.title + " · " + progress.bossHealth + "/" + activeBoss.maxHealth : "⚔️ 本章最后一节课 · Boss（" + availableBosses.length + "）"}</span>
         <span>{collapsed ? "展开" : "收起"}</span>
       </button>
       {!collapsed && (activeBoss ? (
@@ -121,7 +124,7 @@ function BattlePanel() {
               <p className="text-xs text-muted-foreground">{activeBoss.subtitle}</p>
               {battlePhase && <p className="text-xs font-semibold text-secondary-foreground">{battlePhase.title}</p>}
             </div>
-            <span className="chip">{activeBoss.tier === "midterm" ? "期中试炼" : activeBoss.tier === "final" ? "期末试炼" : "章节训练"}</span>
+            <span className="chip">{activeBoss.tier === "final" ? "全年综合 Boss" : "章节 Boss"}</span>
           </div>
           <div className="mt-3 flex items-center justify-between text-sm">
             <span>守护者生命值</span><strong>{progress.bossHealth}/{activeBoss.maxHealth}</strong>
@@ -157,9 +160,10 @@ function BattlePanel() {
       ) : (
         <>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg text-primary">⚔️ 本章 Boss</h2>
-            <span className="text-xs text-muted-foreground">{availableBosses.length} 个挑战可用</span>
+            <h2 className="font-display text-lg text-primary">⚔️ 本章最后一节课：Boss</h2>
+            <span className="text-xs text-muted-foreground">自由选择难度</span>
           </div>
+          <p className="mt-1 text-xs text-muted-foreground">基础或进阶任选其一；击败后即可开启下一章。</p>
           {availableBosses.map((boss) => (
             <div key={boss.id} className="mt-2 rounded-xl bg-muted p-3">
               <div className="flex items-center justify-between gap-2">

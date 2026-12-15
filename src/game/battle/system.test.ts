@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 import {
-  abandonBoss, getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
+  BOSS_CATALOG, abandonBoss, getAvailableBosses, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
   recordIncorrectBattleAnswer, startBoss, useBattleSkill,
 } from "./system";
 
@@ -87,6 +87,15 @@ describe("chapter Boss assessment", () => {
     expect(shield.used).toBe(true);
     expect(shield.progress).toMatchObject({ energy: 0, shieldCharges: 1, combo: 2 });
     expect(recordIncorrectBattleAnswer(shield.progress)).toMatchObject({ shieldCharges: 0, combo: 2 });
+  });
+
+  it("provides exactly one freely selectable basic and advanced Boss for every chapter", () => {
+    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
+      const quests = getCampaignQuestsForChapter(chapterId).map((quest) => quest.id).sort();
+      const bosses = BOSS_CATALOG.filter((boss) => boss.chapterId === chapterId);
+      expect(bosses.map((boss) => boss.difficulty).sort()).toEqual(["advanced", "basic"]);
+      for (const boss of bosses) expect([...boss.requiredQuestIds].sort()).toEqual(quests);
+    }
   });
 
   it("keeps later chapter and full-year Boss scopes distinct", () => {
