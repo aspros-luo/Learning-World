@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { getNextCampaignQuest, initialCampaignProgress, isCampaignClueAvailable, isChapterComplete } from "../content/campaigns/runtime";
-import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS } from "../sim/world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS, CITY_RELAY } from "../sim/world";
 import type { CityNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -212,7 +212,7 @@ function CityPlaza({ surveyed, rebuilt, agreed }: { surveyed: boolean; rebuilt: 
 
 function CityRelay({ connected }: { connected: boolean }) {
   return (
-    <group position={[17, 0, -7]}>
+    <group position={[CITY_RELAY.x, 0, CITY_RELAY.z]}>
       <mesh position={[0, 0.35, 0]} castShadow>
         <cylinderGeometry args={[1.15, 1.45, 0.7, 8]} />
         <meshStandardMaterial color="#7e8c91" metalness={0.35} roughness={0.55} />
