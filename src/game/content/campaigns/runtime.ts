@@ -175,15 +175,6 @@ export function completeQuest(progress: CampaignProgress, questId: string): Camp
   };
 }
 
-export function completeFinalTrial(progress: CampaignProgress): CampaignProgress {
-  if (progress.activeChapterId !== "ch5" || !isChapterComplete({ ...progress, finalTrialCompleted: true }, "ch5")) return progress;
-  if (progress.finalTrialCompleted) return progress;
-  const completedQuestIds = progress.completedQuestIds.includes("ch5-final-mastery")
-    ? progress.completedQuestIds
-    : [...progress.completedQuestIds, "ch5-final-mastery"];
-  return { ...progress, finalTrialCompleted: true, completedQuestIds };
-}
-
 export function isFirstChapterComplete(progress: CampaignProgress): boolean {
   return isChapterComplete(progress, "ch1");
 }
