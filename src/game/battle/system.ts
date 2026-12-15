@@ -71,11 +71,6 @@ export const BOSS_CATALOG: BossDefinition[] = [
     maxHealth: 145, rewardXp: 130, rewardCoins: 60, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 10,
   },
   {
-    id: "ch2-thorn-guardian", chapterId: "ch2", title: "荆棘巡林者", subtitle: "森林探索中的首次遭遇",
-    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading"], maxHealth: 45, rewardXp: 35, rewardCoins: 12,
-    assessmentScope: "required-commissions", requiredSubjects: ["chinese"], minimumUniqueObjectives: 3,
-  },
-  {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
     tier: "chapter", difficulty: "basic", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"],
     maxHealth: 100, rewardXp: 75, rewardCoins: 28, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 6,
@@ -84,14 +79,6 @@ export const BOSS_CATALOG: BossDefinition[] = [
     id: "ch2-forest-warden-advanced", chapterId: "ch2", title: "远古森林之心", subtitle: "知识森林章节课堂 · 进阶挑战",
     tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"],
     maxHealth: 155, rewardXp: 135, rewardCoins: 55, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12,
-  },
-  {
-    id: "grade5-midterm-guardian", chapterId: "ch2", title: "时序监察者", subtitle: "五年级上半程综合试炼",
-    tier: "midterm", requiredQuestIds: [
-      "ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan",
-      "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
-    ], maxHealth: 180, rewardXp: 140, rewardCoins: 60,
-    requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 10, assessmentChapterIds: ["ch1", "ch2"],
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",

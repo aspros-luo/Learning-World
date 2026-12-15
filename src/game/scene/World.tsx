@@ -8,7 +8,7 @@ import { CityWorld } from "./CityWorld";
 import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
-import { initialCampaignProgress, isCampaignClueAvailable, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, initialCampaignProgress, isCampaignClueAvailable, isChapterComplete } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, NPCS, OBSERVATION_BOARD, ROCKS, SIGNAL_BEACON, STREAM, SUPPLY_CRATES, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
@@ -347,7 +347,7 @@ function Landmark() {
       </mesh>
       <pointLight position={[0, 8.6, 0]} color="#7fe8ff" intensity={20} distance={18} />
       <Html position={[0, 10.3, 0]} center distanceFactor={18} zIndexRange={[5, 0]}>
-        <div className="world-label world-label-landmark">知识灯塔</div>
+        <div className="world-label world-label-landmark">村口驿站信号塔</div>
       </Html>
     </group>
   );
@@ -362,23 +362,14 @@ function Npc({ id }: { id: CharacterId }) {
     if (marker.current) marker.current.position.y = 2.7 + Math.sin(clock.elapsedTime * 3) * 0.12;
   });
   const campaignProgress = useProfiles((s) => s.profiles.find((profile) => profile.id === s.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
-  const crossedBridge = campaignProgress.crossedBridge;
-  const briefed = campaignProgress.lighthouseBriefed;
-  const chineseDone = campaignProgress.completedQuestIds.includes("ch1-chinese-observation");
-  const mathDone = campaignProgress.completedQuestIds.includes("ch1-math-number-tools");
-  const englishDone = campaignProgress.completedQuestIds.includes("ch1-english-first-contact");
-  const observationRecorded = campaignProgress.collectedClueIds.includes("village-observation");
-  const suppliesRecorded = campaignProgress.collectedClueIds.includes("supply-manifest");
-  const signalRecorded = campaignProgress.collectedClueIds.includes("distant-message");
+  const nextQuest = getNextCampaignQuest(campaignProgress, "ch1");
   const wantsTalk = id === "chief" && stage === "none"
     || id === "librarian" && stage === "accepted"
-    || stage === "solved" && crossedBridge && (
-      id === "keeper" && (!briefed || (mathDone && signalRecorded && !englishDone) || isFirstChapterComplete(campaignProgress))
-      || id === "librarian" && briefed && observationRecorded && !chineseDone
-      || id === "chief" && briefed && chineseDone && suppliesRecorded && !mathDone
+    || stage === "solved" && campaignProgress.crossedBridge && (
+      nextQuest?.npcId === id || (isChapterComplete(campaignProgress, "ch1") && id === "keeper")
     );
   const isChief = id === "chief";
-  const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : "灯塔守望者";
+  const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : "驿站联络员";
   const robe = isChief ? "#c0553a" : "#7a5bc7";
   return (
     <group position={[p.x, 0, p.z]} rotation-y={p.rot}>
@@ -465,7 +456,7 @@ function ObservationBoard() {
         <boxGeometry args={[1.55, 1.05, 0.16]} />
         <meshStandardMaterial color="#c99555" flatShading />
       </mesh>
-      <Html position={[0, 1.4, 0.12]} center distanceFactor={8} zIndexRange={[5, 0]}><div className="text-2xl">🏠 🌼 🔦</div></Html>
+      <Html position={[0, 1.4, 0.12]} center distanceFactor={8} zIndexRange={[5, 0]}><div className="text-2xl">🏠 🌼 🪵</div></Html>
       {available && (
         <group ref={marker} position={[0, 2.25, 0]}>
           <mesh>
@@ -508,7 +499,7 @@ function SupplyCrates() {
         <mesh><octahedronGeometry args={[0.15, 0]} /><meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} /></mesh>
       </group>}
       <Html position={[0, 2.25, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
-        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>远征物资箱</div>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>木料与物资堆</div>
       </Html>
     </group>
   );
@@ -536,7 +527,7 @@ function SignalBeacon() {
         <mesh><octahedronGeometry args={[0.14, 0]} /><meshStandardMaterial color="#ffcf33" emissive="#ffb300" emissiveIntensity={0.8} /></mesh>
       </group>}
       <Html position={[0, 2.65, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
-        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>灯塔信号台</div>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>驿站信号台</div>
       </Html>
     </group>
   );

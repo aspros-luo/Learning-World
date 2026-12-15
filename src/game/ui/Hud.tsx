@@ -5,11 +5,11 @@ import { PoetAcademy } from "./PoetAcademy";
 import { FinalTrialModal } from "./FinalTrialModal";
 import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, checklist, getDialog, objectiveText } from "../sim/quest";
-import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "灯塔守望者", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "灯塔信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", "observation-board": "观察记录牌", "supply-crates": "远征物资箱", "signal-beacon": "驿站信号台", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -92,7 +92,7 @@ function BattlePanel() {
   if (!profile || !progress) return null;
 
   const activeBoss = getBoss(progress.activeBossId);
-  const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds);
+  const availableBosses = getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId);
   if (!activeBoss && profile.campaignProgress.activeQuestId) return null;
   const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
   const battlePhase = getBossPhase(progress);
@@ -156,14 +156,14 @@ function BattlePanel() {
       ) : (
         <>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg text-primary">⚔️ 章节训练</h2>
+            <h2 className="font-display text-lg text-primary">⚔️ 本章 Boss</h2>
             <span className="text-xs text-muted-foreground">{availableBosses.length} 个挑战可用</span>
           </div>
           {availableBosses.map((boss) => (
             <div key={boss.id} className="mt-2 rounded-xl bg-muted p-3">
               <div className="flex items-center justify-between gap-2">
                 <strong>{boss.title}</strong>
-                <span className="text-xs text-muted-foreground">{boss.tier === "midterm" ? "期中" : boss.tier === "final" ? "期末" : "章节训练"}</span>
+                <span className="text-xs font-bold text-primary">{boss.difficulty === "advanced" ? "进阶难度" : boss.difficulty === "basic" ? "基础难度" : "遭遇战"}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle}</p>
               <button className="btn-primary mt-2 w-full" onClick={() => { startBoss(boss.id); openLearning(true); }}>开始挑战</button>
@@ -197,7 +197,7 @@ function QuestTracker() {
   const done = items.filter((i) => i.done).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
-  const nextChapterQuest = campaignQuests.find((quest) => !campaignProgress.completedQuestIds.includes(quest.id));
+  const nextChapterQuest = getNextCampaignQuest(campaignProgress);
   const finalTrialObjective = nextChapterQuest?.id === "ch5-chinese-synthesis" ? "去找星辰档案员，整理全年阅读与表达记录"
     : nextChapterQuest?.id === "ch5-math-synthesis" ? "去找资源调度工程师，制定大陆资源方案"
       : nextChapterQuest?.id === "ch5-english-synthesis" ? "去找远征交流使者，准备英语成果发布"
@@ -212,37 +212,29 @@ function QuestTracker() {
     : nextChapterQuest?.id === "ch2-math-patterns" ? campaignProgress.collectedClueIds.includes("forest-pattern-observation") ? "去找自然观察员，整理森林中的数量规律" : "观察森林规律之石，记录图形变化线索"
       : nextChapterQuest?.id === "ch2-english-world" ? "去找森林向导，完成访客记录"
         : "知识森林的本次远征已完成";
+  const villageNpcName = nextChapterQuest?.npcId === "librarian" ? "图书管理员"
+    : nextChapterQuest?.npcId === "keeper" ? "驿站联络员" : "村长";
   const campaignObjective = activeQuest
-    ? `完成学习委托：${activeQuest.title}`
+    ? `完成主线课程：${activeQuest.title}`
     : chapterComplete
-      ? campaignProgress.activeChapterId === "ch1" ? "找灯塔守望者，开启知识森林远征"
+      ? campaignProgress.activeChapterId === "ch1" ? "找驿站联络员，开启知识森林远征"
         : campaignProgress.activeChapterId === "ch2" ? "找森林向导，开启智慧之城远征"
           : campaignProgress.activeChapterId === "ch3" ? "找国际交流使者，开启诗与文明远征"
             : campaignProgress.activeChapterId === "ch4" ? "找文明遗迹向导，开启星辰最终试炼"
               : "五年级远征已完成"
-      : campaignProgress.activeChapterId === "ch2"
-        ? forestObjective
-        : campaignProgress.activeChapterId === "ch3"
-          ? cityObjective
-          : campaignProgress.activeChapterId === "ch4"
-            ? heritageObjective
-            : campaignProgress.activeChapterId === "ch5"
-              ? finalTrialObjective
-              : campaignProgress.lighthouseBriefed
-          ? !campaignProgress.completedQuestIds.includes("ch1-chinese-observation")
-            ? !campaignProgress.collectedClueIds.includes("village-observation")
-              ? "去村庄广场边的观察记录牌，收集第一条线索"
-              : "去图书馆找图书管理员，领取观察者的笔记"
-            : !campaignProgress.completedQuestIds.includes("ch1-math-number-tools")
-              ? !campaignProgress.collectedClueIds.includes("supply-manifest")
-                ? "去村庄西侧的远征物资箱，记录物资清单"
-                : "去村长那里，清点远征物资"
-              : !campaignProgress.completedQuestIds.includes("ch1-english-first-contact")
-                ? !campaignProgress.collectedClueIds.includes("distant-message")
-                  ? "去灯塔旁的信号台，接收远方讯息"
-                  : "回到知识灯塔，联系远方的新伙伴"
-                : "晨光村远征已完成"
-          : objectiveText({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed });
+      : !nextChapterQuest
+        ? "本章课程已完成！打开章节挑战，选择基础或进阶 Boss"
+        : campaignProgress.activeChapterId === "ch1"
+          ? !campaignProgress.crossedBridge
+            ? objectiveText({ ...p, crossedBridge: campaignProgress.crossedBridge, lighthouseBriefed: campaignProgress.lighthouseBriefed })
+            : `去找${villageNpcName}，开始“${nextChapterQuest.title}”`
+          : campaignProgress.activeChapterId === "ch2"
+            ? forestObjective
+            : campaignProgress.activeChapterId === "ch3"
+              ? cityObjective
+              : campaignProgress.activeChapterId === "ch4"
+                ? heritageObjective
+                : finalTrialObjective;
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">

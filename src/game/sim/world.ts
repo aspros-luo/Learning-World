@@ -50,9 +50,6 @@ export const FOREST_NPCS = {
 } as const;
 export const INTERACTABLES = {
   ...NPCS,
-  "observation-board": OBSERVATION_BOARD,
-  "supply-crates": SUPPLY_CRATES,
-  "signal-beacon": SIGNAL_BEACON,
   ...FOREST_NPCS,
   "forest-pattern-stone": FOREST_PATTERN_STONE,
   ...CITY_NPCS,

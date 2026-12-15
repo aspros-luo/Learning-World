@@ -6,7 +6,7 @@ import {
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
-import { isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
+import { getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -159,7 +159,7 @@ export const useGame = create<GameState>()(
       collectCampaignClue: (clueId) => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-        if (!profile?.campaignProgress.crossedBridge || !profile.campaignProgress.lighthouseBriefed) return;
+        if (!profile) return;
         profileState.collectCampaignClue(clueId);
       },
       resetNonce: 0,
@@ -168,18 +168,9 @@ export const useGame = create<GameState>()(
         if (before.stage === "solved" && before.pos.x > BRIDGE_FAR_BANK_X) {
           useProfiles.getState().markCampaignBridgeCrossed();
         }
-        const profileState = useProfiles.getState();
-        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-        const shouldBrief = before.stage === "solved"
-          && before.pos.x > BRIDGE_FAR_BANK_X
-          && !profile?.campaignProgress.lighthouseBriefed;
         set((s) => {
           const crossedBridge = s.crossedBridge || (s.stage === "solved" && s.pos.x > BRIDGE_FAR_BANK_X);
-          return {
-            started: true,
-            ...(crossedBridge !== s.crossedBridge ? { crossedBridge } : {}),
-            ...(shouldBrief && !s.dialog ? { dialog: { npc: "keeper" as const, line: 0 } } : {}),
-          };
+          return { started: true, ...(crossedBridge !== s.crossedBridge ? { crossedBridge } : {}) };
         });
       },
       setNearby: (nearby) => set({ nearby }),
@@ -212,6 +203,14 @@ export const useGame = create<GameState>()(
         }
         if (a === "startFinalTrial") {
           s.startFinalTrial();
+          return;
+        }
+        if (a === "startVillageQuest") {
+          const profileState = useProfiles.getState();
+          const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+          const nextQuest = profile ? getNextCampaignQuest(profile.campaignProgress, "ch1") : undefined;
+          if (nextQuest) s.startCampaignQuest(nextQuest.id);
+          set({ dialog: null });
           return;
         }
         const campaignQuestByAction = {
@@ -289,14 +288,7 @@ export const useGame = create<GameState>()(
       markCrossed: () => {
         if (get().stage !== "solved") return;
         useProfiles.getState().markCampaignBridgeCrossed();
-        const profileState = useProfiles.getState();
-        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-        set((s) => ({
-          crossedBridge: true,
-          ...(!profile?.campaignProgress.lighthouseBriefed && s.stage === "solved" && !s.dialog
-            ? { dialog: { npc: "keeper" as const, line: 0 } }
-            : {}),
-        }));
+        set({ crossedBridge: true });
       },
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () => {

@@ -197,7 +197,7 @@ export const useProfiles = create<ProfileState>()(
       })),
       startBoss: (bossId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? profile.campaignProgress.activeQuestId
+          ? profile.campaignProgress.activeQuestId || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
             ? profile
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),

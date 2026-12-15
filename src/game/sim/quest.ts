@@ -1,4 +1,4 @@
-import { isChapterComplete, isFirstChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
@@ -9,7 +9,7 @@ export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-gu
 export type TrialNpcId = "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
 export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "observation-board" | "supply-crates" | "signal-beacon" | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
-  | "accept" | "later" | "startMath" | "briefed"
+  | "accept" | "later" | "startMath" | "briefed" | "startVillageQuest"
   | "startChineseQuest" | "startMathQuest" | "startEnglishQuest"
   | "recordObservation" | "recordSupplies" | "recordSignal"
   | "startForestChineseQuest" | "startForestMathQuest" | "startForestEnglishQuest" | "recordForestPattern" | "startCityChineseQuest" | "startCityMathQuest" | "startCityEnglishQuest" | "recordCityBlueprint" | "startHeritageChineseQuest" | "startHeritageMathQuest" | "startHeritageEnglishQuest" | "recordHeritageInscription" | "startTrialChineseQuest" | "startTrialMathQuest" | "startTrialEnglishQuest" | "startFinalTrial" | "enterForest" | "enterCity" | "enterHeritage" | "enterFinalTrial" | "close";
@@ -80,16 +80,9 @@ export interface DialogScript {
   choices: { label: string; action: DialogAction }[];
 }
 
-export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress, lighthouseBriefed = false): DialogScript {
-  const briefed = campaignProgress?.lighthouseBriefed ?? lighthouseBriefed;
-  const progress = briefed ? campaignProgress : undefined;
+export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress, _lighthouseBriefed = false): DialogScript {
+  const progress = campaignProgress;
   const completed = (id: string) => !!progress?.completedQuestIds.includes(id);
-  const chineseDone = completed("ch1-chinese-observation");
-  const mathDone = completed("ch1-math-number-tools");
-  const englishDone = completed("ch1-english-first-contact");
-  const observationRecorded = !!progress?.collectedClueIds.includes("village-observation");
-  const suppliesRecorded = !!progress?.collectedClueIds.includes("supply-manifest");
-  const signalRecorded = !!progress?.collectedClueIds.includes("distant-message");
 
   if (progress && npc === "trial-archivist") {
     const done = completed("ch5-chinese-synthesis");
@@ -231,108 +224,56 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
           choices: [{ label: "记录观察线索", action: "recordObservation" }],
         };
   }
-  if (progress && isFirstChapterComplete(progress) && npc === "keeper") {
+  if (progress && progress.activeChapterId === "ch1" && stage === "solved" && progress.crossedBridge
+    && (npc === "chief" || npc === "librarian" || npc === "keeper")) {
+    if (isChapterComplete(progress, "ch1") && npc === "keeper") {
+      return {
+        name: "驿站联络员",
+        lines: [
+          "晨光村终于恢复了往日的热闹！你帮助大家修好了桥梁、重开集市，也找回了失联商队。",
+          "庆典已经准备好了。山谷里的异常信号仍然没有答案，知识森林也许藏着新的线索。",
+        ],
+        choices: [{ label: "出发前往知识森林！", action: "enterForest" }],
+      };
+    }
+    const nextQuest = getNextCampaignQuest(progress, "ch1");
+    if (!nextQuest) {
+      return {
+        name: "村长",
+        lines: ["所有主线课程都完成了！现在是晨光村的最后一节课。你可以自由选择基础或进阶 Boss，击败其中一个就能开启下一章。"],
+        choices: [{ label: "我准备好挑战了", action: "close" }],
+      };
+    }
+    const targetNpc = nextQuest.npcId ?? "chief";
+    const names = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员" } as const;
+    if (progress.activeQuestId) {
+      return {
+        name: names[targetNpc],
+        lines: ["先完成手上的委托吧！学习手册会记录你的进度，完成后我们再继续村庄重建。"],
+        choices: [{ label: "我会继续完成", action: "close" }],
+      };
+    }
+    if (npc !== targetNpc) {
+      return {
+        name: npc === "chief" ? "村长" : npc === "librarian" ? "图书管理员" : "驿站联络员",
+        lines: [`当前最重要的是“${nextQuest.title}”。跟随黄色指引去找${names[targetNpc]}吧！`],
+        choices: [{ label: "知道了", action: "close" }],
+      };
+    }
     return {
-      name: "灯塔守望者",
+      name: names[targetNpc],
+      lines: [...(nextQuest.dialogue?.intro ?? [nextQuest.storyBeat ?? nextQuest.title]), nextQuest.dialogue?.prompt ?? "一起完成这项委托吧！"],
+      choices: [{ label: "开始这节课", action: "startVillageQuest" }],
+    };
+  }
+  if (progress && npc === "keeper") {
+    return {
+      name: "驿站联络员",
       lines: [
-        "晨光村的三项学习委托都完成了！你帮助村民重新点亮了知识灯塔。",
-        "你已经学会观察、计算和与伙伴交流，但真正的掌握还需要在不同时间、不同情境中继续练习。",
-        "远处的知识森林已经显现出道路。下一次远征，我们将在那里寻找新的线索！",
+        "这里是晨光村的驿站信号塔。暴雨让通信中断了，等小桥恢复通行后，我们就能重新联系远方的伙伴。",
+        "山谷里似乎发生了什么事，我会继续留意新的消息。",
       ],
-      choices: [{ label: "出发前往知识森林！", action: "enterForest" }],
-    };
-  }
-  if (progress && npc === "librarian" && !chineseDone) {
-    return observationRecorded
-      ? {
-          name: "图书管理员",
-          lines: [
-            "你已经找到了村庄的第一条观察线索！观察不是匆匆看一眼，而是发现细节、比较信息，再把发现说清楚。",
-            "我整理了一本《晨光村观察笔记》，让我们把这份线索变成一段清楚、有顺序的记录。",
-          ],
-          choices: [{ label: "领取观察委托", action: "startChineseQuest" }],
-        }
-      : {
-          name: "图书管理员",
-          lines: ["先去村庄广场边的观察记录牌看看吧。收集第一条线索后，再回来领取观察者的笔记。"],
-          choices: [{ label: "我去找观察记录牌", action: "close" }],
-        };
-  }
-  if (progress && npc === "chief" && chineseDone && !mathDone) {
-    return suppliesRecorded
-      ? {
-          name: "村长",
-          lines: ["太好了，物资清单找到了！现在请帮我核对数量关系，算清楚远征需要准备多少材料。"],
-          choices: [{ label: "领取物资清点委托", action: "startMathQuest" }],
-        }
-      : {
-          name: "村长",
-          lines: ["下一段旅程需要准备物资。请先去村庄西侧的物资箱，找到并记录里面的清单，再回来帮我核对数量。"],
-          choices: [{ label: "去找物资箱", action: "close" }],
-        };
-  }
-  if (progress && npc === "keeper" && chineseDone && mathDone && !englishDone) {
-    return signalRecorded
-      ? {
-          name: "灯塔守望者",
-          lines: ["你接收到了远方伙伴的讯息！让我们用英语读懂问候，再向新伙伴介绍自己。"],
-          choices: [{ label: "领取伙伴联络委托", action: "startEnglishQuest" }],
-        }
-      : {
-          name: "灯塔守望者",
-          lines: ["灯塔的水晶似乎收到了远方讯号。请走到灯塔旁的信号台，听听那边传来了什么，再回来告诉我。"],
-          choices: [{ label: "去查看信号台", action: "close" }],
-        };
-  }
-  if (progress && npc === "keeper" && !chineseDone) {
-    return {
-      name: "灯塔守望者",
-      lines: [!observationRecorded
-        ? "远征的第一步是学会观察。先去村庄广场边的观察记录牌，找到并记录第一条线索。"
-        : progress.activeQuestId
-          ? "观察者的笔记已经交给你了。先完成当前委托，记录下你的发现吧！"
-          : "你已经找到第一条线索了。去图书馆找管理员，把发现整理成观察笔记吧！"],
-      choices: [{ label: !observationRecorded ? "去找观察记录牌" : progress.activeQuestId ? "我会继续完成委托" : "我去找图书管理员", action: "close" }],
-    };
-  }
-  if (progress && npc === "chief" && !chineseDone) {
-    return {
-      name: "村长",
-      lines: [observationRecorded ? "先去图书馆把观察线索整理成笔记吧。完成后我们再一起清点远征物资！" : "先去村庄广场边的观察记录牌收集线索，再去图书馆领取观察者的笔记。"],
-      choices: [{ label: "知道了", action: "close" }],
-    };
-  }
-  if (progress && npc === "librarian" && chineseDone) {
-    return {
-      name: "图书管理员",
-      lines: [mathDone ? signalRecorded ? "远方讯息已经接收！回到灯塔守望者身边，准备回复伙伴吧。" : "物资已经清点完毕！去灯塔旁的信号台看看，远方似乎传来了消息。" : suppliesRecorded ? "物资清单已经记录好了，去找村长清点远征物资吧。" : "观察笔记已经归档啦！去村庄西侧的物资箱寻找远征清单。"],
-      choices: [{ label: mathDone ? "去查看信号台" : "去找下一条线索", action: "close" }],
-    };
-  }
-  if (progress && npc === "chief" && mathDone) {
-    return {
-      name: "村长",
-      lines: [signalRecorded ? "远方讯息已经接收！回到灯塔守望者身边，完成联络委托吧。" : "物资清单已经核对完毕！去灯塔旁的信号台，接收远方伙伴的讯息吧。"],
-      choices: [{ label: "出发去灯塔", action: "close" }],
-    };
-  }
-  if (progress && npc === "keeper" && chineseDone && !mathDone) {
-    return {
-      name: "灯塔守望者",
-      lines: [suppliesRecorded ? "物资清单已经找到了。村长正在广场等你，去帮他核对数量吧！" : "下一段旅程需要准备物资。先去村庄西侧的物资箱，找到并记录清单。"],
-      choices: [{ label: suppliesRecorded ? "去找村长" : "去找物资箱", action: "close" }],
-    };
-  }
-  if (npc === "keeper") {
-    return {
-      name: "灯塔守望者",
-      lines: [
-        "欢迎来到知识灯塔！我一直在等一位勇敢的旅行者。",
-        "修桥让晨光村重新连通了，但这片大陆的知识之光正在变弱。",
-        "接下来的旅程不会只靠解谜前进。你需要观察、阅读、计算，也要学会和伙伴交流。",
-        "远征的第一条线索就在村庄广场边的观察记录牌上。回到村庄，找到它并记录你的发现吧！",
-      ],
-      choices: [{ label: "我准备好了！", action: "briefed" }],
+      choices: [{ label: "我知道了", action: "close" }],
     };
   }
   if (npc === "chief") {
@@ -413,8 +354,8 @@ export function objectiveText(p: Progress): string {
   if (p.stage === "none") return "和村长聊聊（广场上戴黄帽子的爷爷）";
   if (p.stage === "accepted") return "去图书馆找图书管理员（蓝色屋顶）";
   if (p.stage === "clue") return "解开木板数学题";
-  if (!p.crossedBridge) return "走过修好的小桥，去看看知识灯塔";
-  return p.lighthouseBriefed ? "打开学习手册，选择一项学习委托，开始三科探索" : "与灯塔守望者交谈，了解接下来的远征";
+  if (!p.crossedBridge) return "走过修好的小桥，继续帮助晨光村";
+  return "跟随黄色指引，完成下一项村庄委托";
 }
 
 export function checklist(p: Progress): { label: string; done: boolean }[] {
@@ -425,7 +366,6 @@ export function checklist(p: Progress): { label: string; done: boolean }[] {
     { label: "从图书管理员那里获得线索", done: i >= 2 },
     { label: "解开数学题", done: i >= 3 },
     { label: "修好小桥", done: i >= 3 },
-    { label: "走过小桥", done: p.crossedBridge },
-    { label: "与灯塔守望者交谈，开启远征", done: p.lighthouseBriefed },
+    { label: "走过修好的小桥", done: p.crossedBridge },
   ];
 }
