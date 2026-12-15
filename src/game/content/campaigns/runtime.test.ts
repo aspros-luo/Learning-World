@@ -289,15 +289,21 @@ describe("campaign runtime", () => {
   it("provides four distinct learning phases for every chapter-three source objective", () => {
     const cityQuests = getCampaignQuestsForChapter("ch3");
     const exerciseIds = new Set(starterExercises.map((exercise) => exercise.objectiveId));
-    for (const quest of cityQuests) {
-      for (const objectiveId of getQuestObjectiveIds(quest)) {
+    const sourceObjectiveIds = cityQuests.flatMap((quest) => [
+      ...(quest.sourceKnowledgePointIds ?? []),
+      ...(quest.sourceLanguageObjectiveIds ?? []),
+    ]);
+    const activityObjectiveIds = cityQuests.flatMap((quest) => getQuestObjectiveIds(quest));
+    expect(new Set(sourceObjectiveIds).size).toBe(15);
+    expect(activityObjectiveIds.every((id) => sourceObjectiveIds.includes(id))).toBe(true);
+    for (const objectiveId of sourceObjectiveIds) {
         const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
         expect(exerciseIds.has(objectiveId), objectiveId).toBe(true);
         expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
         expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
       }
     }
-    expect(cityQuests.flatMap((quest) => getQuestObjectiveIds(quest))).toHaveLength(5);
+    expect(activityObjectiveIds).toHaveLength(5);
   });
 
 });
