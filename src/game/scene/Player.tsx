@@ -58,7 +58,7 @@ export function Player() {
       const next = activeChapterId === "ch2"
         ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, FOREST_OBSTACLES)
         : activeChapterId === "ch3"
-          ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, CITY_OBSTACLES)
+          ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, CITY_OBSTACLES, false)
           : resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, repaired);
       playerLive.x = next.x; playerLive.z = next.z;
       const target = Math.atan2(mx, mz);
