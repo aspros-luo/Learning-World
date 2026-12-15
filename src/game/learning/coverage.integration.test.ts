@@ -58,6 +58,9 @@ describe("Grade 5 curriculum integration", () => {
   it("keeps the City Colossus dedicated assessments tied to all Chapter 3 objectives", () => {
     expect(chapter3.quests).toHaveLength(7);
     expect(chapter3ObjectiveIds).toHaveLength(14);
+    const forumQuest = chapter3.quests.find((quest) => quest.id === "ch3-community-forum")!;
+    expect(forumQuest.storyBeat).toContain("亲子阅读角");
+    expect(forumQuest.dialogue?.prompt).toContain("家庭沟通");
     for (const bossId of ["ch3-city-colossus", "ch3-city-colossus-advanced"]) {
       const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
       const objectiveIds = getBossObjectiveIds(bossId);
