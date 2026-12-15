@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { CITY_BLUEPRINT_BOARD, CITY_NPCS } from "../sim/world";
+import { CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_NPCS } from "../sim/world";
 import type { CityNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -181,12 +181,9 @@ export function CityWorld() {
         <circleGeometry args={[5.5, 32]} />
         <meshStandardMaterial color="#e2c994" roughness={1} />
       </mesh>
-      <CityBuilding x={-18} z={-9} width={5} height={4.4} color="#e7d8bd" roof="#547eb6" />
-      <CityBuilding x={-17} z={10} width={4.5} height={3.8} color="#e8d6b8" roof="#c77b4c" />
-      <CityBuilding x={-6} z={-15} width={5.2} height={4.8} color="#e6dfc9" roof="#6a9b79" />
-      <CityBuilding x={11} z={-14} width={5.5} height={5.2} color="#e4d9c5" roof="#8d76b4" />
-      <CityBuilding x={20} z={-8} width={4.6} height={4.1} color="#e8d6b8" roof="#c77b4c" />
-      <CityBuilding x={21} z={11} width={5.5} height={5} color="#e6dfc9" roof="#547eb6" />
+      {CITY_BUILDINGS.map(({ x, z, width, height, color, roof }) => (
+        <CityBuilding key={`${x}-${z}`} x={x} z={z} width={width} height={height} color={color} roof={roof} />
+      ))}
       {[-12, -4, 4, 12].map((x) => (
         <group key={x} position={[x, 0, 13]}>
           <mesh position={[0, 1.7, 0]}>
