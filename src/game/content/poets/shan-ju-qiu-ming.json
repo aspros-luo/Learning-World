@@ -1,0 +1,66 @@
+{
+  "id": "wang-wei-shan-ju-qiu-ming",
+  "gradeBand": "5-6",
+  "objectiveIds": [
+    "zh5-u7-kp01",
+    "zh5-u7-kp02",
+    "zh5-u7-kp03"
+  ],
+  "title": "山居秋暝",
+  "subtitle": "沿着诗句的声音与光影走进秋山",
+  "poet": {
+    "name": "王维",
+    "dynasty": "唐代",
+    "dates": "701—761",
+    "courtesyName": "摩诘",
+    "introduction": "王维是唐代诗人、画家，诗歌常以凝练的语言描写山水景物，形成诗中有画的意境。"
+  },
+  "originalText": [
+    "空山新雨后，",
+    "天气晚来秋。",
+    "明月松间照，",
+    "清泉石上流。",
+    "竹喧归浣女，",
+    "莲动下渔舟。",
+    "随意春芳歇，",
+    "王孙自可留。"
+  ],
+  "vocabulary": [
+    {
+      "term": "暝",
+      "explanation": "日落、天色将晚。"
+    },
+    {
+      "term": "浣女",
+      "explanation": "洗衣物的女子。"
+    },
+    {
+      "term": "竹喧",
+      "explanation": "竹林里传来喧笑声。"
+    },
+    {
+      "term": "王孙",
+      "explanation": "这里指诗人自己或隐居之人。"
+    }
+  ],
+  "translation": "新雨过后，山林显得清新空灵，傍晚已有秋意。明月透过松林照下来，清泉在石上流淌。竹林传来洗衣女子归来的笑声，莲叶摇动，渔船顺流而下。春天的芳华即使消退，山中仍值得停留。",
+  "appreciation": "诗句先写雨后山景，再写月光、清泉、竹林声音和莲叶动态。静态与动态交织，让读者仿佛看见、听见山居秋夜。",
+  "culturalContext": "读诗时可以圈出“明月”“清泉”等景物词，再找“照”“流”“喧”“动”等动词，比较静态景物与动态变化怎样共同构成画面。",
+  "learningObjectives": [
+    "借助关键词想象古诗画面。",
+    "辨认诗中的时间、空间和景物顺序。",
+    "体会静态与动态描写的结合。"
+  ],
+  "textbookMappings": [
+    {
+      "edition": "人教版小学语文",
+      "grade": 5,
+      "term": "first",
+      "status": "pending",
+      "note": "课程地图暂映射至五年级上册四时景物单元；需以用户实际教材原页核对。"
+    }
+  ],
+  "verification": "textbook-mapping-pending",
+  "sources": [],
+  "challenges": []
+}
