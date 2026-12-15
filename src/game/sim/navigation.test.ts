@@ -4,7 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint } from "./navigation";
-import { FOREST_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
+import { CITY_NPCS, FOREST_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
 
 describe("guided campaign navigation", () => {
   it("guides a new player through the bridge repair opening", () => {
@@ -66,6 +66,30 @@ describe("guided campaign navigation", () => {
     const solved = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(solved, ch2)).toBeNull();
     expect(getQuestWaypoint(solved, markCampaignBossDefeated(ch2, "ch2"))).toBeNull();
+  });
+
+
+  it("reveals the city blueprint as an optional clue after the first city lesson", () => {
+    const previousQuests = ["ch1", "ch2"].flatMap(getCampaignQuestsForChapter);
+    const cityQuests = getCampaignQuestsForChapter("ch3");
+    let campaign = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch3",
+      bossClearedChapterIds: ["ch1", "ch2"],
+      completedQuestIds: previousQuests.map((quest) => quest.id),
+    };
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, campaign))
+      .toMatchObject({ ...CITY_NPCS["city-scribe"], label: expect.stringContaining(cityQuests[0]!.title) });
+    campaign = completeQuest(campaign, cityQuests[0]!.id);
+    expect(isCampaignClueAvailable(campaign, "city-blueprint-observation")).toBe(true);
+    // The optional board must not interrupt the three-lesson visit to the same NPC.
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, campaign))
+      .toMatchObject({ ...CITY_NPCS["city-scribe"], label: expect.stringContaining(cityQuests[1]!.title) });
+    const collected = collectCampaignClue(campaign, "city-blueprint-observation");
+    expect(collected.collectedClueIds).toContain("city-blueprint-observation");
+    expect(isCampaignClueAvailable(collected, "city-blueprint-observation")).toBe(false);
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, collected))
+      .toMatchObject({ ...CITY_NPCS["city-scribe"], label: expect.stringContaining(cityQuests[1]!.title) });
   });
 
   it("keeps the final guardian as the final chapter waypoint until its Boss is defeated", () => {
