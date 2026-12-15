@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningRecord, Subject } from "./types";
 import {
-  activateChapter, briefCampaign as markCampaignBriefed, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
+  activateChapter, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
   markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
@@ -30,7 +30,6 @@ interface ProfileState {
   completeFinalTrial: () => void;
   collectCampaignClue: (clueId: string) => void;
   markCampaignBridgeCrossed: () => void;
-  briefCampaign: () => void;
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;

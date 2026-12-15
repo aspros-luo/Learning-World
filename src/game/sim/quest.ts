@@ -25,6 +25,7 @@ export interface Progress {
   coins: number;
   rewardClaimed: boolean;
   crossedBridge: boolean;
+  /** @deprecated Legacy save field; retained only for old save compatibility. */
   lighthouseBriefed: boolean;
 }
 
@@ -79,7 +80,7 @@ export interface DialogScript {
   choices: { label: string; action: DialogAction }[];
 }
 
-export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress, _lighthouseBriefed = false): DialogScript {
+export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: CampaignProgress): DialogScript {
   const progress = campaignProgress;
   const chapterNpcNames: Record<string, string> = {
     "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导",

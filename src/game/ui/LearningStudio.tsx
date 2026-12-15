@@ -73,7 +73,7 @@ export function LearningStudio() {
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   const learningObjectiveIds = activeQuest ? activeObjectiveIds : activeBossObjectiveIds;
-  const activeQuestSubject: Subject | null = activeQuest && activeQuest.subject !== "integrated" ? activeQuest.subject : null;
+  const activeQuestSubject: Subject | null = activeQuest?.subject ?? null;
   useEffect(() => {
     const record = profile?.record ?? emptyLearningRecord;
     if (activeQuest && activeQuestSubject) {
@@ -268,7 +268,7 @@ export function LearningStudio() {
               </div>
               {activeQuest ? (
                 <div className="mt-2">
-                  <p className="font-semibold">{subjectNames[activeQuest.subject as Subject]} · 本节课：{activeQuest.title}</p>
+                  <p className="font-semibold">{subjectNames[activeQuest.subject]} · 本节课：{activeQuest.title}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{activeQuest.learningGoals.join("；")}</p>
                   <p className="mt-2 text-xs text-muted-foreground">按「理解 → 情境应用」完成本节课。知识掌握情况会继续独立记录，之后还可以回来做迁移练习和延迟复习。</p>
                 </div>

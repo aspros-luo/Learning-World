@@ -2,25 +2,79 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Learning World Grade Campaign",
   "type": "object",
-  "required": ["id", "grade", "title", "status", "textbookSources", "explorationClues", "chapters"],
+  "required": [
+    "id",
+    "grade",
+    "title",
+    "status",
+    "textbookSources",
+    "explorationClues",
+    "chapters"
+  ],
   "properties": {
-    "id": { "type": "string", "minLength": 1 },
-    "grade": { "const": 5 },
-    "title": { "type": "string", "minLength": 1 },
-    "status": { "enum": ["scaffold", "content-review", "ready"] },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grade": {
+      "const": 5
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "scaffold",
+        "content-review",
+        "ready"
+      ]
+    },
     "textbookSources": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["subject", "publisher", "isbn", "verification"],
+        "required": [
+          "subject",
+          "publisher",
+          "isbn",
+          "verification"
+        ],
         "properties": {
-          "subject": { "enum": ["chinese", "math", "english"] },
-          "publisher": { "type": "string" },
-          "isbn": { "type": "string" },
-          "volume": { "enum": ["first", "second", "both", "unknown"] },
-          "edition": { "type": "string" },
-          "verification": { "enum": ["verified", "partial", "pending"] },
-          "notes": { "type": "string" }
+          "subject": {
+            "enum": [
+              "chinese",
+              "math",
+              "english"
+            ]
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "isbn": {
+            "type": "string"
+          },
+          "volume": {
+            "enum": [
+              "first",
+              "second",
+              "both",
+              "unknown"
+            ]
+          },
+          "edition": {
+            "type": "string"
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "partial",
+              "pending"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       }
@@ -29,12 +83,32 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title", "requiredCompletedQuestIds"],
+        "required": [
+          "id",
+          "title",
+          "requiredCompletedQuestIds"
+        ],
         "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "title": { "type": "string", "minLength": 1 },
-          "requiredCompletedQuestIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-          "chapterId": { "type": "string", "minLength": 1 }
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requiredCompletedQuestIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "additionalProperties": false
       }
@@ -43,45 +117,183 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title", "region", "storyGoal", "quests", "unlock"],
+        "required": [
+          "id",
+          "title",
+          "region",
+          "storyGoal",
+          "quests",
+          "unlock"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "title": { "type": "string" },
-          "region": { "type": "string" },
-          "storyGoal": { "type": "string" },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "storyGoal": {
+            "type": "string"
+          },
           "unlock": {
             "type": "object",
-            "required": ["previousChapter"],
-            "properties": { "previousChapter": { "type": ["string", "null"] } },
+            "required": [
+              "previousChapter"
+            ],
+            "properties": {
+              "previousChapter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
             "additionalProperties": false
           },
           "quests": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["id", "subject", "title", "learningGoals", "contentStatus"],
+              "required": [
+                "id",
+                "subject",
+                "title",
+                "learningGoals",
+                "contentStatus"
+              ],
               "properties": {
-                "id": { "type": "string" },
-                "subject": { "enum": ["chinese", "math", "english", "integrated"] },
-                "title": { "type": "string" },
-                "learningGoals": { "type": "array", "items": { "type": "string" } },
-                "contentStatus": { "enum": ["verified", "draft", "pending"] },
-                "sourceUnitIds": { "type": "array", "items": { "type": "string" } },
-                "masteryGate": { "type": "boolean" },
-                "sourceKnowledgePointIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-                "sourceLanguageObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-                "activityObjectiveIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-                "requiredActivityPhases": { "type": "array", "items": { "enum": ["understand", "apply", "transfer", "review"] }, "uniqueItems": true },
-                "requiredClueIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
-                "npcId": { "enum": ["chief", "librarian", "keeper", "carpenter", "scribe", "merchant", "forest-archivist", "forest-naturalist", "forest-scout", "city-scribe", "city-engineer", "city-ambassador", "heritage-poet", "heritage-surveyor", "heritage-guide", "trial-archivist", "trial-engineer", "trial-envoy", "star-guardian"] },
-                "storyBeat": { "type": "string", "minLength": 1 },
+                "id": {
+                  "type": "string"
+                },
+                "subject": {
+                  "enum": [
+                    "chinese",
+                    "math",
+                    "english"
+                  ]
+                },
+                "title": {
+                  "type": "string"
+                },
+                "learningGoals": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "contentStatus": {
+                  "enum": [
+                    "verified",
+                    "draft",
+                    "pending"
+                  ]
+                },
+                "sourceUnitIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "masteryGate": {
+                  "type": "boolean"
+                },
+                "sourceKnowledgePointIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "sourceLanguageObjectiveIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "activityObjectiveIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "requiredActivityPhases": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "understand",
+                      "apply",
+                      "transfer",
+                      "review"
+                    ]
+                  },
+                  "uniqueItems": true
+                },
+                "requiredClueIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "npcId": {
+                  "enum": [
+                    "chief",
+                    "librarian",
+                    "keeper",
+                    "carpenter",
+                    "scribe",
+                    "merchant",
+                    "forest-archivist",
+                    "forest-naturalist",
+                    "forest-scout",
+                    "city-scribe",
+                    "city-engineer",
+                    "city-ambassador",
+                    "heritage-poet",
+                    "heritage-surveyor",
+                    "heritage-guide",
+                    "trial-archivist",
+                    "trial-engineer",
+                    "trial-envoy",
+                    "star-guardian"
+                  ]
+                },
+                "storyBeat": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "dialogue": {
                   "type": "object",
-                  "required": ["intro", "prompt", "completed"],
+                  "required": [
+                    "intro",
+                    "prompt",
+                    "completed"
+                  ],
                   "properties": {
-                    "intro": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-                    "prompt": { "type": "string", "minLength": 1 },
-                    "completed": { "type": "string", "minLength": 1 }
+                    "intro": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "minItems": 1
+                    },
+                    "prompt": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "completed": {
+                      "type": "string",
+                      "minLength": 1
+                    }
                   },
                   "additionalProperties": false
                 }
@@ -93,7 +305,10 @@
         "additionalProperties": false
       }
     },
-    "curriculumMapId": { "type": "string", "minLength": 1 }
+    "curriculumMapId": {
+      "type": "string",
+      "minLength": 1
+    }
   },
   "additionalProperties": false
 }

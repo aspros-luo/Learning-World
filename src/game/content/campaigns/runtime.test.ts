@@ -32,7 +32,7 @@ describe("campaign runtime", () => {
     for (const chapter of campaignData.chapters) {
       const visited = new Set<string>();
       let currentNpc: string | undefined;
-      for (const quest of chapter.quests.filter((item) => item.subject !== "integrated")) {
+      for (const quest of chapter.quests) {
         expect(quest.npcId, quest.id).toBeTruthy();
         const npcId = quest.npcId!;
         if (npcId !== currentNpc) {
@@ -149,11 +149,11 @@ describe("campaign runtime", () => {
       ...(subject.languageObjectives ?? []).map((objective) => objective.id),
     ]));
     const sourceIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests
-      .filter((quest) => quest.subject !== "integrated")
+      
       .flatMap((quest) => [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])])));
     expect(sourceIds.size).toBe(74);
     const activityIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests
-      .filter((quest) => quest.subject !== "integrated")
+      
       .flatMap((quest) => quest.activityObjectiveIds ?? [])));
     expect(activityIds.size).toBe(74);
     for (const id of sourceIds) expect(activityIds.has(id), `mainline teaching missing: ${id}`).toBe(true);

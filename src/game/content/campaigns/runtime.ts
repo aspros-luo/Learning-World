@@ -3,7 +3,7 @@ import type { ObjectiveProgress } from "../../learning/types";
 
 export interface CampaignQuestDefinition {
   id: string;
-  subject: "chinese" | "math" | "english" | "integrated";
+  subject: "chinese" | "math" | "english";
   title: string;
   learningGoals: string[];
   contentStatus: "verified" | "draft" | "pending";
@@ -33,6 +33,7 @@ interface CampaignDefinition {
 
 export interface CampaignProgress {
   crossedBridge: boolean;
+  /** @deprecated Legacy save field; the knowledge lighthouse flow was removed. */
   lighthouseBriefed: boolean;
   activeQuestId: string | null;
   completedQuestIds: string[];
@@ -57,17 +58,12 @@ export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignP
   return progress.crossedBridge ? progress : { ...progress, crossedBridge: true };
 }
 
-export function briefCampaign(progress: CampaignProgress): CampaignProgress {
-  if (!progress.crossedBridge || progress.lighthouseBriefed) return progress;
-  return { ...progress, lighthouseBriefed: true };
-}
-
 const campaign = campaignData as CampaignDefinition;
 export const firstChapter = campaign.chapters[0];
 
 export function getCampaignQuestsForChapter(chapterId: string): CampaignQuestDefinition[] {
   const chapter = campaign.chapters.find((item) => item.id === chapterId);
-  return (chapter?.quests ?? []).filter((quest) => quest.subject !== "integrated");
+  return chapter?.quests ?? [];
 }
 
 export function getCampaignQuests(): CampaignQuestDefinition[] {

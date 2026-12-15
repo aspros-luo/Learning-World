@@ -288,7 +288,7 @@ function DialogPanel() {
   const next = useGame((s) => s.nextLine);
   const act = useGame((s) => s.dialogAction);
   if (!dialog) return null;
-  const script = getDialog(dialog.npc, stage, campaignProgress, campaignProgress.lighthouseBriefed);
+  const script = getDialog(dialog.npc, stage, campaignProgress);
   const last = dialog.line >= script.lines.length - 1;
   const line = script.lines[Math.min(dialog.line, script.lines.length - 1)] ?? "";
   return (
