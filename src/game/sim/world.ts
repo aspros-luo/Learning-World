@@ -29,6 +29,13 @@ export const CITY_NPCS = {
   "city-ambassador": { x: 12, z: 0, rot: -Math.PI / 2 },
 } as const;
 export const CITY_BLUEPRINT_BOARD = { x: -2, z: -4, rot: 0 };
+export const HERITAGE_SPAWN = { x: -18, z: 0, rot: Math.PI / 2 };
+export const HERITAGE_NPCS = {
+  "heritage-poet": { x: -10, z: 0, rot: Math.PI / 2 },
+  "heritage-surveyor": { x: 2, z: -10, rot: 0 },
+  "heritage-guide": { x: 12, z: 0, rot: -Math.PI / 2 },
+} as const;
+export const HERITAGE_INSCRIPTION = { x: -2, z: -4, rot: 0 };
 export const FOREST_NPCS = {
   "forest-archivist": { x: -10, z: 0, rot: Math.PI / 2 },
   "forest-naturalist": { x: -3, z: -7, rot: 0 },
@@ -133,6 +140,21 @@ export const FOREST_OBSTACLES: Circle[] = [
   ...FOREST_TREES.map(([x, z, scale]) => ({ x, z, r: 0.72 * scale })),
   ...FOREST_ROCKS,
   { x: FOREST_PATTERN_STONE.x, z: FOREST_PATTERN_STONE.z, r: 1.8 },
+];
+
+export const HERITAGE_STRUCTURES: Circle[] = [
+  { x: -18, z: -9, r: 3 },
+  { x: -17, z: 10, r: 2.8 },
+  { x: -6, z: -15, r: 3 },
+  { x: 11, z: -14, r: 3.1 },
+  { x: 20, z: -8, r: 2.7 },
+  { x: 21, z: 11, r: 3 },
+];
+
+export const HERITAGE_OBSTACLES: Circle[] = [
+  ...HERITAGE_STRUCTURES,
+  ...Object.values(HERITAGE_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
+  { x: HERITAGE_INSCRIPTION.x, z: HERITAGE_INSCRIPTION.z, r: 1.5 },
 ];
 
 export const CITY_OBSTACLES: Circle[] = [
