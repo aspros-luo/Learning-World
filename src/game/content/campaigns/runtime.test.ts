@@ -18,6 +18,13 @@ const ready = (objectiveId: string): ObjectiveProgress => ({
 });
 
 describe("campaign runtime", () => {
+  it("records the bridge crossing once without relying on the retired lighthouse flag", () => {
+    const crossed = markCampaignBridgeCrossed(initialCampaignProgress);
+    expect(crossed.crossedBridge).toBe(true);
+    expect(markCampaignBridgeCrossed(crossed)).toBe(crossed);
+    expect(crossed.lighthouseBriefed).toBe(false);
+  });
+
   it("derives chapter progression from campaign order", () => {
     expect(["ch1", "ch2", "ch3", "ch4"].map(getNextCampaignChapterId)).toEqual(["ch2", "ch3", "ch4", "ch5"]);
     expect(getNextCampaignChapterId("ch5")).toBeUndefined();
