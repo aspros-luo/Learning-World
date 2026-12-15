@@ -83,7 +83,10 @@ export function completeFinalTrial(progress: CampaignProgress): CampaignProgress
   const allFinalQuestsComplete = finalQuests.length > 0
     && finalQuests.every((quest) => progress.completedQuestIds.includes(quest.id));
   if (progress.activeChapterId !== "ch5" || progress.finalTrialCompleted || !allFinalQuestsComplete) return progress;
-  return { ...progress, finalTrialCompleted: true };
+  const completedQuestIds = progress.completedQuestIds.includes("ch5-final-mastery")
+    ? progress.completedQuestIds
+    : [...progress.completedQuestIds, "ch5-final-mastery"];
+  return { ...progress, finalTrialCompleted: true, completedQuestIds };
 }
 
 export function isChapterUnlocked(progress: CampaignProgress, chapterId: string): boolean {
