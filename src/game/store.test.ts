@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, FOREST_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
-import { initialCampaignProgress, isFirstChapterComplete } from "./content/campaigns/runtime";
+import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "./content/campaigns/runtime";
 import { initialBattleProgress } from "./battle/system";
 import { emptyLearningRecord } from "./learning/engine";
 
@@ -78,6 +78,33 @@ describe("village campaign flow", () => {
     useGame.getState().advanceToNextChapter();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch2");
     expect(useGame.getState().pos).toMatchObject({ x: FOREST_SPAWN.x, z: FOREST_SPAWN.z });
+  });
+
+  it("starts the City Colossus only after the player reaches its arena", () => {
+    const previousQuestIds = ["ch1", "ch2"].flatMap((chapterId) =>
+      getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+    );
+    const cityQuestIds = getCampaignQuestsForChapter("ch3").map((quest) => quest.id);
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch3",
+          completedQuestIds: [...previousQuestIds, ...cityQuestIds],
+          bossClearedChapterIds: ["ch1", "ch2"],
+        },
+      })),
+    }));
+    useGame.setState({ pos: { x: -18, z: 0, rot: 0 }, learningOpen: false });
+    useGame.getState().startCampaignBoss("ch3-city-colossus");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+    expect(useGame.getState().learningOpen).toBe(false);
+
+    useGame.setState({ pos: { x: CITY_COLOSSUS_ARENA.x - 2.2, z: CITY_COLOSSUS_ARENA.z, rot: 0 } });
+    useGame.getState().startCampaignBoss("ch3-city-colossus");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch3-city-colossus");
+    expect(useGame.getState().learningOpen).toBe(true);
   });
 
   it("collects later chapter clues without a lighthouse briefing prerequisite", () => {
