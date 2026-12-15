@@ -258,4 +258,46 @@ describe("campaign runtime", () => {
     }
     expect(isFirstChapterComplete(progress)).toBe(true);
   });
+  it("unlocks the city chapter only after the forest and routes its blueprint clue before math", () => {
+    const forestComplete = {
+      ...readyProgress,
+      activeChapterId: "ch2",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+      ],
+    };
+    expect(isChapterUnlocked(forestComplete, "ch3")).toBe(true);
+    const city = activateChapter(forestComplete, "ch3");
+    expect(city.activeChapterId).toBe("ch3");
+    expect(isQuestAvailable(city, "ch3-chinese-expression")).toBe(true);
+    let progress = startQuest(city, "ch3-chinese-expression");
+    progress = completeQuest(progress, "ch3-chinese-expression");
+    expect(isCampaignClueAvailable(progress, "city-blueprint-observation")).toBe(true);
+    expect(isQuestAvailable(progress, "ch3-math-modeling")).toBe(false);
+    progress = collectCampaignClue(progress, "city-blueprint-observation");
+    expect(isQuestAvailable(progress, "ch3-math-modeling")).toBe(true);
+    progress = startQuest(progress, "ch3-math-modeling");
+    progress = completeQuest(progress, "ch3-math-modeling");
+    expect(isQuestAvailable(progress, "ch3-english-cooperation")).toBe(true);
+    progress = startQuest(progress, "ch3-english-cooperation");
+    progress = completeQuest(progress, "ch3-english-cooperation");
+    expect(isChapterComplete(progress, "ch3")).toBe(true);
+    expect(isChapterUnlocked(progress, "ch4")).toBe(true);
+  });
+
+  it("provides four distinct learning phases for every chapter-three source objective", () => {
+    const cityQuests = getCampaignQuestsForChapter("ch3");
+    const exerciseIds = new Set(starterExercises.map((exercise) => exercise.objectiveId));
+    for (const quest of cityQuests) {
+      for (const objectiveId of getQuestObjectiveIds(quest)) {
+        const exercises = starterExercises.filter((exercise) => exercise.objectiveId === objectiveId);
+        expect(exerciseIds.has(objectiveId), objectiveId).toBe(true);
+        expect(exercises.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
+        expect(new Set(exercises.map((exercise) => exercise.context)).size).toBe(4);
+      }
+    }
+    expect(cityQuests.flatMap((quest) => getQuestObjectiveIds(quest))).toHaveLength(5);
+  });
+
 });
