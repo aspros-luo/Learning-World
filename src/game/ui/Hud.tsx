@@ -144,7 +144,7 @@ function BattlePanel() {
                 className="btn-secondary px-1 py-2 text-xs"
                 disabled={progress.energy < skill.cost || (progress.bossHealth <= skill.damage && !coverageReady)}
                 onClick={() => useSkill(id)}
-                title={`${skill.title}：消耗 ${skill.cost} 能量`}
+                title={`${skill.title}：${skill.description}；消耗 ${skill.cost} 能量`}
               >
                 {skill.title}<br />{skill.cost} 能量
               </button>
