@@ -27,9 +27,7 @@ describe("guided campaign navigation", () => {
     }
     expect(getQuestWaypoint(solved, campaign)).toMatchObject({ x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" });
     expect(campaign.collectedClueIds).toEqual([]);
-    expect(getQuestWaypoint(solved, markCampaignBossDefeated(campaign, "ch1"))).toMatchObject({
-      ...NPCS.keeper, label: "找驿站联络员，开启知识森林远征",
-    });
+    expect(getQuestWaypoint(solved, markCampaignBossDefeated(campaign, "ch1"))).toBeNull();
   });
 
   it("guides the learner to the storm altar when all ten village lessons are complete", () => {
@@ -57,7 +55,7 @@ describe("guided campaign navigation", () => {
       .toMatchObject({ ...FOREST_NPCS["forest-archivist"], label: expect.stringContaining(firstForestQuest.title) });
   });
 
-  it("does not hand off from Chapter 2 until its Boss is defeated", () => {
+  it("keeps Chapter 2 at the final lesson until Boss victory, then clears navigation", () => {
     const ch2 = {
       ...initialCampaignProgress, activeChapterId: "ch2", bossClearedChapterIds: ["ch1"],
       completedQuestIds: [
@@ -67,9 +65,7 @@ describe("guided campaign navigation", () => {
     };
     const solved = { ...initialProgress, stage: "solved" as const };
     expect(getQuestWaypoint(solved, ch2)).toBeNull();
-    expect(getQuestWaypoint(solved, markCampaignBossDefeated(ch2, "ch2"))).toMatchObject({
-      label: "找森林向导，开启智慧之城远征",
-    });
+    expect(getQuestWaypoint(solved, markCampaignBossDefeated(ch2, "ch2"))).toBeNull();
   });
 
   it("keeps the final guardian as the final chapter waypoint until its Boss is defeated", () => {

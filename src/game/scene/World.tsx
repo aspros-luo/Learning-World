@@ -8,7 +8,7 @@ import { CityWorld } from "./CityWorld";
 import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
 import { useProfiles } from "../learning/profiles";
-import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { BRIDGE, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
@@ -484,9 +484,8 @@ function Npc({ id }: { id: CharacterId }) {
   const nextQuest = getNextCampaignQuest(campaignProgress, "ch1");
   const wantsTalk = id === "chief" && stage === "none"
     || id === "librarian" && stage === "accepted"
-    || stage === "solved" && campaignProgress.crossedBridge && !campaignProgress.activeQuestId && (
-      nextQuest?.npcId === id || (isChapterComplete(campaignProgress, "ch1") && id === "keeper")
-    );
+    || stage === "solved" && campaignProgress.crossedBridge && !campaignProgress.activeQuestId
+      && nextQuest?.npcId === id;
   const isChief = id === "chief";
   const displayName = id === "chief" ? "村长" : id === "librarian" ? "图书管理员" : id === "keeper" ? "驿站联络员" : id === "carpenter" ? "木匠" : id === "scribe" ? "村庄记录员" : "集市商贩";
   const robe = isChief ? "#c0553a" : id === "carpenter" ? "#a66c38" : id === "merchant" ? "#3f947a" : "#7a5bc7";

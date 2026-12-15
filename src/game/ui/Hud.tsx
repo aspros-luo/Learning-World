@@ -89,6 +89,7 @@ function BattlePanel() {
   const openLearning = useGame((state) => state.setLearningOpen);
   const progress = profile?.battleProgress;
   const activeBoss = progress ? getBoss(progress.activeBossId) : undefined;
+  const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, profile.campaignProgress.activeChapterId);
   const availableBosses = profile && progress
     ? getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId)
     : [];
@@ -96,7 +97,7 @@ function BattlePanel() {
     if (progress?.activeBossId || availableBosses.length > 0) setCollapsed(false);
   }, [progress?.activeBossId, availableBosses.length]);
   if (!profile || !progress) return null;
-  if (!activeBoss && profile.campaignProgress.activeQuestId) return null;
+  if (!activeBoss && (profile.campaignProgress.activeQuestId || chapterComplete)) return null;
   const skills = Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][];
   const battlePhase = getBossPhase(progress);
   const coverageReady = !!activeBoss
@@ -195,6 +196,7 @@ function QuestTracker() {
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
   const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
+  const nextChapterId = ({ ch1: "ch2", ch2: "ch3", ch3: "ch4", ch4: "ch5" } as Record<string, string>)[campaignProgress.activeChapterId];
   const completedCount = campaignQuests.filter((quest) => campaignProgress.completedQuestIds.includes(quest.id)).length;
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const nextQuest = getNextCampaignQuest(campaignProgress);
@@ -208,9 +210,16 @@ function QuestTracker() {
     : waypoint?.label
       ? waypoint.label
       : chapterComplete
-        ? "五年级远征已完成"
+        ? campaignProgress.activeChapterId === "ch5" ? "五年级远征已完成" : `本章已通关，准备进入${getCampaignChapterTitle(nextChapterId ?? "ch5")}`
         : "本章主线课程已完成。选择基础或进阶 Boss，击败它进入下一章";
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
+  const enterNextChapter = () => {
+    const game = useGame.getState();
+    if (campaignProgress.activeChapterId === "ch1") game.enterForestExpedition();
+    else if (campaignProgress.activeChapterId === "ch2") game.enterCityExpedition();
+    else if (campaignProgress.activeChapterId === "ch3") game.enterHeritageExpedition();
+    else if (campaignProgress.activeChapterId === "ch4") game.enterFinalTrialExpedition();
+  };
   return (
     <div className="panel-sm absolute left-3 top-3 z-10 w-[min(320px,calc(100vw-260px))]">
       <button className="flex w-full items-center justify-between gap-2 text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
@@ -221,6 +230,11 @@ function QuestTracker() {
         <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${campaignQuests.length ? (completedCount / campaignQuests.length) * 100 : 0}%` }} />
       </div>
       <p className="mt-2 text-base font-bold text-foreground" data-testid="objective">➡️ 下一步：{campaignObjective}</p>
+      {chapterComplete && nextChapterId && (
+        <button className="btn-primary mt-3 w-full" onClick={enterNextChapter}>
+          进入下一章：{getCampaignChapterTitle(nextChapterId)} →
+        </button>
+      )}
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
         <div className="mt-2 space-y-1 border-t pt-2">

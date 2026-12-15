@@ -25,13 +25,6 @@ const NPC_LABELS: Record<string, string> = {
   "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者",
 };
 
-const CHAPTER_HANDOFF: Record<string, { npcId: keyof typeof CAMPAIGN_NPCS; label: string }> = {
-  ch1: { npcId: "keeper", label: "找驿站联络员，开启知识森林远征" },
-  ch2: { npcId: "forest-scout", label: "找森林向导，开启智慧之城远征" },
-  ch3: { npcId: "city-ambassador", label: "找国际交流使者，开启诗与文明远征" },
-  ch4: { npcId: "heritage-guide", label: "找文明遗迹向导，开启星辰最终试炼" },
-};
-
 const CLUE_WAYPOINTS: Record<string, QuestWaypoint> = {
   "forest-pattern-observation": { ...FOREST_PATTERN_STONE, label: "观察森林规律之石" },
   "city-blueprint-observation": { ...CITY_BLUEPRINT_BOARD, label: "查看城市规划图" },
@@ -49,11 +42,9 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     if (!campaign.crossedBridge) return { x: BRIDGE.xMax + 0.9, z: 0, label: "走过修好的小桥" };
   }
 
-  if (isChapterComplete(campaign, campaign.activeChapterId)) {
-    const handoff = CHAPTER_HANDOFF[campaign.activeChapterId];
-    if (!handoff) return null;
-    return { ...CAMPAIGN_NPCS[handoff.npcId], label: handoff.label };
-  }
+  // Boss victory is the chapter handoff. The completion UI advances directly,
+  // so the child never has to return across the map to a previously visited NPC.
+  if (isChapterComplete(campaign, campaign.activeChapterId)) return null;
 
   const nextQuest = getNextCampaignQuest(campaign);
   if (!nextQuest) {

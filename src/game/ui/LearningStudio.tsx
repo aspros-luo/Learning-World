@@ -69,6 +69,7 @@ export function LearningStudio() {
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
   const chapterTitle = getCampaignChapterTitle(campaignProgress.activeChapterId);
+  const nextChapterId = ({ ch1: "ch2", ch2: "ch3", ch3: "ch4", ch4: "ch5" } as Record<string, string>)[campaignProgress.activeChapterId];
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
   const nextCampaignQuest = getNextCampaignQuest(campaignProgress);
   const nextWaypoint = getQuestWaypoint({
@@ -190,8 +191,9 @@ export function LearningStudio() {
     setAnswer("");
     setFeedback(null);
     setShowHint(false);
-    setKnowledgeCardOpen(false);
-  }, [exercise?.id, activeId]);
+    // "Understand" is the first-teaching phase: show the knowledge explanation before the exercise.
+    setKnowledgeCardOpen(!!activeQuest && exercise?.phase === "understand");
+  }, [exercise?.id, activeId, activeQuest?.id]);
 
   useEffect(() => {
     if (activeQuest?.id || activeBossId) setBattleFeedback(null);
@@ -271,6 +273,16 @@ export function LearningStudio() {
     resetAnswer();
   };
 
+  const continueToNextChapter = () => {
+    const chapterId = useProfiles.getState().profiles.find((item) => item.id === activeId)?.campaignProgress.activeChapterId;
+    const game = useGame.getState();
+    if (chapterId === "ch1") game.enterForestExpedition();
+    else if (chapterId === "ch2") game.enterCityExpedition();
+    else if (chapterId === "ch3") game.enterHeritageExpedition();
+    else if (chapterId === "ch4") game.enterFinalTrialExpedition();
+    close();
+  };
+
   return (
     <>
       <button className="poet-entry learning-entry" onClick={() => { setOpen(true); setLearningOpen(true); }}>📚 学习手册</button>
@@ -293,11 +305,18 @@ export function LearningStudio() {
                   {nextWaypoint
                     ? `下一步：${nextWaypoint.label}。关闭学习手册后，跟随冒险世界中的黄色指引标记前进。`
                     : chapterComplete
-                      ? `${chapterTitle}的学习委托已经全部完成。本次远征进度已保存；更远区域将在后续章节开放。`
+                      ? campaignProgress.activeChapterId === "ch5"
+                        ? "星辰知识守护者已被击败，五年级远征完成！"
+                        : `${chapterTitle}的 Boss 已击败。你已经完成本章学习，可以直接前往下一章，不必返回之前的委托地点。`
                       : "学习进度已经记录。关闭学习手册，查看左上角的下一步目标。"}
                 </p>
-                <button className="btn-primary mt-3 w-full" onClick={close}>
-                  返回冒险 · 跟随指引 →
+                <button
+                  className="btn-primary mt-3 w-full"
+                  onClick={chapterComplete && nextChapterId ? continueToNextChapter : close}
+                >
+                  {chapterComplete && nextChapterId
+                    ? `进入下一章：${getCampaignChapterTitle(nextChapterId)} →`
+                    : chapterComplete ? "完成五年级远征" : "返回冒险 · 跟随指引 →"}
                 </button>
               </section>
             )}
