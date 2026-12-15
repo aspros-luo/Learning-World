@@ -118,7 +118,7 @@ describe("Wisdom City interactables", () => {
       for (let step = 1; step <= steps; step++) {
         const ratio = step / steps;
         const target = { x: from.x + (to.x - from.x) * ratio, z: from.z + (to.z - from.z) * ratio };
-        position = resolveMove(position.x, position.z, target.x, target.z, true, CITY_OBSTACLES);
+        position = resolveMove(position.x, position.z, target.x, target.z, true, CITY_OBSTACLES, false);
         expect(position.x).toBeCloseTo(target.x);
         expect(position.z).toBeCloseTo(target.z);
       }
