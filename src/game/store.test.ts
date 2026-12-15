@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, FOREST_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { initialCampaignProgress } from "./content/campaigns/runtime";
 
@@ -172,6 +172,27 @@ describe("bridge-to-lighthouse runtime handoff", () => {
     useGame.getState().enterForestExpedition();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
     expect(useGame.getState().pos).toEqual({ x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot });
+  });
+
+  it("enters wisdom city only after all forest commissions are complete", () => {
+    const forestComplete = {
+      ...initialCampaignProgress,
+      crossedBridge: true,
+      lighthouseBriefed: true,
+      activeChapterId: "ch2",
+      completedQuestIds: [
+        "ch1-chinese-observation", "ch1-math-number-tools", "ch1-english-first-contact",
+        "ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world",
+      ],
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({ ...profile, campaignProgress: forestComplete })),
+    }));
+    const nonce = useGame.getState().resetNonce;
+    useGame.getState().enterCityExpedition();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch3");
+    expect(useGame.getState().pos).toEqual({ x: CITY_SPAWN.x, z: CITY_SPAWN.z, rot: CITY_SPAWN.rot });
+    expect(useGame.getState().resetNonce).toBe(nonce + 1);
   });
 
   it("does not record a bridge crossing before the bridge is repaired", () => {
