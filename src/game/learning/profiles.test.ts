@@ -120,7 +120,7 @@ describe("learner profile progress", () => {
       ["ma5-u2-kp01", "math"], ["ma5-u2-kp05", "math"], ["zh5-u1-kp01", "chinese"],
       ["zh5-u1-kp03", "chinese"], ["en5-vocabulary-in-context", "english"],
       ["en5-dialogue", "english"], ["zh5-u1-kp05", "chinese"], ["zh5-u1-kp02", "chinese"],
-    ] as const) useProfiles.getState().recordCorrectBattleAnswer(id, subject);
+    ] as const) useProfiles.getState().recordCorrectBattleAnswer(id, subject, "apply");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.bossClearedChapterIds).toContain("ch1");
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(true);
   });
@@ -134,7 +134,7 @@ describe("learner profile progress", () => {
     }));
     const recordBefore = useProfiles.getState().profiles[0]!.record;
     useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
-    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math");
+    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "transfer");
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-storm-guardian-advanced");
     useProfiles.getState().abandonBoss();
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
