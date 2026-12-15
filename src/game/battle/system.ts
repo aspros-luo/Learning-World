@@ -47,7 +47,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节训练",
-    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns"], maxHealth: 90,
+    tier: "chapter", requiredQuestIds: ["ch2-chinese-reading", "ch2-math-patterns", "ch2-english-world"], maxHealth: 90,
   },
   {
     id: "grade5-midterm-guardian", chapterId: "ch2", title: "时序监察者", subtitle: "五年级上半程综合试炼",
@@ -55,11 +55,11 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节训练",
-    tier: "chapter", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling"], maxHealth: 110,
+    tier: "chapter", requiredQuestIds: ["ch3-chinese-expression", "ch3-math-modeling", "ch3-english-cooperation"], maxHealth: 110,
   },
   {
     id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节训练",
-    tier: "chapter", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data"], maxHealth: 130,
+    tier: "chapter", requiredQuestIds: ["ch4-poetry-academy", "ch4-math-data", "ch4-english-culture"], maxHealth: 130,
   },
   {
     id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合终极试炼",
