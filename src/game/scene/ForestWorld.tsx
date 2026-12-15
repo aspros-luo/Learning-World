@@ -136,6 +136,11 @@ export function ForestWorld() {
         <planeGeometry args={[2, 5.7]} />
         <meshStandardMaterial color="#d8c18c" roughness={1} />
       </mesh>
+      {/* The newly lit beacon points toward the Forest Warden's clearing. */}
+      <mesh position={[7.5, 0.035, -8.5]} rotation={[-Math.PI / 2, 0, Math.atan2(5, -9)]}>
+        <planeGeometry args={[2.2, Math.hypot(5, 9)]} />
+        <meshStandardMaterial color="#d8c18c" roughness={1} />
+      </mesh>
       {FOREST_TREES.map(([x, z, scale], index) => <ForestTree key={index} x={x} z={z} scale={scale} />)}
       {FOREST_ROCKS.map((rock, index) => (
         <mesh key={index} position={[rock.x, 0.35, rock.z]} castShadow>
