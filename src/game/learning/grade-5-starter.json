@@ -7244,6 +7244,1618 @@
       },
       "hint": "每个间隔由相邻两个端点形成。",
       "explanation": "n个间隔需要n+1个端点标记物。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp02-understand",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "peanut-essay",
+      "contextText": "《落花生》借花生朴实、不炫耀的特点表达做人道理。这属于哪种表达方式？",
+      "prompt": "《落花生》借花生朴实、不炫耀的特点表达做人道理。这属于哪种表达方式？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "借物喻理"
+        },
+        {
+          "id": "b",
+          "label": "按时间写景"
+        },
+        {
+          "id": "c",
+          "label": "只介绍植物外形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把事物特点和作者想表达的道理联系起来。",
+      "explanation": "作者借花生的特点表达做人的道理。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp02-apply",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "osmanthus-memory",
+      "contextText": "《桂花雨》写桂花香气和摇桂花的经历，表达对家乡的思念。主要是什么方式？",
+      "prompt": "《桂花雨》写桂花香气和摇桂花的经历，表达对家乡的思念。主要是什么方式？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "借物抒情"
+        },
+        {
+          "id": "b",
+          "label": "列数字说明"
+        },
+        {
+          "id": "c",
+          "label": "说明制作步骤"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "想一想景物和作者情感之间的联系。",
+      "explanation": "桂花与童年经历承载着对家乡的感情。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp02-transfer",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "favorite-object",
+      "contextText": "你想写一只旧风筝，它让你想起和爷爷一起制作的时光。怎样写更能表达情感？",
+      "prompt": "你想写一只旧风筝，它让你想起和爷爷一起制作的时光。怎样写更能表达情感？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只列出风筝的颜色"
+        },
+        {
+          "id": "b",
+          "label": "写风筝的特点和与爷爷制作时的具体回忆"
+        },
+        {
+          "id": "c",
+          "label": "只写风筝价格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让物品特点与真实经历产生联系。",
+      "explanation": "物品细节和共同经历能自然表达情感。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp02-review",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "object-and-feeling",
+      "contextText": "一篇文章写旧书页的气味、折角和父亲留下的字迹，最后表达怀念。作者怎样表达情感？",
+      "prompt": "一篇文章写旧书页的气味、折角和父亲留下的字迹，最后表达怀念。作者怎样表达情感？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "借物抒情"
+        },
+        {
+          "id": "b",
+          "label": "只说明书的尺寸"
+        },
+        {
+          "id": "c",
+          "label": "只按顺序列目录"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "观察物品细节是否承载人物记忆。",
+      "explanation": "旧书的细节承载着对父亲的怀念。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp03-understand",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "egret-description",
+      "contextText": "描写白鹭时，作者用简洁语言写外形，又对照其他鸟类突出特点。这体现什么？",
+      "prompt": "描写白鹭时，作者用简洁语言写外形，又对照其他鸟类突出特点。这体现什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "白描与对比"
+        },
+        {
+          "id": "b",
+          "label": "夸张和拟人"
+        },
+        {
+          "id": "c",
+          "label": "列数字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "白描简洁勾勒，对比突出差异。",
+      "explanation": "两种方法都能让特点更鲜明。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp03-apply",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "bird-comparison",
+      "contextText": "介绍两种鸟，想突出其中一种体态轻巧。怎样写更有效？",
+      "prompt": "介绍两种鸟，想突出其中一种体态轻巧。怎样写更有效？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写它很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "先写它的动作和外形，再与另一种鸟作适度比较"
+        },
+        {
+          "id": "c",
+          "label": "写很多无关背景"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择与突出特点相关的细节。",
+      "explanation": "典型细节加对比能帮助读者感受差异。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp03-transfer",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "pet-observation",
+      "contextText": "你观察两只猫，一只动作敏捷，一只安静。怎样避免文章变成简单罗列？",
+      "prompt": "你观察两只猫，一只动作敏捷，一只安静。怎样避免文章变成简单罗列？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "选取有代表性的动作，并通过对照呈现不同性格"
+        },
+        {
+          "id": "b",
+          "label": "只写毛色"
+        },
+        {
+          "id": "c",
+          "label": "重复写它们很可爱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用动作和对照呈现特点。",
+      "explanation": "典型动作比空泛形容更有表现力。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp03-review",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "writing-edit",
+      "contextText": "一段描写用了很多“非常漂亮”“特别可爱”，但没有具体画面。怎样修改？",
+      "prompt": "一段描写用了很多“非常漂亮”“特别可爱”，但没有具体画面。怎样修改？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "继续增加形容词"
+        },
+        {
+          "id": "b",
+          "label": "改用准确细节，并在需要时与熟悉事物对照"
+        },
+        {
+          "id": "c",
+          "label": "删掉所有描写"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "具体描写比堆叠形容词更有效。",
+      "explanation": "细节和对比让读者看见事物特点。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp04-understand",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "favorite-object-notes",
+      "contextText": "写心爱之物前，你观察它的形状、颜色、使用痕迹和陪伴经历。这样做的目的是什么？",
+      "prompt": "写心爱之物前，你观察它的形状、颜色、使用痕迹和陪伴经历。这样做的目的是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "积累典型细节"
+        },
+        {
+          "id": "b",
+          "label": "把文章写得越长越好"
+        },
+        {
+          "id": "c",
+          "label": "避免表达个人感受"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "观察帮助选择最能表现特点的细节。",
+      "explanation": "典型细节能支撑后续描写和情感表达。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp04-apply",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "old-compass",
+      "contextText": "你要写一只旧指南针，最值得选取哪些细节？",
+      "prompt": "你要写一只旧指南针，最值得选取哪些细节？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写它很旧"
+        },
+        {
+          "id": "b",
+          "label": "玻璃上的划痕、指针转动和第一次远行的回忆"
+        },
+        {
+          "id": "c",
+          "label": "只写购买地点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择能表现物品特点和意义的细节。",
+      "explanation": "外观、动作和回忆共同呈现指南针的意义。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp04-transfer",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "writing-plan",
+      "contextText": "写一件心爱物品，怎样安排段落更清楚？",
+      "prompt": "写一件心爱物品，怎样安排段落更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先整体介绍，再写典型细节和相关经历，最后表达感受"
+        },
+        {
+          "id": "b",
+          "label": "随机排列细节"
+        },
+        {
+          "id": "c",
+          "label": "只写结尾"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从整体到细节，再回到情感。",
+      "explanation": "这样的结构让物品特点和个人感受自然连接。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp04-review",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "draft-revision",
+      "contextText": "文章写了很多细节，却看不出哪些最重要。怎样修改？",
+      "prompt": "文章写了很多细节，却看不出哪些最重要。怎样修改？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "全部保留"
+        },
+        {
+          "id": "b",
+          "label": "删去重复细节，突出最能表现特点和情感的内容"
+        },
+        {
+          "id": "c",
+          "label": "只增加字数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查每个细节是否服务于主题。",
+      "explanation": "筛选典型细节能让文章重点更鲜明。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp05-understand",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "class-rules",
+      "contextText": "班级准备制定公约，大家对课间活动有不同意见。第一步应该？",
+      "prompt": "班级准备制定公约，大家对课间活动有不同意见。第一步应该？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先听取不同意见并明确共同目标"
+        },
+        {
+          "id": "b",
+          "label": "马上由一个人决定"
+        },
+        {
+          "id": "c",
+          "label": "只听声音最大的人"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "协商需要共同目标和充分倾听。",
+      "explanation": "先理解不同意见，才能形成大家认可的规则。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp05-apply",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "class-meeting",
+      "contextText": "同学提出“课间可以跑步”，另一位担心走廊拥挤。怎样协商？",
+      "prompt": "同学提出“课间可以跑步”，另一位担心走廊拥挤。怎样协商？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "否定其中一方"
+        },
+        {
+          "id": "b",
+          "label": "讨论安全地点和时间，形成具体规则"
+        },
+        {
+          "id": "c",
+          "label": "不讨论直接投票"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把分歧转化为可以调整的方案。",
+      "explanation": "具体地点和时间能兼顾活动与安全。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp05-transfer",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "team-agreement",
+      "contextText": "小组合作时有人想先做海报，有人想先查资料。怎样达成约定？",
+      "prompt": "小组合作时有人想先做海报，有人想先查资料。怎样达成约定？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "说明任务目标，商量分工和先后顺序"
+        },
+        {
+          "id": "b",
+          "label": "各自做自己的"
+        },
+        {
+          "id": "c",
+          "label": "让一人承担全部"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "协商要把目标转成分工和步骤。",
+      "explanation": "共同目标、分工和顺序让合作可执行。"
+    },
+    {
+      "id": "ch5-zh5-u1-kp05-review",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "review",
+      "context": "rule-check",
+      "contextText": "班级公约已经制定，怎样检查它是否合理？",
+      "prompt": "班级公约已经制定，怎样检查它是否合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "看规则是否具体、公平、可执行并得到共同认可"
+        },
+        {
+          "id": "b",
+          "label": "只看字数"
+        },
+        {
+          "id": "c",
+          "label": "只看是谁提出"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从可执行性和共同认可度检查。",
+      "explanation": "规则需要清楚、公平并能真正落实。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp02-understand",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "decimal-product",
+      "contextText": "2.4×1.5中，2.4有1位小数，1.5有1位小数。积有几位小数？",
+      "prompt": "2.4×1.5中，2.4有1位小数，1.5有1位小数。积有几位小数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1位"
+        },
+        {
+          "id": "b",
+          "label": "2位"
+        },
+        {
+          "id": "c",
+          "label": "3位"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "两个因数的小数位数相加。",
+      "explanation": "积通常有1+1=2位小数。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp02-apply",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "paint-area",
+      "contextText": "一块长2.4米、宽1.5米的长方形画布，面积是多少平方米？",
+      "prompt": "一块长2.4米、宽1.5米的长方形画布，面积是多少平方米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.6"
+        },
+        {
+          "id": "b",
+          "label": "0.36"
+        },
+        {
+          "id": "c",
+          "label": "36"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先按整数乘法计算，再确定小数点位置。",
+      "explanation": "2.4×1.5=3.60=3.6平方米。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp02-transfer",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "fabric-order",
+      "contextText": "布料每米12.5元，买2.4米需要多少钱？",
+      "prompt": "布料每米12.5元，买2.4米需要多少钱？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3元"
+        },
+        {
+          "id": "b",
+          "label": "30元"
+        },
+        {
+          "id": "c",
+          "label": "300元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用单价乘数量，并估计结果约30元。",
+      "explanation": "12.5×2.4=30元。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp02-review",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "decimal-check",
+      "contextText": "计算0.36×0.5时，哪项结果合理？",
+      "prompt": "计算0.36×0.5时，哪项结果合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.8"
+        },
+        {
+          "id": "b",
+          "label": "0.18"
+        },
+        {
+          "id": "c",
+          "label": "18"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "乘一个小于1的数，结果应比原数小。",
+      "explanation": "0.36的一半是0.18。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp03-understand",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "approximate-product",
+      "contextText": "一件商品12.8元，买3件。估算总价时可以把12.8看作？",
+      "prompt": "一件商品12.8元，买3件。估算总价时可以把12.8看作？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "约13元"
+        },
+        {
+          "id": "b",
+          "label": "约1元"
+        },
+        {
+          "id": "c",
+          "label": "约130元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择接近且便于口算的数。",
+      "explanation": "12.8接近13，3件约39元。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp03-apply",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "round-product",
+      "contextText": "计算3.76×2.4，结果保留两位小数。",
+      "prompt": "计算3.76×2.4，结果保留两位小数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "9.02"
+        },
+        {
+          "id": "b",
+          "label": "9.024"
+        },
+        {
+          "id": "c",
+          "label": "9.03"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先算出9.024，再看第三位小数。",
+      "explanation": "第三位是4，保留两位小数为9.02。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp03-transfer",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "budget-estimate",
+      "contextText": "每盒彩笔18.6元，买5盒。预算约100元够吗？",
+      "prompt": "每盒彩笔18.6元，买5盒。预算约100元够吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "够，实际约93元"
+        },
+        {
+          "id": "b",
+          "label": "不够，实际约186元"
+        },
+        {
+          "id": "c",
+          "label": "够，实际约18元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先估算18.6×5。",
+      "explanation": "18.6×5=93元，100元够。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp03-review",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "estimate-check",
+      "contextText": "计算结果是0.48×2.1=10.08，怎样判断？",
+      "prompt": "计算结果是0.48×2.1=10.08，怎样判断？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "合理"
+        },
+        {
+          "id": "b",
+          "label": "不合理，结果应约1"
+        },
+        {
+          "id": "c",
+          "label": "无法判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "估算0.5×2约等于1。",
+      "explanation": "10.08远大于合理范围，说明小数点位置可能错了。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp04-understand",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "understand",
+      "context": "decimal-law",
+      "contextText": "3.6×2.5与2.5×3.6结果相同，体现什么运算律？",
+      "prompt": "3.6×2.5与2.5×3.6结果相同，体现什么运算律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "交换律"
+        },
+        {
+          "id": "b",
+          "label": "结合律"
+        },
+        {
+          "id": "c",
+          "label": "分配律"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "交换两个因数，积不变。",
+      "explanation": "乘法交换律对小数乘法同样适用。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp04-apply",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "decimal-group",
+      "contextText": "4×(2.5×0.8)可以怎样简便计算？",
+      "prompt": "4×(2.5×0.8)可以怎样简便计算？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "(4×2.5)×0.8"
+        },
+        {
+          "id": "b",
+          "label": "4+2.5+0.8"
+        },
+        {
+          "id": "c",
+          "label": "4×2.5+0.8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "利用乘法结合律重新分组。",
+      "explanation": "4×2.5=10，再乘0.8得8。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp04-transfer",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "shopping-discount",
+      "contextText": "买3件商品，每件2.5元，另买3件每件1.5元。哪种算式能简便计算？",
+      "prompt": "买3件商品，每件2.5元，另买3件每件1.5元。哪种算式能简便计算？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3×(2.5+1.5)"
+        },
+        {
+          "id": "b",
+          "label": "3×2.5×1.5"
+        },
+        {
+          "id": "c",
+          "label": "2.5+1.5+3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "相同数量可以先合并每件价格。",
+      "explanation": "3×(2.5+1.5)=3×4=12元。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp04-review",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "review",
+      "context": "law-choice",
+      "contextText": "5.6×1.2+5.6×0.8可以怎样简便？",
+      "prompt": "5.6×1.2+5.6×0.8可以怎样简便？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5.6×(1.2+0.8)"
+        },
+        {
+          "id": "b",
+          "label": "5.6×1.2×0.8"
+        },
+        {
+          "id": "c",
+          "label": "5.6+(1.2+0.8)"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "找两个乘法算式中的相同因数。",
+      "explanation": "提取相同因数5.6，得到5.6×2=11.2。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp05-understand",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "understand",
+      "context": "real-decimal",
+      "contextText": "一瓶果汁1.25升，买4瓶。求总量用什么运算？",
+      "prompt": "一瓶果汁1.25升，买4瓶。求总量用什么运算？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "加法或乘法"
+        },
+        {
+          "id": "b",
+          "label": "减法"
+        },
+        {
+          "id": "c",
+          "label": "除法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "相同数量重复相加可以用乘法。",
+      "explanation": "1.25×4表示4瓶的总量。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp05-apply",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "travel-distance",
+      "contextText": "汽车每小时行驶62.5千米，行驶1.6小时。路程是多少千米？",
+      "prompt": "汽车每小时行驶62.5千米，行驶1.6小时。路程是多少千米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "100"
+        },
+        {
+          "id": "b",
+          "label": "10"
+        },
+        {
+          "id": "c",
+          "label": "1000"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "路程=速度×时间。",
+      "explanation": "62.5×1.6=100千米。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp05-transfer",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "craft-material",
+      "contextText": "制作一件手工需要0.35米彩带，制作8件需要多少米？",
+      "prompt": "制作一件手工需要0.35米彩带，制作8件需要多少米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.8"
+        },
+        {
+          "id": "b",
+          "label": "0.28"
+        },
+        {
+          "id": "c",
+          "label": "28"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用每件用量乘件数。",
+      "explanation": "0.35×8=2.8米。"
+    },
+    {
+      "id": "ch5-ma5-u2-kp05-review",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "review",
+      "context": "word-problem",
+      "contextText": "小明买3.2千克苹果，每千克8.5元。总价是多少？",
+      "prompt": "小明买3.2千克苹果，每千克8.5元。总价是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "27.2元"
+        },
+        {
+          "id": "b",
+          "label": "11.7元"
+        },
+        {
+          "id": "c",
+          "label": "272元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "总价=单价×数量。",
+      "explanation": "8.5×3.2=27.2元。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp01-understand",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "understand",
+      "context": "decimal-div-integer",
+      "contextText": "7.2÷3中，7.2表示72个十分之一。每份是多少？",
+      "prompt": "7.2÷3中，7.2表示72个十分之一。每份是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.4"
+        },
+        {
+          "id": "b",
+          "label": "24"
+        },
+        {
+          "id": "c",
+          "label": "0.24"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把72个十分之一平均分成3份。",
+      "explanation": "72÷3=24个十分之一，即2.4。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp01-apply",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "rope-cut",
+      "contextText": "一根绳长9.6米，平均分成4段，每段多长？",
+      "prompt": "一根绳长9.6米，平均分成4段，每段多长？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.4米"
+        },
+        {
+          "id": "b",
+          "label": "24米"
+        },
+        {
+          "id": "c",
+          "label": "0.24米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用总长度除以段数。",
+      "explanation": "9.6÷4=2.4米。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp01-transfer",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "juice-share",
+      "contextText": "6.3升果汁平均分给3个小组，每组多少升？",
+      "prompt": "6.3升果汁平均分给3个小组，每组多少升？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.1升"
+        },
+        {
+          "id": "b",
+          "label": "21升"
+        },
+        {
+          "id": "c",
+          "label": "0.21升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先按整数除法计算，再确定小数点。",
+      "explanation": "6.3÷3=2.1升。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp01-review",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "review",
+      "context": "decimal-quotient",
+      "contextText": "8.4÷2的商是多少？",
+      "prompt": "8.4÷2的商是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "0.42"
+        },
+        {
+          "id": "b",
+          "label": "4.2"
+        },
+        {
+          "id": "c",
+          "label": "42"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把8.4平均分成2份。",
+      "explanation": "8.4÷2=4.2。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp02-understand",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "understand",
+      "context": "divisor-decimal",
+      "contextText": "计算4.8÷0.6时，怎样把除数变成整数？",
+      "prompt": "计算4.8÷0.6时，怎样把除数变成整数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "被除数和除数同时乘10"
+        },
+        {
+          "id": "b",
+          "label": "只把除数乘10"
+        },
+        {
+          "id": "c",
+          "label": "被除数除以10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "商不变性质要求被除数和除数同时乘同一个数。",
+      "explanation": "4.8÷0.6=48÷6。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp02-apply",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ribbon-divide",
+      "contextText": "一卷彩带4.2米，每段0.7米，可以剪几段？",
+      "prompt": "一卷彩带4.2米，每段0.7米，可以剪几段？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6段"
+        },
+        {
+          "id": "b",
+          "label": "0.6段"
+        },
+        {
+          "id": "c",
+          "label": "60段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把两个数同时扩大10倍。",
+      "explanation": "4.2÷0.7=42÷7=6段。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp02-transfer",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "paint-coverage",
+      "contextText": "每桶油漆可涂0.8平方米，现有6.4平方米需要多少桶？",
+      "prompt": "每桶油漆可涂0.8平方米，现有6.4平方米需要多少桶？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8桶"
+        },
+        {
+          "id": "b",
+          "label": "0.8桶"
+        },
+        {
+          "id": "c",
+          "label": "80桶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用总面积除以每桶覆盖面积。",
+      "explanation": "6.4÷0.8=64÷8=8桶。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp02-review",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "review",
+      "context": "quotient-rule",
+      "contextText": "12.6÷0.3可以转化为哪道整数除法？",
+      "prompt": "12.6÷0.3可以转化为哪道整数除法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "126÷3"
+        },
+        {
+          "id": "b",
+          "label": "12.6÷3"
+        },
+        {
+          "id": "c",
+          "label": "126÷30"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "被除数和除数同时乘10。",
+      "explanation": "12.6÷0.3=126÷3=42。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp03-understand",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "understand",
+      "context": "quotient-round",
+      "contextText": "一根长10米的绳子剪成3段，每段长度约多少米（保留两位小数）？",
+      "prompt": "一根长10米的绳子剪成3段，每段长度约多少米（保留两位小数）？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.33米"
+        },
+        {
+          "id": "b",
+          "label": "3.3米"
+        },
+        {
+          "id": "c",
+          "label": "3.00米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "10÷3=3.333…，按两位小数取近似数。",
+      "explanation": "第三位小数是3，保留两位为3.33米。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp03-apply",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "fruit-price",
+      "contextText": "3千克水果共10元，平均每千克约多少元（保留一位小数）？",
+      "prompt": "3千克水果共10元，平均每千克约多少元（保留一位小数）？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.3元"
+        },
+        {
+          "id": "b",
+          "label": "3.4元"
+        },
+        {
+          "id": "c",
+          "label": "30元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先算10÷3，再按一位小数四舍五入。",
+      "explanation": "10÷3=3.333…，约3.3元。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp03-transfer",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "material-cut",
+      "contextText": "一块木板长7米，平均切成6段，每段约多少米（保留两位小数）？",
+      "prompt": "一块木板长7米，平均切成6段，每段约多少米（保留两位小数）？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.17米"
+        },
+        {
+          "id": "b",
+          "label": "1.16米"
+        },
+        {
+          "id": "c",
+          "label": "1.20米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "7÷6=1.1666…，看第三位小数。",
+      "explanation": "第三位是6，进一后为1.17米。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp03-review",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "review",
+      "context": "context-round",
+      "contextText": "商是2.666…，表示每人分到的米数，保留一位小数应写？",
+      "prompt": "商是2.666…，表示每人分到的米数，保留一位小数应写？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.6米"
+        },
+        {
+          "id": "b",
+          "label": "2.7米"
+        },
+        {
+          "id": "c",
+          "label": "3米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "第三位小数是6，第二位需要进一。",
+      "explanation": "2.666…保留一位小数为2.7米。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp04-understand",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "understand",
+      "context": "repeating-decimal",
+      "contextText": "1÷3=0.333…，这个小数有什么特点？",
+      "prompt": "1÷3=0.333…，这个小数有什么特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小数部分某一数字不断重复"
+        },
+        {
+          "id": "b",
+          "label": "小数位数有限"
+        },
+        {
+          "id": "c",
+          "label": "小数部分全是0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "观察小数部分是否无限重复。",
+      "explanation": "3不断重复，是循环小数。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp04-apply",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "decimal-type",
+      "contextText": "下面哪个是循环小数？",
+      "prompt": "下面哪个是循环小数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "0.25"
+        },
+        {
+          "id": "b",
+          "label": "1.272727…"
+        },
+        {
+          "id": "c",
+          "label": "3.5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找小数部分无限重复的数。",
+      "explanation": "27不断重复，属于循环小数。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp04-transfer",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "fraction-decimal",
+      "contextText": "把2÷11写成小数，商会出现重复数字。应怎样描述？",
+      "prompt": "把2÷11写成小数，商会出现重复数字。应怎样描述？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "有限小数"
+        },
+        {
+          "id": "b",
+          "label": "循环小数"
+        },
+        {
+          "id": "c",
+          "label": "整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "判断小数是否无限且有规律地重复。",
+      "explanation": "2÷11=0.181818…，是循环小数。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp04-review",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "review",
+      "context": "finite-infinite",
+      "contextText": "0.125与0.666…相比，哪项正确？",
+      "prompt": "0.125与0.666…相比，哪项正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两者都是有限小数"
+        },
+        {
+          "id": "b",
+          "label": "0.125是有限小数，0.666…是循环小数"
+        },
+        {
+          "id": "c",
+          "label": "两者都是循环小数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较小数位数是否结束或重复。",
+      "explanation": "0.125结束，0.666…无限重复。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp05-understand",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "understand",
+      "context": "calculator-pattern",
+      "contextText": "用计算器计算1÷9、2÷9、3÷9，观察商有什么规律？",
+      "prompt": "用计算器计算1÷9、2÷9、3÷9，观察商有什么规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小数部分分别重复1、2、3"
+        },
+        {
+          "id": "b",
+          "label": "商都相同"
+        },
+        {
+          "id": "c",
+          "label": "商都是有限小数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "观察循环节的变化。",
+      "explanation": "1/9=0.111…，2/9=0.222…，3/9=0.333…。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp05-apply",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "calculator-sequence",
+      "contextText": "计算1÷11、2÷11、3÷11，怎样记录发现？",
+      "prompt": "计算1÷11、2÷11、3÷11，怎样记录发现？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记最后一位"
+        },
+        {
+          "id": "b",
+          "label": "记录循环节并比较它们之间的关系"
+        },
+        {
+          "id": "c",
+          "label": "不记录直接猜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用表格记录被除数和循环节。",
+      "explanation": "记录结果后才能比较循环节的变化。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp05-transfer",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "pattern-explain",
+      "contextText": "计算器发现4÷9=0.444…，5÷9=0.555…。怎样解释规律？",
+      "prompt": "计算器发现4÷9=0.444…，5÷9=0.555…。怎样解释规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分子每增加1，循环数字也增加1"
+        },
+        {
+          "id": "b",
+          "label": "结果随机变化"
+        },
+        {
+          "id": "c",
+          "label": "所有商都等于1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较相邻算式中的变化。",
+      "explanation": "观察到分子和重复数字同步增加。"
+    },
+    {
+      "id": "ch5-ma5-u3-kp05-review",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "review",
+      "context": "pattern-report",
+      "contextText": "用计算器探索一组除法规律后，报告应包含什么？",
+      "prompt": "用计算器探索一组除法规律后，报告应包含什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写“有规律”"
+        },
+        {
+          "id": "b",
+          "label": "列算式、记录结果、说明发现并举例验证"
+        },
+        {
+          "id": "c",
+          "label": "只写计算器型号"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "数学发现需要数据和解释支持。",
+      "explanation": "算式、结果和解释共同支持规律结论。"
     }
   ]
 }
