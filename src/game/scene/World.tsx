@@ -443,7 +443,8 @@ function StormAltar() {
     campaign.completedQuestIds.includes(quest.id),
   );
   const bothBossModesDefeated = ["ch1-bridge-guardian", "ch1-storm-guardian-advanced"].every((id) => defeatedBossIds.includes(id));
-  const label = bothBossModesDefeated ? "风暴已平息" : allLessonsComplete ? "风暴试炼场" : "沉睡的风暴核心";
+  const label = bothBossModesDefeated ? "风暴已平息" : "沉睡的风暴核心";
+  const showLabel = !allLessonsComplete || bothBossModesDefeated;
   return (
     <group position={[STORM_ALTAR.x, 0, STORM_ALTAR.z]}>
       <mesh position={[0, 0.28, 0]} castShadow receiveShadow>
@@ -458,9 +459,11 @@ function StormAltar() {
         <torusGeometry args={[1.08, 0.045, 8, 40]} />
         <meshStandardMaterial color={bothBossModesDefeated ? "#9eb7b0" : "#8a9bbd"} emissive={bothBossModesDefeated ? "#415e58" : "#34476c"} emissiveIntensity={0.25} />
       </mesh>
-      <Html position={[0, 1.25, 0]} center distanceFactor={14} zIndexRange={[4, 0]}>
-        <div className="world-label">{label}</div>
-      </Html>
+      {showLabel && (
+        <Html position={[0, 1.05, 2.15]} center distanceFactor={14} zIndexRange={[4, 0]}>
+          <div className="world-label">{label}</div>
+        </Html>
+      )}
     </group>
   );
 }
