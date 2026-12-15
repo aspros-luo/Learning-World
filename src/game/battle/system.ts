@@ -26,6 +26,7 @@ export interface BattleProgress {
   bossHealth: number;
   combo: number;
   energy: number;
+  shieldCharges: number;
   defeatedBossIds: string[];
   completedObjectiveIds: string[];
   coveredSubjects: Subject[];
@@ -99,6 +100,7 @@ export const initialBattleProgress: BattleProgress = {
   bossHealth: 0,
   combo: 0,
   energy: 0,
+  shieldCharges: 0,
   defeatedBossIds: [],
   completedObjectiveIds: [],
   coveredSubjects: [],
@@ -159,6 +161,7 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
     bossHealth: boss.maxHealth,
     combo: 0,
     energy: 0,
+    shieldCharges: 0,
     completedObjectiveIds: [],
     coveredSubjects: [],
   };
@@ -167,6 +170,7 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
 /** A wrong answer pauses the combo but never drains health, energy, or earned rewards. */
 export function recordIncorrectBattleAnswer(progress: BattleProgress): BattleProgress {
   if (!progress.activeBossId) return progress;
+  if (progress.shieldCharges > 0) return { ...progress, shieldCharges: progress.shieldCharges - 1 };
   return { ...progress, combo: 0 };
 }
 
@@ -226,6 +230,18 @@ export function recordCorrectBattleAnswer(
 export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId): { progress: BattleProgress; damage: number; used: boolean } {
   const skill = BATTLE_SKILLS[skillId];
   if (!progress.activeBossId || progress.energy < skill.cost) return { progress, damage: 0, used: false };
+  if (skillId === "knowledgeShield") {
+    return {
+      progress: {
+        ...progress,
+        energy: progress.energy - skill.cost,
+        shieldCharges: progress.shieldCharges + 1,
+        totalSkillsUsed: progress.totalSkillsUsed + 1,
+      },
+      damage: 0,
+      used: true,
+    };
+  }
   const boss = getBoss(progress.activeBossId);
   if (!boss) return { progress, damage: 0, used: false };
   const rawHealth = Math.max(0, progress.bossHealth - skill.damage);
