@@ -1,5 +1,6 @@
 export type Subject = "chinese" | "math" | "english";
 export type LearningPhase = "understand" | "apply" | "transfer" | "review";
+export type AssessmentDifficulty = "basic" | "advanced";
 export type MasteryStatus = "new" | "learning" | "review" | "mastered";
 export type AnswerSpec =
  | { kind:"number"; accepted:number[]; tolerance?:number }
@@ -8,6 +9,7 @@ export type AnswerSpec =
 export interface Exercise {
  id:string; objectiveId:string; subject:Subject; phase:LearningPhase;
  context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
+ assessmentDifficulty?:AssessmentDifficulty;
  answer:AnswerSpec; hint:string; explanation:string;
 }
 export interface LearningAttempt {
