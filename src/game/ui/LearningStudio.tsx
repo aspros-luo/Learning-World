@@ -82,10 +82,10 @@ export function LearningStudio() {
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
       const nextBossExercise = nextExercise(
-        exercises.filter((item) => activeBossObjectiveIds.includes(item.objectiveId)),
+        exercises.filter((item) => activeBossObjectiveIds.includes(item.objectiveId) && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId)),
         record,
         subject,
-      ) ?? exercises.find((item) => activeBossObjectiveIds.includes(item.objectiveId) && canAttemptExercise(item, record));
+      ) ?? exercises.find((item) => activeBossObjectiveIds.includes(item.objectiveId) && !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId) && canAttemptExercise(item, record));
       if (nextBossExercise) {
         setSubject(nextBossExercise.subject);
         setSelected(nextBossExercise.id);
@@ -110,6 +110,7 @@ export function LearningStudio() {
         || (pendingObjectiveId
           ? exercise.objectiveId === pendingObjectiveId && exercise.phase === "understand"
           : learningObjectiveIds.includes(exercise.objectiveId))) &&
+      (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(exercise.objectiveId)) &&
       canAttemptExercise(exercise, record),
     );
   }, [subject, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), profile?.record]);
@@ -132,8 +133,11 @@ export function LearningStudio() {
         if (first) return first;
       }
     }
-    return nextExercise(subjectExercises, record, subject);
-  }, [subjectExercises, record, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), subject]);
+    const eligibleExercises = activeBossId
+      ? subjectExercises.filter((item) => !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))
+      : subjectExercises;
+    return nextExercise(eligibleExercises, record, subject);
+  }, [subjectExercises, record, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), subject, profile?.battleProgress.completedObjectiveIds]);
   const hasUnfinishedPhase = subjectExercises.some((item) =>
     item.phase !== "review"
     && !record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase)
@@ -192,7 +196,7 @@ export function LearningStudio() {
     setFeedback(correct ? "correct" : "wrong");
     if (activeBossId) {
       if (correct) {
-        recordCorrectBattleAnswer();
+        recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject);
         const latestBattle = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
         if (latestBattle && !latestBattle.activeBossId && latestBattle.defeatedBossIds.includes(activeBossId)) {
           setCompletedQuestTitle("击败守护者！战斗胜利");
