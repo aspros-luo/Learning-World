@@ -69,6 +69,7 @@ export const HOUSES: House[] = [
 export const WELL = { x: -6, z: 2.5 };
 export const LANDMARK = { x: 19, z: -3 };
 export const STORM_ALTAR = { x: 26, z: -8, r: 1.35 };
+export const STORM_ALTAR_APPROACH = { x: STORM_ALTAR.x - STORM_ALTAR.r - PLAYER_RADIUS - 0.4, z: STORM_ALTAR.z };
 export const MARKET_STALLS = [
   { x: 19.2, z: 6.2, r: 1.15 },
   { x: 23.2, z: 6.2, r: 1.15 },
