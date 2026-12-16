@@ -432,6 +432,7 @@ export function LearningStudio() {
       ? answer.trim().length >= exercise.responseRubric.minimumCharacters
         && exercise.responseRubric.criteria.every((criterion) => rubricChecks.includes(criterion.id))
       : undefined;
+    const selfReviewedResponse = !!exercise.responseRubric;
     const correct = submit(exercise, answer, rubricComplete);
     setFeedback(correct ? "correct" : "wrong");
     setBattleFeedback(null);
@@ -439,8 +440,16 @@ export function LearningStudio() {
       if (correct) {
         const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
-        else if (hit?.defeated) setBattleFeedback("🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。");
-        else if (hit) setBattleFeedback("命中！造成 " + hit.damage + " 点伤害 · " + hit.combo + " 连击 · 能量 " + hit.energy + "/100 · 已覆盖 " + hit.objectiveCount + " 个不同目标。");
+        else if (hit?.defeated) setBattleFeedback(
+          selfReviewedResponse
+            ? "🎉 守护者已被击败！这道开放表达通过了你的自检清单并计入剧情挑战；系统没有自动评判全文质量，知识掌握仍单独记录。"
+            : "🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。",
+        );
+        else if (hit) setBattleFeedback(
+          selfReviewedResponse
+            ? "表达任务已完成自检，并计入本次剧情挑战（非自动评分）。造成 " + hit.damage + " 点挑战进度 · 已覆盖 " + hit.objectiveCount + " 个不同目标；知识掌握仍单独记录。"
+            : "命中！造成 " + hit.damage + " 点伤害 · " + hit.combo + " 连击 · 能量 " + hit.energy + "/100 · 已覆盖 " + hit.objectiveCount + " 个不同目标。",
+        );
         const latestBattle = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
         if (latestBattle && !latestBattle.activeBossId && latestBattle.defeatedBossIds.includes(activeBossId)) {
           setCompletedQuestTitle("击败守护者！战斗胜利");
