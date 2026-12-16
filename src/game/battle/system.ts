@@ -135,6 +135,86 @@ export const BOSS_CATALOG: BossDefinition[] = [
     maxHealth: 210, rewardXp: 180, rewardCoins: 80, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
   },
   {
+    "id": "ch5-signal-sentinel",
+    "chapterId": "ch5",
+    "title": "中继站守卫",
+    "subtitle": "信号试炼 · 基础挑战",
+    "assessmentPoolId": "ch5-boss",
+    "tier": "chapter",
+    "difficulty": "basic",
+    "requiredPhase": "apply",
+    "scenarioTitle": "中继站校准",
+    "scenarioDescription": "中继站守卫要求你使用小数除法、规律发现和资料表达完成一组新的校准任务。",
+    "assessmentObjectiveOrder": [
+      "zh5-u8-kp04",
+      "ma5-u3-kp01",
+      "ma5-u3-kp02",
+      "ma5-u3-kp03",
+      "ma5-u3-kp04",
+      "ma5-u3-kp05",
+      "en5-expression"
+    ],
+    "requiredQuestIds": [
+      "ch5-expedition-report",
+      "ch5-decimal-division",
+      "ch5-quotient-patterns",
+      "ch5-calculator-discovery",
+      "ch5-expedition-presentation"
+    ],
+    "maxHealth": 145,
+    "rewardXp": 110,
+    "rewardCoins": 45,
+    "requiredSubjects": [
+      "chinese",
+      "math",
+      "english"
+    ],
+    "minimumUniqueObjectives": 5,
+    "assessmentChapterIds": [
+      "ch5"
+    ]
+  },
+  {
+    "id": "ch5-signal-sentinel-advanced",
+    "chapterId": "ch5",
+    "title": "中继站守卫·核心形态",
+    "subtitle": "信号试炼 · 独立迁移",
+    "assessmentPoolId": "ch5-boss",
+    "tier": "chapter",
+    "difficulty": "advanced",
+    "requiredPhase": "transfer",
+    "scenarioTitle": "中继站独立校准",
+    "scenarioDescription": "核心形态改变了数据和材料，你必须独立迁移方法，解释规律并核验结果。",
+    "assessmentObjectiveOrder": [
+      "zh5-u8-kp04",
+      "ma5-u3-kp01",
+      "ma5-u3-kp02",
+      "ma5-u3-kp03",
+      "ma5-u3-kp04",
+      "ma5-u3-kp05",
+      "en5-expression"
+    ],
+    "requiredQuestIds": [
+      "ch5-expedition-report",
+      "ch5-decimal-division",
+      "ch5-quotient-patterns",
+      "ch5-calculator-discovery",
+      "ch5-expedition-presentation"
+    ],
+    "maxHealth": 205,
+    "rewardXp": 170,
+    "rewardCoins": 75,
+    "requiredSubjects": [
+      "chinese",
+      "math",
+      "english"
+    ],
+    "minimumUniqueObjectives": 6,
+    "assessmentChapterIds": [
+      "ch5"
+    ]
+  },
+  {
     "id": "ch6-archive-sentinel",
     "chapterId": "ch6",
     "title": "档案守门人",
