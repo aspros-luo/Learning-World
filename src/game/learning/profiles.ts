@@ -65,18 +65,26 @@ const defaultProfile: LearnerProfile = {
 
 type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
 
+function normalizeTutorialProgress(value: unknown, crossedBridgeFallback = false): LearnerTutorialProgress {
+  const saved = value && typeof value === "object" ? value as Partial<LearnerTutorialProgress> : {};
+  const crossedBridge = typeof saved.crossedBridge === "boolean" ? saved.crossedBridge || crossedBridgeFallback : crossedBridgeFallback;
+  const validStages: QuestStage[] = ["none", "accepted", "clue", "solved"];
+  const stage = crossedBridge ? "solved" : validStages.includes(saved.stage as QuestStage) ? saved.stage! : "none";
+  return {
+    stage,
+    xp: Number.isFinite(saved.xp) ? Math.max(0, saved.xp!) : 0,
+    coins: Number.isFinite(saved.coins) ? Math.max(0, saved.coins!) : 0,
+    rewardClaimed: !!saved.rewardClaimed || crossedBridge,
+    crossedBridge,
+    wrongAttempts: Number.isFinite(saved.wrongAttempts) ? Math.max(0, Math.floor(saved.wrongAttempts!)) : 0,
+  };
+}
+
 /** Returns the active learner's persisted village tutorial state, with a safe legacy fallback. */
 export function getProfileWorldProgress(
   profile: Pick<LearnerProfile, "campaignProgress" | "tutorialProgress"> | undefined,
 ): LearnerTutorialProgress {
-  if (profile?.tutorialProgress) return { ...initialLearnerTutorialProgress, ...profile.tutorialProgress };
-  const crossedBridge = profile?.campaignProgress.crossedBridge ?? false;
-  return {
-    ...initialLearnerTutorialProgress,
-    stage: crossedBridge ? "solved" : "none",
-    crossedBridge,
-    rewardClaimed: crossedBridge,
-  };
+  return normalizeTutorialProgress(profile?.tutorialProgress, profile?.campaignProgress.crossedBridge ?? false);
 }
 
 /** Adds campaign progress to legacy learner profiles without touching learning evidence. */
@@ -167,7 +175,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         campaignProgress: normalizedProgress,
         battleProgress,
         tutorialProgress: profile.tutorialProgress && typeof profile.tutorialProgress === "object"
-          ? { ...initialLearnerTutorialProgress, ...profile.tutorialProgress }
+          ? normalizeTutorialProgress(profile.tutorialProgress, campaignProgress.crossedBridge)
           : undefined,
       };
     });
@@ -263,17 +271,17 @@ export const useProfiles = create<ProfileState>()(
       })),
       setTutorialProgress: (tutorialProgress) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, tutorialProgress: { ...initialLearnerTutorialProgress, ...tutorialProgress } }
+          ? { ...profile, tutorialProgress: normalizeTutorialProgress(tutorialProgress, profile.campaignProgress.crossedBridge) }
           : profile),
       })),
       setTutorialStage: (stage) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, tutorialProgress: { ...getProfileWorldProgress(profile), stage } }
+          ? { ...profile, tutorialProgress: normalizeTutorialProgress({ ...getProfileWorldProgress(profile), stage }, profile.campaignProgress.crossedBridge) }
           : profile),
       })),
       setTutorialWrongAttempts: (wrongAttempts) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, tutorialProgress: { ...getProfileWorldProgress(profile), wrongAttempts: Math.max(0, wrongAttempts) } }
+          ? { ...profile, tutorialProgress: normalizeTutorialProgress({ ...getProfileWorldProgress(profile), wrongAttempts }, profile.campaignProgress.crossedBridge) }
           : profile),
       })),
       completeTutorialChallenge: () => {
