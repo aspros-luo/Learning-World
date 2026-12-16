@@ -68,6 +68,23 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.name).toBe(baseProfile.name);
   });
 
+  it("creates and activates a separate learner without changing the previous learner", () => {
+    const original = useProfiles.getState().profiles[0]!;
+    useProfiles.getState().addProfile("  第二位学习者  ");
+    const state = useProfiles.getState();
+    expect(state.profiles).toHaveLength(2);
+    expect(state.profiles[0]).toEqual(original);
+    expect(state.profiles[1]?.name).toBe("第二位学习者");
+    expect(state.activeProfileId).toBe(state.profiles[1]?.id);
+  });
+
+  it("does not create empty or duplicate learner names", () => {
+    useProfiles.getState().addProfile("   ");
+    useProfiles.getState().addProfile("小小探险家");
+    expect(useProfiles.getState().profiles).toHaveLength(1);
+    expect(useProfiles.getState().activeProfileId).toBe(baseProfile.id);
+  });
+
   it("preserves an existing save in the expanded sixth chapter during migration", () => {
     const migrated = migrateProfileState({
       profiles: [{
