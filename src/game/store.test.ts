@@ -245,4 +245,30 @@ describe("full-year final guardian", () => {
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("grade5-final-guardian");
     expect(useGame.getState().learningOpen).toBe(true);
   });
+}
+  it("advances from Chapter 7 into the final Chapter 8 world after the workshop Boss is cleared", () => {
+    const previousChapterIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6"];
+    const completedQuestIds = [...previousChapterIds, "ch7"].flatMap((chapterId) =>
+      getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+    );
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch7",
+          completedQuestIds,
+          bossClearedChapterIds: [...previousChapterIds, "ch7"],
+        },
+      })),
+    }));
+
+    useGame.getState().advanceToNextChapter();
+
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch8");
+    expect(useGame.getState().pos).toMatchObject({
+      x: SECOND_SEMESTER_SPAWNS.ch8.x,
+      z: SECOND_SEMESTER_SPAWNS.ch8.z,
+    });
+  });
 });
