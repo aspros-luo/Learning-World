@@ -66,6 +66,10 @@ export function getCampaignQuestsForChapter(chapterId: string): CampaignQuestDef
   return chapter?.quests ?? [];
 }
 
+export function getCampaignChapterIds(): string[] {
+  return campaign.chapters.map((chapter) => chapter.id);
+}
+
 export function getCampaignQuests(): CampaignQuestDefinition[] {
   return getCampaignQuestsForChapter("ch1");
 }
