@@ -38,6 +38,7 @@ describe("Grade 5 starter-pack integrity", () => {
       expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
       expect(exercise.prompt, exercise.id).not.toContain("。。");
       expect(exercise.prompt, exercise.id).not.toContain("，，");
+      expect(exercise.prompt, exercise.id).not.toContain("？。");
     }
   });
 
@@ -169,6 +170,16 @@ describe("second-semester lesson quality", () => {
       expect(item.explanation).toContain("较轻的一组");
       expect(item.explanation).not.toContain("较重组");
     }
+  });
+
+  it("uses task-specific self-review criteria for different Chinese response tasks", () => {
+    const rubric = (objectiveId: string) => exercises.find((exercise) => exercise.objectiveId === objectiveId)!.responseRubric!;
+    expect(rubric("zh5-u9-kp03").criteria.map((item) => item.label).join(" ")).toContain("成长事件");
+    expect(rubric("zh5-u9-kp03").criteria.map((item) => item.label).join(" ")).not.toContain("引用材料");
+    expect(rubric("zh5-u9-kp04").criteria.map((item) => item.label).join(" ")).toContain("追问");
+    expect(rubric("zh5-u11-kp03").criteria.map((item) => item.label).join(" ")).toContain("核对作者");
+    expect(rubric("zh5-u16-kp05").criteria.map((item) => item.label).join(" ")).toContain("听众");
+    expect(rubric("zh5-u16-kp05").exemplar).toContain("听众需要知道什么");
   });
 
   it("uses concrete numerical data or spatial models for every second-semester Math objective", () => {
