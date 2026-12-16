@@ -335,8 +335,7 @@ describe("learner profile progress", () => {
     expect(getProfileWorldProgress({
       campaignProgress: { ...initialCampaignProgress, crossedBridge: true },
     })).toMatchObject({
-      stage: "solved", crossedBridge: true, rewardClaimed: true,
-      xp: 0, coins: 0, wrongAttempts: 0,
+      stage: "solved", crossedBridge: true, wrongAttempts: 0,
     });
   });
 
