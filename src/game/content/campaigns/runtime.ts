@@ -94,6 +94,7 @@ export function markCampaignBossDefeated(progress: CampaignProgress, chapterId: 
   const quests = getCampaignQuestsForChapter(chapterId);
   const questsComplete = quests.length > 0 && quests.every((quest) => progress.completedQuestIds.includes(quest.id));
   if (progress.activeChapterId !== chapterId || !questsComplete || progress.bossClearedChapterIds.includes(chapterId)) return progress;
+  if (chapterId === "ch5") return completeFinalTrial(progress);
   return { ...progress, bossClearedChapterIds: [...progress.bossClearedChapterIds, chapterId] };
 }
 

@@ -265,6 +265,16 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("marks the final trial complete when the final Boss is defeated", () => {
+    const finalQuests = getCampaignQuestsForChapter("ch5");
+    const progress = { ...initialCampaignProgress, activeChapterId: "ch5", completedQuestIds: finalQuests.map((quest) => quest.id) };
+    const defeated = markCampaignBossDefeated(progress, "ch5");
+    expect(defeated.finalTrialCompleted).toBe(true);
+    expect(defeated.bossClearedChapterIds).toContain("ch5");
+    expect(defeated.completedQuestIds).toContain("ch5-final-mastery");
+    expect(isChapterComplete(defeated, "ch5")).toBe(true);
+  });
+
   it("preserves the legacy final-trial completion path for existing saves", () => {
     const finalQuests = getCampaignQuestsForChapter("ch5");
     const progress = { ...initialCampaignProgress, activeChapterId: "ch5", completedQuestIds: finalQuests.map((quest) => quest.id) };

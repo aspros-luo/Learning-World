@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useProfiles } from "../learning/profiles";
 import { getAvailableBosses, getBoss, getBossPhase } from "../battle/system";
 import { isChapterComplete } from "../content/campaigns/runtime";
-import { CITY_COLOSSUS_ARENA, FOREST_GUARDIAN, STORM_ALTAR } from "../sim/world";
+import { CITY_COLOSSUS_ARENA, FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, STORM_ALTAR, TRIAL_NPCS } from "../sim/world";
 
 const bossColors: Record<string, string> = {
   "ch1-bridge-guardian": "#9b8063",
@@ -28,8 +28,8 @@ export function BossAvatar() {
   const position: [number, number, number] = chapterId === "ch1" ? [STORM_ALTAR.x, 0, STORM_ALTAR.z]
     : chapterId === "ch2" ? [FOREST_GUARDIAN.x, 0, FOREST_GUARDIAN.z]
       : chapterId === "ch3" ? [CITY_COLOSSUS_ARENA.x, 0, CITY_COLOSSUS_ARENA.z]
-        : chapterId === "ch4" ? [15, 0, 4]
-          : [0, 0, 12];
+        : chapterId === "ch4" ? [HERITAGE_ECHO_ARENA.x, 0, HERITAGE_ECHO_ARENA.z]
+          : [TRIAL_NPCS["star-guardian"].x, 0, TRIAL_NPCS["star-guardian"].z];
   const activeBoss = getBoss(battle?.activeBossId);
   const availableBosses = getAvailableBosses(battle ?? { defeatedBossIds: [] }, completed);
   const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, chapterId);

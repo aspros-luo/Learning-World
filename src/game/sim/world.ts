@@ -39,6 +39,7 @@ export const HERITAGE_NPCS = {
   "heritage-guide": { x: 12, z: 0, rot: -Math.PI / 2 },
 } as const;
 export const HERITAGE_INSCRIPTION = { x: -2, z: -4, rot: 0 };
+export const HERITAGE_ECHO_ARENA = { x: 15, z: 18, r: 1.5 };
 export const TRIAL_SPAWN = { x: -22, z: 0, rot: Math.PI / 2 };
 export const TRIAL_NPCS = {
   "trial-archivist": { x: -12, z: 0, rot: Math.PI / 2 },
@@ -192,6 +193,7 @@ export const HERITAGE_OBSTACLES: Circle[] = [
   ...HERITAGE_STRUCTURES,
   ...Object.values(HERITAGE_NPCS).map((npc) => ({ x: npc.x, z: npc.z, r: 0.7 })),
   { x: HERITAGE_INSCRIPTION.x, z: HERITAGE_INSCRIPTION.z, r: 1.5 },
+  { x: HERITAGE_ECHO_ARENA.x, z: HERITAGE_ECHO_ARENA.z, r: HERITAGE_ECHO_ARENA.r },
 ];
 
 export const TRIAL_OBSTACLES: Circle[] = [

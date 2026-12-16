@@ -111,3 +111,37 @@ describe("Grade 5 curriculum integration", () => {
     }
   });
 });
+
+
+describe("Heritage and final Boss assessment integration", () => {
+  it("uses a complete dedicated pool for every Chapter 4 objective in both difficulties", () => {
+    const chapter4 = campaign.chapters.find((chapter) => chapter.id === "ch4")!;
+    const objectiveIds = [...new Set(chapter4.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+    expect(objectiveIds).toHaveLength(22);
+    for (const bossId of ["ch4-echo-keeper", "ch4-echo-keeper-advanced"]) {
+      const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+      const pool = resolveBossAssessmentPool(boss, getBossObjectiveIds(bossId), exercises, assessments);
+      expect(pool.usesDedicatedPool).toBe(true);
+      expect(pool.exercises.every((exercise) => exercise.id.startsWith("ch4-boss-"))).toBe(true);
+      for (const objectiveId of objectiveIds) {
+        expect(pool.exercises.some((exercise) =>
+          exercise.objectiveId === objectiveId
+          && exercise.assessmentDifficulty === boss.difficulty
+          && exercise.phase === boss.requiredPhase,
+        )).toBe(true);
+      }
+    }
+  });
+
+  it("uses a dedicated assessment pool for the full 74-objective final challenge", () => {
+    for (const bossId of ["grade5-final-guardian", "grade5-final-guardian-advanced"]) {
+      const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+      const objectiveIds = getBossObjectiveIds(bossId);
+      expect(objectiveIds).toHaveLength(74);
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
+      expect(pool.usesDedicatedPool).toBe(true);
+      expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
+      expect(new Set(pool.exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(objectiveIds));
+    }
+  });
+});

@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
-import { HERITAGE_COLUMNS, HERITAGE_INSCRIPTION, HERITAGE_NPCS } from "../sim/world";
+import { HERITAGE_COLUMNS, HERITAGE_ECHO_ARENA, HERITAGE_INSCRIPTION, HERITAGE_NPCS } from "../sim/world";
 import type { HeritageNpcId } from "../sim/quest";
 import { getQuestWaypoint } from "../sim/navigation";
 
@@ -163,6 +163,23 @@ export function HeritageWorld() {
         <circleGeometry args={[5.5, 32]} />
         <meshStandardMaterial color="#d9c7a5" roughness={1} />
       </mesh>
+      <mesh position={[13.5, 0.035, 9]} rotation={[-Math.PI / 2, 0, Math.atan2(3, 18)]}>
+        <planeGeometry args={[2.5, 18.25]} />
+        <meshStandardMaterial color="#e4d4b5" roughness={1} />
+      </mesh>
+      <group position={[HERITAGE_ECHO_ARENA.x, 0, HERITAGE_ECHO_ARENA.z]}>
+        <mesh position={[0, 0.12, 0]}>
+          <cylinderGeometry args={[2.5, 2.9, 0.24, 12]} />
+          <meshStandardMaterial color="#8e8069" flatShading />
+        </mesh>
+        <mesh position={[0, 0.28, 0]} rotation-x={-Math.PI / 2}>
+          <ringGeometry args={[1.8, 2.25, 32]} />
+          <meshBasicMaterial color="#bda2d8" transparent opacity={0.75} side={THREE.DoubleSide} />
+        </mesh>
+        <Html position={[0, 2.1, 0]} center distanceFactor={12}>
+          <div className="world-label world-label-landmark">✧ 回响观测台核心 ✧</div>
+        </Html>
+      </group>
       {HERITAGE_COLUMNS.map(({ x, z, height }) => (
         <RuinColumn key={`${x}-${z}`} x={x} z={z} height={height} />
       ))}

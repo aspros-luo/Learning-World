@@ -3,6 +3,8 @@ import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import starterPack from "./grade-5-starter.json";
 import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
+import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
+import { resolveBossAssessmentPool } from "./boss-assessment";
 
 const exercises = bossPack.exercises as Exercise[];
 const chapter1 = campaign.chapters.find((item) => item.id === "ch1");
@@ -11,7 +13,7 @@ const objectives = [...new Set(chapter1?.quests.flatMap((quest) => quest.activit
 describe("Chapter 1 Boss assessment content", () => {
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(96);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(288);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -140,6 +142,76 @@ describe("Chapter 3 City Colossus assessment content", () => {
         .filter((exercise) => exercise.id.startsWith("ch3-boss-") && exercise.assessmentDifficulty === difficulty)
         .map((exercise) => exercise.subject));
       expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
+    }
+  });
+});
+
+
+const chapter4 = campaign.chapters.find((item) => item.id === "ch4")!;
+const chapter4Objectives = [...new Set(chapter4.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+
+describe("Chapter 4 Echo Keeper assessment content", () => {
+  it("provides a dedicated basic and advanced assessment for all 22 heritage objectives", () => {
+    expect(chapter4Objectives).toHaveLength(22);
+    const items = exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-"));
+    expect(items).toHaveLength(44);
+    for (const objectiveId of chapter4Objectives) {
+      const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(variants).toHaveLength(2);
+      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(variants.every((exercise) => exercise.context.startsWith("echo-keeper-"))).toBe(true);
+    }
+  });
+
+  it("uses new heritage assessment contexts rather than replaying handbook contexts", () => {
+    for (const assessment of exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-"))) {
+      const mainlineContexts = starterPack.exercises
+        .filter((exercise) => exercise.objectiveId === assessment.objectiveId)
+        .map((exercise) => exercise.context);
+      expect(mainlineContexts).not.toContain(assessment.context);
+      expect(assessment.contextText).toContain("回响守护者");
+    }
+  });
+});
+
+const finalObjectiveIds = [...new Set(campaign.chapters.flatMap((chapter) =>
+  chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
+))];
+
+describe("Grade 5 final guardian assessment content", () => {
+  it("provides an independent final assessment variant for all 74 yearly objectives", () => {
+    expect(finalObjectiveIds).toHaveLength(74);
+    const items = exercises.filter((exercise) => exercise.id.startsWith("grade5-final-boss-"));
+    expect(items).toHaveLength(148);
+    for (const objectiveId of finalObjectiveIds) {
+      const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
+      expect(variants).toHaveLength(2);
+      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
+      expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(variants.every((exercise) => exercise.context.startsWith("star-guardian-final-"))).toBe(true);
+    }
+  });
+
+  it("resolves the full-year Boss to its dedicated pool instead of course practice", () => {
+    for (const bossId of ["grade5-final-guardian", "grade5-final-guardian-advanced"]) {
+      const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+      const objectiveIds = getBossObjectiveIds(bossId);
+      expect(objectiveIds).toHaveLength(74);
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, starterPack.exercises as Exercise[], exercises);
+      expect(pool.usesDedicatedPool).toBe(true);
+      expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
+      for (const objectiveId of objectiveIds) {
+        expect(pool.exercises.some((exercise) =>
+          exercise.objectiveId === objectiveId
+          && exercise.assessmentDifficulty === boss.difficulty
+          && exercise.phase === boss.requiredPhase,
+        )).toBe(true);
+      }
     }
   });
 });

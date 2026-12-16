@@ -4,6 +4,7 @@ export interface BossAssessmentConfig {
   difficulty: AssessmentDifficulty;
   requiredPhase: LearningPhase;
   assessmentObjectiveOrder?: string[];
+  assessmentPoolId?: string;
 }
 
 export interface BossAssessmentPool {
@@ -21,15 +22,18 @@ export function resolveBossAssessmentPool(
   courseExercises: Exercise[],
   assessmentExercises: Exercise[],
 ): BossAssessmentPool {
+  const dedicatedCandidates = boss.assessmentPoolId
+    ? assessmentExercises.filter((exercise) => exercise.id.startsWith(`${boss.assessmentPoolId}-`))
+    : assessmentExercises;
   const hasCompleteDedicatedPool = objectiveIds.length > 0 && objectiveIds.every((objectiveId) =>
-    assessmentExercises.some((exercise) =>
+    dedicatedCandidates.some((exercise) =>
       exercise.objectiveId === objectiveId
       && exercise.assessmentDifficulty === boss.difficulty
       && exercise.phase === boss.requiredPhase,
     ),
   );
   return {
-    exercises: hasCompleteDedicatedPool ? assessmentExercises : courseExercises,
+    exercises: hasCompleteDedicatedPool ? dedicatedCandidates : courseExercises,
     usesDedicatedPool: hasCompleteDedicatedPool,
   };
 }

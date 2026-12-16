@@ -2,7 +2,7 @@ import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "
 import type { Progress } from "./quest";
 import {
   BRIDGE, CITY_BLUEPRINT_BOARD, CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE,
-  HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS,
+  FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, STORM_ALTAR, STORM_ALTAR_APPROACH, TRIAL_NPCS,
 } from "./world";
 
 export interface QuestWaypoint {
@@ -51,10 +51,11 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     if (campaign.activeChapterId === "ch1") {
       return { x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" };
     }
+    if (campaign.activeChapterId === "ch2") return { ...FOREST_GUARDIAN, label: "前往森林守护者，选择基础或进阶挑战" };
     if (campaign.activeChapterId === "ch3") return { ...CITY_COLOSSUS_ARENA, label: "前往齿轮巨像，选择基础或进阶挑战" };
-    return campaign.activeChapterId === "ch5"
-      ? { ...TRIAL_NPCS["star-guardian"], label: "选择基础或进阶 Boss，完成最后一节课" }
-      : null;
+    if (campaign.activeChapterId === "ch4") return { ...HERITAGE_ECHO_ARENA, label: "前往回响守护者，选择基础或进阶挑战" };
+    if (campaign.activeChapterId === "ch5") return { ...TRIAL_NPCS["star-guardian"], label: "前往星辰守护者，选择基础或进阶挑战" };
+    return null;
   }
 
   const missingClue = nextQuest.requiredClueIds?.find((clueId) => !campaign.collectedClueIds.includes(clueId));
@@ -67,6 +68,25 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
 
 
 /** The City Colossus can only be challenged after the player reaches its arena. */
+const BOSS_ARENAS = {
+  ch1: STORM_ALTAR,
+  ch2: FOREST_GUARDIAN,
+  ch3: CITY_COLOSSUS_ARENA,
+  ch4: HERITAGE_ECHO_ARENA,
+  ch5: TRIAL_NPCS["star-guardian"],
+} as const;
+
+/** Every chapter Boss is a world encounter, not a remote action from the HUD. */
+export function isWithinChapterBossArenaReach(
+  position: { x: number; z: number },
+  chapterId: string,
+  radius = 3.2,
+): boolean {
+  const arena = BOSS_ARENAS[chapterId as keyof typeof BOSS_ARENAS];
+  return !!arena && Math.hypot(position.x - arena.x, position.z - arena.z) <= radius;
+}
+
+/** Backward-compatible city-specific helper used by existing tests and callers. */
 export function isWithinCityColossusReach(position: { x: number; z: number }, radius = 3.2): boolean {
-  return Math.hypot(position.x - CITY_COLOSSUS_ARENA.x, position.z - CITY_COLOSSUS_ARENA.z) <= radius;
+  return isWithinChapterBossArenaReach(position, "ch3", radius);
 }

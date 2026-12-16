@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, HERITAGE_ECHO_ARENA, SPAWN, TRIAL_NPCS } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "./content/campaigns/runtime";
 import { initialBattleProgress } from "./battle/system";
@@ -141,5 +141,40 @@ describe("village campaign flow", () => {
       })),
     }));
     expect(isFirstChapterComplete(useProfiles.getState().profiles[0]!.campaignProgress)).toBe(true);
+  });
+  
+  it("requires arrival at the Heritage and Final Trial arenas before starting their Bosses", () => {
+    const ch4QuestIds = getCampaignQuestsForChapter("ch4").map((quest) => quest.id);
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, activeChapterId: "ch4", completedQuestIds: ch4QuestIds },
+      })),
+    }));
+    useGame.setState({ pos: { x: -18, z: 0, rot: 0 }, learningOpen: false });
+    useGame.getState().startCampaignBoss("ch4-echo-keeper");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+    expect(useGame.getState().learningOpen).toBe(false);
+    useGame.setState({ pos: { x: HERITAGE_ECHO_ARENA.x - 2.2, z: HERITAGE_ECHO_ARENA.z, rot: 0 } });
+    useGame.getState().startCampaignBoss("ch4-echo-keeper");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch4-echo-keeper");
+    expect(useGame.getState().learningOpen).toBe(true);
+
+    useProfiles.getState().abandonBoss();
+    const ch5QuestIds = getCampaignQuestsForChapter("ch5").map((quest) => quest.id);
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, activeChapterId: "ch5", completedQuestIds: ch5QuestIds },
+      })),
+    }));
+    useGame.setState({ pos: { x: -18, z: 0, rot: 0 }, learningOpen: false });
+    useGame.getState().startCampaignBoss("grade5-final-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+    expect(useGame.getState().learningOpen).toBe(false);
+    useGame.setState({ pos: { x: TRIAL_NPCS["star-guardian"].x - 2.2, z: TRIAL_NPCS["star-guardian"].z, rot: 0 } });
+    useGame.getState().startCampaignBoss("grade5-final-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("grade5-final-guardian");
+    expect(useGame.getState().learningOpen).toBe(true);
   });
 });

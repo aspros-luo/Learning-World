@@ -7,7 +7,15 @@ import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
-import { getQuestWaypoint, isWithinCityColossusReach } from "../sim/navigation";
+import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
+
+const BOSS_ARENA_GUIDANCE: Record<string, string> = {
+  ch1: "先走到旧桥旁的风暴祭坛，再开始挑战。",
+  ch2: "先走到森林信标附近的守护者场地，再开始挑战。",
+  ch3: "先沿着广场道路走到齿轮巨像的场地，再开始挑战。",
+  ch4: "先沿着遗迹石径走到观测台核心的回响场地，再开始挑战。",
+  ch5: "先走到星辰试炼之门前的守护者场地，再开始挑战。",
+};
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
@@ -94,8 +102,8 @@ function BattlePanel() {
   const availableBosses = profile && progress
     ? getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId)
     : [];
-  const mustReachCityArena = profile?.campaignProgress.activeChapterId === "ch3";
-  const atCityBossArena = !mustReachCityArena || isWithinCityColossusReach(playerPosition);
+  const activeChapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
+  const atBossArena = !!profile && isWithinChapterBossArenaReach(playerPosition, activeChapterId);
   useEffect(() => {
     if (progress?.activeBossId || availableBosses.length > 0) setCollapsed(false);
   }, [progress?.activeBossId, availableBosses.length]);
@@ -180,8 +188,8 @@ function BattlePanel() {
                 <span className="text-xs font-bold text-primary">{boss.difficulty === "advanced" ? "进阶难度" : boss.difficulty === "basic" ? "基础难度" : "遭遇战"}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle} · {boss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
-              <button className="btn-primary mt-2 w-full" disabled={!atCityBossArena} onClick={() => startBoss(boss.id)}>开始挑战</button>
-              {!atCityBossArena && <p className="mt-2 text-xs text-muted-foreground">先沿着广场道路走到齿轮巨像的场地，再开始挑战。</p>}
+              <button className="btn-primary mt-2 w-full" disabled={!atBossArena} onClick={() => startBoss(boss.id)}>开始挑战</button>
+              {!atBossArena && <p className="mt-2 text-xs text-muted-foreground">{BOSS_ARENA_GUIDANCE[activeChapterId] ?? "先走到本章守护者所在场地，再开始挑战。"}</p>}
             </div>
           ))}
           {latestDefeated && availableBosses.length === 0 && (

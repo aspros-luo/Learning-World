@@ -2865,6 +2865,5970 @@
       },
       "hint": "Check all four constraints: where and when to meet, which bus to take, when the museum closes, and when the show begins.",
       "explanation": "The group meets at 9:10, takes Bus 2 at 9:20, visits the museum before its 11:30 closing time, and attends the 1:00 p.m. show. The garden is not an option on Monday."
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp01",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u4-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "prompt": "《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两座城市完全相同"
+        },
+        {
+          "id": "b",
+          "label": "批评有人沉醉眼前繁华、忘记现实处境"
+        },
+        {
+          "id": "c",
+          "label": "诗人要搬去汴州"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "联系反问句和历史背景。",
+      "explanation": "诗句借杭州与汴州对照表达忧虑和批评。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp01",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u4-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "prompt": "读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只背注释"
+        },
+        {
+          "id": "b",
+          "label": "把词义放回整句，再联系上下文理解"
+        },
+        {
+          "id": "c",
+          "label": "只看诗题猜意思"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "注释是理解诗句的工具。",
+      "explanation": "词义必须放回诗句整体理解。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp02",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u4-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "prompt": "《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只赞美杭州景色"
+        },
+        {
+          "id": "b",
+          "label": "通过热闹景象和反问形成讽刺、忧虑"
+        },
+        {
+          "id": "c",
+          "label": "介绍杭州地理位置"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较表面景象与诗句态度。",
+      "explanation": "诗人借繁华场景讽刺沉醉享乐。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp02",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u4-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "prompt": "一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只统计景物数量"
+        },
+        {
+          "id": "b",
+          "label": "景物、语气和前后句关系"
+        },
+        {
+          "id": "c",
+          "label": "只看诗歌行数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从表达方式和情境变化推断情感。",
+      "explanation": "景物与语气共同服务于诗歌情感。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp03",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u4-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "prompt": "一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "直接当成事实"
+        },
+        {
+          "id": "b",
+          "label": "寻找可靠来源核对时间、人物和事件"
+        },
+        {
+          "id": "c",
+          "label": "只挑喜欢的句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "历史资料需要核对来源。",
+      "explanation": "交叉核对能减少错误信息。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp03",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u4-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "prompt": "介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只用点赞最多的帖子"
+        },
+        {
+          "id": "b",
+          "label": "核对博物馆资料与现场信息并记录来源"
+        },
+        {
+          "id": "c",
+          "label": "混合材料不注明来源"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较来源可靠性并保留出处。",
+      "explanation": "可靠资料和现场证据相互印证。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp04",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u4-kp04",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "prompt": "班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "未经核实的听说"
+        },
+        {
+          "id": "b",
+          "label": "现场观察记录和纪念地公开介绍"
+        },
+        {
+          "id": "c",
+          "label": "随意编造的故事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择可查证材料。",
+      "explanation": "现场观察和公开介绍都可核验。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp04",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u4-kp04",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "prompt": "公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "责骂所有游客"
+        },
+        {
+          "id": "b",
+          "label": "描述情况并建议增加保护提示和定期维护"
+        },
+        {
+          "id": "c",
+          "label": "编造事件引起关注"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先描述事实，再提出可执行建议。",
+      "explanation": "事实和行动建议有助于解决问题。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp05",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u4-kp05",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。写未来家乡交通，哪项细节最具体？",
+      "prompt": "写未来家乡交通，哪项细节最具体？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "交通很先进"
+        },
+        {
+          "id": "b",
+          "label": "公交站显示实时到站，街道增加安全步行道"
+        },
+        {
+          "id": "c",
+          "label": "所有人都不用出门"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用具体场景代替空泛评价。",
+      "explanation": "具体设施和情境让变化可信。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp05",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u4-kp05",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。写未来学校生活，哪种顺序更清楚？",
+      "prompt": "写未来学校生活，哪种顺序更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "随机排列想法"
+        },
+        {
+          "id": "b",
+          "label": "按早晨到校、课堂学习、课后活动描写"
+        },
+        {
+          "id": "c",
+          "label": "只写学校外观"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用时间顺序组织场景。",
+      "explanation": "按一天经历展开，读者容易跟随。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp01",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u7-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "prompt": "《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "船舱里"
+        },
+        {
+          "id": "b",
+          "label": "远处寺院传到客船"
+        },
+        {
+          "id": "c",
+          "label": "天空中"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "联系“城外寒山寺”和“到客船”。",
+      "explanation": "钟声从远处传来，表现空间层次。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp01",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u7-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读一首写山水的诗，怎样把诗句转成画面？",
+      "prompt": "读一首写山水的诗，怎样把诗句转成画面？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "找景物、颜色、动作和时间词"
+        },
+        {
+          "id": "b",
+          "label": "只数每句字数"
+        },
+        {
+          "id": "c",
+          "label": "猜诗人年龄"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把关键词转化成可见可闻的线索。",
+      "explanation": "感官线索帮助建立诗歌意境。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp02",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u7-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "prompt": "介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从入口沿行走路线介绍"
+        },
+        {
+          "id": "b",
+          "label": "先写最远处再跳回入口"
+        },
+        {
+          "id": "c",
+          "label": "随机排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据观察路线组织空间顺序。",
+      "explanation": "按路线介绍，读者容易形成地图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp02",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u7-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。连续三天观察同一棵树，怎样记录更可比？",
+      "prompt": "连续三天观察同一棵树，怎样记录更可比？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每天固定时间和位置"
+        },
+        {
+          "id": "b",
+          "label": "每天换时间地点"
+        },
+        {
+          "id": "c",
+          "label": "只写最后一天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "尽量控制观察条件。",
+      "explanation": "固定条件让记录具有可比性。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp03",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u7-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。“清泉石上流”中哪个词最明显表现动态？",
+      "prompt": "“清泉石上流”中哪个词最明显表现动态？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "清泉"
+        },
+        {
+          "id": "b",
+          "label": "石上"
+        },
+        {
+          "id": "c",
+          "label": "流"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "找表示动作或变化的词。",
+      "explanation": "“流”写出泉水运动状态。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp03",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u7-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "prompt": "先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "静态交代环境，动态带来变化和生机"
+        },
+        {
+          "id": "b",
+          "label": "两者无关"
+        },
+        {
+          "id": "c",
+          "label": "只保留动态"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较静态背景与动态事件。",
+      "explanation": "动静结合让画面既稳定又有变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp04",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u7-kp04",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "prompt": "写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说树很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "按时间记录芽、叶和树冠变化"
+        },
+        {
+          "id": "c",
+          "label": "只写夏天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住不同时间点的可观察特征。",
+      "explanation": "按时间记录细节能表现变化过程。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp04",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u7-kp04",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。描写河边从清晨到日出，哪组细节体现变化？",
+      "prompt": "描写河边从清晨到日出，哪组细节体现变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "河边一直很美"
+        },
+        {
+          "id": "b",
+          "label": "天色变亮、水面反光清晰、鸟声增多"
+        },
+        {
+          "id": "c",
+          "label": "只写河流名字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择随时间改变的光线和声音。",
+      "explanation": "多个感官细节共同表现清晨变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp01",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u8-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读科普文章遇到不懂的词，怎样做？",
+      "prompt": "读科普文章遇到不懂的词，怎样做？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "跳过所有难词"
+        },
+        {
+          "id": "b",
+          "label": "联系上下文，再查词典并记录理解"
+        },
+        {
+          "id": "c",
+          "label": "放弃整篇文章"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把上下文推测和工具查证结合。",
+      "explanation": "先推测再查证，能主动解决障碍。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp01",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u8-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。新书观点和你原来的想法不同，怎样阅读更深入？",
+      "prompt": "新书观点和你原来的想法不同，怎样阅读更深入？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只接受原来的想法"
+        },
+        {
+          "id": "b",
+          "label": "找作者理由和证据，再比较自己的经验"
+        },
+        {
+          "id": "c",
+          "label": "只看封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "理解作者依据，再形成判断。",
+      "explanation": "比较理由与证据，避免凭印象判断。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp02",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u8-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "prompt": "作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "作者一直没有变化"
+        },
+        {
+          "id": "b",
+          "label": "阅读从兴趣逐渐发展为主动探究"
+        },
+        {
+          "id": "c",
+          "label": "作者只喜欢封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "关注经历前后的变化。",
+      "explanation": "从兴趣到主动查资料体现阅读方式发展。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp02",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u8-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。采访同学阅读经历，怎样整理记录？",
+      "prompt": "采访同学阅读经历，怎样整理记录？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按时间和主题分类并保留关键原话"
+        },
+        {
+          "id": "b",
+          "label": "打乱回答"
+        },
+        {
+          "id": "c",
+          "label": "只保留喜欢的部分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "尊重表达并按主题整理。",
+      "explanation": "有序整理能保留经历脉络。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp03",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u8-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。计划一周读完一本书，哪种计划可执行？",
+      "prompt": "计划一周读完一本书，哪种计划可执行？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每天随意读"
+        },
+        {
+          "id": "b",
+          "label": "按章节分配每天阅读量并留回顾时间"
+        },
+        {
+          "id": "c",
+          "label": "第一天读完整本"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把大目标拆成小任务。",
+      "explanation": "合理分配并留回顾时间更现实。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp03",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u8-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。一本书较难，连续几页看不懂，怎样处理？",
+      "prompt": "一本书较难，连续几页看不懂，怎样处理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "放弃所有阅读"
+        },
+        {
+          "id": "b",
+          "label": "标记疑问、查资料，换较易段落后再回来"
+        },
+        {
+          "id": "c",
+          "label": "只翻页"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "遇到困难时调整策略。",
+      "explanation": "标记、查证和分段阅读能降低难度。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp04",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-basic-zh5-u8-kp04",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读书会推荐一本书，哪种顺序清楚？",
+      "prompt": "读书会推荐一本书，哪种顺序清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "书名、主要内容、适合读者、推荐理由"
+        },
+        {
+          "id": "b",
+          "label": "只报书名"
+        },
+        {
+          "id": "c",
+          "label": "只说结论"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按听众需要的信息组织。",
+      "explanation": "完整推荐包含书名、内容、读者和理由。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp04",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-zh5-u8-kp04",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "prompt": "向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "书中的观察实验和自然现象"
+        },
+        {
+          "id": "b",
+          "label": "作者衣服"
+        },
+        {
+          "id": "c",
+          "label": "无关电影"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据听众兴趣选择相关内容。",
+      "explanation": "突出科学观察内容回应听众兴趣。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u1-kp01",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-u1-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "prompt": "从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "石柱高度"
+        },
+        {
+          "id": "b",
+          "label": "石柱在地面上的位置和排列"
+        },
+        {
+          "id": "c",
+          "label": "石柱颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "俯视图相当于从正上方观察。",
+      "explanation": "俯视图能看出平面位置和排列。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u1-kp01",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-u1-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。从左面观察建筑，怎样理解左视图？",
+      "prompt": "从左面观察建筑，怎样理解左视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从左侧看到的前后与高度关系"
+        },
+        {
+          "id": "b",
+          "label": "建筑用途"
+        },
+        {
+          "id": "c",
+          "label": "历史年代"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "固定在左侧观察方向。",
+      "explanation": "左视图展示左侧可见轮廓和层次。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u1-kp02",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-u1-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "prompt": "正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左列两层、右列一层"
+        },
+        {
+          "id": "b",
+          "label": "左列一层、右列两层"
+        },
+        {
+          "id": "c",
+          "label": "只有一列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先满足高度，再检查占地。",
+      "explanation": "左两层右一层符合两个视图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u1-kp02",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-u1-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "prompt": "只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先按俯视图定底层，再按正视图补高度并用左视图核对"
+        },
+        {
+          "id": "b",
+          "label": "只按正视图搭"
+        },
+        {
+          "id": "c",
+          "label": "随意增加方块"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确定占地，再确定高度。",
+      "explanation": "交叉核对能减少遗漏。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u1-kp03",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-u1-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "prompt": "两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "视图一定画错"
+        },
+        {
+          "id": "b",
+          "label": "相同视图可能对应不止一种立体组合"
+        },
+        {
+          "id": "c",
+          "label": "模型必须一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "投影视图不一定唯一确定立体。",
+      "explanation": "不同结构可能产生相同外部视图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u1-kp03",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-u1-kp03",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。两种模型都符合三视图，怎样进一步区分？",
+      "prompt": "两种模型都符合三视图，怎样进一步区分？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "增加侧面、剖面或尺寸信息"
+        },
+        {
+          "id": "b",
+          "label": "只看颜色"
+        },
+        {
+          "id": "c",
+          "label": "任意选一个说它唯一"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "需要更多约束信息。",
+      "explanation": "增加额外视图或尺寸能减少可能模型。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u8-kp01",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-u8-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。全班20人，12人喜欢读诗。12/20表示什么？",
+      "prompt": "全班20人，12人喜欢读诗。12/20表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "喜欢读诗人数占全班人数的比例"
+        },
+        {
+          "id": "b",
+          "label": "全班身高"
+        },
+        {
+          "id": "c",
+          "label": "图形周长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把部分与整体关系表示为分数。",
+      "explanation": "12/20表达部分人数占总人数比例。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u8-kp01",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-u8-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "prompt": "步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "乘法、除法和数量关系"
+        },
+        {
+          "id": "b",
+          "label": "只用角度"
+        },
+        {
+          "id": "c",
+          "label": "只用概率"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从总量、每天工作量和天数找关系。",
+      "explanation": "120÷20=6，也可用20×6验算。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u8-kp02",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-u8-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。组合地面包含长方形和三角形，求总面积用什么策略？",
+      "prompt": "组合地面包含长方形和三角形，求总面积用什么策略？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分别求两部分面积再相加"
+        },
+        {
+          "id": "b",
+          "label": "把边长直接相加"
+        },
+        {
+          "id": "c",
+          "label": "只求最长边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择与图形结构相匹配的方法。",
+      "explanation": "分解基本图形，分别求面积再相加。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u8-kp02",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-u8-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。用两种方法算出同一结果，怎样说明可靠？",
+      "prompt": "用两种方法算出同一结果，怎样说明可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说我觉得对"
+        },
+        {
+          "id": "b",
+          "label": "展示步骤并用估算或逆运算检查"
+        },
+        {
+          "id": "c",
+          "label": "比较谁写得快"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "推理需要过程和检查证据。",
+      "explanation": "步骤与检验说明结果是否合理。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-practice-kp01",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-practice-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。设计密铺图案最重要的条件是什么？",
+      "prompt": "设计密铺图案最重要的条件是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "拼接处严密衔接，不留空隙也不重叠"
+        },
+        {
+          "id": "b",
+          "label": "所有图形同色"
+        },
+        {
+          "id": "c",
+          "label": "必须都是长方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "检查顶点周围的角能否拼满一周。",
+      "explanation": "拼接角度和边缘必须严密衔接。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-practice-kp01",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-practice-kp01",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "prompt": "用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "画重复单元并检查边和顶点能否无缝连接"
+        },
+        {
+          "id": "b",
+          "label": "只看是否漂亮"
+        },
+        {
+          "id": "c",
+          "label": "只数颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "重复单元和顶点拼接是重点。",
+      "explanation": "重复单元能连续衔接才能覆盖平面。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-practice-kp02",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-basic-ma5-practice-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "prompt": "小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7棵"
+        },
+        {
+          "id": "b",
+          "label": "8棵"
+        },
+        {
+          "id": "c",
+          "label": "9棵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "间隔数加1。",
+      "explanation": "8+1=9棵。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-practice-kp02",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-ma5-practice-kp02",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "prompt": "桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "11盏"
+        },
+        {
+          "id": "b",
+          "label": "12盏"
+        },
+        {
+          "id": "c",
+          "label": "13盏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把灯看作间隔端点，两端都计入。",
+      "explanation": "12个间隔对应13个端点位置。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-en5-instruction-comprehension",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "apply",
+      "context": "echo-keeper-basic-en5-instruction-comprehension",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。救援队发来路线说明：“Go past the tall pine, then turn left at the stream.”",
+      "prompt": "救援队应该怎样走？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "经过高大的松树，再到溪边左转"
+        },
+        {
+          "id": "b",
+          "label": "先过溪，再向右转"
+        },
+        {
+          "id": "c",
+          "label": "停在松树前，不再前进"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按 then 前后的顺序执行路线指令。",
+      "explanation": "先经过高大的松树，再在溪边左转，顺序和方向都要理解准确。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-en5-instruction-comprehension",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-en5-instruction-comprehension",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。管理员说：“Go straight and turn right.”",
+      "prompt": "接下来应该怎么走？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "左转再直走"
+        },
+        {
+          "id": "a",
+          "label": "直走再右转"
+        },
+        {
+          "id": "c",
+          "label": "立即停下"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
+      "explanation": "straight 是直走，right 是右边。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-en5-sentence-building",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "apply",
+      "context": "echo-keeper-basic-en5-sentence-building",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。救援队只收到简短讯息。你需要用一个完整英语句子告诉他们：商队在古树附近。",
+      "prompt": "请用英语写出“商队在古树旁”。",
+      "answer": {
+        "kind": "text",
+        "accepted": [
+          "The caravan is near the old tree.",
+          "The caravan is by the old tree."
+        ]
+      },
+      "hint": "用 The caravan is near... 开头，再补上地点。",
+      "explanation": "The caravan is near the old tree. 使用了主语 The caravan、be 动词 is 和地点短语 near the old tree。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-en5-sentence-building",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "echo-keeper-advanced-en5-sentence-building",
+      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。你想要一个苹果。",
+      "prompt": "哪句话表达“我想要一个苹果”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I'd like an apple."
+        },
+        {
+          "id": "b",
+          "label": "I like an apple yesterday."
+        },
+        {
+          "id": "c",
+          "label": "I am apple."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "礼貌表达想要某物可以用 I'd like 加名词；apple 前还要留意冠词。",
+      "explanation": "I'd like… 是礼貌表达需求的句型。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u2-kp01",
+      "objectiveId": "ma5-u2-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u2-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。桥面需要铺设3根相同的护栏木条，每根长2.4米。",
+      "prompt": "3根护栏木条一共需要多少米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          7.2
+        ]
+      },
+      "hint": "用每根木条的长度乘以根数。",
+      "explanation": "2.4×3=7.2（米）。先按整数乘法计算，再根据因数的小数位数确定积的小数点。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u2-kp01",
+      "objectiveId": "ma5-u2-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u2-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典入口两侧要摆放花架，每个花架需要0.8米细木条，准备制作9个。",
+      "prompt": "制作这些花架一共需要多少米细木条？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          7.2
+        ]
+      },
+      "hint": "想一想小数乘整数表示什么。",
+      "explanation": "0.8×9=7.2（米）。换了数量和用途，仍然可以用小数乘整数解决。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u2-kp05",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u2-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。集市商贩出售干果，每千克8.5元。村民采购3.2千克作为庆典点心。",
+      "prompt": "这批干果一共需要多少钱？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "27.2元"
+        },
+        {
+          "id": "b",
+          "label": "11.7元"
+        },
+        {
+          "id": "c",
+          "label": "272元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "总价=单价×数量，列式为8.5×3.2。",
+      "explanation": "8.5×3.2=27.2（元）。两个因数都是小数，先按整数乘法计算，再确定积的小数位数。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u2-kp05",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u2-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商队带回一批修复材料，每米防水布重1.25千克，需要2.4米。",
+      "prompt": "这段防水布一共重多少千克？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3千克"
+        },
+        {
+          "id": "b",
+          "label": "2.9千克"
+        },
+        {
+          "id": "c",
+          "label": "30千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用每米的重量乘以长度：1.25×2.4。",
+      "explanation": "1.25×2.4=3（千克）。把小数乘法用于新的材料计量情境。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u1-kp01",
+      "objectiveId": "zh5-u1-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u1-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。集市屋顶也被暴雨掀开一角，记录员请你把现场情况写给修缮小组。",
+      "prompt": "哪条观察记录最具体、最便于安排维修？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "屋顶坏了，大家快来修"
+        },
+        {
+          "id": "b",
+          "label": "靠河一侧第三排瓦片缺了6块，木梁边缘有一道裂口"
+        },
+        {
+          "id": "c",
+          "label": "集市看起来不太好"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用位置、数量和具体变化代替笼统判断。",
+      "explanation": "具体细节让没有到现场的人也能理解损坏的位置和程度。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u1-kp01",
+      "objectiveId": "zh5-u1-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u1-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商队返回时需要辨认河谷路标，你要把路边的情况写成清楚的记录。",
+      "prompt": "哪条记录最能帮助商队找到正确的岔路？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "前面有一条路"
+        },
+        {
+          "id": "b",
+          "label": "石桥北侧的路标向右倾斜，旁边有一棵分成两枝的老柳树"
+        },
+        {
+          "id": "c",
+          "label": "这里风景很好"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "记录能被别人观察和核对的位置、形状与参照物。",
+      "explanation": "具体位置和明显参照物能帮助别人辨认路线。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u1-kp03",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u1-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。集市有两个摊位：一个已经整理整齐，另一个仍堆着被雨淋湿的货物。你要向村民说明差别。",
+      "prompt": "怎样写才能突出两个摊位整理情况的不同？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写其中一个摊位很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "选取货物摆放和地面干湿等细节，再作适度比较"
+        },
+        {
+          "id": "c",
+          "label": "把两个摊位的名字重复几遍"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先选出能表现同一特点的细节，再比较差异。",
+      "explanation": "围绕整理情况选择细节并作对照，比空泛评价更清楚。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u1-kp03",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u1-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。两支村民小队都在修复房屋：一队先清理危险瓦片，另一队先搬运家具。你要介绍他们的分工特点。",
+      "prompt": "怎样避免把两支小队写成简单的事项罗列？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "选取代表性动作，比较两队如何应对不同问题"
+        },
+        {
+          "id": "b",
+          "label": "只写队员衣服的颜色"
+        },
+        {
+          "id": "c",
+          "label": "反复说他们都很努力"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用典型行动和对照突出不同做法及其作用。",
+      "explanation": "具体行动与适度对比能让人物和团队特点更鲜明。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-en5-vocabulary-in-context",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "apply",
+      "context": "star-guardian-basic-en5-vocabulary-in-context",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商队发来路线说明：“Turn left at the old bridge.”",
+      "prompt": "这里的 left 表示哪个方向？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左边"
+        },
+        {
+          "id": "b",
+          "label": "右边"
+        },
+        {
+          "id": "c",
+          "label": "前面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "left 和 right 是一组相反的方向词。",
+      "explanation": "left 表示左边。结合路线说明理解方向词，才能帮助商队找到道路。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-en5-vocabulary-in-context",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-en5-vocabulary-in-context",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商队补给清单写着：“We have water, but we need food.”",
+      "prompt": "这条消息说明商队还需要什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "food（食物）"
+        },
+        {
+          "id": "b",
+          "label": "water（水）"
+        },
+        {
+          "id": "c",
+          "label": "bridge（桥）"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先找到 but 后面的内容，注意它表达的是转折后的需求。",
+      "explanation": "We have water, but we need food. 表示“我们有水，但是我们需要食物”。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-en5-dialogue",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "apply",
+      "context": "star-guardian-basic-en5-dialogue",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你通过驿站信号塔联系商队，想先礼貌地打招呼，再询问他们是否安全。",
+      "prompt": "哪一句最适合作为英文问候？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Good morning!"
+        },
+        {
+          "id": "b",
+          "label": "I am a bridge."
+        },
+        {
+          "id": "c",
+          "label": "How many wood?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择真实交流中自然、礼貌的问候语。",
+      "explanation": "Good morning! 是常见的早晨问候语，适合开始对话。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-en5-dialogue",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-en5-dialogue",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商队终于回到集市，你遇到一位第一次见面的新伙伴。对方说：“Nice to meet you.”",
+      "prompt": "你怎样自然地回应？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Nice to meet you, too."
+        },
+        {
+          "id": "b",
+          "label": "I have two apples."
+        },
+        {
+          "id": "c",
+          "label": "It is Monday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Nice to meet you. 通常可以用相似句式回应，too 表示“也”。",
+      "explanation": "Nice to meet you, too. 表示“我也很高兴认识你”。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u1-kp05",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u1-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一组村民想先修集市，另一组认为桥边房屋更危险。村长请你协助制定维修顺序。",
+      "prompt": "哪种协商办法更合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "直接否定其中一方"
+        },
+        {
+          "id": "b",
+          "label": "先核对安全风险，再商量维修顺序、分工和完成时间"
+        },
+        {
+          "id": "c",
+          "label": "不讨论，随机安排"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把不同意见转化为可核对的条件和可执行的安排。",
+      "explanation": "依据风险和实际条件商量顺序、分工与时间，方案才公平且可执行。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u1-kp05",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u1-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典筹备时，有人想先搭舞台，有人想先布置摊位，还有人负责接待商队。",
+      "prompt": "怎样把大家的想法变成一份能执行的分工约定？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "明确共同目标，再商量任务顺序、负责人和完成时间"
+        },
+        {
+          "id": "b",
+          "label": "每个人只做自己喜欢的事"
+        },
+        {
+          "id": "c",
+          "label": "让一个人完成所有工作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "约定要写清目标、分工和先后顺序。",
+      "explanation": "清楚的分工与时间安排能帮助团队协作完成庆典准备。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u2-kp02",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u2-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典接待区要铺设长2.4米、宽1.5米的长方形地垫。",
+      "prompt": "这块地垫的面积是多少平方米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.6平方米"
+        },
+        {
+          "id": "b",
+          "label": "0.36平方米"
+        },
+        {
+          "id": "c",
+          "label": "36平方米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "长方形面积=长×宽，计算后别忘了写面积单位。",
+      "explanation": "2.4×1.5=3.60=3.6（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u2-kp02",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u2-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商队需要一块长3.6米、宽2.5米的防雨布，铺在临时休息区。",
+      "prompt": "这块防雨布能覆盖多少平方米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "9平方米"
+        },
+        {
+          "id": "b",
+          "label": "0.9平方米"
+        },
+        {
+          "id": "c",
+          "label": "90平方米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用长乘宽，先估算结果应接近4×2.5。",
+      "explanation": "3.6×2.5=9（平方米）。换了材料和用途，仍然用小数乘法计算面积。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u2-kp03",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u2-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商贩购买5箱修复用品，每箱18.6元，预算是100元。",
+      "prompt": "精确计算后，100元预算够不够？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "够，18.6×5=93元"
+        },
+        {
+          "id": "b",
+          "label": "不够，18.6×5=186元"
+        },
+        {
+          "id": "c",
+          "label": "够，实际只要18元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先估算，再算出准确总价与预算比较。",
+      "explanation": "18.6×5=93（元），93小于100，所以预算够用。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u2-kp03",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u2-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典最后还需要6箱饮水，每箱17.8元，剩余预算是110元。",
+      "prompt": "先估算再核算，110元够支付这6箱饮水吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "够，17.8×6=106.8元"
+        },
+        {
+          "id": "b",
+          "label": "不够，约108元一定超过110元"
+        },
+        {
+          "id": "c",
+          "label": "刚好需要110元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把17.8看成18估算，再计算准确结果。",
+      "explanation": "18×6=108，估算值接近110；准确计算17.8×6=106.8元，小于110元。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u1-kp02",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u1-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。集市重开公告想邀请村民参加庆典，并表达大家互相帮助、一起重建村庄的感情。",
+      "prompt": "哪种写法更能借具体事物表达这份感情？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只列出庆典的时间和地点"
+        },
+        {
+          "id": "b",
+          "label": "写下旧桥牌上留下的名字，以及它见证的互助经历"
+        },
+        {
+          "id": "c",
+          "label": "只写庆典有多少张桌子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让物品特点与真实经历、情感联系起来。",
+      "explanation": "旧桥牌和村民共同修桥的经历建立了联系，能自然表达感激与珍惜。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u1-kp02",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u1-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典故事角里，你想介绍一盏旧灯笼。它曾在暴雨夜为修桥的村民照亮道路。",
+      "prompt": "怎样介绍这盏旧灯笼，才能表达它对村庄的意义？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写灯笼的颜色和价格"
+        },
+        {
+          "id": "b",
+          "label": "写灯笼的样子，再讲它照亮修桥夜晚的经历和自己的感受"
+        },
+        {
+          "id": "c",
+          "label": "只写灯笼有多重"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先写物品特点，再联系它承载的经历与感情。",
+      "explanation": "具体物品与共同经历相连，情感表达就有了真实依托。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u1-kp04",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u1-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。商贩准备写集市重开公告，希望让村民知道哪些工作已经完成。",
+      "prompt": "下面哪组内容最适合选入公告，突出集市恢复的变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "摊位已清理、屋顶已修复、商贩重新备货的具体情况"
+        },
+        {
+          "id": "b",
+          "label": "村民小时候去过哪些地方"
+        },
+        {
+          "id": "c",
+          "label": "附近每棵树的高度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择与公告目的直接相关、能让读者了解变化的典型事实。",
+      "explanation": "典型材料围绕中心筛选，能让公告清楚、有重点。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u1-kp04",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u1-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。重建报告的中心是“村民互相帮助，让村庄重新恢复生机”。你收集到了三组材料。",
+      "prompt": "哪组材料最能突出这份报告的中心？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "村民轮流修桥、为受损房屋送木料、一起清理集市的具体记录"
+        },
+        {
+          "id": "b",
+          "label": "村庄附近山峰的名称和高度"
+        },
+        {
+          "id": "c",
+          "label": "每个摊位卖出的商品颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "挑选能具体说明互助和重建的典型事例。",
+      "explanation": "这些事例直接体现村民互相帮助，能有力支持报告中心。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u2-kp04",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u2-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典场地要铺4块相同的长方形地垫，每块长2.5米、宽0.8米。",
+      "prompt": "计算4块地垫的总面积时，4×(2.5×0.8)可以怎样简便计算？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "(4×2.5)×0.8"
+        },
+        {
+          "id": "b",
+          "label": "4+2.5+0.8"
+        },
+        {
+          "id": "c",
+          "label": "4×2.5+0.8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "利用乘法结合律，先把4和2.5放在一起计算。",
+      "explanation": "每块地垫面积是2.5×0.8平方米，4块共4×(2.5×0.8)=(4×2.5)×0.8=10×0.8=8（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u2-kp04",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u2-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。庆典装饰分两批采购：第一批3组，每组2.8米彩带；第二批也是3组，每组1.2米彩带。",
+      "prompt": "哪种算式能利用乘法分配律简便计算总长度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3×(2.8+1.2)"
+        },
+        {
+          "id": "b",
+          "label": "3×2.8×1.2"
+        },
+        {
+          "id": "c",
+          "label": "2.8+1.2+3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "两部分的组数相同，可以把相同的因数3提出来。",
+      "explanation": "3×2.8+3×1.2=3×(2.8+1.2)=3×4=12（米）。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u2-kp01",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u2-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你需要从植物百科中找到“哪种植物适合阴凉处生长”。目录里有植物名称、外形、习性和用途等栏目。",
+      "prompt": "你应该优先查看哪类信息？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "把每种植物的外形描写全部抄一遍"
+        },
+        {
+          "id": "c",
+          "label": "随机翻页，不带着问题阅读"
+        },
+        {
+          "id": "a",
+          "label": "优先查看植物的生长习性，再精读相关说明"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "问题问的是生长环境，不是外形或用途。",
+      "explanation": "阅读目的决定材料选择和阅读重点；寻找生长环境，应优先定位生长习性。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u2-kp01",
+      "objectiveId": "zh5-u2-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u2-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。新的情境：你要从登山手册中确认“遇到雷雨时应该怎么做”。",
+      "prompt": "哪种做法最能体现根据阅读目的选择方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先定位天气与安全章节，再精读雷雨应对步骤"
+        },
+        {
+          "id": "b",
+          "label": "先背诵手册中所有山峰的名字"
+        },
+        {
+          "id": "c",
+          "label": "只看封面就判断应对方法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把阅读目标转化为检索线索，再选择需要精读的部分。",
+      "explanation": "先定位相关章节，再精读操作步骤，是在新情境中运用目的性阅读。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u2-kp02",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u2-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你读到一段连续文字，想提高阅读速度又不丢意思。",
+      "prompt": "哪种方法更合适？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "按意思把词语连成短语和句子来读"
+        },
+        {
+          "id": "a",
+          "label": "逐字停顿，把每个字单独读出来"
+        },
+        {
+          "id": "c",
+          "label": "跳过所有标点，一口气读完整页"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "试着让眼睛按意思单位移动。",
+      "explanation": "连词成句地读，能减少不必要的停顿。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u2-kp02",
+      "objectiveId": "zh5-u2-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u2-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。森林路牌写着“沿溪流向北，看到石桥后左转”。",
+      "prompt": "你怎样确认路线？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "只记住“森林”两个字"
+        },
+        {
+          "id": "a",
+          "label": "抓住“沿溪流向北”“石桥后左转”等关键步骤"
+        },
+        {
+          "id": "c",
+          "label": "反复读路牌却不想路线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把指令拆成有顺序的动作。",
+      "explanation": "带着路线问题找关键词，并按顺序理解。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u2-kp03",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u2-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。档案记载：连续降雨使山路积水，因此队伍改走高地。",
+      "prompt": "改变路线的原因是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "队伍走到高地"
+        },
+        {
+          "id": "b",
+          "label": "山路积水"
+        },
+        {
+          "id": "c",
+          "label": "队伍完成远征"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找出“因此”前面的信息。",
+      "explanation": "“因此”后通常是结果，前面常是原因。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u2-kp03",
+      "objectiveId": "zh5-u2-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u2-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。阿禾把地图交给小雨，小雨带队找到营地。",
+      "prompt": "哪项准确描述人物关系与行动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小雨把地图交给阿禾，阿禾找到营地"
+        },
+        {
+          "id": "b",
+          "label": "两人没有发生联系"
+        },
+        {
+          "id": "c",
+          "label": "阿禾提供地图，小雨依据地图带队找到营地"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把人物、动作和结果对应起来。",
+      "explanation": "梳理人物关系要明确谁做了什么，以及产生什么结果。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u2-kp04",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u2-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。看到同伴落下，林林停下来等候并帮他背包。",
+      "prompt": "最能说明林林怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "勇敢但鲁莽"
+        },
+        {
+          "id": "b",
+          "label": "不愿合作"
+        },
+        {
+          "id": "c",
+          "label": "体贴、乐于帮助同伴"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "关注人物实际做了什么。",
+      "explanation": "帮助落后的同伴体现体贴与合作精神。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u2-kp04",
+      "objectiveId": "zh5-u2-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u2-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。队长反复检查绳结，确认安全后才让大家过桥。",
+      "prompt": "可以推断队长具有什么特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "谨慎负责"
+        },
+        {
+          "id": "b",
+          "label": "胆小逃避"
+        },
+        {
+          "id": "c",
+          "label": "只想节省时间"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把行为和当时的任务联系起来。",
+      "explanation": "检查安全细节说明做事谨慎、有责任感。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u2-kp05",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u2-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你要写出小队长勇于担当。",
+      "prompt": "哪个事例最典型？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小队长主动留下来修好路标，确认大家都能辨认方向后才离开"
+        },
+        {
+          "id": "b",
+          "label": "小队长今天穿了蓝色外套"
+        },
+        {
+          "id": "c",
+          "label": "小队长喜欢吃苹果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "典型事例应与要表现的品质直接相关。",
+      "explanation": "主动解决团队问题能体现担当。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u2-kp05",
+      "objectiveId": "zh5-u2-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u2-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你要描写森林向导细心观察。",
+      "prompt": "哪项细节更具体？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向导很细心"
+        },
+        {
+          "id": "b",
+          "label": "向导观察地面湿痕、折断的枝条，还记录风吹来的方向"
+        },
+        {
+          "id": "c",
+          "label": "向导是一个人"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用可观察的细节替代空泛评价。",
+      "explanation": "多个具体观察行为能让人物特点更鲜明。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u3-kp01",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u3-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。故事里，樵夫面对诱惑仍把宝物交还失主。",
+      "prompt": "这最能体现什么品质？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "贪心"
+        },
+        {
+          "id": "b",
+          "label": "诚实"
+        },
+        {
+          "id": "c",
+          "label": "懒惰"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "人物的选择能表现人物形象。",
+      "explanation": "归还宝物体现诚实守信。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u3-kp01",
+      "objectiveId": "zh5-u3-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u3-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。故事中，村民因河水干涸而寻找水源。",
+      "prompt": "这属于故事的什么部分？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "故事结尾的评价"
+        },
+        {
+          "id": "c",
+          "label": "与情节无关的背景"
+        },
+        {
+          "id": "a",
+          "label": "主要矛盾或问题"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "留意故事中人物要解决的困难。",
+      "explanation": "河水干涸是推动故事发展的核心问题。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u3-kp02",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u3-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。守林人讲完勇士救小鸟的故事后，请你把故事讲给刚到森林的小伙伴听。",
+      "prompt": "请用自己的话复述这个故事。讲清楚主要经过，并选取一个动作或一句话，让听众仿佛看见当时的场景。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "先用“起因—经过—结果”搭好顺序，再挑一个最能表现勇士行动的细节。",
+      "explanation": "复述不是逐字背诵。抓住主要情节，按顺序组织语言，再用一两个典型细节让故事更生动。",
+      "responseRubric": {
+        "intro": "读完自己的复述后逐项检查。勾选表示你已经在文字里找到对应内容；这是一份自检清单，不是系统自动作文评分。",
+        "criteria": [
+          {
+            "id": "retell-order",
+            "label": "我按故事发生的先后顺序讲述，没有把结果放到原因前面。"
+          },
+          {
+            "id": "key-action",
+            "label": "我写清楚勇士做了什么关键行动，而不只是说“他做了好事”。"
+          },
+          {
+            "id": "vivid-detail",
+            "label": "我加入了一个动作、语言或表情细节，让场景更具体。"
+          },
+          {
+            "id": "complete-ending",
+            "label": "我交代了事情的结果，听众能明白故事讲完了。"
+          }
+        ],
+        "exemplar": "勇士听见树上传来小鸟的叫声，便小心地爬上树。他轻轻托住鸟巢，把它放回稳固的树枝上，还低声说：“别害怕，我来帮你。”小鸟重新安稳下来，勇士也确认树枝不会再摇晃。",
+        "minimumCharacters": 30
+      },
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u3-kp02",
+      "objectiveId": "zh5-u3-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u3-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你要向一年级小朋友复述民间故事。",
+      "prompt": "应该怎样表达？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "使用清楚、易懂的语言，解释必要的新词"
+        },
+        {
+          "id": "b",
+          "label": "加入大量难懂术语"
+        },
+        {
+          "id": "c",
+          "label": "故意打乱情节"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "考虑听众的年龄和已有经验。",
+      "explanation": "复述要照顾听众理解水平，语言清楚自然。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u3-kp03",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u3-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。故事中，村民每年春天一起修渠并祭水。",
+      "prompt": "这最可能反映什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "人们对水资源的重视和共同劳动的传统"
+        },
+        {
+          "id": "b",
+          "label": "现代交通规则"
+        },
+        {
+          "id": "c",
+          "label": "与生活无关的随机动作"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从习俗和集体行动理解生活背景。",
+      "explanation": "民间故事常承载劳动、团结和敬畏自然等文化观念。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u3-kp03",
+      "objectiveId": "zh5-u3-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u3-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。故事有神奇宝物，但人物仍要合作、守信才能解决困难。",
+      "prompt": "怎样理解这个故事？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "有神奇宝物就没有现实意义"
+        },
+        {
+          "id": "a",
+          "label": "神奇想象与生活中的价值观可以同时存在"
+        },
+        {
+          "id": "c",
+          "label": "故事只是在介绍宝物价格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "区分奇幻想象与故事传递的价值。",
+      "explanation": "奇幻情节可以承载现实生活中的价值观。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u3-kp04",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u3-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。请读这段森林故事：小松鼠要把药草送给生病的奶奶。它沿着弯弯的小路出发。小路两旁有高高的树，树叶在风中沙沙作响。走到半路，它发现一棵倒下的树挡住了路，一只小鹿被困在另一边。小松鼠先和小鹿一起把树枝移开，再继续赶路。它终于把药草送到奶奶家。奶奶喝了药草汤，渐渐恢复了精神。回家的路上，小松鼠又看见路边高高的树和摇动的树叶。",
+      "prompt": "请把这个故事缩写成约50—70字。保留主要人物、关键事情和结果，删去重复或不影响情节的景物描写。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "先圈出“送药草—帮助小鹿—奶奶好转”这条主线，再删去重复景物和不影响结果的细节。",
+      "explanation": "缩写要保留主要人物、关键事件和结果，删去重复或次要描写，同时保持情节顺序和因果关系。",
+      "responseRubric": {
+        "intro": "缩写不是简单删字。对照原文和自己的短文，检查是否保留故事主干。",
+        "criteria": [
+          {
+            "id": "summary-main",
+            "label": "我保留了小松鼠送药草这一主要任务。"
+          },
+          {
+            "id": "summary-event",
+            "label": "我写出了帮助小鹿移开倒树这一关键经过。"
+          },
+          {
+            "id": "summary-ending",
+            "label": "我交代了药草送到奶奶家、奶奶逐渐好转的结果。"
+          },
+          {
+            "id": "summary-concise",
+            "label": "我删去了重复的树木、道路和树叶描写，没有改变故事顺序。"
+          }
+        ],
+        "exemplar": "小松鼠给生病的奶奶送药草，途中发现倒树挡路，便帮助被困的小鹿一起移开树枝。它赶到奶奶家送上药草，奶奶渐渐好转。",
+        "minimumCharacters": 40
+      },
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u3-kp04",
+      "objectiveId": "zh5-u3-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u3-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。缩写后两件事之间显得突然。",
+      "prompt": "怎样改善？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "再删掉所有连接"
+        },
+        {
+          "id": "c",
+          "label": "任意增加新人物"
+        },
+        {
+          "id": "a",
+          "label": "补上必要的连接语，说明事件因果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "简洁不等于省略逻辑。",
+      "explanation": "必要的连接语能保持情节连贯。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u4-kp01",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u4-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。方格纸上的蝴蝶左右翅膀关于竖直中线对称。",
+      "prompt": "对称轴应是哪一条？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "竖直中线"
+        },
+        {
+          "id": "a",
+          "label": "水平线"
+        },
+        {
+          "id": "c",
+          "label": "任意斜线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "观察两侧对应点到哪条线的距离相等。",
+      "explanation": "对应点到竖直中线距离相等，所以它是对称轴。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u4-kp01",
+      "objectiveId": "ma5-u4-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u4-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你设计营地徽章，希望图案左右对称。",
+      "prompt": "怎样检查？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "把图案旋转一圈"
+        },
+        {
+          "id": "a",
+          "label": "沿中线对折，看两边是否重合"
+        },
+        {
+          "id": "c",
+          "label": "只比较颜色是否相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "对折重合是判断轴对称的直观方法。",
+      "explanation": "对折后两边完全重合，图案才关于该线轴对称。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u4-kp02",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u4-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。方格纸上的点A从(2,1)平移到(5,1)。",
+      "prompt": "点A怎样移动？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "向上3格"
+        },
+        {
+          "id": "b",
+          "label": "向右3格"
+        },
+        {
+          "id": "c",
+          "label": "向左3格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较横坐标和纵坐标的变化。",
+      "explanation": "横坐标增加3，表示向右平移3格。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u4-kp02",
+      "objectiveId": "ma5-u4-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u4-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你把地图标记向左平移4格、向下平移1格。",
+      "prompt": "哪个描述正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "标记向右4格、向上1格"
+        },
+        {
+          "id": "b",
+          "label": "标记位置不变"
+        },
+        {
+          "id": "c",
+          "label": "标记向左4格、向下1格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "方向与格数要同时准确。",
+      "explanation": "平移描述需要同时说明方向和距离。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u4-kp03",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u4-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。指针从12点方向顺时针转到3点方向。",
+      "prompt": "转过多少度？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "180°"
+        },
+        {
+          "id": "c",
+          "label": "270°"
+        },
+        {
+          "id": "a",
+          "label": "90°"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "钟面四个直角方向相隔一个直角。",
+      "explanation": "从12点顺时针到3点是四分之一圈，即90°。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u4-kp03",
+      "objectiveId": "ma5-u4-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u4-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。把箭头绕固定点顺时针旋转半圈。",
+      "prompt": "箭头方向会怎样？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "变成相反方向"
+        },
+        {
+          "id": "a",
+          "label": "保持原方向"
+        },
+        {
+          "id": "c",
+          "label": "只向右平移"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "半圈是180°。",
+      "explanation": "旋转180°后，箭头方向与原来相反。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u4-kp04",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u4-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。设计重复花纹时，每个图案都先向右平移，再旋转相同角度。",
+      "prompt": "怎样保证图案有规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "保持每次运动的方向、距离和角度一致"
+        },
+        {
+          "id": "b",
+          "label": "每次随意改变规则"
+        },
+        {
+          "id": "c",
+          "label": "只改变图案颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "规律来自重复且明确的运动规则。",
+      "explanation": "固定运动规则能形成可预测的图案。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u4-kp04",
+      "objectiveId": "ma5-u4-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u4-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。棋子先向上平移3格，再向右平移2格。",
+      "prompt": "最终位置相对起点怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左2格、下3格"
+        },
+        {
+          "id": "b",
+          "label": "上3格、右2格"
+        },
+        {
+          "id": "c",
+          "label": "只向上3格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把两次平移的方向和距离合并。",
+      "explanation": "合计向上3格、向右2格。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u5-kp01",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u5-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。每个种子箱装a包种子，管理员准备了4个相同的箱子。",
+      "prompt": "4个箱子一共装多少包种子？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "a + 4"
+        },
+        {
+          "id": "c",
+          "label": "a ÷ 4"
+        },
+        {
+          "id": "b",
+          "label": "4a"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把每箱的a包重复4次相加。",
+      "explanation": "a+a+a+a=4a。字母可以表示未知数量，式子表示数量关系。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u5-kp01",
+      "objectiveId": "ma5-u5-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u5-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。修一段小路需要b块石板。探险队要修好7段相同的小路。",
+      "prompt": "用含字母的式子表示需要的石板总数。",
+      "choices": [
+        {
+          "id": "b",
+          "label": "7b"
+        },
+        {
+          "id": "a",
+          "label": "b + 7"
+        },
+        {
+          "id": "c",
+          "label": "b - 7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "每段需要b块，7段就是7个b。",
+      "explanation": "7b表示7乘b，字母b表示每段所需石板数量。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u5-kp02",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u5-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。每个三角形图案用3根木棒，n个互不相连的图案。",
+      "prompt": "一共需要多少根木棒？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "n+3根"
+        },
+        {
+          "id": "b",
+          "label": "3n根"
+        },
+        {
+          "id": "c",
+          "label": "3+n²根"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把每个图案需要的数量重复n次。",
+      "explanation": "总数是3乘n，即3n。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u5-kp02",
+      "objectiveId": "ma5-u5-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u5-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一张桌子坐4人，n张相同桌子并排且不共享座位。",
+      "prompt": "总人数怎样表示？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "n+4"
+        },
+        {
+          "id": "c",
+          "label": "4÷n"
+        },
+        {
+          "id": "a",
+          "label": "4n"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "每张桌子4人，重复n次。",
+      "explanation": "总人数可以用4n表示。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u5-kp03",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u5-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。每盒彩笔a支，老师买了8盒，送出5支。",
+      "prompt": "还剩多少支？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "8+a-5"
+        },
+        {
+          "id": "c",
+          "label": "a-13"
+        },
+        {
+          "id": "a",
+          "label": "8a-5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先表示总支数，再减去送出的数量。",
+      "explanation": "总数8a，剩余8a-5。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u5-kp03",
+      "objectiveId": "ma5-u5-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u5-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。步道每段长b米，修了4段后又延长3米。",
+      "prompt": "总长度怎样表示？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4b+3"
+        },
+        {
+          "id": "b",
+          "label": "b+7"
+        },
+        {
+          "id": "c",
+          "label": "4(b+3)"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分清重复的长度和额外增加的长度。",
+      "explanation": "四段共4b米，再加3米。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u7-kp01",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u7-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。从装有红、蓝两种球的袋子里不看颜色摸一个球。",
+      "prompt": "摸到红球属于哪类事件？",
+      "choices": [
+        {
+          "id": "c",
+          "label": "可能发生"
+        },
+        {
+          "id": "a",
+          "label": "一定发生"
+        },
+        {
+          "id": "b",
+          "label": "不可能发生"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "袋子里两种颜色都有。",
+      "explanation": "结果有多种可能，所以是不确定事件。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u7-kp01",
+      "objectiveId": "ma5-u7-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u7-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。袋子里只有蓝球，不看颜色摸一个球。",
+      "prompt": "袋中只有蓝球，摸出红球属于哪类事件？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "一定发生"
+        },
+        {
+          "id": "b",
+          "label": "不可能发生"
+        },
+        {
+          "id": "c",
+          "label": "可能发生"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查袋中是否存在红球。",
+      "explanation": "袋中没有红球，因此不可能摸到红球。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u7-kp02",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u7-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。转盘甲4份中3份是绿色；转盘乙4份中只有1份绿色。",
+      "prompt": "哪个转盘更容易停在绿色？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "转盘乙"
+        },
+        {
+          "id": "b",
+          "label": "转盘甲"
+        },
+        {
+          "id": "c",
+          "label": "一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "相同总份数时比较有利区域数量。",
+      "explanation": "转盘甲有3份绿色，可能性更大。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u7-kp02",
+      "objectiveId": "ma5-u7-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u7-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。盒子里有9张卡片，7张写着“前进”，2张写着“休息”。",
+      "prompt": "随机抽取，抽到“前进”的可能性怎样？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "比抽到“休息”小"
+        },
+        {
+          "id": "b",
+          "label": "与抽到“休息”一样"
+        },
+        {
+          "id": "c",
+          "label": "比抽到“休息”大"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "有利卡片数量更多。",
+      "explanation": "7张多于2张，抽到前进的可能性更大。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u7-kp03",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u7-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。摸球试验记录：红球8次、蓝球2次，共摸10次。",
+      "prompt": "哪项正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "蓝球出现次数更多"
+        },
+        {
+          "id": "c",
+          "label": "红球和蓝球次数相同"
+        },
+        {
+          "id": "b",
+          "label": "红球出现次数更多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "直接比较记录的频数。",
+      "explanation": "红球出现8次，多于蓝球的2次。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u7-kp03",
+      "objectiveId": "ma5-u7-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u7-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你想更可靠地了解转盘停在蓝色区域的频率。",
+      "prompt": "应该怎样做？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "转多次并记录结果"
+        },
+        {
+          "id": "a",
+          "label": "只转1次"
+        },
+        {
+          "id": "c",
+          "label": "只凭颜色猜测"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "随机结果有波动，多次试验更有参考价值。",
+      "explanation": "增加试验次数并记录数据，有助于观察稳定趋势。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u7-kp04",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u7-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你要让两名玩家抽到红卡的机会相同。",
+      "prompt": "最合理的设计是？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "给两人相同数量的红卡，且总卡数相同"
+        },
+        {
+          "id": "a",
+          "label": "给甲1张红卡，乙3张红卡"
+        },
+        {
+          "id": "c",
+          "label": "只让甲抽卡"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "公平要求双方机会相同。",
+      "explanation": "对称的卡片配置使双方中奖机会相同。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u7-kp04",
+      "objectiveId": "ma5-u7-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u7-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。转盘分成8个相同扇区，玩家A有2个获胜扇区，玩家B有6个。",
+      "prompt": "怎样调整才公平？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "保持不变"
+        },
+        {
+          "id": "a",
+          "label": "双方各有4个获胜扇区"
+        },
+        {
+          "id": "c",
+          "label": "把转盘分成不同大小"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "相同大小扇区中，有利扇区数量要相同。",
+      "explanation": "各4个获胜扇区，双方机会相同。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-en5-instruction-comprehension",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "apply",
+      "context": "star-guardian-basic-en5-instruction-comprehension",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。救援队发来路线说明：“Go past the tall pine, then turn left at the stream.”",
+      "prompt": "救援队应该怎样走？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "经过高大的松树，再到溪边左转"
+        },
+        {
+          "id": "b",
+          "label": "先过溪，再向右转"
+        },
+        {
+          "id": "c",
+          "label": "停在松树前，不再前进"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按 then 前后的顺序执行路线指令。",
+      "explanation": "先经过高大的松树，再在溪边左转，顺序和方向都要理解准确。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-en5-instruction-comprehension",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-en5-instruction-comprehension",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。管理员说：“Go straight and turn right.”",
+      "prompt": "接下来应该怎么走？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "左转再直走"
+        },
+        {
+          "id": "a",
+          "label": "直走再右转"
+        },
+        {
+          "id": "c",
+          "label": "立即停下"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
+      "explanation": "straight 是直走，right 是右边。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-en5-sentence-building",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "apply",
+      "context": "star-guardian-basic-en5-sentence-building",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。救援队只收到简短讯息。你需要用一个完整英语句子告诉他们：商队在古树附近。",
+      "prompt": "请用英语写出“商队在古树旁”。",
+      "answer": {
+        "kind": "text",
+        "accepted": [
+          "The caravan is near the old tree.",
+          "The caravan is by the old tree."
+        ]
+      },
+      "hint": "用 The caravan is near... 开头，再补上地点。",
+      "explanation": "The caravan is near the old tree. 使用了主语 The caravan、be 动词 is 和地点短语 near the old tree。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-en5-sentence-building",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-en5-sentence-building",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你想要一个苹果。",
+      "prompt": "哪句话表达“我想要一个苹果”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I'd like an apple."
+        },
+        {
+          "id": "b",
+          "label": "I like an apple yesterday."
+        },
+        {
+          "id": "c",
+          "label": "I am apple."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "礼貌表达想要某物可以用 I'd like 加名词；apple 前还要留意冠词。",
+      "explanation": "I'd like… 是礼貌表达需求的句型。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u5-kp01",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u5-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你要为城市钟楼写说明牌。钟楼高约18米，顶部有一口铜钟，每到整点会敲响。",
+      "prompt": "哪条说明最能让游客认识钟楼的主要特征？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "钟楼很漂亮，大家都喜欢"
+        },
+        {
+          "id": "b",
+          "label": "钟楼高约18米，顶部悬挂铜钟，整点报时"
+        },
+        {
+          "id": "c",
+          "label": "钟楼就在广场旁边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从材料中挑选能说明对象特点的信息。",
+      "explanation": "高度、结构和用途共同说明了钟楼的关键特征。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u5-kp01",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u5-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。港口新建了一座潮汐观测塔。它有透明刻度窗，工作人员可以读取水位变化。",
+      "prompt": "介绍这座观测塔时，最应优先说明哪组信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "塔的颜色和游客数量"
+        },
+        {
+          "id": "b",
+          "label": "刻度窗如何显示水位，以及它用于观察潮汐"
+        },
+        {
+          "id": "c",
+          "label": "建造它的工人喜欢什么颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "换一个说明对象，仍要围绕功能和独特结构。",
+      "explanation": "透明刻度窗和观测潮汐的用途，是观测塔最重要的特征。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u5-kp02",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u5-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。导览员介绍新桥：桥面宽度是旧桥的两倍。",
+      "prompt": "这句话主要使用了哪种说明方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "列数字"
+        },
+        {
+          "id": "b",
+          "label": "作比较"
+        },
+        {
+          "id": "c",
+          "label": "举例子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "想一想它是否把两个对象放在一起比较。",
+      "explanation": "把新桥宽度与旧桥相比，属于作比较。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u5-kp02",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u5-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。天文馆介绍：穹顶像一只倒扣的巨大碗。",
+      "prompt": "这句话使用说明方法的主要作用是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "给出精确数量"
+        },
+        {
+          "id": "b",
+          "label": "通过相似形象帮助读者理解穹顶形状"
+        },
+        {
+          "id": "c",
+          "label": "说明穹顶比其他建筑更高"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "判断句子是否借助熟悉事物帮助理解。",
+      "explanation": "把穹顶比作倒扣的碗，使用了打比方，使形状更直观。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u5-kp03",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u5-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。园艺师记录：这株树大约高3米，树冠宽约2米。",
+      "prompt": "哪项修改最能保持说明语言准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这株树高得不得了"
+        },
+        {
+          "id": "b",
+          "label": "这株树高约3米，树冠宽约2米"
+        },
+        {
+          "id": "c",
+          "label": "这株树可能是世界上最高的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "保留测量数据和恰当的估计词。",
+      "explanation": "“约”说明数据是估测值，表达准确且不过度断言。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u5-kp03",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u5-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。游客介绍瀑布：水流全年都特别大。调查发现，雨季水量明显增加，旱季会减小。",
+      "prompt": "怎样修改更符合事实？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "瀑布全年水量完全相同"
+        },
+        {
+          "id": "b",
+          "label": "瀑布水量会随季节变化，雨季通常较大"
+        },
+        {
+          "id": "c",
+          "label": "瀑布永远不会变小"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让文字符合观察证据，不使用绝对化判断。",
+      "explanation": "新表述体现了季节差异，避免“全年都特别大”的笼统判断。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u5-kp04",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u5-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。机器人说明牌要介绍它如何避开障碍物。",
+      "prompt": "哪种组织方式更适合说明工作过程？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先说明传感器发现障碍，再说明控制器调整方向"
+        },
+        {
+          "id": "b",
+          "label": "先介绍机器人颜色，再介绍展馆地址"
+        },
+        {
+          "id": "c",
+          "label": "按想到哪写到哪的顺序"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择能呈现因果或操作先后的顺序。",
+      "explanation": "先感知、再判断、后调整，清楚呈现了工作流程。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u5-kp04",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u5-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你要向新同学介绍简易过滤器的制作方法。",
+      "prompt": "怎样安排内容更容易让别人成功制作？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写过滤器很有用"
+        },
+        {
+          "id": "b",
+          "label": "按材料准备、装置组装、过滤测试的顺序，并标明关键尺寸"
+        },
+        {
+          "id": "c",
+          "label": "先讲测试结果，再省略组装步骤"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让步骤、材料和必要信息彼此对应。",
+      "explanation": "有顺序的步骤和关键尺寸能帮助读者复现制作过程。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u6-kp01",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u6-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。展览介绍一位父亲送孩子上学：雨天里，他把伞倾向孩子一边，自己的肩膀却湿了。",
+      "prompt": "这处细节主要表现了什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "父亲不喜欢下雨"
+        },
+        {
+          "id": "b",
+          "label": "父亲用行动照顾孩子"
+        },
+        {
+          "id": "c",
+          "label": "父亲忘记带伞"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把动作与人物关系联系起来理解。",
+      "explanation": "把伞倾向孩子、自己淋湿，表现了父亲对孩子的关爱。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u6-kp01",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u6-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。社区志愿者每天帮独居老人送菜。某天大雨，他把菜装进防水袋，还附上一张提醒按时吃药的便条。",
+      "prompt": "哪项理解最有具体细节支持？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "志愿者只想早点回家"
+        },
+        {
+          "id": "b",
+          "label": "志愿者关心老人的生活，也留意健康"
+        },
+        {
+          "id": "c",
+          "label": "老人不需要任何帮助"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "迁移到新的故事，仍需用细节支持理解。",
+      "explanation": "防水袋和提醒便条都说明志愿者考虑得细致周到。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u6-kp02",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u6-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一篇文章写母亲鼓励孩子独立尝试，另一篇写父亲在孩子失败后陪他复盘。",
+      "prompt": "这两种表达方式有什么共同点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "都希望孩子不再尝试"
+        },
+        {
+          "id": "b",
+          "label": "都在支持孩子成长，只是做法不同"
+        },
+        {
+          "id": "c",
+          "label": "都只关注比赛结果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较不同做法背后的共同情感。",
+      "explanation": "鼓励尝试和陪伴复盘都体现了支持孩子成长。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u6-kp02",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u6-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。同学说：“我爸爸不常说鼓励的话，但会陪我练习骑车。”",
+      "prompt": "怎样回应更能尊重不同家庭的表达方式？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "你爸爸不说话就不关心你"
+        },
+        {
+          "id": "b",
+          "label": "每个家庭表达关爱的方式不同，可以从行动和细节理解"
+        },
+        {
+          "id": "c",
+          "label": "只有送礼物才是关爱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "理解情感时要尊重差异，不急着下结论。",
+      "explanation": "陪伴练习也是关爱的表现，不能只用语言或礼物衡量。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u6-kp01",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u6-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。花坛做成平行四边形，底长12米，高4米。",
+      "prompt": "花坛占地面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          48
+        ]
+      },
+      "hint": "用底边长度乘对应的高。",
+      "explanation": "12×4=48（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u6-kp01",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u6-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。港口平台是平行四边形，底边长7.5米，对应的高是6米。",
+      "prompt": "平台面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          45
+        ]
+      },
+      "hint": "先确认给出的是对应的高，不是斜边。",
+      "explanation": "7.5×6=45（平方米）。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u6-kp02",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u6-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。三角形舞台装饰底边长8米，高5米。",
+      "prompt": "装饰面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          20
+        ]
+      },
+      "hint": "不要忘记除以2。",
+      "explanation": "8×5÷2=20（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u6-kp02",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u6-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一面三角形风帆底边长3.6米，高2.5米。",
+      "prompt": "风帆面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          4.5
+        ]
+      },
+      "hint": "用底乘高，再除以2。",
+      "explanation": "3.6×2.5÷2=4.5（平方米）。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u6-kp03",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u6-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。梯形坡道上底3米、下底7米、高4米。",
+      "prompt": "坡道平面面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          20
+        ]
+      },
+      "hint": "先把两条底相加，再乘高除以2。",
+      "explanation": "(3+7)×4÷2=20（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u6-kp03",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u6-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。梯形舞台上底5.5米、下底9.5米、高6米。",
+      "prompt": "舞台面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          45
+        ]
+      },
+      "hint": "小数也按同一个梯形面积公式计算。",
+      "explanation": "(5.5+9.5)×6÷2=45（平方米）。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u6-kp04",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u6-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。活动区由两个长方形组成：一个是10米×4米，另一个是6米×3米，两部分不重叠。",
+      "prompt": "总面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          58
+        ]
+      },
+      "hint": "不重叠的部分可以分别计算后相加。",
+      "explanation": "10×4+6×3=40+18=58（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u6-kp04",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u6-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。公园区域是一个12米×8米的长方形，去掉一个底6米、高4米的三角形花池。",
+      "prompt": "剩余铺地面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          84
+        ]
+      },
+      "hint": "先算整体，再减去不铺地的部分。",
+      "explanation": "12×8−6×4÷2=96−12=84（平方米）。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u6-kp05",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u6-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。方格图上一个花坛由24个完整的单位方格组成，每格边长1米。",
+      "prompt": "花坛面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "数清完整单位方格，再乘每格面积。",
+      "explanation": "24×1=24（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u6-kp05",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u6-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一个屋顶轮廓在边长为0.5米的方格纸上覆盖了32个完整方格。",
+      "prompt": "屋顶投影面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          8
+        ]
+      },
+      "hint": "每格面积是0.5×0.5平方米。",
+      "explanation": "每格0.25平方米，32×0.25=8平方米。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u6-kp03",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u6-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。读书会要比较两篇亲情文章：一篇写语言交流，一篇写默默付出。",
+      "prompt": "哪条读书笔记更有比较价值？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两篇都很好"
+        },
+        {
+          "id": "b",
+          "label": "一篇通过对话表现关心，另一篇通过行动细节表现关心"
+        },
+        {
+          "id": "c",
+          "label": "第一篇有三段，第二篇有四段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "指出相同主题下不同的表达手法。",
+      "explanation": "这条笔记比较了文本如何呈现情感，信息更具体。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u6-kp03",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u6-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。两位居民讲述家人支持自己的经历：一位记得家人的鼓励，一位记得家人陪伴练习。",
+      "prompt": "怎样写一段比较，才能避免把两个人的故事混在一起？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分别概括各自的具体细节，再比较共同点和差异"
+        },
+        {
+          "id": "b",
+          "label": "只写自己最喜欢的故事"
+        },
+        {
+          "id": "c",
+          "label": "把两人的细节随意拼接"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先分别梳理，再比较共同点和差异。",
+      "explanation": "分别概括能保留各自故事，再从中归纳共同点与差异。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u6-kp04",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u6-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你认为孩子应该学习整理自己的书包。",
+      "prompt": "哪段表达更完整？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "我就是这样认为的"
+        },
+        {
+          "id": "b",
+          "label": "我认为孩子可以自己整理书包，因为这样能学会安排物品，也能减少忘带东西"
+        },
+        {
+          "id": "c",
+          "label": "大家都必须听我的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用清楚的观点和理由说明想法。",
+      "explanation": "观点明确，并给出学习能力和实际效果两个理由。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u6-kp04",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u6-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。家人担心你独自参加活动的安全，你希望争取尝试。",
+      "prompt": "怎样表达更容易开展有效沟通？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "你们什么都不懂"
+        },
+        {
+          "id": "b",
+          "label": "我想参加。我会提前确认路线、按时联系，并遵守约定，你们觉得还需要补充什么？"
+        },
+        {
+          "id": "c",
+          "label": "我不管，反正我要去"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "表达自己的想法，也回应对方的担忧。",
+      "explanation": "这段表达提出计划、回应担忧，并邀请对方继续讨论。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-en5-reading",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "apply",
+      "context": "star-guardian-basic-en5-reading",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。Visitor Notice\nThe City Museum is closed on Monday.\nThe Science Hall opens at 9:30 a.m.\nTake the blue bus from Central Square.",
+      "prompt": "星期一，访问团队可以采用哪项安排？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Visit the City Museum in the morning."
+        },
+        {
+          "id": "b",
+          "label": "Take the blue bus to the Science Hall after 9:30 a.m."
+        },
+        {
+          "id": "c",
+          "label": "Take the red bus from the Garden."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "注意 closed on Monday、opens at 9:30 和 Take the blue bus 三条信息。",
+      "explanation": "博物馆周一关闭；科学馆9:30开放，游客可以从中央广场乘蓝色公交前往。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-en5-reading",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-en5-reading",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。Guide's Message\nFirst, meet at the clock tower at 9:00.\nWalk to the City Museum.\nAt 10:30, join the robot show in the Science Hall.\nThe garden is closed today.",
+      "prompt": "哪条路线符合导览员的安排？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Meet at the clock tower, visit the City Museum, then go to the Science Hall for the 10:30 show."
+        },
+        {
+          "id": "b",
+          "label": "Meet at the garden and wait for the 10:30 show there."
+        },
+        {
+          "id": "c",
+          "label": "Go to the Science Hall before meeting the guide."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "结合 First、then/后续步骤、At 10:30 和 closed today 判断顺序。",
+      "explanation": "导览员要求先在钟楼集合，再去城市博物馆，最后到科学馆参加10:30的机器人展演；花园当天关闭。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u4-kp01",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u4-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "prompt": "《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两座城市完全相同"
+        },
+        {
+          "id": "b",
+          "label": "批评有人沉醉眼前繁华、忘记现实处境"
+        },
+        {
+          "id": "c",
+          "label": "诗人要搬去汴州"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "联系反问句和历史背景。",
+      "explanation": "诗句借杭州与汴州对照表达忧虑和批评。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u4-kp01",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u4-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "prompt": "读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只背注释"
+        },
+        {
+          "id": "b",
+          "label": "把词义放回整句，再联系上下文理解"
+        },
+        {
+          "id": "c",
+          "label": "只看诗题猜意思"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "注释是理解诗句的工具。",
+      "explanation": "词义必须放回诗句整体理解。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u4-kp02",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u4-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "prompt": "《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只赞美杭州景色"
+        },
+        {
+          "id": "b",
+          "label": "通过热闹景象和反问形成讽刺、忧虑"
+        },
+        {
+          "id": "c",
+          "label": "介绍杭州地理位置"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较表面景象与诗句态度。",
+      "explanation": "诗人借繁华场景讽刺沉醉享乐。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u4-kp02",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u4-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "prompt": "一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只统计景物数量"
+        },
+        {
+          "id": "b",
+          "label": "景物、语气和前后句关系"
+        },
+        {
+          "id": "c",
+          "label": "只看诗歌行数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从表达方式和情境变化推断情感。",
+      "explanation": "景物与语气共同服务于诗歌情感。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u4-kp03",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u4-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "prompt": "一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "直接当成事实"
+        },
+        {
+          "id": "b",
+          "label": "寻找可靠来源核对时间、人物和事件"
+        },
+        {
+          "id": "c",
+          "label": "只挑喜欢的句子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "历史资料需要核对来源。",
+      "explanation": "交叉核对能减少错误信息。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u4-kp03",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u4-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "prompt": "介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只用点赞最多的帖子"
+        },
+        {
+          "id": "b",
+          "label": "核对博物馆资料与现场信息并记录来源"
+        },
+        {
+          "id": "c",
+          "label": "混合材料不注明来源"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较来源可靠性并保留出处。",
+      "explanation": "可靠资料和现场证据相互印证。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u4-kp04",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u4-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "prompt": "班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "未经核实的听说"
+        },
+        {
+          "id": "b",
+          "label": "现场观察记录和纪念地公开介绍"
+        },
+        {
+          "id": "c",
+          "label": "随意编造的故事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择可查证材料。",
+      "explanation": "现场观察和公开介绍都可核验。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u4-kp04",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u4-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "prompt": "公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "责骂所有游客"
+        },
+        {
+          "id": "b",
+          "label": "描述情况并建议增加保护提示和定期维护"
+        },
+        {
+          "id": "c",
+          "label": "编造事件引起关注"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先描述事实，再提出可执行建议。",
+      "explanation": "事实和行动建议有助于解决问题。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u4-kp05",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u4-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。写未来家乡交通，哪项细节最具体？",
+      "prompt": "写未来家乡交通，哪项细节最具体？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "交通很先进"
+        },
+        {
+          "id": "b",
+          "label": "公交站显示实时到站，街道增加安全步行道"
+        },
+        {
+          "id": "c",
+          "label": "所有人都不用出门"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用具体场景代替空泛评价。",
+      "explanation": "具体设施和情境让变化可信。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u4-kp05",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u4-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。写未来学校生活，哪种顺序更清楚？",
+      "prompt": "写未来学校生活，哪种顺序更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "随机排列想法"
+        },
+        {
+          "id": "b",
+          "label": "按早晨到校、课堂学习、课后活动描写"
+        },
+        {
+          "id": "c",
+          "label": "只写学校外观"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用时间顺序组织场景。",
+      "explanation": "按一天经历展开，读者容易跟随。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u7-kp01",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u7-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "prompt": "《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "船舱里"
+        },
+        {
+          "id": "b",
+          "label": "远处寺院传到客船"
+        },
+        {
+          "id": "c",
+          "label": "天空中"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "联系“城外寒山寺”和“到客船”。",
+      "explanation": "钟声从远处传来，表现空间层次。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u7-kp01",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u7-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。读一首写山水的诗，怎样把诗句转成画面？",
+      "prompt": "读一首写山水的诗，怎样把诗句转成画面？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "找景物、颜色、动作和时间词"
+        },
+        {
+          "id": "b",
+          "label": "只数每句字数"
+        },
+        {
+          "id": "c",
+          "label": "猜诗人年龄"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把关键词转化成可见可闻的线索。",
+      "explanation": "感官线索帮助建立诗歌意境。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u7-kp02",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u7-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "prompt": "介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从入口沿行走路线介绍"
+        },
+        {
+          "id": "b",
+          "label": "先写最远处再跳回入口"
+        },
+        {
+          "id": "c",
+          "label": "随机排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据观察路线组织空间顺序。",
+      "explanation": "按路线介绍，读者容易形成地图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u7-kp02",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u7-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。连续三天观察同一棵树，怎样记录更可比？",
+      "prompt": "连续三天观察同一棵树，怎样记录更可比？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每天固定时间和位置"
+        },
+        {
+          "id": "b",
+          "label": "每天换时间地点"
+        },
+        {
+          "id": "c",
+          "label": "只写最后一天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "尽量控制观察条件。",
+      "explanation": "固定条件让记录具有可比性。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u7-kp03",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u7-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。“清泉石上流”中哪个词最明显表现动态？",
+      "prompt": "“清泉石上流”中哪个词最明显表现动态？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "清泉"
+        },
+        {
+          "id": "b",
+          "label": "石上"
+        },
+        {
+          "id": "c",
+          "label": "流"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "找表示动作或变化的词。",
+      "explanation": "“流”写出泉水运动状态。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u7-kp03",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u7-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "prompt": "先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "静态交代环境，动态带来变化和生机"
+        },
+        {
+          "id": "b",
+          "label": "两者无关"
+        },
+        {
+          "id": "c",
+          "label": "只保留动态"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较静态背景与动态事件。",
+      "explanation": "动静结合让画面既稳定又有变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u7-kp04",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u7-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "prompt": "写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说树很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "按时间记录芽、叶和树冠变化"
+        },
+        {
+          "id": "c",
+          "label": "只写夏天"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住不同时间点的可观察特征。",
+      "explanation": "按时间记录细节能表现变化过程。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u7-kp04",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u7-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。描写河边从清晨到日出，哪组细节体现变化？",
+      "prompt": "描写河边从清晨到日出，哪组细节体现变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "河边一直很美"
+        },
+        {
+          "id": "b",
+          "label": "天色变亮、水面反光清晰、鸟声增多"
+        },
+        {
+          "id": "c",
+          "label": "只写河流名字"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择随时间改变的光线和声音。",
+      "explanation": "多个感官细节共同表现清晨变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u8-kp01",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u8-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。读科普文章遇到不懂的词，怎样做？",
+      "prompt": "读科普文章遇到不懂的词，怎样做？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "跳过所有难词"
+        },
+        {
+          "id": "b",
+          "label": "联系上下文，再查词典并记录理解"
+        },
+        {
+          "id": "c",
+          "label": "放弃整篇文章"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把上下文推测和工具查证结合。",
+      "explanation": "先推测再查证，能主动解决障碍。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u8-kp01",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u8-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。新书观点和你原来的想法不同，怎样阅读更深入？",
+      "prompt": "新书观点和你原来的想法不同，怎样阅读更深入？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只接受原来的想法"
+        },
+        {
+          "id": "b",
+          "label": "找作者理由和证据，再比较自己的经验"
+        },
+        {
+          "id": "c",
+          "label": "只看封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "理解作者依据，再形成判断。",
+      "explanation": "比较理由与证据，避免凭印象判断。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u8-kp02",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u8-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "prompt": "作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "作者一直没有变化"
+        },
+        {
+          "id": "b",
+          "label": "阅读从兴趣逐渐发展为主动探究"
+        },
+        {
+          "id": "c",
+          "label": "作者只喜欢封面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "关注经历前后的变化。",
+      "explanation": "从兴趣到主动查资料体现阅读方式发展。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u8-kp02",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u8-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。采访同学阅读经历，怎样整理记录？",
+      "prompt": "采访同学阅读经历，怎样整理记录？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "按时间和主题分类并保留关键原话"
+        },
+        {
+          "id": "b",
+          "label": "打乱回答"
+        },
+        {
+          "id": "c",
+          "label": "只保留喜欢的部分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "尊重表达并按主题整理。",
+      "explanation": "有序整理能保留经历脉络。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u8-kp03",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u8-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。计划一周读完一本书，哪种计划可执行？",
+      "prompt": "计划一周读完一本书，哪种计划可执行？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每天随意读"
+        },
+        {
+          "id": "b",
+          "label": "按章节分配每天阅读量并留回顾时间"
+        },
+        {
+          "id": "c",
+          "label": "第一天读完整本"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把大目标拆成小任务。",
+      "explanation": "合理分配并留回顾时间更现实。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u8-kp03",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u8-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一本书较难，连续几页看不懂，怎样处理？",
+      "prompt": "一本书较难，连续几页看不懂，怎样处理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "放弃所有阅读"
+        },
+        {
+          "id": "b",
+          "label": "标记疑问、查资料，换较易段落后再回来"
+        },
+        {
+          "id": "c",
+          "label": "只翻页"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "遇到困难时调整策略。",
+      "explanation": "标记、查证和分段阅读能降低难度。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u8-kp04",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "star-guardian-basic-zh5-u8-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。读书会推荐一本书，哪种顺序清楚？",
+      "prompt": "读书会推荐一本书，哪种顺序清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "书名、主要内容、适合读者、推荐理由"
+        },
+        {
+          "id": "b",
+          "label": "只报书名"
+        },
+        {
+          "id": "c",
+          "label": "只说结论"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "按听众需要的信息组织。",
+      "explanation": "完整推荐包含书名、内容、读者和理由。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u8-kp04",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-zh5-u8-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "prompt": "向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "书中的观察实验和自然现象"
+        },
+        {
+          "id": "b",
+          "label": "作者衣服"
+        },
+        {
+          "id": "c",
+          "label": "无关电影"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据听众兴趣选择相关内容。",
+      "explanation": "突出科学观察内容回应听众兴趣。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u1-kp01",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u1-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "prompt": "从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "石柱高度"
+        },
+        {
+          "id": "b",
+          "label": "石柱在地面上的位置和排列"
+        },
+        {
+          "id": "c",
+          "label": "石柱颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "俯视图相当于从正上方观察。",
+      "explanation": "俯视图能看出平面位置和排列。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u1-kp01",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u1-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。从左面观察建筑，怎样理解左视图？",
+      "prompt": "从左面观察建筑，怎样理解左视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从左侧看到的前后与高度关系"
+        },
+        {
+          "id": "b",
+          "label": "建筑用途"
+        },
+        {
+          "id": "c",
+          "label": "历史年代"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "固定在左侧观察方向。",
+      "explanation": "左视图展示左侧可见轮廓和层次。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u1-kp02",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u1-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "prompt": "正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左列两层、右列一层"
+        },
+        {
+          "id": "b",
+          "label": "左列一层、右列两层"
+        },
+        {
+          "id": "c",
+          "label": "只有一列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先满足高度，再检查占地。",
+      "explanation": "左两层右一层符合两个视图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u1-kp02",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u1-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "prompt": "只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先按俯视图定底层，再按正视图补高度并用左视图核对"
+        },
+        {
+          "id": "b",
+          "label": "只按正视图搭"
+        },
+        {
+          "id": "c",
+          "label": "随意增加方块"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确定占地，再确定高度。",
+      "explanation": "交叉核对能减少遗漏。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u1-kp03",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u1-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "prompt": "两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "视图一定画错"
+        },
+        {
+          "id": "b",
+          "label": "相同视图可能对应不止一种立体组合"
+        },
+        {
+          "id": "c",
+          "label": "模型必须一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "投影视图不一定唯一确定立体。",
+      "explanation": "不同结构可能产生相同外部视图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u1-kp03",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u1-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。两种模型都符合三视图，怎样进一步区分？",
+      "prompt": "两种模型都符合三视图，怎样进一步区分？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "增加侧面、剖面或尺寸信息"
+        },
+        {
+          "id": "b",
+          "label": "只看颜色"
+        },
+        {
+          "id": "c",
+          "label": "任意选一个说它唯一"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "需要更多约束信息。",
+      "explanation": "增加额外视图或尺寸能减少可能模型。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u8-kp01",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u8-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。全班20人，12人喜欢读诗。12/20表示什么？",
+      "prompt": "全班20人，12人喜欢读诗。12/20表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "喜欢读诗人数占全班人数的比例"
+        },
+        {
+          "id": "b",
+          "label": "全班身高"
+        },
+        {
+          "id": "c",
+          "label": "图形周长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把部分与整体关系表示为分数。",
+      "explanation": "12/20表达部分人数占总人数比例。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u8-kp01",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u8-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "prompt": "步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "乘法、除法和数量关系"
+        },
+        {
+          "id": "b",
+          "label": "只用角度"
+        },
+        {
+          "id": "c",
+          "label": "只用概率"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "从总量、每天工作量和天数找关系。",
+      "explanation": "120÷20=6，也可用20×6验算。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u8-kp02",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u8-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。组合地面包含长方形和三角形，求总面积用什么策略？",
+      "prompt": "组合地面包含长方形和三角形，求总面积用什么策略？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分别求两部分面积再相加"
+        },
+        {
+          "id": "b",
+          "label": "把边长直接相加"
+        },
+        {
+          "id": "c",
+          "label": "只求最长边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择与图形结构相匹配的方法。",
+      "explanation": "分解基本图形，分别求面积再相加。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u8-kp02",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u8-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。用两种方法算出同一结果，怎样说明可靠？",
+      "prompt": "用两种方法算出同一结果，怎样说明可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说我觉得对"
+        },
+        {
+          "id": "b",
+          "label": "展示步骤并用估算或逆运算检查"
+        },
+        {
+          "id": "c",
+          "label": "比较谁写得快"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "推理需要过程和检查证据。",
+      "explanation": "步骤与检验说明结果是否合理。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-practice-kp01",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-practice-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。设计密铺图案最重要的条件是什么？",
+      "prompt": "设计密铺图案最重要的条件是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "拼接处严密衔接，不留空隙也不重叠"
+        },
+        {
+          "id": "b",
+          "label": "所有图形同色"
+        },
+        {
+          "id": "c",
+          "label": "必须都是长方形"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "检查顶点周围的角能否拼满一周。",
+      "explanation": "拼接角度和边缘必须严密衔接。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-practice-kp01",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-practice-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "prompt": "用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "画重复单元并检查边和顶点能否无缝连接"
+        },
+        {
+          "id": "b",
+          "label": "只看是否漂亮"
+        },
+        {
+          "id": "c",
+          "label": "只数颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "重复单元和顶点拼接是重点。",
+      "explanation": "重复单元能连续衔接才能覆盖平面。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-practice-kp02",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-practice-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "prompt": "小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7棵"
+        },
+        {
+          "id": "b",
+          "label": "8棵"
+        },
+        {
+          "id": "c",
+          "label": "9棵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "间隔数加1。",
+      "explanation": "8+1=9棵。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-practice-kp02",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-practice-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "prompt": "桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "11盏"
+        },
+        {
+          "id": "b",
+          "label": "12盏"
+        },
+        {
+          "id": "c",
+          "label": "13盏"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把灯看作间隔端点，两端都计入。",
+      "explanation": "12个间隔对应13个端点位置。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u3-kp01",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u3-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一根绳长9.6米，平均分成4段，每段多长？",
+      "prompt": "一根绳长9.6米，平均分成4段，每段多长？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.4米"
+        },
+        {
+          "id": "b",
+          "label": "24米"
+        },
+        {
+          "id": "c",
+          "label": "0.24米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用总长度除以段数。",
+      "explanation": "9.6÷4=2.4米。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u3-kp01",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u3-kp01",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。6.3升果汁平均分给3个小组，每组多少升？",
+      "prompt": "6.3升果汁平均分给3个小组，每组多少升？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.1升"
+        },
+        {
+          "id": "b",
+          "label": "21升"
+        },
+        {
+          "id": "c",
+          "label": "0.21升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先按整数除法计算，再确定小数点。",
+      "explanation": "6.3÷3=2.1升。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u3-kp02",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u3-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一卷彩带4.2米，每段0.7米，可以剪几段？",
+      "prompt": "一卷彩带4.2米，每段0.7米，可以剪几段？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6段"
+        },
+        {
+          "id": "b",
+          "label": "0.6段"
+        },
+        {
+          "id": "c",
+          "label": "60段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把两个数同时扩大10倍。",
+      "explanation": "4.2÷0.7=42÷7=6段。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u3-kp02",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u3-kp02",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。每桶油漆可涂0.8平方米，现有6.4平方米需要多少桶？",
+      "prompt": "每桶油漆可涂0.8平方米，现有6.4平方米需要多少桶？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8桶"
+        },
+        {
+          "id": "b",
+          "label": "0.8桶"
+        },
+        {
+          "id": "c",
+          "label": "80桶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用总面积除以每桶覆盖面积。",
+      "explanation": "6.4÷0.8=64÷8=8桶。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u3-kp03",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u3-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。3千克水果共10元，平均每千克约多少元（保留一位小数）？",
+      "prompt": "3千克水果共10元，平均每千克约多少元（保留一位小数）？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.3元"
+        },
+        {
+          "id": "b",
+          "label": "3.4元"
+        },
+        {
+          "id": "c",
+          "label": "30元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先算10÷3，再按一位小数四舍五入。",
+      "explanation": "10÷3=3.333…，约3.3元。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u3-kp03",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u3-kp03",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。一块木板长7米，平均切成6段，每段约多少米（保留两位小数）？",
+      "prompt": "一块木板长7米，平均切成6段，每段约多少米（保留两位小数）？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.17米"
+        },
+        {
+          "id": "b",
+          "label": "1.16米"
+        },
+        {
+          "id": "c",
+          "label": "1.20米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "7÷6=1.1666…，看第三位小数。",
+      "explanation": "第三位是6，进一后为1.17米。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u3-kp04",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u3-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。下面哪个是循环小数？",
+      "prompt": "下面哪个是循环小数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "0.25"
+        },
+        {
+          "id": "b",
+          "label": "1.272727…"
+        },
+        {
+          "id": "c",
+          "label": "3.5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找小数部分无限重复的数。",
+      "explanation": "27不断重复，属于循环小数。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u3-kp04",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u3-kp04",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。把2÷11写成小数，商会出现重复数字。应怎样描述？",
+      "prompt": "把2÷11写成小数，商会出现重复数字。应怎样描述？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "有限小数"
+        },
+        {
+          "id": "b",
+          "label": "循环小数"
+        },
+        {
+          "id": "c",
+          "label": "整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "判断小数是否无限且有规律地重复。",
+      "explanation": "2÷11=0.181818…，是循环小数。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u3-kp05",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "star-guardian-basic-ma5-u3-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。计算1÷11、2÷11、3÷11，怎样记录发现？",
+      "prompt": "计算1÷11、2÷11、3÷11，怎样记录发现？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记最后一位"
+        },
+        {
+          "id": "b",
+          "label": "记录循环节并比较它们之间的关系"
+        },
+        {
+          "id": "c",
+          "label": "不记录直接猜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用表格记录被除数和循环节。",
+      "explanation": "记录结果后才能比较循环节的变化。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u3-kp05",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-ma5-u3-kp05",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。计算器发现4÷9=0.444…，5÷9=0.555…。怎样解释规律？",
+      "prompt": "计算器发现4÷9=0.444…，5÷9=0.555…。怎样解释规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分子每增加1，循环数字也增加1"
+        },
+        {
+          "id": "b",
+          "label": "结果随机变化"
+        },
+        {
+          "id": "c",
+          "label": "所有商都等于1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较相邻算式中的变化。",
+      "explanation": "观察到分子和重复数字同步增加。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "grade5-final-boss-basic-en5-expression",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "apply",
+      "context": "star-guardian-basic-en5-expression",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你介绍明天的计划。",
+      "prompt": "哪句话表达“明天我将去森林”？",
+      "choices": [
+        {
+          "id": "b",
+          "label": "I went forest tomorrow."
+        },
+        {
+          "id": "a",
+          "label": "I will go to the forest tomorrow."
+        },
+        {
+          "id": "c",
+          "label": "I am go forest."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "tomorrow 表示未来计划；比较 will go 和表示过去的 went。",
+      "explanation": "I will go… 表示将来计划。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "grade5-final-boss-advanced-en5-expression",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "star-guardian-advanced-en5-expression",
+      "contextText": "星辰守护者将一份新的跨区域任务记录投射到终端。你介绍自己喜欢的地方。",
+      "prompt": "哪句话表达“我喜欢图书馆，因为那里很安静”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I like the library because it is quiet."
+        },
+        {
+          "id": "b",
+          "label": "I library like quiet because."
+        },
+        {
+          "id": "c",
+          "label": "The library are quiet yesterday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "because 后面提供原因；检查句子是否先说喜欢什么，再说明原因。",
+      "explanation": "because 用来说明原因。",
+      "assessmentDifficulty": "advanced"
     }
   ]
 }

@@ -13,6 +13,8 @@ export interface BossDefinition {
   scenarioDescription?: string;
   /** Interleaves the three subjects in one coherent mission. */
   assessmentObjectiveOrder?: string[];
+  /** Exact assessment-only question family for this challenge. */
+  assessmentPoolId?: string;
   tier: BossTier;
   difficulty: BossDifficulty;
   /** Basic uses application; advanced requires independent transfer. */
@@ -65,12 +67,14 @@ export const BATTLE_SKILLS: Record<BattleSkillId, { title: string; description: 
 export const BOSS_CATALOG: BossDefinition[] = [
   {
     id: "ch1-bridge-guardian", chapterId: "ch1", title: "暴雨守卫", subtitle: "晨光村综合课堂 · 基础挑战",
+    assessmentPoolId: "ch1-boss",
     tier: "chapter", difficulty: "basic", requiredPhase: "apply", scenarioTitle: "风暴救援行动", scenarioDescription: "暴雨守卫守住了旧桥下刚显现的第一枚信号铭片，也封住了通往山谷的出口。救援行动需要你交替完成三类任务：记录并判断现场信息，读懂商队的英文求援讯息，核算木料与补给并选择简便算法。每一步都与同一场救援有关，语文、英语和数学缺一不可。击败守卫后，村长才能安全取回铭片。", assessmentObjectiveOrder: ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context", "ma5-u2-kp05", "zh5-u1-kp03", "en5-dialogue", "ma5-u2-kp02", "zh5-u1-kp05", "ma5-u2-kp03", "zh5-u1-kp02", "ma5-u2-kp04", "zh5-u1-kp04"],
     requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit"],
     maxHealth: 110, rewardXp: 80, rewardCoins: 35, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8,
   },
   {
     id: "ch1-storm-guardian-advanced", chapterId: "ch1", title: "暴雨守卫·风暴形态", subtitle: "晨光村综合课堂 · 进阶挑战（12项独立迁移）",
+    assessmentPoolId: "ch1-boss",
     tier: "chapter", difficulty: "advanced", scenarioTitle: "风暴救援行动", scenarioDescription: "暴雨守卫守住了旧桥下刚显现的第一枚信号铭片，也封住了通往山谷的出口。救援行动需要你交替完成三类任务：记录并判断现场信息，读懂商队的英文求援讯息，核算木料与补给并选择简便算法。每一步都与同一场救援有关，语文、英语和数学缺一不可。击败守卫后，村长才能安全取回铭片。",
     assessmentObjectiveOrder: ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context", "ma5-u2-kp05", "zh5-u1-kp03", "en5-dialogue", "ma5-u2-kp02", "zh5-u1-kp05", "ma5-u2-kp03", "zh5-u1-kp02", "ma5-u2-kp04", "zh5-u1-kp04"],
     requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit"],
@@ -78,6 +82,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
+    assessmentPoolId: "ch2-boss",
     tier: "chapter", difficulty: "basic", requiredPhase: "apply",
     scenarioTitle: "迷雾信标守护战",
     scenarioDescription: "迷雾树灵守住了森林信标。你需要先从档案中找出商队线索，再解读树阵的对称、平移与旋转，计算信号补给，并用试验数据判断安全规则。最后读懂救援队的英文指令，让三地伙伴重新会合。挑战会交替调用语文、数学和英语知识，每道题都来自新的森林情境。",
@@ -87,6 +92,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch2-forest-warden-advanced", chapterId: "ch2", title: "迷雾树灵·远古形态", subtitle: "知识森林章节课堂 · 进阶挑战",
+    assessmentPoolId: "ch2-boss",
     tier: "chapter", difficulty: "advanced",
     scenarioTitle: "迷雾信标守护战 · 远古试炼",
     scenarioDescription: "远古形态不会重复基础挑战的原题。你需要在新的档案、石阵和救援情境中独立迁移已学知识，解释人物选择、推演图形运动和数量关系，比较随机事件，并准确理解英文路线指令。",
@@ -96,6 +102,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
+    assessmentPoolId: "ch3-boss",
     tier: "chapter", difficulty: "basic", requiredPhase: "apply",
     scenarioTitle: "城市中继站修复战",
     scenarioDescription: "齿轮巨像控制了中继站核心。你需要交替完成展品说明辨析、公共空间面积测绘、亲情文本比较和英语导览，逐步解除核心锁定。每次正确回答都会削弱装置，同时要覆盖语文、数学和英语三科。",
@@ -104,6 +111,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch3-city-colossus-advanced", chapterId: "ch3", title: "齿轮巨像·核心形态", subtitle: "智慧之城章节课堂 · 进阶挑战",
+    assessmentPoolId: "ch3-boss",
     tier: "chapter", difficulty: "advanced",
     scenarioTitle: "中继站核心校准 · 独立迁移",
     scenarioDescription: "核心形态不会重复基础挑战的题面。你将在全新的城市设施、家庭沟通和访问计划中独立选择说明方法、推导面积、比较情感表达并读取英文信息。",
@@ -112,22 +120,34 @@ export const BOSS_CATALOG: BossDefinition[] = [
   },
   {
     id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节课堂 · 基础挑战",
+    assessmentPoolId: "ch4-boss",
+    scenarioTitle: "观测台记忆校验",
+    scenarioDescription: "守护者用诗碑、历史档案、四时星图和建筑视图制造新的校验记录。你需要在语文、数学与英语任务间切换，用证据、空间推理和清晰指令恢复观测台。",
     tier: "chapter", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch4-poem-archive", "ch4-ruins-view", "ch4-history-record", "ch4-visitor-guide", "ch4-future-vision", "ch4-seasonal-landscape", "ch4-knowledge-network", "ch4-dynamic-landscape", "ch4-tiling-garden", "ch4-reading-habits", "ch4-book-recommendation"],
     maxHealth: 150, rewardXp: 115, rewardCoins: 45, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 11,
   },
   {
     id: "ch4-echo-keeper-advanced", chapterId: "ch4", title: "回响守护者·共鸣形态", subtitle: "诗与文明章节课堂 · 进阶挑战",
+    assessmentPoolId: "ch4-boss",
+    scenarioTitle: "文明记忆独立迁移",
+    scenarioDescription: "共鸣形态会给出不同于主线的新资料。你需要独立判断诗文证据、还原建筑结构、解释数学策略，并帮助访客理解遗迹指令。",
     tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch4-poem-archive", "ch4-ruins-view", "ch4-history-record", "ch4-visitor-guide", "ch4-future-vision", "ch4-seasonal-landscape", "ch4-knowledge-network", "ch4-dynamic-landscape", "ch4-tiling-garden", "ch4-reading-habits", "ch4-book-recommendation"],
     maxHealth: 210, rewardXp: 180, rewardCoins: 80, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
   },
   {
     id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合课堂 · 基础挑战",
+    assessmentPoolId: "grade5-final-boss",
+    scenarioTitle: "五年级星辰网络启动",
+    scenarioDescription: "四枚铭片已经汇合。守护者逐一校验全年74个课程目标中的情境应用能力，题目覆盖语文、数学和英语；每个知识目标只计入一次，必须完成足够的不同目标并覆盖三科才能启动网络。",
     tier: "final", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
     maxHealth: 260, rewardXp: 250, rewardCoins: 120, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 37,
     assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
   },
   {
     id: "grade5-final-guardian-advanced", chapterId: "ch5", title: "星辰知识守护者·终极形态", subtitle: "五年级全年综合课堂 · 进阶挑战",
+    assessmentPoolId: "grade5-final-boss",
+    scenarioTitle: "星辰网络独立迁移校验",
+    scenarioDescription: "终极形态将全年知识放进陌生情境，要求独立迁移而非重复背题。你需要覆盖足够多的不同知识目标，并综合运用语文、数学和英语完成最后校准。",
     tier: "final", difficulty: "advanced", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
     maxHealth: 360, rewardXp: 400, rewardCoins: 220, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 60,
     requiredPhase: "transfer",

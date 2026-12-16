@@ -7,7 +7,7 @@ import {
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
-import { isWithinCityColossusReach } from "./sim/navigation";
+import { isWithinChapterBossArenaReach } from "./sim/navigation";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -147,7 +147,7 @@ export const useGame = create<GameState>()(
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
         if (!profile || profile.campaignProgress.activeQuestId) return;
-        if (profile.campaignProgress.activeChapterId === "ch3" && !isWithinCityColossusReach(get().pos)) return;
+        if (!isWithinChapterBossArenaReach(get().pos, profile.campaignProgress.activeChapterId)) return;
         profileState.startBoss(bossId);
         const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
         if (updated?.battleProgress.activeBossId === bossId) set({ learningOpen: true });
