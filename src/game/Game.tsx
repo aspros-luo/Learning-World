@@ -67,7 +67,7 @@ export default function Game() {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") { if (e.code === "Escape") useGame.getState().closeTop(); return; }
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { if (e.code === "Escape") useGame.getState().closeTop(); return; }
       if (e.code.startsWith("Arrow")) e.preventDefault();
       input.keys.add(e.code);
       if (e.code === "KeyE" && !e.repeat) useGame.getState().interact();
