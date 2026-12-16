@@ -194,8 +194,9 @@ describe("second-semester navigation", () => {
         bossClearedChapterIds: previousIds,
       };
       const first = quests[0]!;
-      const npcPosition = SECOND_SEMESTER_NPCS[chapterId][first.npcId as keyof typeof SECOND_SEMESTER_NPCS[typeof chapterId]];
-      expect(getQuestWaypoint(solved, progress)).toMatchObject({ x: npcPosition.x, z: npcPosition.z, label: expect.stringContaining(first.title) });
+      const npcPosition = Object.entries(SECOND_SEMESTER_NPCS[chapterId]).find(([id]) => id === first.npcId)?.[1];
+      expect(npcPosition).toBeDefined();
+      expect(getQuestWaypoint(solved, progress)).toMatchObject({ x: npcPosition!.x, z: npcPosition!.z, label: expect.stringContaining(first.title) });
       const complete = { ...progress, completedQuestIds: [...progress.completedQuestIds, ...quests.map(q => q.id)] };
       expect(getQuestWaypoint(solved, complete)).toMatchObject({
         x: SECOND_SEMESTER_BOSS_ARENAS[chapterId].x,
