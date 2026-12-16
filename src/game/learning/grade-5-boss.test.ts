@@ -28,6 +28,36 @@ describe("Boss prompt and response alignment", () => {
   });
 });
 
+describe("Math Boss answer and feedback alignment", () => {
+  it("keeps trapezoid and composite-area calculations consistent with their story data", () => {
+    const trapezoid = exercises.find((exercise) => exercise.id === "ch3-boss-basic-ma5-u6-kp03")!;
+    expect(trapezoid.contextText).toContain("上底6米、下底9米、高4米");
+    expect(trapezoid.answer).toMatchObject({ kind: "number", accepted: [30] });
+    expect(trapezoid.explanation).toContain("(6+9)×4÷2=30");
+
+    const composite = exercises.find((exercise) => exercise.id === "ch3-boss-basic-ma5-u6-kp04")!;
+    expect(composite.contextText).toContain("9米×6米的长方形");
+    expect(composite.contextText).toContain("底4米、高3米的三角形");
+    expect(composite.answer).toMatchObject({ kind: "number", accepted: [60] });
+    expect(composite.explanation).toContain("9×6+4×3÷2=54+6=60");
+  });
+
+  it("uses the stated fraction and complete calculation in the heritage transfer problem", () => {
+    const exercise = exercises.find((item) => item.id === "ch4-boss-advanced-ma5-u8-kp01")!;
+    expect(exercise.contextText).toContain("2/5");
+    expect(exercise.answer).toMatchObject({ kind: "number", accepted: [48] });
+    expect(exercise.explanation).toContain("120×2/5=48");
+    expect(exercise.choices).toBeUndefined();
+  });
+
+  it("explains the composite flowerbed calculation and does not attach unused choices to a numeric answer", () => {
+    const exercise = exercises.find((item) => item.id === "ch4-boss-basic-ma5-u8-kp02")!;
+    expect(exercise.answer).toMatchObject({ kind: "number", accepted: [52] });
+    expect(exercise.explanation).toContain("8×5+6×4÷2=40+12=52");
+    expect(exercise.choices).toBeUndefined();
+  });
+});
+
 describe("Chapter 1 Boss assessment content", () => {
   it("uses the same task-specific self-review criteria for second-semester Boss responses", () => {
     const objectiveIds = new Set(
