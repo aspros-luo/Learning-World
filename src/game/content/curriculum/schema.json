@@ -76,7 +76,81 @@
           "units": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object",
+              "required": [
+                "id",
+                "volume",
+                "unit",
+                "title",
+                "sourceItems",
+                "sourceStatus",
+                "knowledgePoints"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "volume": {
+                  "enum": [
+                    "first",
+                    "second"
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sourceItems": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "sourceStatus": {
+                  "enum": [
+                    "verified",
+                    "provisional",
+                    "pending"
+                  ]
+                },
+                "knowledgePoints": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "title",
+                      "sourceStatus"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sourceStatus": {
+                        "enum": [
+                          "verified",
+                          "provisional",
+                          "pending"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
             }
           },
           "languageObjectives": {
