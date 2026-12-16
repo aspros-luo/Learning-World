@@ -79,6 +79,26 @@ describe("Chapter 1 Boss assessment content", () => {
     )).toEqual([]);
   });
 
+  it("gives paired basic and advanced assessments distinct prompts and evidence contexts", () => {
+    const pairs = new Map<string, Exercise[]>();
+    for (const exercise of exercises) {
+      const key = `${exercise.id.replace(/-(basic|advanced)-/, "-variant-")}|${exercise.objectiveId}`;
+      const group = pairs.get(key) ?? [];
+      group.push(exercise);
+      pairs.set(key, group);
+    }
+    const normalizePrompt = (prompt: string) =>
+      prompt.replace(/^(守卫者要求你应用本章方法：|守卫者改变了条件，请独立迁移方法：|全年综合挑战：|终极迁移挑战：)/, "").trim();
+
+    for (const group of pairs.values()) {
+      const basic = group.find((exercise) => exercise.assessmentDifficulty === "basic");
+      const advanced = group.find((exercise) => exercise.assessmentDifficulty === "advanced");
+      if (!basic || !advanced) continue;
+      expect(advanced.contextText, advanced.id).not.toBe(basic.contextText);
+      expect(normalizePrompt(advanced.prompt), advanced.id).not.toBe(normalizePrompt(basic.prompt));
+    }
+  });
+
   it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
     for (const objectiveId of objectives) {
       const variants = exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-") && exercise.objectiveId === objectiveId);
