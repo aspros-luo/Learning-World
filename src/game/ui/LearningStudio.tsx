@@ -442,7 +442,7 @@ export function LearningStudio() {
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
           selfReviewedResponse
-            ? "🎉 守护者已被击败！这道开放表达通过了你的自检清单并计入剧情挑战；系统没有自动评判全文质量，知识掌握仍单独记录。"
+            ? "🎉 守护者已被击败！这道开放表达已完成自评并计入剧情挑战（非自动评分）；系统没有自动评判全文质量，知识掌握仍单独记录。"
             : "🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。",
         );
         else if (hit) setBattleFeedback(
