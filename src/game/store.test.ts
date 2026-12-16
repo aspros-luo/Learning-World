@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
 import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, HERITAGE_ECHO_ARENA, SPAWN, TRIAL_NPCS, SECOND_SEMESTER_SPAWNS, SECOND_SEMESTER_BOSS_ARENAS } from "./sim/world";
-import { useProfiles } from "./learning/profiles";
+import { getProfileWorldProgress, initialLearnerTutorialProgress, useProfiles } from "./learning/profiles";
 import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "./content/campaigns/runtime";
 import { initialBattleProgress } from "./battle/system";
 import { emptyLearningRecord } from "./learning/engine";
@@ -16,13 +16,33 @@ afterEach(() => {
     activeProfileId: "learner-default",
   });
   useGame.setState({
-    stage: "none", crossedBridge: false, started: false, dialog: null,
+    stage: "none", xp: 0, coins: 0, rewardClaimed: false, wrongAttempts: 0, crossedBridge: false, started: false, dialog: null,
     learningOpen: false, poetAcademyOpen: false, mathOpen: false,
     paused: false, help: false, celebrate: false, pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   });
 });
 
 describe("village campaign flow", () => {
+  it("keeps the repaired bridge and tutorial reward with the learner who earned them", () => {
+    useProfiles.getState().setTutorialStage("clue");
+    useGame.setState({ stage: "clue" });
+    useGame.getState().submitAnswer("4");
+
+    const firstProfile = useProfiles.getState().profiles[0]!;
+    expect(firstProfile.tutorialProgress).toMatchObject({
+      stage: "solved", xp: 20, coins: 10, rewardClaimed: true, crossedBridge: false,
+    });
+
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    const secondProfile = useProfiles.getState().profiles.find((profile) => profile.id === secondId);
+    expect(getProfileWorldProgress(secondProfile)).toEqual(initialLearnerTutorialProgress);
+
+    useProfiles.getState().selectProfile(firstProfile.id);
+    expect(getProfileWorldProgress(useProfiles.getState().profiles.find((profile) => profile.id === firstProfile.id)))
+      .toMatchObject({ stage: "solved", xp: 20, coins: 10, rewardClaimed: true });
+  });
+
   it("recovers a bridge crossing from a saved position without opening a lighthouse dialog", () => {
     useGame.setState({ stage: "solved", crossedBridge: false, pos: { x: BRIDGE_FAR_BANK_X + 0.5, z: 0, rot: 0 } });
     useGame.getState().start();
