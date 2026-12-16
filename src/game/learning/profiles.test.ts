@@ -340,6 +340,17 @@ describe("learner profile progress", () => {
     });
   });
 
+  it("restores a legacy bridge crossing into both tutorial and campaign progress", () => {
+    useProfiles.getState().setTutorialProgress({
+      ...initialLearnerTutorialProgress,
+      stage: "solved",
+      crossedBridge: true,
+    });
+    const profile = useProfiles.getState().profiles[0]!;
+    expect(profile.campaignProgress.crossedBridge).toBe(true);
+    expect(getProfileWorldProgress(profile)).toMatchObject({ stage: "solved", crossedBridge: true });
+  });
+
   it("isolates unfinished bridge stages and mistakes between learners", () => {
     const firstId = useProfiles.getState().activeProfileId;
     useProfiles.getState().setTutorialStage("clue");
