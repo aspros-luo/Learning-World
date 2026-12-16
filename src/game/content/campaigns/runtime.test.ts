@@ -284,14 +284,32 @@ describe("campaign runtime", () => {
   });
 
   it("preserves legacy fifth-chapter final-trial saves while moving the new final trial to Chapter 8", () => {
-    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id) };
-    expect(isChapterComplete({ ...progress, activeChapterId: "ch5", finalTrialCompleted: true }, "ch5")).toBe(true);
+    const chapter5QuestIds = getCampaignQuestsForChapter("ch5").map((quest) => quest.id);
+    const legacyChapter5Progress = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch5",
+      completedQuestIds: [
+        ...getCampaignQuestsForChapter("ch1").map((quest) => quest.id),
+        ...chapter5QuestIds,
+      ],
+    };
+    expect(isChapterComplete({ ...legacyChapter5Progress, finalTrialCompleted: true }, "ch5")).toBe(true);
+
+    const allQuestIds = getAllCampaignQuests().map((quest) => quest.id);
+    expect(allQuestIds).toHaveLength(58);
+    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: allQuestIds };
     expect(isChapterComplete(progress, "ch8")).toBe(false);
     expect(isChapterComplete(completeFinalTrial(progress), "ch8")).toBe(true);
-    const incompleteYear = { ...progress, completedQuestIds: progress.completedQuestIds.filter(id => id !== getCampaignQuestsForChapter("ch6")[0]?.id) };
+
+    const incompleteYear = {
+      ...progress,
+      completedQuestIds: progress.completedQuestIds.filter((id) => id !== getCampaignQuestsForChapter("ch6")[0]?.id),
+    };
     expect(completeFinalTrial(incompleteYear).finalTrialCompleted).toBe(false);
+
     const legacyFlagProgress = { ...progress, finalTrialCompleted: true, bossClearedChapterIds: ["ch5"] };
     const completedFromLegacy = completeFinalTrial(legacyFlagProgress);
+    expect(completedFromLegacy.bossClearedChapterIds).toContain("ch5");
     expect(completedFromLegacy.bossClearedChapterIds).toContain("ch8");
     expect(isChapterComplete(completedFromLegacy, "ch8")).toBe(true);
   });
