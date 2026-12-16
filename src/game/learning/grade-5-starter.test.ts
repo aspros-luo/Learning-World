@@ -54,6 +54,19 @@ describe("Grade 5 starter-pack integrity", () => {
     }
   });
 
+  it("uses open production tasks for first-semester Chinese writing and communication objectives", () => {
+    const productionObjectives = [
+      "zh5-u1-kp04", "zh5-u1-kp05", "zh5-u2-kp05", "zh5-u4-kp04", "zh5-u4-kp05",
+      "zh5-u5-kp04", "zh5-u6-kp04", "zh5-u7-kp04", "zh5-u8-kp03", "zh5-u8-kp04",
+    ];
+    for (const objectiveId of productionObjectives) {
+      const exercise = exercises.find((item) => item.objectiveId === objectiveId && item.phase === "apply")!;
+      expect(exercise.answer.kind, objectiveId).toBe("text");
+      expect(exercise.responseRubric?.criteria.length, objectiveId).toBe(4);
+      expect(exercise.responseRubric?.minimumCharacters, objectiveId).toBeGreaterThanOrEqual(30);
+    }
+  });
+
   it("uses a self-check rubric for the forest story retelling instead of exact-string matching", () => {
     const retelling = exercises.find((exercise) => exercise.id === "zh5-u3-kp02-apply")!;
     const summary = exercises.find((exercise) => exercise.id === "zh5-u3-kp04-apply")!;
