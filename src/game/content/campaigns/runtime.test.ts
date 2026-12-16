@@ -283,15 +283,15 @@ describe("campaign runtime", () => {
     expect(isChapterComplete(completeFinalTrial(progress), "ch5")).toBe(true);
   });
 
-  it("retains four-phase content coverage across all five chapters", () => {
+  it("retains four-phase content coverage across all eight chapters", () => {
     const curriculumIds = new Set(curriculum.subjects.flatMap((subject) => [
       ...subject.units.flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
       ...(subject.languageObjectives ?? []).map((objective) => objective.id),
     ]));
     const sourceIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests.flatMap((quest) => [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])])));
-    expect(sourceIds.size).toBe(74);
+    expect(sourceIds.size).toBe(150);
     const activityIds = new Set(campaignData.chapters.flatMap((chapter) => chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? [])));
-    expect(activityIds.size).toBe(74);
+    expect(activityIds.size).toBe(150);
     for (const id of sourceIds) expect(activityIds.has(id), `mainline teaching missing: ${id}`).toBe(true);
     for (const id of sourceIds) {
       expect(curriculumIds.has(id), id).toBe(true);
@@ -321,6 +321,19 @@ describe("second-semester campaign structure", () => {
         expect(quest.sourceUnitIds?.length, quest.id).toBe(1);
         expect(quest.activityObjectiveIds?.length, quest.id).toBeGreaterThan(0);
       }
+    }
+  });
+});
+
+describe("second-semester Boss gates", () => {
+  it("requires every chapter commission before the corresponding Boss becomes available", () => {
+    for (const chapterId of ["ch6", "ch7", "ch8"]) {
+      const quests = getCampaignQuestsForChapter(chapterId);
+      const incomplete = quests.slice(0, -1).map(quest => quest.id);
+      const complete = quests.map(quest => quest.id);
+      expect(isChapterComplete({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: incomplete }, chapterId)).toBe(false);
+      expect(isChapterComplete({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: complete }, chapterId)).toBe(false);
+      expect(getNextCampaignChapterId(chapterId)).toBe(chapterId === "ch6" ? "ch7" : chapterId === "ch7" ? "ch8" : undefined);
     }
   });
 });
