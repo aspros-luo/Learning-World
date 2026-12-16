@@ -25,7 +25,16 @@ describe("Grade 5 curriculum integration", () => {
       chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
     ))];
     expect(curriculumIds).toHaveLength(150);
+    expect(new Set(curriculumIds).size).toBe(150);
     expect(campaignIds).toHaveLength(150);
+    expect(new Set(campaignIds)).toEqual(new Set(curriculumIds));
+    for (const quest of campaign.chapters.flatMap((chapter) => chapter.quests)) {
+      const sourceIds = [
+        ...(quest.sourceKnowledgePointIds ?? []),
+        ...(quest.sourceLanguageObjectiveIds ?? []),
+      ];
+      expect(new Set(quest.activityObjectiveIds ?? sourceIds), quest.id).toEqual(new Set(sourceIds));
+    }
     expect(new Set(knowledgePack.cards.map((card) => card.objectiveId))).toEqual(new Set(curriculumIds));
     expect(new Set(exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(curriculumIds));
   });
