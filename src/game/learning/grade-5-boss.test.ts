@@ -29,6 +29,21 @@ describe("Boss prompt and response alignment", () => {
 });
 
 describe("Math Boss answer and feedback alignment", () => {
+  it("keeps every numeric Math Boss answer visible in its explanation", () => {
+    for (const exercise of exercises.filter((item) => item.subject === "math" && item.answer.kind === "number")) {
+      const explanation = exercise.explanation ?? "";
+      const accepted = exercise.answer.kind === "number" ? exercise.answer.accepted : [];
+      const mentionsAcceptedAnswer = accepted.some((value) => {
+        const escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\  it("keeps trapezoid and composite-area calculations consistent with their story data", () => {");
+        return new RegExp(`(^|[^0-9.])${escaped}([^0-9.]|$)`).test(explanation);
+      });
+      expect(mentionsAcceptedAnswer, exercise.id).toBe(true);
+    }
+    for (const exercise of exercises) {
+      if (exercise.answer.kind !== "choice") expect(exercise.choices, exercise.id).toBeUndefined();
+    }
+  });
+
   it("keeps trapezoid and composite-area calculations consistent with their story data", () => {
     const trapezoid = exercises.find((exercise) => exercise.id === "ch3-boss-basic-ma5-u6-kp03")!;
     expect(trapezoid.contextText).toContain("上底6米、下底9米、高4米");
