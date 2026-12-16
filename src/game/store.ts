@@ -4,7 +4,7 @@ import {
   checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
-import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN, SECOND_SEMESTER_SPAWNS } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 import { isWithinChapterBossArenaReach } from "./sim/navigation";
@@ -35,6 +35,7 @@ interface GameState extends Saved {
   enterCityExpedition: () => void;
   enterHeritageExpedition: () => void;
   enterFinalTrialExpedition: () => void;
+  enterSecondSemesterExpedition: (chapterId: string) => void;
   advanceToNextChapter: () => void;
   completeCampaignQuest: (questId: string) => void;
   collectCampaignClue: (clueId: string) => void;
@@ -132,6 +133,18 @@ export const useGame = create<GameState>()(
           resetNonce: state.resetNonce + 1,
         }));
       },
+      enterSecondSemesterExpedition: (chapterId) => {
+        const spawn = SECOND_SEMESTER_SPAWNS[chapterId as keyof typeof SECOND_SEMESTER_SPAWNS];
+        if (!spawn) return;
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        const currentChapterId = profile?.campaignProgress.activeChapterId;
+        if (!profile || profile.campaignProgress.activeQuestId || getNextCampaignChapterId(currentChapterId ?? "") !== chapterId || !isChapterComplete(profile.campaignProgress, currentChapterId ?? "")) return;
+        profileState.activateCampaignChapter(chapterId);
+        const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
+        if (updated?.campaignProgress.activeChapterId !== chapterId) return;
+        set((state) => ({ pos: { x: spawn.x, z: spawn.z, rot: spawn.rot }, nearby: null, dialog: null, resetNonce: state.resetNonce + 1 }));
+      },
       advanceToNextChapter: () => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
@@ -142,6 +155,7 @@ export const useGame = create<GameState>()(
         else if (nextChapterId === "ch3") get().enterCityExpedition();
         else if (nextChapterId === "ch4") get().enterHeritageExpedition();
         else if (nextChapterId === "ch5") get().enterFinalTrialExpedition();
+        else if (nextChapterId && nextChapterId in SECOND_SEMESTER_SPAWNS) get().enterSecondSemesterExpedition(nextChapterId);
       },
       startCampaignBoss: (bossId) => {
         const profileState = useProfiles.getState();
