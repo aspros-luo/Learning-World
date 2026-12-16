@@ -1,180 +1,333 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Learning World Exercise Pack",
-  "type": "object",
-  "required": [
-    "id",
-    "version",
-    "grade",
-    "exercises"
+  "title": "Learning World Exercise and Boss Assessment Pack",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/gradePack"
+    },
+    {
+      "$ref": "#/$defs/bossPack"
+    }
   ],
-  "properties": {
-    "id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "version": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "grade": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 6
-    },
-    "exercises": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "objectiveId",
-          "subject",
-          "phase",
-          "context",
-          "contextText",
-          "prompt",
-          "answer",
-          "hint",
-          "explanation"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "objectiveId": {
-            "type": "string",
-            "minLength": 1
-          },
-          "subject": {
-            "enum": [
-              "chinese",
-              "math",
-              "english"
-            ]
-          },
-          "phase": {
-            "enum": [
-              "understand",
-              "apply",
-              "transfer",
-              "review"
-            ]
-          },
-          "context": {
-            "type": "string",
-            "minLength": 1
-          },
-          "contextText": {
-            "type": "string",
-            "minLength": 1
-          },
-          "prompt": {
-            "type": "string",
-            "minLength": 1
-          },
-          "choices": {
-            "type": "array",
-            "items": {
+  "$defs": {
+    "exercise": {
+      "type": "object",
+      "required": [
+        "id",
+        "objectiveId",
+        "subject",
+        "phase",
+        "context",
+        "contextText",
+        "prompt",
+        "answer",
+        "hint",
+        "explanation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objectiveId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "enum": [
+            "chinese",
+            "math",
+            "english"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "understand",
+            "apply",
+            "transfer",
+            "review"
+          ]
+        },
+        "context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contextText": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "answer": {
+          "oneOf": [
+            {
               "type": "object",
               "required": [
-                "id",
-                "label"
+                "kind",
+                "accepted"
               ],
               "properties": {
-                "id": {
-                  "type": "string"
+                "kind": {
+                  "const": "number"
                 },
-                "label": {
-                  "type": "string"
+                "accepted": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 1
+                },
+                "tolerance": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "accepted"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "choice"
+                },
+                "accepted": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "accepted"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "text"
+                },
+                "accepted": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 0
+                },
+                "caseSensitive": {
+                  "type": "boolean"
                 }
               },
               "additionalProperties": false
             }
-          },
-          "answer": {
-            "oneOf": [
-              {
+          ]
+        },
+        "hint": {
+          "type": "string"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "responseRubric": {
+          "type": "object",
+          "required": [
+            "intro",
+            "minimumCharacters",
+            "criteria",
+            "exemplar"
+          ],
+          "properties": {
+            "intro": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minimumCharacters": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "criteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
                 "type": "object",
                 "required": [
-                  "kind",
-                  "accepted"
+                  "id",
+                  "label"
                 ],
                 "properties": {
-                  "kind": {
-                    "const": "number"
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
                   },
-                  "accepted": {
-                    "type": "array",
-                    "items": {
-                      "type": "number"
-                    },
-                    "minItems": 1
-                  },
-                  "tolerance": {
-                    "type": "number",
-                    "minimum": 0
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
                   }
                 },
                 "additionalProperties": false
-              },
-              {
-                "type": "object",
-                "required": [
-                  "kind",
-                  "accepted"
-                ],
+              }
+            },
+            "exemplar": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "assessmentDifficulty": {
+          "enum": [
+            "basic",
+            "advanced"
+          ]
+        },
+        "assessmentPoolId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
                 "properties": {
                   "kind": {
                     "const": "choice"
-                  },
-                  "accepted": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "minItems": 1
                   }
                 },
-                "additionalProperties": false
-              },
-              {
-                "type": "object",
                 "required": [
-                  "kind",
-                  "accepted"
-                ],
+                  "kind"
+                ]
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "choices"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "answer": {
                 "properties": {
                   "kind": {
                     "const": "text"
                   },
                   "accepted": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "minItems": 1
-                  },
-                  "caseSensitive": {
-                    "type": "boolean"
+                    "maxItems": 0
                   }
                 },
-                "additionalProperties": false
+                "required": [
+                  "kind",
+                  "accepted"
+                ]
               }
+            },
+            "required": [
+              "answer"
             ]
           },
-          "hint": {
-            "type": "string"
-          },
-          "explanation": {
-            "type": "string"
+          "then": {
+            "required": [
+              "responseRubric"
+            ]
           }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "gradePack": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "grade",
+        "exercises"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
         },
-        "additionalProperties": false
-      }
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "grade": {
+          "const": 5
+        },
+        "exercises": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "bossPack": {
+      "type": "object",
+      "required": [
+        "scenarioId",
+        "version",
+        "exercises"
+      ],
+      "properties": {
+        "scenarioId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exercises": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/exercise"
+          }
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": false
+  }
 }
