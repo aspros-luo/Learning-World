@@ -34,8 +34,9 @@ describe("Math Boss answer and feedback alignment", () => {
       const explanation = exercise.explanation ?? "";
       const accepted = exercise.answer.kind === "number" ? exercise.answer.accepted : [];
       const explainedResults = [...explanation.matchAll(/=([0-9]+(?:\.[0-9]+)?)/g)].map((match) => Number(match[1]));
+      const finalExplainedResult = explainedResults.at(-1);
       const mentionsAcceptedAnswer = accepted.some((value) => {
-        if (explainedResults.some((result) => Math.abs(result - value) < 0.000001)) return true;
+        if (finalExplainedResult !== undefined && Math.abs(finalExplainedResult - value) < 0.000001) return true;
         const token = String(value);
         let position = explanation.indexOf(token);
         while (position >= 0) {
