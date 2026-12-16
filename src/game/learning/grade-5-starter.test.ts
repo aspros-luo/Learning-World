@@ -8,7 +8,7 @@ const exercises = pack.exercises as Exercise[];
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
 
 describe("Grade 5 starter-pack integrity", () => {
-  it("covers 74 objectives with all four learning phases and distinct contexts", () => {
+  it("covers all 150 objectives with all four learning phases and distinct contexts", () => {
     const byObjective = new Map<string, Exercise[]>();
     for (const exercise of exercises) {
       const group = byObjective.get(exercise.objectiveId) ?? [];
@@ -16,8 +16,8 @@ describe("Grade 5 starter-pack integrity", () => {
       byObjective.set(exercise.objectiveId, group);
     }
 
-    expect(exercises).toHaveLength(296);
-    expect(byObjective.size).toBe(74);
+    expect(exercises).toHaveLength(600);
+    expect(byObjective.size).toBe(150);
 
     for (const [objectiveId, group] of byObjective) {
       expect(group, objectiveId).toHaveLength(4);
@@ -79,7 +79,7 @@ describe("Grade 5 starter-pack integrity", () => {
       )
     );
     const exerciseObjectives = new Set(exercises.map((exercise) => exercise.objectiveId));
-    expect(curriculumSubjects.size).toBe(74);
+    expect(curriculumSubjects.size).toBe(150);
     expect([...exerciseObjectives].sort()).toEqual([...curriculumSubjects.keys()].sort());
     for (const exercise of exercises) {
       expect(curriculumSubjects.get(exercise.objectiveId), exercise.id).toBe(exercise.subject);
