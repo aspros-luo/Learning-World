@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
-import { getProfileWorldProgress, migrateProfileState, useProfiles } from "./profiles";
+import { getProfileWorldProgress, initialLearnerTutorialProgress, migrateProfileState, useProfiles } from "./profiles";
 import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
@@ -313,15 +313,40 @@ describe("learner profile progress", () => {
       .toBe("ch1-math-number-tools");
   });
 
-  it("rebuilds the legacy village tutorial state from the selected learner's own campaign progress", () => {
-    expect(getProfileWorldProgress(undefined)).toEqual({
-      stage: "none", crossedBridge: false, rewardClaimed: false,
-    });
+  it("rebuilds a safe tutorial state for legacy learners without a tutorial record", () => {
+    expect(getProfileWorldProgress(undefined)).toEqual(initialLearnerTutorialProgress);
     expect(getProfileWorldProgress({
       campaignProgress: { ...initialCampaignProgress, crossedBridge: true },
-    })).toEqual({
+    })).toMatchObject({
       stage: "solved", crossedBridge: true, rewardClaimed: true,
+      xp: 0, coins: 0, wrongAttempts: 0,
     });
+  });
+
+  it("isolates the unfinished bridge lesson, mistakes, and rewards between learners", () => {
+    const firstId = useProfiles.getState().activeProfileId;
+    useProfiles.getState().setTutorialStage("clue");
+    useProfiles.getState().setTutorialWrongAttempts(2);
+    const completed = useProfiles.getState().completeTutorialChallenge();
+    expect(completed).toMatchObject({
+      stage: "solved", xp: 20, coins: 10, rewardClaimed: true,
+      crossedBridge: false, wrongAttempts: 2,
+    });
+
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    expect(getProfileWorldProgress(useProfiles.getState().profiles.find((profile) => profile.id === secondId)))
+      .toEqual(initialLearnerTutorialProgress);
+
+    useProfiles.getState().selectProfile(firstId);
+    expect(getProfileWorldProgress(useProfiles.getState().profiles.find((profile) => profile.id === firstId)))
+      .toEqual(completed);
+    useProfiles.getState().markCampaignBridgeCrossed();
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === firstId)?.campaignProgress.crossedBridge).toBe(true);
+    expect(getProfileWorldProgress(useProfiles.getState().profiles.find((profile) => profile.id === firstId)).crossedBridge).toBe(true);
+    useProfiles.getState().selectProfile(secondId);
+    expect(getProfileWorldProgress(useProfiles.getState().profiles.find((profile) => profile.id === secondId)))
+      .toEqual(initialLearnerTutorialProgress);
   });
 
   it("keeps the delayed-review schedule unchanged", () => {
