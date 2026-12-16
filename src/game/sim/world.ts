@@ -271,6 +271,16 @@ export const SECOND_SEMESTER_SPAWNS = {
   ch8: { x: -24, z: 0, rot: Math.PI / 2 },
 } as const;
 
+/** One authoritative spawn lookup for every campaign chapter. */
+export const CAMPAIGN_SPAWNS = {
+  ch1: SPAWN,
+  ch2: FOREST_SPAWN,
+  ch3: CITY_SPAWN,
+  ch4: HERITAGE_SPAWN,
+  ch5: TRIAL_SPAWN,
+  ...SECOND_SEMESTER_SPAWNS,
+} as const;
+
 export const SECOND_SEMESTER_NPCS = {
   ch6: {
     "heritage-poet": { x: -14, z: 0, rot: Math.PI / 2 },
