@@ -239,7 +239,7 @@ describe("campaign runtime", () => {
   it("routes every chapter through its ordered lessons without optional clue gates", () => {
     const previousChapterIds: string[] = [];
     const clearedChapters: string[] = [];
-    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
+    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]) {
       const quests = getCampaignQuestsForChapter(chapterId);
       expect(quests.length).toBeGreaterThan(0);
       expect(quests.every((quest) => (quest.requiredClueIds ?? []).length === 0)).toBe(true);
@@ -258,7 +258,7 @@ describe("campaign runtime", () => {
   });
 
   it("requires the chapter Boss for Chapters 2–4 as well", () => {
-    for (const chapterId of ["ch2", "ch3", "ch4"]) {
+    for (const chapterId of ["ch2", "ch3", "ch4", "ch5", "ch6", "ch7"]) {
       const quests = getCampaignQuestsForChapter(chapterId);
       const progress = { ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: quests.map((quest) => quest.id) };
       expect(isChapterComplete(progress, chapterId)).toBe(false);
@@ -269,7 +269,7 @@ describe("campaign runtime", () => {
   it("marks the final trial complete only after the final chapter Boss is defeated", () => {
     const finalChapterId = getCampaignChapterIds().at(-1)!;
     const finalQuests = getCampaignQuestsForChapter(finalChapterId);
-    const progress = { ...initialCampaignProgress, activeChapterId: finalChapterId, completedQuestIds: getCampaignQuests().map((quest) => quest.id) };
+    const progress = { ...initialCampaignProgress, activeChapterId: finalChapterId, completedQuestIds: getCampaignChapterIds().flatMap(getCampaignQuestsForChapter).map((quest) => quest.id) };
     const defeated = markCampaignBossDefeated(progress, finalChapterId);
     expect(defeated.finalTrialCompleted).toBe(true);
     expect(defeated.bossClearedChapterIds).toContain(finalChapterId);
