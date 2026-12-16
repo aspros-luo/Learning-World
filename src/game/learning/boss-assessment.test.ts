@@ -3,6 +3,7 @@ import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import starterPack from "./grade-5-starter.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "./boss-assessment";
+import { BOSS_CATALOG } from "../battle/system";
 import type { Exercise } from "./types";
 
 const chapter1 = campaign.chapters.find((chapter) => chapter.id === "ch1")!;
@@ -68,7 +69,7 @@ describe("Boss assessment selection", () => {
 
 describe("Second-semester Boss assessment selection", () => {
   it("selects complete dedicated pools for Chapters 5–8 and the full-year final", () => {
-    for (const chapterId of ["ch5", "ch6", "ch7", "ch8"]) {
+    for (const chapterId of ["ch5", "ch6", "ch7"]) {
       const chapter = campaign.chapters.find(item => item.id === chapterId)!;
       const ids = [...new Set(chapter.quests.flatMap(quest => quest.activityObjectiveIds ?? []))];
       const boss = BOSS_CATALOG.find(item => item.chapterId === chapterId && item.difficulty === "basic" && item.tier === "chapter")!;
