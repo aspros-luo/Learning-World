@@ -50,6 +50,16 @@ const defaultProfile: LearnerProfile = {
 
 type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
 
+/** Rebuilds the legacy village tutorial state from the active learner's campaign record. */
+export function getProfileWorldProgress(profile: Pick<LearnerProfile, "campaignProgress"> | undefined) {
+  const crossedBridge = profile?.campaignProgress.crossedBridge ?? false;
+  return {
+    stage: crossedBridge ? "solved" as const : "none" as const,
+    crossedBridge,
+    rewardClaimed: crossedBridge,
+  };
+}
+
 /** Adds campaign progress to legacy learner profiles without touching learning evidence. */
 export function migrateProfileState(persistedState: unknown): PersistedProfiles {
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
