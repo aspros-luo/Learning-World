@@ -713,7 +713,7 @@ export function LearningStudio() {
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
                   {exercise.responseRubric ? (
                     <div className="mt-4 space-y-3">
-                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答</label>
+                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答（至少 {exercise.responseRubric.minimumCharacters} 个字符）</label>
                       <textarea id="learning-response" className="learning-answer min-h-32 w-full resize-y" rows={4} value={answer} onChange={(event) => {
                         setAnswer(event.target.value);
                         setFeedback(null);
