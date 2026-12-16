@@ -189,7 +189,7 @@ describe("second-semester lesson quality", () => {
 
   it("keeps explicit numeric explanation results aligned with accepted answers", () => {
     for (const exercise of exercises.filter((item) => item.subject === "math" && item.answer.kind === "number")) {
-      const results = [...exercise.explanation.matchAll(/=\\s*(-?\\d+(?:\\.\\d+)?)/g)];
+      const results = [...exercise.explanation.matchAll(=\s*(-?\d+(?:\.\d+)?)/g)];
       if (results.length === 0) continue;
       const explainedResult = Number(results[results.length - 1]![1]);
       expect(exercise.answer.accepted, exercise.id).toContain(explainedResult);
