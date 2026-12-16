@@ -148,7 +148,7 @@ export const useProfiles = create<ProfileState>()(
       activeProfileId: defaultProfile.id,
       addProfile: (raw) => {
         const name = raw.trim();
-        if (!name) return;
+        if (!name || get().profiles.some((profile) => profile.name.toLocaleLowerCase() === name.toLocaleLowerCase())) return;
         const id = "learner-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
         set((state) => ({
           profiles: [...state.profiles, {
