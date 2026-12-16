@@ -101,7 +101,7 @@ export function TrialWorld() {
       <TrialCharacter id="trial-archivist" title="星辰档案员" robe="#587ca8" available={isNextFor("trial-archivist")} />
       <TrialCharacter id="trial-engineer" title="资源调度工程师" robe="#668d82" available={isNextFor("trial-engineer")} />
       <TrialCharacter id="trial-envoy" title="远征交流使者" robe="#a47aaf" available={isNextFor("trial-envoy")} />
-      {isChapterComplete(progress, "ch5") && <Html position={[20, 4.6, -18]} center distanceFactor={13}><div className="world-label world-label-near">✓ 五年级远征完成</div></Html>}
+      {isChapterComplete(progress, "ch5") && <Html position={[20, 4.6, -18]} center distanceFactor={13}><div className="world-label world-label-near">✓ 中继站试炼完成</div></Html>}
     </group>
   );
 }
