@@ -9,6 +9,7 @@ export interface CurriculumKnowledgePoint {
 
 export interface CurriculumUnit {
   id: string;
+  sourceStatus: "verified" | "provisional" | "pending";
   knowledgePoints: CurriculumKnowledgePoint[];
 }
 
@@ -50,6 +51,7 @@ export interface CoverageIssue {
     | "SUBJECT_NOT_VERIFIED"
     | "EMPTY_SUBJECT"
     | "UNIT_WITHOUT_QUEST"
+    | "UNIT_SOURCE_NOT_VERIFIED"
     | "KNOWLEDGE_POINT_WITHOUT_QUEST"
     | "UNKNOWN_UNIT_REFERENCE"
     | "UNKNOWN_KNOWLEDGE_POINT_REFERENCE"
@@ -134,6 +136,14 @@ export function buildCurriculumCoverage(
         });
       }
       unitOwners.set(unit.id, subject.id);
+      if (unit.sourceStatus !== "verified") {
+        issues.push({
+          code: "UNIT_SOURCE_NOT_VERIFIED",
+          subject: subject.id,
+          id: unit.id,
+          message: `课程单元来源尚未核验：${unit.id}`,
+        });
+      }
 
       for (const point of unit.knowledgePoints ?? []) {
         if (pointOwners.has(point.id) || objectiveOwners.has(point.id)) {
