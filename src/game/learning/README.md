@@ -5,7 +5,20 @@ The learning engine is independent of React, Three.js, the campaign renderer, an
 - Every exercise belongs to one subject and one stable learning objective.
 - Exercises are classified as understand, apply, transfer, or review.
 - A correct answer is evidence, not mastery.
-- Mastery requires successful understand/apply/transfer phases in distinct contexts.
+- Mastery requires verified understand/apply/transfer/review phases in distinct contexts.
 - Successful attempts schedule spaced review; an incorrect review shortens the interval.
-- Objective progress is persisted separately from game rewards.
-- Free-text answers currently use explicit accepted examples. Open-ended Chinese writing must not be marked mastered by exact string matching in production; it needs rubric-based human/semantic review.
+- Objective progress is persisted separately from game rewards and story completion.
+- Open-ended Chinese writing uses an explicit response rubric, not fixed-answer string matching.
+- Completing a self-review rubric may complete the story activity and count as participation in a Boss challenge, but it is not machine grading: it does not increase verified phases or objective mastery.
+- Because the current family build has no adult-review or semantic-grading workflow, open responses remain self-reviewed rather than being falsely labeled mastered.
+- The shared exercise schema supports both the regular grade pack and the dedicated Boss assessment pack, including response rubrics and assessment metadata.
+
+## Content ownership
+
+- `grade-5-starter.json`: ordinary learning exercises, four phases per curriculum objective.
+- `grade-5-knowledge-cards.json`: reference and explanation cards.
+- `grade-5-boss.json`: assessment-only variants for chapter and full-year Boss challenges.
+- `schema.json`: structural contract for regular and Boss exercise packs.
+- `coverage.integration.test.ts`: cross-checks curriculum, campaign, exercises, cards and Boss pools.
+
+Do not move curriculum mapping, mastery policy or campaign progression into the rendering layer.
