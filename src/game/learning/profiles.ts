@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { abandonBoss as abandonActiveBoss, getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
-import { completeChallenge, initialProgress, type Progress, type QuestStage } from "../sim/quest";
+import type { QuestStage } from "../sim/quest";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningPhase, LearningRecord, Subject } from "./types";
 import {
@@ -10,12 +10,15 @@ import {
   markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
-export interface LearnerTutorialProgress extends Progress {
+export interface LearnerTutorialProgress {
+  stage: QuestStage;
+  crossedBridge: boolean;
   wrongAttempts: number;
 }
 
 export const initialLearnerTutorialProgress: LearnerTutorialProgress = {
-  ...initialProgress,
+  stage: "none",
+  crossedBridge: false,
   wrongAttempts: 0,
 };
 
@@ -44,7 +47,6 @@ interface ProfileState {
   setTutorialProgress: (progress: LearnerTutorialProgress) => void;
   setTutorialStage: (stage: QuestStage) => void;
   setTutorialWrongAttempts: (wrongAttempts: number) => void;
-  completeTutorialChallenge: () => LearnerTutorialProgress;
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
@@ -72,9 +74,6 @@ function normalizeTutorialProgress(value: unknown, crossedBridgeFallback = false
   const stage = crossedBridge ? "solved" : validStages.includes(saved.stage as QuestStage) ? saved.stage! : "none";
   return {
     stage,
-    xp: Number.isFinite(saved.xp) ? Math.max(0, saved.xp!) : 0,
-    coins: Number.isFinite(saved.coins) ? Math.max(0, saved.coins!) : 0,
-    rewardClaimed: !!saved.rewardClaimed || crossedBridge,
     crossedBridge,
     wrongAttempts: Number.isFinite(saved.wrongAttempts) ? Math.max(0, Math.floor(saved.wrongAttempts!)) : 0,
   };
@@ -284,21 +283,6 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, tutorialProgress: normalizeTutorialProgress({ ...getProfileWorldProgress(profile), wrongAttempts }, profile.campaignProgress.crossedBridge) }
           : profile),
       })),
-      completeTutorialChallenge: () => {
-        let completed = initialLearnerTutorialProgress;
-        set((state) => ({
-          profiles: state.profiles.map((profile) => {
-            if (profile.id !== state.activeProfileId) return profile;
-            const current = getProfileWorldProgress(profile);
-            completed = {
-              ...completeChallenge(current),
-              wrongAttempts: current.wrongAttempts,
-            };
-            return { ...profile, tutorialProgress: completed };
-          }),
-        }));
-        return completed;
-      },
       resetAllCampaignProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => ({
           ...profile,
