@@ -14,7 +14,10 @@ const BOSS_ARENA_GUIDANCE: Record<string, string> = {
   ch2: "先走到森林信标附近的守护者场地，再开始挑战。",
   ch3: "先沿着广场道路走到齿轮巨像的场地，再开始挑战。",
   ch4: "先沿着遗迹石径走到观测台核心的回响场地，再开始挑战。",
-  ch5: "先走到星辰试炼之门前的守护者场地，再开始挑战。",
+  ch5: "先走到中继站试炼之门前的守护者场地，再开始挑战。",
+  ch6: "先走到档案谷尽头的守门人场地，再开始挑战。",
+  ch7: "先走到地下工坊核心场地，再开始挑战。",
+  ch8: "先走到星辰中枢场地，再开始挑战。",
 };
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
@@ -53,13 +56,14 @@ function StartScreen() {
   const city = activeChapterId === "ch3";
   const heritage = activeChapterId === "ch4";
   const finalTrial = activeChapterId === "ch5";
+  const secondSemester = activeChapterId === "ch6" || activeChapterId === "ch7" || activeChapterId === "ch8";
   return (
     <div className="absolute inset-0 z-30 grid place-items-center start-bg p-6">
       <div className="panel max-w-xl text-center">
         <p className="text-sm font-bold tracking-widest text-secondary-foreground">LEARNING WORLD · 原型学习活动</p>
         <h1 className="font-display mt-2 text-5xl text-primary sm:text-6xl">奇幻知识大陆</h1>
         <p className="mt-4 text-lg leading-relaxed text-foreground">
-          {finalTrial ? "欢迎来到星辰试炼场！整理全年远征记录，完成三科综合委托，迎接最后的挑战。" : heritage ? "欢迎来到诗与文明的遗迹！走进诗人大讲堂，探索古诗、建筑和四时景物。" : city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
+          {finalTrial ? "欢迎来到信号中继站！完成本章校准委托，解锁更远的档案谷与星辰航线。" : secondSemester ? (activeChapterId === "ch6" ? "欢迎来到记忆之门！寻找失落的童年录音，修复古典名著档案，并破解石阵与数字门锁。" : activeChapterId === "ch7" ? "欢迎来到地下工坊！追踪汉字的来路，修复储水系统，并用分数账册公平分配资源。" : "欢迎来到星辰远征终章！整合家国阅读、人物表达、策略推理与数学模型，完成网络最终校准。") : heritage ? "欢迎来到诗与文明的遗迹！走进诗人大讲堂，探索古诗、建筑和四时景物。" : city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
         </p>
         <ul className="mt-4 space-y-1 text-base text-muted-foreground">
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
