@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { useGame } from "./store";
-import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, HERITAGE_ECHO_ARENA, SPAWN, TRIAL_NPCS } from "./sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, HERITAGE_ECHO_ARENA, SPAWN, TRIAL_NPCS, SECOND_SEMESTER_SPAWNS, SECOND_SEMESTER_BOSS_ARENAS } from "./sim/world";
 import { useProfiles } from "./learning/profiles";
 import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "./content/campaigns/runtime";
 import { initialBattleProgress } from "./battle/system";
@@ -169,12 +169,47 @@ describe("village campaign flow", () => {
       })),
     }));
     useGame.setState({ pos: { x: -18, z: 0, rot: 0 }, learningOpen: false });
-    useGame.getState().startCampaignBoss("grade5-final-guardian");
+    useGame.getState().startCampaignBoss("ch5-signal-sentinel");
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
     expect(useGame.getState().learningOpen).toBe(false);
     useGame.setState({ pos: { x: TRIAL_NPCS["star-guardian"].x - 2.2, z: TRIAL_NPCS["star-guardian"].z, rot: 0 } });
-    useGame.getState().startCampaignBoss("grade5-final-guardian");
-    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("grade5-final-guardian");
+    useGame.getState().startCampaignBoss("ch5-signal-sentinel");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch5-signal-sentinel");
     expect(useGame.getState().learningOpen).toBe(true);
+  });
+});
+
+describe("second-semester chapter transitions", () => {
+  it("moves from the midyear trial into the archive valley and then the workshop", () => {
+    const prior = ["ch1", "ch2", "ch3", "ch4"];
+    const completedBeforeCh6 = [...prior, "ch5"].flatMap(id => getCampaignQuestsForChapter(id).map(q => q.id));
+    useProfiles.setState(state => ({
+      profiles: state.profiles.map(profile => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, activeChapterId: "ch5", completedQuestIds: completedBeforeCh6, bossClearedChapterIds: prior },
+      })),
+    }));
+    useGame.getState().advanceToNextChapter();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch5");
+    useProfiles.setState(state => ({
+      profiles: state.profiles.map(profile => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, bossClearedChapterIds: [...prior, "ch5"] },
+      })),
+    }));
+    useGame.getState().advanceToNextChapter();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch6");
+    expect(useGame.getState().pos).toMatchObject({ x: SECOND_SEMESTER_SPAWNS.ch6.x, z: SECOND_SEMESTER_SPAWNS.ch6.z });
+
+    const ch6Ids = getCampaignQuestsForChapter("ch6").map(q => q.id);
+    useProfiles.setState(state => ({
+      profiles: state.profiles.map(profile => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, completedQuestIds: [...profile.campaignProgress.completedQuestIds, ...ch6Ids], bossClearedChapterIds: [...prior, "ch5", "ch6"] },
+      })),
+    }));
+    useGame.getState().advanceToNextChapter();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch7");
+    expect(useGame.getState().pos).toMatchObject({ x: SECOND_SEMESTER_SPAWNS.ch7.x, z: SECOND_SEMESTER_SPAWNS.ch7.z });
   });
 });
