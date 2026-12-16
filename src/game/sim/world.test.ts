@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_COLOSSUS_ARENA, CITY_NPCS, CITY_OBSTACLES, CITY_RELAY, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS, getSecondSemesterObstacles } from "./world";
+import { BOUNDS, CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_COLOSSUS_ARENA, CITY_NPCS, CITY_OBSTACLES, CITY_RELAY, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS, SECOND_SEMESTER_SPAWNS, getSecondSemesterObstacles } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -412,6 +412,44 @@ describe("Wisdom City interactables", () => {
 });
 
 describe("second-semester world layouts", () => {
+  it("keeps every second-semester commission and Boss arena reachable from the chapter spawn", () => {
+    const step = 0.5;
+    const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
+
+    for (const chapterId of ["ch6", "ch7", "ch8"] as const) {
+      const obstacles = getSecondSemesterObstacles(chapterId);
+      const spawn = SECOND_SEMESTER_SPAWNS[chapterId];
+      const start = { x: spawn.x, z: spawn.z };
+      const key = (x: number, z: number) => `${Math.round(x / step)},${Math.round(z / step)}`;
+      const queue = [start];
+      const visited = new Map<string, { x: number; z: number }>([[key(start.x, start.z), start]]);
+
+      for (let index = 0; index < queue.length; index++) {
+        const current = queue[index]!;
+        for (const [dx, dz] of directions) {
+          const target = { x: current.x + dx * step, z: current.z + dz * step };
+          const moved = resolveMove(current.x, current.z, target.x, target.z, true, obstacles, false);
+          if (Math.abs(moved.x - target.x) > 1e-6 || Math.abs(moved.z - target.z) > 1e-6) continue;
+          const targetKey = key(target.x, target.z);
+          if (visited.has(targetKey)) continue;
+          visited.set(targetKey, target);
+          queue.push(target);
+        }
+      }
+
+      const nearestReachableDistance = (target: { x: number; z: number }) =>
+        Math.min(...[...visited.values()].map((position) => Math.hypot(position.x - target.x, position.z - target.z)));
+
+      for (const npc of Object.values(SECOND_SEMESTER_NPCS[chapterId])) {
+        expect(nearestReachableDistance(npc), `${chapterId} NPC at ${npc.x},${npc.z}`).toBeLessThan(INTERACT_RANGE - 0.5);
+      }
+
+      const arena = SECOND_SEMESTER_BOSS_ARENAS[chapterId];
+      expect(nearestReachableDistance(arena), `${chapterId} Boss arena`).toBeLessThanOrEqual(3.2);
+      expect(visited.size).toBeGreaterThan(1000);
+    }
+  });
+
   it("keeps every chapter NPC and guardian inside the playable map with collision protection", () => {
     for (const chapterId of ["ch6", "ch7", "ch8"] as const) {
       const obstacles = getSecondSemesterObstacles(chapterId);
