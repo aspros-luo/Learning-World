@@ -105,12 +105,12 @@ export function Player() {
       const cityNpc = id.startsWith("city-");
       const heritageNpc = id.startsWith("heritage-");
       const trialNpc = id.startsWith("trial-") || id === "star-guardian";
-      const chapterNpcs = SECOND_SEMESTER_NPCS[activeChapterId as keyof typeof SECOND_SEMESTER_NPCS];
+      const chapterNpcs = SECOND_SEMESTER_NPCS[activeChapterId as keyof typeof SECOND_SEMESTER_NPCS] as Partial<Record<NpcId, { x: number; z: number; rot: number }>> | undefined;
       if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : chapterNpcs ? !(id in chapterNpcs) : forestNpc || cityNpc || heritageNpc || trialNpc) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
       if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
       if (id === "heritage-inscription" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "heritage-inscription-observation")) return;
-      const n = chapterNpcs?.[id as keyof typeof chapterNpcs] ?? INTERACTABLES[id];
+      const n = chapterNpcs?.[id] ?? INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
     });
