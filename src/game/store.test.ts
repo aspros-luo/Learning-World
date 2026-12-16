@@ -246,3 +246,35 @@ describe("full-year final guardian", () => {
     expect(useGame.getState().learningOpen).toBe(true);
   });
 });
+
+describe("full-year final guardian", () => {
+  it("stays locked until every chapter commission is complete and appears in the chapter eight arena", () => {
+    const chapterIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"];
+    const allQuestIds = chapterIds.flatMap(id => getCampaignQuestsForChapter(id).map(q => q.id));
+    const arena = SECOND_SEMESTER_BOSS_ARENAS.ch8;
+    useProfiles.setState(state => ({
+      profiles: state.profiles.map(profile => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch8",
+          completedQuestIds: allQuestIds.slice(0, -1),
+          bossClearedChapterIds: chapterIds.slice(0, -1),
+        },
+      })),
+    }));
+    useGame.setState({ pos: { x: arena.x - 2.2, z: arena.z, rot: 0 }, learningOpen: false });
+    useGame.getState().startCampaignBoss("grade5-final-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+
+    useProfiles.setState(state => ({
+      profiles: state.profiles.map(profile => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, completedQuestIds: allQuestIds },
+      })),
+    }));
+    useGame.getState().startCampaignBoss("grade5-final-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("grade5-final-guardian");
+    expect(useGame.getState().learningOpen).toBe(true);
+  });
+});
