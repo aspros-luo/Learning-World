@@ -4,7 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint, isWithinChapterBossArenaReach, isWithinCityColossusReach } from "./navigation";
-import { CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_GUARDIAN, FOREST_NPCS, HERITAGE_ECHO_ARENA, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS } from "./world";
+import { CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_GUARDIAN, FOREST_NPCS, HERITAGE_ECHO_ARENA, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS } from "./world";
 
 describe("guided campaign navigation", () => {
   it("guides a new player through the bridge repair opening", () => {
@@ -135,7 +135,7 @@ describe("guided campaign navigation", () => {
       bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4"],
     };
     const solved = { ...initialProgress, stage: "solved" as const };
-    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: "前往星辰守护者，选择基础或进阶挑战" });
+    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: "前往中继站守卫，选择基础或进阶挑战" });
     expect(getQuestWaypoint(solved, markCampaignBossDefeated(ch5, "ch5"))).toBeNull();
   });
   
@@ -157,21 +157,51 @@ describe("guided campaign navigation", () => {
     });
     expect(getQuestWaypoint(solved, ch5)).toMatchObject({
       x: TRIAL_NPCS["star-guardian"].x, z: TRIAL_NPCS["star-guardian"].z,
-      label: "前往星辰守护者，选择基础或进阶挑战",
+      label: "前往中继站守卫，选择基础或进阶挑战",
     });
   });
 
-  it("uses one chapter-aware arena reach rule for all five Boss encounters", () => {
+  it("uses one chapter-aware arena reach rule for all eight Boss encounters", () => {
     const arenas = [
       ["ch1", { x: 26, z: -8 }],
       ["ch2", FOREST_GUARDIAN],
       ["ch3", CITY_COLOSSUS_ARENA],
       ["ch4", HERITAGE_ECHO_ARENA],
       ["ch5", TRIAL_NPCS["star-guardian"]],
+      ["ch6", SECOND_SEMESTER_BOSS_ARENAS.ch6],
+      ["ch7", SECOND_SEMESTER_BOSS_ARENAS.ch7],
+      ["ch8", SECOND_SEMESTER_BOSS_ARENAS.ch8],
     ] as const;
     for (const [chapterId, arena] of arenas) {
       expect(isWithinChapterBossArenaReach(arena, chapterId)).toBe(true);
       expect(isWithinChapterBossArenaReach({ x: -18, z: 0 }, chapterId)).toBe(false);
+    }
+  });
+});
+
+describe("second-semester navigation", () => {
+  it("routes each new chapter to its first NPC and then to the chapter guardian", () => {
+    const solved = { ...initialProgress, stage: "solved" as const };
+    for (const chapterId of ["ch6", "ch7", "ch8"] as const) {
+      const index = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"].indexOf(chapterId);
+      const previousIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"].slice(0, index);
+      const previousQuests = previousIds.flatMap(id => getCampaignQuestsForChapter(id));
+      const quests = getCampaignQuestsForChapter(chapterId);
+      const progress = {
+        ...initialCampaignProgress,
+        activeChapterId: chapterId,
+        completedQuestIds: [...previousQuests, ...quests].slice(0, previousQuests.length).map(q => q.id),
+        bossClearedChapterIds: previousIds,
+      };
+      const first = quests[0]!;
+      const npcPosition = SECOND_SEMESTER_NPCS[chapterId][first.npcId as keyof typeof SECOND_SEMESTER_NPCS[typeof chapterId]];
+      expect(getQuestWaypoint(solved, progress)).toMatchObject({ x: npcPosition.x, z: npcPosition.z, label: expect.stringContaining(first.title) });
+      const complete = { ...progress, completedQuestIds: [...progress.completedQuestIds, ...quests.map(q => q.id)] };
+      expect(getQuestWaypoint(solved, complete)).toMatchObject({
+        x: SECOND_SEMESTER_BOSS_ARENAS[chapterId].x,
+        z: SECOND_SEMESTER_BOSS_ARENAS[chapterId].z,
+      });
+      expect(isWithinChapterBossArenaReach(SECOND_SEMESTER_BOSS_ARENAS[chapterId], chapterId)).toBe(true);
     }
   });
 });
