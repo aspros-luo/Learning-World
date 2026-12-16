@@ -74,3 +74,26 @@ describe("bridge repair and village story rules", () => {
     expect(completedDialog.lines.join(" ")).toContain("异常信号");
   });
 });
+
+describe("second-semester NPC dialogue", () => {
+  it("uses the campaign quest chain to direct the learner to the correct partner in Chapters 6–8", () => {
+    const allPrior = ["ch1", "ch2", "ch3", "ch4", "ch5"].flatMap(id => getCampaignQuestsForChapter(id));
+    for (const chapterId of ["ch6", "ch7", "ch8"]) {
+      const previous = [...allPrior, ...(["ch6", "ch7"].includes(chapterId) ? getCampaignQuestsForChapter("ch6") : []), ...(chapterId === "ch8" ? getCampaignQuestsForChapter("ch7") : [])];
+      const priorChapterIds = chapterId === "ch6" ? ["ch1", "ch2", "ch3", "ch4", "ch5"] : chapterId === "ch7" ? ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6"] : ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"];
+      let progress = {
+        ...initialCampaignProgress,
+        activeChapterId: chapterId,
+        completedQuestIds: previous.map(q => q.id),
+        bossClearedChapterIds: priorChapterIds,
+      };
+      const quests = getCampaignQuestsForChapter(chapterId);
+      for (const quest of quests) {
+        const dialog = getDialog(quest.npcId!, "solved", progress);
+        expect(dialog.choices[0]?.action, quest.id).toBe("startChapterQuest");
+        progress = completeQuest(startQuest(progress, quest.id), quest.id);
+      }
+      expect(progress.completedQuestIds).toEqual(expect.arrayContaining(quests.map(q => q.id)));
+    }
+  });
+});
