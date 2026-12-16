@@ -78,6 +78,30 @@ describe("buildCurriculumCoverage", () => {
     expect(report.issues).toEqual([]);
   });
 
+  it("blocks readiness when an individual textbook objective is still provisional", () => {
+    const provisional: CurriculumMap = {
+      ...curriculum,
+      subjects: curriculum.subjects.map((subject) => subject.id === "math"
+        ? {
+          ...subject,
+          units: [{
+            ...subject.units[0]!,
+            knowledgePoints: [{
+              ...subject.units[0]!.knowledgePoints[0]!,
+              sourceStatus: "provisional" as const,
+            }],
+          }],
+        }
+        : subject),
+    };
+    const report = buildCurriculumCoverage(provisional, validCampaign);
+    expect(report.ready).toBe(false);
+    expect(report.issues).toContainEqual(expect.objectContaining({
+      code: "KNOWLEDGE_POINT_SOURCE_NOT_VERIFIED",
+      id: "ma-k1",
+    }));
+  });
+
   it("rejects an activity objective that differs from the quest curriculum source", () => {
     const campaign: Campaign = {
       chapters: [{
