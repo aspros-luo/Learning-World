@@ -25,7 +25,7 @@ describe("Grade 5 curriculum integration", () => {
       chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
     ))];
     expect(curriculumIds).toHaveLength(150);
-    expect(campaignIds).toHaveLength(74);
+    expect(campaignIds).toHaveLength(150);
     expect(new Set(knowledgePack.cards.map((card) => card.objectiveId))).toEqual(new Set(curriculumIds));
     expect(new Set(exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(curriculumIds));
   });
@@ -133,11 +133,11 @@ describe("Heritage and final Boss assessment integration", () => {
     }
   });
 
-  it("uses a dedicated assessment pool for the full 74-objective final challenge", () => {
+  it("uses a dedicated assessment pool for the full 150-objective final challenge", () => {
     for (const bossId of ["grade5-final-guardian", "grade5-final-guardian-advanced"]) {
       const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
       const objectiveIds = getBossObjectiveIds(bossId);
-      expect(objectiveIds).toHaveLength(74);
+      expect(objectiveIds).toHaveLength(150);
       const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
       expect(pool.usesDedicatedPool).toBe(true);
       expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
