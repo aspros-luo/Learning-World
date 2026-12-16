@@ -4,7 +4,7 @@ import { persist } from "zustand/middleware";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningPhase, LearningRecord, Subject } from "./types";
 import {
-  activateChapter, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
+  activateChapter, getCampaignChapterIds, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
   markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
@@ -68,7 +68,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
       };
       const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
-      const chapterOrder = ["ch1", "ch2", "ch3", "ch4", "ch5"];
+      const chapterOrder = getCampaignChapterIds();
       const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
       const bossClearedChapterIds = new Set<string>(legacyProgress.bossClearedChapterIds ?? []);
       // Preserve chapter handoffs already earned by legacy saves.
