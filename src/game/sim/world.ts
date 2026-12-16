@@ -264,3 +264,46 @@ export function resolveMove(px: number, pz: number, nx: number, nz: number, repa
   if (!blocked(px, nz, repaired, obstacles, waterEnabled)) return { x: px, z: nz };
   return { x: px, z: pz };
 }
+
+export const SECOND_SEMESTER_SPAWNS = {
+  ch6: { x: -24, z: 0, rot: Math.PI / 2 },
+  ch7: { x: -24, z: 0, rot: Math.PI / 2 },
+  ch8: { x: -24, z: 0, rot: Math.PI / 2 },
+} as const;
+
+export const SECOND_SEMESTER_NPCS = {
+  ch6: {
+    "heritage-poet": { x: -14, z: 0, rot: Math.PI / 2 },
+    "forest-archivist": { x: -5, z: -9, rot: 0 },
+    "heritage-surveyor": { x: 5, z: 0, rot: -Math.PI / 2 },
+    "forest-naturalist": { x: 14, z: -9, rot: Math.PI },
+  },
+  ch7: {
+    "city-scribe": { x: -13, z: 0, rot: Math.PI / 2 },
+    "city-engineer": { x: 0, z: -9, rot: 0 },
+    merchant: { x: 13, z: 0, rot: -Math.PI / 2 },
+  },
+  ch8: {
+    "heritage-poet": { x: -18, z: 0, rot: Math.PI / 2 },
+    "city-scribe": { x: -11, z: -11, rot: 0 },
+    "forest-scout": { x: -4, z: 4, rot: -Math.PI / 2 },
+    "heritage-guide": { x: 3, z: -10, rot: 0 },
+    "city-ambassador": { x: 10, z: 3, rot: -Math.PI / 2 },
+    "city-engineer": { x: 17, z: -10, rot: Math.PI },
+    merchant: { x: 20, z: 5, rot: Math.PI },
+    "trial-engineer": { x: 0, z: 14, rot: 0 },
+    "trial-envoy": { x: 13, z: 14, rot: Math.PI },
+  },
+} as const;
+
+export const SECOND_SEMESTER_BOSS_ARENAS = {
+  ch6: { x: 22, z: -20, r: 2.2 },
+  ch7: { x: 22, z: -20, r: 2.2 },
+  ch8: { x: 22, z: -20, r: 2.2 },
+} as const;
+
+export const SECOND_SEMESTER_OBSTACLES: Circle[] = [
+  { x: -22, z: -15, r: 2.2 }, { x: -12, z: 15, r: 2.5 },
+  { x: 0, z: -17, r: 2.8 }, { x: 12, z: 17, r: 2.4 },
+  { x: 22, z: -20, r: 2.2 },
+];
