@@ -17,6 +17,24 @@ describe("Chapter 1 Boss assessment content", () => {
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
+  it("uses independent prompts and evidence contexts instead of copying regular exercises", () => {
+    const normalizePrompt = (prompt: string) =>
+      prompt.replace(/^(观察并理解|把方法用于新情境|独立迁移挑战|延迟复习：先回想方法，再完成)：/, "").trim();
+    const starterPromptKeys = new Set(starterPack.exercises.map((exercise) =>
+      `${exercise.objectiveId}|${normalizePrompt(exercise.prompt)}`,
+    ));
+    const starterContextKeys = new Set(starterPack.exercises.map((exercise) =>
+      `${exercise.objectiveId}|${exercise.contextText}`,
+    ));
+
+    expect(exercises.filter((exercise) =>
+      starterPromptKeys.has(`${exercise.objectiveId}|${normalizePrompt(exercise.prompt)}`),
+    )).toEqual([]);
+    expect(exercises.filter((exercise) =>
+      starterContextKeys.has(`${exercise.objectiveId}|${exercise.contextText}`),
+    )).toEqual([]);
+  });
+
   it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
     for (const objectiveId of objectives) {
       const variants = exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-") && exercise.objectiveId === objectiveId);
