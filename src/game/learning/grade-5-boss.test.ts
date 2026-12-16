@@ -193,7 +193,7 @@ describe("Grade 5 final guardian assessment content", () => {
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
       expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
-      expect(variants.every((exercise) => /^star-guardian-(basic|advanced)-/.test(exercise.context))).toBe(true);
+      expect(variants.every((exercise) => /^year-guardian-(basic|advanced)-/.test(exercise.context))).toBe(true);
     }
   });
 
