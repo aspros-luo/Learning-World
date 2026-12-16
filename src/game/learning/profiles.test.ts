@@ -85,6 +85,22 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().activeProfileId).toBe(baseProfile.id);
   });
 
+  it("disambiguates duplicate learner names during migration without dropping progress", () => {
+    const migrated = migrateProfileState({
+      profiles: [
+        { ...baseProfile, id: "learner-one", name: "小小探险家" },
+        { ...baseProfile, id: "learner-two", name: "小小探险家", campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch2",
+        } },
+      ],
+      activeProfileId: "learner-two",
+    });
+    expect(migrated.profiles.map((profile) => profile.name)).toEqual(["小小探险家", "小小探险家 2"]);
+    expect(migrated.profiles[1]?.campaignProgress.activeChapterId).toBe("ch2");
+    expect(migrated.activeProfileId).toBe("learner-two");
+  });
+
   it("preserves an existing save in the expanded sixth chapter during migration", () => {
     const migrated = migrateProfileState({
       profiles: [{
