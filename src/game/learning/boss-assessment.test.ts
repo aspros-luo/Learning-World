@@ -68,7 +68,7 @@ describe("Boss assessment selection", () => {
 });
 
 describe("Second-semester Boss assessment selection", () => {
-  it("selects complete dedicated pools for Chapters 5–8 and the full-year final", () => {
+  it("selects complete dedicated pools for Chapters 5–7 and the full-year final", () => {
     for (const chapterId of ["ch5", "ch6", "ch7"]) {
       const chapter = campaign.chapters.find(item => item.id === chapterId)!;
       const ids = [...new Set(chapter.quests.flatMap(quest => quest.activityObjectiveIds ?? []))];
