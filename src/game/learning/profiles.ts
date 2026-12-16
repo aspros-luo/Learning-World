@@ -269,9 +269,15 @@ export const useProfiles = create<ProfileState>()(
           : profile),
       })),
       setTutorialProgress: (tutorialProgress) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, tutorialProgress: normalizeTutorialProgress(tutorialProgress, profile.campaignProgress.crossedBridge) }
-          : profile),
+        profiles: state.profiles.map((profile) => {
+          if (profile.id !== state.activeProfileId) return profile;
+          const normalized = normalizeTutorialProgress(tutorialProgress, profile.campaignProgress.crossedBridge);
+          return {
+            ...profile,
+            tutorialProgress: normalized,
+            campaignProgress: normalized.crossedBridge ? markBridgeCrossed(profile.campaignProgress) : profile.campaignProgress,
+          };
+        }),
       })),
       setTutorialStage: (stage) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
