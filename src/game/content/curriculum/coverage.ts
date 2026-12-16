@@ -167,6 +167,7 @@ export function buildCurriculumCoverage(
     unknownCode: CoverageIssue["code"],
     label: string,
     quest: CampaignQuest,
+    requireMasteryGate = true,
   ) => {
     for (const id of ids) {
       const owner = owners.get(id);
@@ -192,7 +193,7 @@ export function buildCurriculumCoverage(
       }
 
       links.add(id);
-      if (!quest.masteryGate) {
+      if (requireMasteryGate && !quest.masteryGate) {
         issues.push({
           code: "QUEST_WITHOUT_MASTERY_GATE",
           subject: owner,
@@ -258,6 +259,7 @@ export function buildCurriculumCoverage(
       "UNKNOWN_ACTIVITY_OBJECTIVE_REFERENCE",
       "活动目标",
       quest,
+      false,
     );
   }
 
