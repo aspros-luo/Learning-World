@@ -303,6 +303,16 @@ function QuestTracker() {
           进入下一章：{getCampaignChapterTitle(nextChapterId)} →
         </button>
       )}
+      {chapterComplete && !nextChapterId && (
+        <section className="mt-3 rounded-xl border border-primary/30 bg-primary/5 p-3" aria-label="全年远征结局">
+          <p className="text-sm font-bold text-primary">✦ 星辰网络，重新点亮</p>
+          <p className="mt-2 text-sm leading-relaxed text-foreground">
+            最后一枚晶石归位，星辰中枢重新亮起。晨光村、知识森林、智慧之城与文明遗迹的信号重新连成一线。你把阅读、表达、计算、空间想象和推理带进同一场远征，帮助伙伴们重新建立联系。
+          </p>
+          <p className="mt-2 text-xs font-semibold text-muted-foreground">全年主线已通关：58 项委托 · 150 个课程目标纳入远征路线</p>
+          <p className="mt-2 text-xs text-muted-foreground">主线通关不代表每个知识点都已掌握。你仍可以继续使用练习和知识卡，巩固需要复习的内容。</p>
+        </section>
+      )}
       {p.stage === "clue" && <button className="btn-secondary mt-2 w-full" onClick={reopen}>打开数学挑战</button>}
       {open && (
         <div className="mt-2 space-y-1 border-t pt-2">
