@@ -7,6 +7,7 @@ import type { Exercise, KnowledgeCard, LearningPhase, ObjectiveProgress, Subject
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
 import { calculateCityArea } from "../learning/city-geometry";
+import { getSolidViewHeights, getSolidViewOccupancy, getSolidViewStacks } from "../learning/solid-view";
 import { useGame } from "../store";
 import {
   getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
@@ -216,15 +217,10 @@ function SolidViewWorkbench({ objectiveId }: { objectiveId: string }) {
     setVariant("a");
   }, [objectiveId]);
 
-  const stacks: number[][] = objectiveId === "ma5-u9-kp01"
-    ? [[2, 1, 2], [2, 0, 0]]
-    : objectiveId === "ma5-u9-kp03"
-      ? variant === "a" ? [[2, 0], [0, 2]] : [[0, 2], [2, 0]]
-      : [[2, 1], [1, 0]];
+  const stacks = getSolidViewStacks(objectiveId, variant);
+  const occupancy = getSolidViewOccupancy(stacks);
   const columns = stacks[0]?.length ?? 0;
-  const projection = view === "front"
-    ? Array.from({ length: columns }, (_, column) => Math.max(...stacks.map((row) => row[column] ?? 0)))
-    : stacks.map((row) => Math.max(...row));
+  const projection = view === "top" ? [] : getSolidViewHeights(stacks, view);
 
   return (
     <section className="mt-4 rounded-2xl border border-border bg-muted/40 p-3" data-testid="solid-view-workbench">
@@ -253,12 +249,12 @@ function SolidViewWorkbench({ objectiveId }: { objectiveId: string }) {
       </div>
       {view === "top" ? (
         <div className="mt-3 inline-grid gap-2 rounded-xl bg-background p-3" style={{ gridTemplateColumns: `repeat(${columns}, minmax(3.5rem, 1fr))` }}>
-          {stacks.flatMap((row, rowIndex) => row.map((height, columnIndex) => (
+          {occupancy.flatMap((row, rowIndex) => row.map((occupied, columnIndex) => (
             <div
               key={`${rowIndex}-${columnIndex}`}
-              className={height > 0 ? "grid h-12 min-w-14 place-items-center rounded-lg border-2 border-primary bg-primary/15 text-sm font-bold" : "grid h-12 min-w-14 place-items-center rounded-lg border border-dashed border-border text-xs text-muted-foreground"}
+              className={occupied ? "grid h-12 min-w-14 place-items-center rounded-lg border-2 border-primary bg-primary/15 text-sm font-bold" : "grid h-12 min-w-14 place-items-center rounded-lg border border-dashed border-border text-xs text-muted-foreground"}
             >
-              {height > 0 ? "有方块" : "空位"}
+              {occupied ? "有方块" : "空位"}
             </div>
           )))}
         </div>
