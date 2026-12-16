@@ -48,6 +48,27 @@ describe("learner profile progress", () => {
     expect(invalid.activeProfileId).toBe(invalid.profiles[0]?.id);
   });
 
+  it("normalizes malformed persisted tutorial progress before restoring a learner", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        tutorialProgress: {
+          stage: "broken",
+          xp: -4,
+          coins: Number.NaN,
+          rewardClaimed: false,
+          crossedBridge: true,
+          wrongAttempts: -2,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.tutorialProgress).toMatchObject({
+      stage: "solved", xp: 0, coins: 0, rewardClaimed: true,
+      crossedBridge: true, wrongAttempts: 0,
+    });
+  });
+
   it("falls back to an existing learner when the saved active profile ID is stale", () => {
     const migrated = migrateProfileState({
       profiles: [{ ...baseProfile, id: "learner-one" }],
