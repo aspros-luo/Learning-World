@@ -107,6 +107,92 @@ function Landmark({ chapterId }: { chapterId: keyof typeof CHAPTER_STYLE }) {
 }
 
 
+function ChapterSetpiece({ chapterId }: { chapterId: keyof typeof CHAPTER_STYLE }) {
+  if (chapterId === "ch6") {
+    return (
+      <group position={[-20, 0, -21]}>
+        {[-2.1, 2.1].map((x) => (
+          <mesh key={x} position={[x, 2.1, 0]} castShadow>
+            <boxGeometry args={[0.85, 4.2, 0.9]} />
+            <meshStandardMaterial color="#8b83a8" flatShading />
+          </mesh>
+        ))}
+        <mesh position={[0, 4.25, 0]} castShadow>
+          <boxGeometry args={[5.1, 0.65, 1.1]} />
+          <meshStandardMaterial color="#aaa0c1" flatShading />
+        </mesh>
+        <mesh position={[0, 2.35, 0.2]}>
+          <torusGeometry args={[1.55, 0.18, 8, 24]} />
+          <meshStandardMaterial color="#d6c5f5" emissive="#8066c2" emissiveIntensity={0.55} />
+        </mesh>
+        <mesh position={[0, 2.35, 0.2]}>
+          <octahedronGeometry args={[0.58, 0]} />
+          <meshStandardMaterial color="#b8d9f2" emissive="#7b9bd1" emissiveIntensity={0.8} />
+        </mesh>
+        <Html position={[0, 5.1, 0]} center distanceFactor={16}>
+          <div className="world-label world-label-landmark">✧ 记忆之门 · 旧档案入口 ✧</div>
+        </Html>
+      </group>
+    );
+  }
+
+  if (chapterId === "ch7") {
+    return (
+      <group position={[-20, 0, 20]}>
+        <mesh position={[0, 1.25, 0]} castShadow>
+          <cylinderGeometry args={[2.2, 2.4, 2.5, 10]} />
+          <meshStandardMaterial color="#8b9b83" flatShading />
+        </mesh>
+        <mesh position={[0, 2.55, 0]}>
+          <cylinderGeometry args={[2.25, 2.25, 0.18, 10]} />
+          <meshStandardMaterial color="#d3bd8c" metalness={0.25} />
+        </mesh>
+        {[-2.8, 2.8].map((x) => (
+          <group key={x} position={[x, 1.8, 0]}>
+            <mesh rotation-z={Math.PI / 2}>
+              <torusGeometry args={[1.05, 0.18, 8, 20]} />
+              <meshStandardMaterial color="#c6a66b" metalness={0.45} />
+            </mesh>
+            <mesh>
+              <cylinderGeometry args={[0.22, 0.22, 2.5, 8]} />
+              <meshStandardMaterial color="#9b8a67" />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, 3.2, 0]}>
+          <octahedronGeometry args={[0.42, 0]} />
+          <meshStandardMaterial color="#e7d18e" emissive="#9c7c38" emissiveIntensity={0.45} />
+        </mesh>
+        <Html position={[0, 4.1, 0]} center distanceFactor={16}>
+          <div className="world-label world-label-landmark">⚙ 地下工坊 · 储水与齿轮核心</div>
+        </Html>
+      </group>
+    );
+  }
+
+  return (
+    <group position={[-20, 0, -21]}>
+      <mesh position={[0, 2.6, 0]} castShadow>
+        <cylinderGeometry args={[0.7, 1.2, 5.2, 8]} />
+        <meshStandardMaterial color="#637fa9" metalness={0.35} flatShading />
+      </mesh>
+      <mesh position={[0, 5.35, 0]}>
+        <octahedronGeometry args={[1.05, 0]} />
+        <meshStandardMaterial color="#a6e9ff" emissive="#48b8e8" emissiveIntensity={1.1} />
+      </mesh>
+      {[1.8, 2.5, 3.2].map((radius, index) => (
+        <mesh key={radius} position={[0, 2.7 + index * 0.5, 0]} rotation-x={Math.PI / 2} rotation-z={index * 0.45}>
+          <torusGeometry args={[radius, 0.08, 8, 32]} />
+          <meshStandardMaterial color="#8ccef1" emissive="#4aa5dc" emissiveIntensity={0.55} />
+        </mesh>
+      ))}
+      <Html position={[0, 6.8, 0]} center distanceFactor={16}>
+        <div className="world-label world-label-landmark">✦ 星辰中枢 · 全年信号网络 ✦</div>
+      </Html>
+    </group>
+  );
+}
+
 function SecondSemesterWaypoint() {
   const stage = useGame((state) => state.stage);
   const xp = useGame((state) => state.xp);
@@ -163,6 +249,11 @@ export function SecondSemesterWorld({ chapterId }: { chapterId: "ch6" | "ch7" | 
         <planeGeometry args={[2.5, 24]} />
         <meshStandardMaterial color={style.path} roughness={1} />
       </mesh>
+      <mesh position={[10.7, 0.035, -9.3]} rotation={[-Math.PI / 2, -0.83, 0]}>
+        <planeGeometry args={[3, 25.5]} />
+        <meshStandardMaterial color={style.path} roughness={1} />
+      </mesh>
+      <ChapterSetpiece chapterId={chapterId} />
       <Landmark chapterId={chapterId} />
       <SecondSemesterWaypoint />
       {Object.entries(positions).map(([id, position]) => (
