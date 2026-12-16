@@ -13,7 +13,7 @@
       "prompt": "这3份木条一共长多少米？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "3米"
         },
         {
@@ -21,7 +21,7 @@
           "label": "0.3米"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "0.03米"
         }
       ],
@@ -82,18 +82,18 @@
           "label": "桥看起来很旧，不太安全"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "河水很急，桥边有很多东西"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "东侧第二根桥墩底部有一道约20厘米的裂缝，水位已没过第一道刻痕"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "选择能说明具体位置、样子和变化的可观察细节。",
@@ -109,22 +109,22 @@
       "prompt": "哪条观察记录最具体、最便于安排维修？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "靠河一侧第三排瓦片缺了6块，木梁边缘有一道裂口"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "集市看起来不太好"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "屋顶坏了，大家快来修"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用位置、数量和具体变化代替笼统判断。",
@@ -140,22 +140,22 @@
       "prompt": "哪条记录最能帮助商队找到正确的岔路？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "这里风景很好"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "前面有一条路"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "石桥北侧的路标向右倾斜，旁边有一棵分成两枝的老柳树"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "记录能被别人观察和核对的位置、形状与参照物。",
@@ -171,22 +171,22 @@
       "prompt": "哪条记录包含了可观察的细节？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "麻雀低头啄了三下地面，又跳到栏杆上"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "我觉得它很好"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "麻雀很有趣"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "找动作、数量、位置等具体信息。",
@@ -219,22 +219,22 @@
       "prompt": "Which word means “水”？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "garden"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "water"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "bridge"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把单词放回整句，结合商队求援的情境判断。",
@@ -250,22 +250,22 @@
       "prompt": "这里的 left 表示哪个方向？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "前面"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "左边"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "右边"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "left 和 right 是一组相反的方向词。",
@@ -281,11 +281,11 @@
       "prompt": "这条消息说明商队还需要什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "water（水）"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "food（食物）"
         },
         {
@@ -296,7 +296,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先找到 but 后面的内容，注意它表达的是转折后的需求。",
@@ -312,7 +312,7 @@
       "prompt": "fresh 在这里最接近什么意思？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "很远的"
         },
         {
@@ -320,14 +320,14 @@
           "label": "昂贵的"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "新鲜的"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "fresh 用来描述 fish 的状态；结合港口摊位的语境，判断它是在说鱼是否新鲜。",
@@ -343,22 +343,22 @@
       "prompt": "这条指令要求你拿什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "两块红色石头，送到河边"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "三片绿色树叶，送到营地"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "三块蓝色石头，送到老树旁"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "把指令拆成数量、颜色、物品和地点：three、blue stones、old tree。",
@@ -405,22 +405,22 @@
       "prompt": "接下来应该怎么走？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "立即停下"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "直走再右转"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "左转再直走"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
@@ -467,7 +467,7 @@
       "prompt": "哪句话表达“商队在古树旁”？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "Caravan near is tree old."
         },
         {
@@ -475,14 +475,14 @@
           "label": "The caravan are old tree."
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "The caravan is near the old tree."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "描述位置可用主语 + is + near + 地点。",
@@ -547,7 +547,7 @@
       "prompt": "哪句话表达“我们明天去森林”？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "We going the forest."
         },
         {
@@ -555,14 +555,14 @@
           "label": "We goes forest yesterday."
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "We will go to the forest tomorrow."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "tomorrow 提示将来时间；主语 We 后可以用 will 表达计划。",
@@ -582,11 +582,11 @@
           "label": "I'm fine, thank you."
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "Good night yesterday."
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "It's a red bridge."
         }
       ],
@@ -609,7 +609,7 @@
       "prompt": "哪一句最适合作为英文问候？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "How many wood?"
         },
         {
@@ -617,14 +617,14 @@
           "label": "I am a bridge."
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "Good morning!"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "选择真实交流中自然、礼貌的问候语。",
@@ -640,22 +640,22 @@
       "prompt": "你怎样自然地回应？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "I have two apples."
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "It is Monday."
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "Nice to meet you, too."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "Nice to meet you. 通常可以用相似句式回应，too 表示“也”。",
@@ -675,11 +675,11 @@
           "label": "Good to see you, too!"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "How old is the bridge?"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "I am reading a blue."
         }
       ],
@@ -706,11 +706,11 @@
           "label": "At the main gate at 8:45 a.m."
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "At the museum at 12:00 p.m."
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "At the Science Hall at 1:00 p.m."
         }
       ],
@@ -733,11 +733,11 @@
       "prompt": "星期一，访问团队可以采用哪项安排？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "Take the blue bus to the Science Hall after 9:30 a.m."
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "Visit the City Museum in the morning."
         },
         {
@@ -748,7 +748,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "注意 closed on Monday、opens at 9:30 和 Take the blue bus 三条信息。",
@@ -764,22 +764,22 @@
       "prompt": "哪条路线符合导览员的安排？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "Meet at the garden and wait for the 10:30 show there."
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "Go to the Science Hall before meeting the guide."
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "Meet at the clock tower, visit the City Museum, then go to the Science Hall for the 10:30 show."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "结合 First、then/后续步骤、At 10:30 和 closed today 判断顺序。",
@@ -795,22 +795,22 @@
       "prompt": "根据 Mia 的留言，你需要怎样准备？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "Meet at the fountain at 2:40 and bring a map."
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "Meet at the fountain at 1:40 and bring your visitor card."
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "Meet at the museum at 2:00 and bring a camera."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "分别定位 meet 的地点和时间，以及 Bring 后面的物品。",
@@ -826,22 +826,22 @@
       "prompt": "哪句话能清楚表达“我们已经找到钥匙”？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "The key are blue."
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "We have found the key."
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "We key find yesterday."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "have found 表示已经完成的发现；留意它与主语 We 的搭配。",
@@ -857,22 +857,22 @@
       "prompt": "哪句话表达“明天我将去森林”？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "I am go forest."
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "I will go to the forest tomorrow."
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "I went forest tomorrow."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "tomorrow 表示未来计划；比较 will go 和表示过去的 went。",
@@ -919,22 +919,22 @@
       "prompt": "哪句话最适合总结团队成果？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "Bridge we is build."
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "We worked together and built a safe bridge."
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "We together bridge safe yesterday build."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "总结团队成果时，找出同时表达合作过程和完成结果的完整句子。",
@@ -981,7 +981,7 @@
       "prompt": "你应该优先查看哪类信息？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "随机翻页，不带着问题阅读"
         },
         {
@@ -989,14 +989,14 @@
           "label": "把每种植物的外形描写全部抄一遍"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "优先查看植物的生长习性，再精读相关说明"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "问题问的是生长环境，不是外形或用途。",
@@ -1012,22 +1012,22 @@
       "prompt": "哪种做法最能体现根据阅读目的选择方法？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "先背诵手册中所有山峰的名字"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只看封面就判断应对方法"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "先定位天气与安全章节，再精读雷雨应对步骤"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "把阅读目标转化为检索线索，再选择需要精读的部分。",
@@ -1043,7 +1043,7 @@
       "prompt": "你会优先采用哪种阅读策略？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "把整本书从头到尾抄写一遍"
         },
         {
@@ -1051,7 +1051,7 @@
           "label": "先看目录和内容简介，定位昆虫观察相关章节后再阅读"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只根据书名判断，不查看内容"
         }
       ],
@@ -1078,18 +1078,18 @@
           "label": "x + 3"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "x ÷ 3"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "3x"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "每盏需要3块，x盏就是3个x相加。",
@@ -1105,22 +1105,22 @@
       "prompt": "4个箱子一共装多少包种子？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "4a"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "a ÷ 4"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "a + 4"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把每箱的a包重复4次相加。",
@@ -1136,22 +1136,22 @@
       "prompt": "用含字母的式子表示需要的石板总数。",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "b - 7"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "b + 7"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "7b"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "每段需要b块，7段就是7个b。",
@@ -1167,22 +1167,22 @@
       "prompt": "哪个式子表示果子总数？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "m ÷ 5"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "m + 5"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "5m"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "想想5个相同数量的袋子怎样用乘法表示。",
@@ -1198,7 +1198,7 @@
       "prompt": "你应该怎样阅读？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "边读边聊天，读完凭印象猜"
         },
         {
@@ -1206,14 +1206,14 @@
           "label": "只顾读得很快，不管是否理解"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "先明确问题，读时圈出关键词并检查是否找到答案"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "带着问题读，注意力就有明确落点。",
@@ -1229,22 +1229,22 @@
       "prompt": "哪种方法更合适？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "跳过所有标点，一口气读完整页"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "逐字停顿，把每个字单独读出来"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "按意思把词语连成短语和句子来读"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "试着让眼睛按意思单位移动。",
@@ -1260,11 +1260,11 @@
       "prompt": "你怎样确认路线？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只记住“森林”两个字"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "抓住“沿溪流向北”“石桥后左转”等关键步骤"
         },
         {
@@ -1275,7 +1275,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把指令拆成有顺序的动作。",
@@ -1291,22 +1291,22 @@
       "prompt": "最合适的方法是？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只看封面颜色"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "先查目录或关键词，再集中读相关段落"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "从第一页逐字读到最后"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "先定位，再精读。",
@@ -1322,22 +1322,22 @@
       "prompt": "哪种整理方式最清楚？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "按句子长短排列"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "把结果放在原因前面且不作说明"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "按事情发生的先后排列"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "留意“先、接着、后来”等时间线索。",
@@ -1388,18 +1388,18 @@
           "label": "小雨把地图交给阿禾，阿禾找到营地"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "阿禾提供地图，小雨依据地图带队找到营地"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "两人没有发生联系"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "把人物、动作和结果对应起来。",
@@ -1446,22 +1446,22 @@
       "prompt": "这句话最能体现什么品质？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "急于表现"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "粗心"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "乐于助人、有责任心"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "从人物说的话推断其态度。",
@@ -1477,22 +1477,22 @@
       "prompt": "最能说明林林怎样？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "不愿合作"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "体贴、乐于帮助同伴"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "勇敢但鲁莽"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "关注人物实际做了什么。",
@@ -1508,11 +1508,11 @@
       "prompt": "可以推断队长具有什么特点？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "胆小逃避"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "谨慎负责"
         },
         {
@@ -1523,7 +1523,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把行为和当时的任务联系起来。",
@@ -1539,11 +1539,11 @@
       "prompt": "最恰当的品质判断是？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "慷慨、愿意分享"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "自私"
         },
         {
@@ -1554,7 +1554,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用具体行为支持判断。",
@@ -1570,11 +1570,11 @@
       "prompt": "哪种细节最有说服力？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "爷爷每天按清单逐项检查工具，发现松动的螺丝就重新拧紧"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "爷爷是一个认真善良的人"
         },
         {
@@ -1585,7 +1585,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "选择能让读者看见人物行动的细节。",
@@ -1639,22 +1639,22 @@
       "prompt": "哪项细节更具体？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "向导观察地面湿痕、折断的枝条，还记录风吹来的方向"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "向导是一个人"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "向导很细心"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用可观察的细节替代空泛评价。",
@@ -1670,11 +1670,11 @@
       "prompt": "哪项材料最合适？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "伙伴喜欢绿色"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "伙伴答应天亮前送来地图，第二天按时带着地图赶到集合点"
         },
         {
@@ -1685,7 +1685,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "选择能证明承诺得到履行的事例。",
@@ -1701,22 +1701,22 @@
       "prompt": "概括情节时首先要抓住什么？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "作者可能使用的纸张"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "故事中关键事件及其前后联系"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "每一处景物的颜色"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "找出故事中推动情节发展的关键事件。",
@@ -1732,11 +1732,11 @@
       "prompt": "这最能体现什么品质？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "诚实"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "贪心"
         },
         {
@@ -1747,7 +1747,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "人物的选择能表现人物形象。",
@@ -1763,22 +1763,22 @@
       "prompt": "这属于故事的什么部分？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "故事结尾的评价"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "与情节无关的背景"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "主要矛盾或问题"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "留意故事中人物要解决的困难。",
@@ -1794,22 +1794,22 @@
       "prompt": "最重要的标准是什么？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只写人物外貌"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "保留关键问题、行动和结果"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "列出所有次要景物"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "主要情节要保留故事的骨架。",
@@ -1825,22 +1825,22 @@
       "prompt": "哪种安排更容易让听众听懂？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "想到哪里说到哪里"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只重复故事最后一句"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "按起因、经过、结果组织内容"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先搭建故事顺序，再补充细节。",
@@ -1894,7 +1894,7 @@
       "prompt": "应该怎样表达？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "故意打乱情节"
         },
         {
@@ -1902,14 +1902,14 @@
           "label": "加入大量难懂术语"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "使用清楚、易懂的语言，解释必要的新词"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "考虑听众的年龄和已有经验。",
@@ -1925,22 +1925,22 @@
       "prompt": "哪项检查最重要？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "是否保留关键情节、人物行动和结果"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "是否使用了最多形容词"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "是否把每个景物都说了"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "检查故事主线是否完整。",
@@ -1960,11 +1960,11 @@
           "label": "把现实中不会说话的石狮子赋予人的能力"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只记录天气变化"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "完全照搬真实生活"
         }
       ],
@@ -1987,22 +1987,22 @@
       "prompt": "这最可能反映什么？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "与生活无关的随机动作"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "人们对水资源的重视和共同劳动的传统"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "现代交通规则"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "从习俗和集体行动理解生活背景。",
@@ -2049,7 +2049,7 @@
       "prompt": "最恰当的文化理解是？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "故事只在介绍河流名称"
         },
         {
@@ -2057,14 +2057,14 @@
           "label": "故事说明每个人都应独自行动"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "故事表现了邻里互助、共同面对困难的价值"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "把故事主题与人物共同经历联系起来。",
@@ -2149,7 +2149,7 @@
       "prompt": "怎样改善？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "任意增加新人物"
         },
         {
@@ -2157,14 +2157,14 @@
           "label": "再删掉所有连接"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "补上必要的连接语，说明事件因果"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "简洁不等于省略逻辑。",
@@ -2180,11 +2180,11 @@
       "prompt": "哪项最重要？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "是否保留主要情节且前后连贯"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "字数是否和原文一样"
         },
         {
@@ -2195,7 +2195,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "检查内容完整和逻辑连续。",
@@ -2211,11 +2211,11 @@
       "prompt": "这条中线是什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "旋转中心"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "对称轴"
         },
         {
@@ -2226,7 +2226,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "能把图形分成两半并完全重合的直线。",
@@ -2246,18 +2246,18 @@
           "label": "水平线"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "任意斜线"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "竖直中线"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "观察两侧对应点到哪条线的距离相等。",
@@ -2273,7 +2273,7 @@
       "prompt": "怎样检查？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只比较颜色是否相同"
         },
         {
@@ -2281,14 +2281,14 @@
           "label": "把图案旋转一圈"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "沿中线对折，看两边是否重合"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "对折重合是判断轴对称的直观方法。",
@@ -2308,18 +2308,18 @@
           "label": "它一定不是轴对称图形"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "它只能旋转不能对折"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "它至少关于这两条直线都能对折重合"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "对称轴可以不止一条。",
@@ -2339,11 +2339,11 @@
           "label": "向右6格、向上4格"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "向左6格、向下4格"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "向右3格、向下2格"
         }
       ],
@@ -2366,7 +2366,7 @@
       "prompt": "点A怎样移动？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "向左3格"
         },
         {
@@ -2374,7 +2374,7 @@
           "label": "向右3格"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "向上3格"
         }
       ],
@@ -2432,11 +2432,11 @@
           "label": "保持不变，只改变位置"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "一定旋转成另一个方向"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "一定变大"
         }
       ],
@@ -2463,18 +2463,18 @@
           "label": "对称轴"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "平移终点"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "旋转中心"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "观察图形围绕哪个固定点转动。",
@@ -2490,22 +2490,22 @@
       "prompt": "转过多少度？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "180°"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "270°"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "90°"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "钟面四个直角方向相隔一个直角。",
@@ -2521,22 +2521,22 @@
       "prompt": "箭头方向会怎样？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只向右平移"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "保持原方向"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "变成相反方向"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "半圈是180°。",
@@ -2552,22 +2552,22 @@
       "prompt": "至少要说明哪些信息？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "旋转中心、方向和角度"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "图形所在页面"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "颜色和材料"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "旋转由中心、方向和角度共同确定。",
@@ -2587,18 +2587,18 @@
           "label": "只发生平移"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只发生对称"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "平移和旋转的组合运动"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "看是否连续使用了不同运动方式。",
@@ -2614,7 +2614,7 @@
       "prompt": "怎样保证图案有规律？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只改变图案颜色"
         },
         {
@@ -2622,14 +2622,14 @@
           "label": "每次随意改变规则"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "保持每次运动的方向、距离和角度一致"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "规律来自重复且明确的运动规则。",
@@ -2645,22 +2645,22 @@
       "prompt": "最终位置相对起点怎样？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只向上3格"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "左2格、下3格"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "上3格、右2格"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "把两次平移的方向和距离合并。",
@@ -2676,7 +2676,7 @@
       "prompt": "判断规律时应该怎样做？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "猜测图案的颜色"
         },
         {
@@ -2684,7 +2684,7 @@
           "label": "比较相邻图案之间重复的运动步骤"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只看最后一个图案"
         }
       ],
@@ -2707,22 +2707,22 @@
       "prompt": "第n项可以表示为？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "4n+3"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "n+3"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "3n+1"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "第1项是4，之后每增加一项就多3。",
@@ -2738,11 +2738,11 @@
       "prompt": "一共需要多少根木棒？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "3n根"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "n+3根"
         },
         {
@@ -2753,7 +2753,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把每个图案需要的数量重复n次。",
@@ -2769,22 +2769,22 @@
       "prompt": "总人数怎样表示？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "4÷n"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "4n"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "n+4"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "每张桌子4人，重复n次。",
@@ -2831,7 +2831,7 @@
       "prompt": "总价应怎样表示？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "6(x+10)"
         },
         {
@@ -2839,14 +2839,14 @@
           "label": "x+16"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "6x+10"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先算6本的费用，再加固定运费。",
@@ -2862,7 +2862,7 @@
       "prompt": "还剩多少支？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "a-13"
         },
         {
@@ -2870,14 +2870,14 @@
           "label": "8+a-5"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "8a-5"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先表示总支数，再减去送出的数量。",
@@ -2893,11 +2893,11 @@
       "prompt": "总长度怎样表示？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "b+7"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "4b+3"
         },
         {
@@ -2908,7 +2908,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "分清重复的长度和额外增加的长度。",
@@ -2924,22 +2924,22 @@
       "prompt": "可以分给多少人？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "y÷2"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "y-2"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "2y"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "总数量除以每人分到的数量。",
@@ -2955,22 +2955,22 @@
       "prompt": "这属于哪类事件？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "不可能发生"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "一定会发生"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "可能发生也可能不发生"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "判断事件是否有确定结果。",
@@ -3017,22 +3017,22 @@
       "prompt": "袋中只有蓝球，摸出红球属于哪类事件？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "不可能发生"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "可能发生"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "一定发生"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "检查袋中是否存在红球。",
@@ -3048,22 +3048,22 @@
       "prompt": "明天森林下雨属于哪类事件？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "不可能发生"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "不确定事件"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "一定发生"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "未来天气有不同可能。",
@@ -3079,11 +3079,11 @@
       "prompt": "随机摸一个球，哪个袋摸到红球可能性更大？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "袋B"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "袋A"
         },
         {
@@ -3094,7 +3094,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "比较红球占总数的比例。",
@@ -3110,22 +3110,22 @@
       "prompt": "哪个转盘更容易停在绿色？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "一样"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "转盘乙"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "转盘甲"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "相同总份数时比较有利区域数量。",
@@ -3141,11 +3141,11 @@
       "prompt": "随机抽取，抽到“前进”的可能性怎样？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "与抽到“休息”一样"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "比抽到“休息”小"
         },
         {
@@ -3207,11 +3207,11 @@
           "label": "这20次试验中正面出现的次数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "硬币正面有12种"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "下一次一定出现正面"
         }
       ],
@@ -3234,22 +3234,22 @@
       "prompt": "哪项正确？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "红球和蓝球次数相同"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "蓝球出现次数更多"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "红球出现次数更多"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "直接比较记录的频数。",
@@ -3269,18 +3269,18 @@
           "label": "只转1次"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只凭颜色猜测"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "转多次并记录结果"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "随机结果有波动，多次试验更有参考价值。",
@@ -3296,7 +3296,7 @@
       "prompt": "可以怎样描述？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "它永远不会出现"
         },
         {
@@ -3304,14 +3304,14 @@
           "label": "下一次必定出现"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "这100次中出现频率约为四分之一"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "用频数除以总次数描述试验频率。",
@@ -3327,22 +3327,22 @@
       "prompt": "这套规则公平吗？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "不公平，乙中奖机会更大"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "无法比较"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "公平，因为两人机会相同"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "比较双方拥有的有利结果数量。",
@@ -3362,18 +3362,18 @@
           "label": "给甲1张红卡，乙3张红卡"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只让甲抽卡"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "给两人相同数量的红卡，且总卡数相同"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "公平要求双方机会相同。",
@@ -3389,7 +3389,7 @@
       "prompt": "怎样调整才公平？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "把转盘分成不同大小"
         },
         {
@@ -3397,14 +3397,14 @@
           "label": "保持不变"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "双方各有4个获胜扇区"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "相同大小扇区中，有利扇区数量要相同。",
@@ -3451,22 +3451,22 @@
       "prompt": "哪项信息最能说明水车的关键特征？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "它是展览馆里最受欢迎的展品"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "它看起来很有趣"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "有六个木制水轮叶片，靠水流带动转轴"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "抓住说明对象独有、重要的特征。",
@@ -3486,18 +3486,18 @@
           "label": "钟楼很漂亮，大家都喜欢"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "钟楼就在广场旁边"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "钟楼高约18米，顶部悬挂铜钟，整点报时"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "从材料中挑选能说明对象特点的信息。",
@@ -3517,18 +3517,18 @@
           "label": "塔的颜色和游客数量"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "建造它的工人喜欢什么颜色"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "刻度窗如何显示水位，以及它用于观察潮汐"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "换一个说明对象，仍要围绕功能和独特结构。",
@@ -3548,18 +3548,18 @@
           "label": "车身是蓝色的"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "展台旁边有一张海报"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "车顶太阳能板把光能转化为电能，驱动电机"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "回想说明对象、结构与功能之间的关系。",
@@ -3579,11 +3579,11 @@
           "label": "列数字"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "打比方"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "作比较"
         }
       ],
@@ -3606,22 +3606,22 @@
       "prompt": "这句话主要使用了哪种说明方法？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "作比较"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "举例子"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "列数字"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "想一想它是否把两个对象放在一起比较。",
@@ -3637,11 +3637,11 @@
       "prompt": "这句话使用说明方法的主要作用是什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "通过相似形象帮助读者理解穹顶形状"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "给出精确数量"
         },
         {
@@ -3652,7 +3652,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "判断句子是否借助熟悉事物帮助理解。",
@@ -3668,7 +3668,7 @@
       "prompt": "这段话最明显使用了哪种说明方法？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "作比较"
         },
         {
@@ -3676,14 +3676,14 @@
           "label": "打比方"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "列数字"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "数量信息是说明文中常见的说明方法线索。",
@@ -3703,18 +3703,18 @@
           "label": "它能测出很多雨"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "它能知道所有天气变化"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "它可以测量一定时间内的降雨量"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "准确表达要避免模糊或夸大的词语。",
@@ -3730,22 +3730,22 @@
       "prompt": "哪项修改最能保持说明语言准确？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "这株树高约3米，树冠宽约2米"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "这株树可能是世界上最高的"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "这株树高得不得了"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "保留测量数据和恰当的估计词。",
@@ -3761,22 +3761,22 @@
       "prompt": "怎样修改更符合事实？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "瀑布永远不会变小"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "瀑布全年水量完全相同"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "瀑布水量会随季节变化，雨季通常较大"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "让文字符合观察证据，不使用绝对化判断。",
@@ -3792,22 +3792,22 @@
       "prompt": "哪项表述没有把材料性能夸大？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "这种砖吸水率较低，适合室外铺设"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "这种砖能解决所有建筑问题"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "这种砖绝对不会吸水"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "说明材料性能时要限定范围。",
@@ -3892,22 +3892,22 @@
       "prompt": "怎样安排内容更容易让别人成功制作？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "按材料准备、装置组装、过滤测试的顺序，并标明关键尺寸"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "先讲测试结果，再省略组装步骤"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只写过滤器很有用"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "让步骤、材料和必要信息彼此对应。",
@@ -3923,7 +3923,7 @@
       "prompt": "这段说明最适合按什么顺序组织？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "把三个动作随机排列"
         },
         {
@@ -3931,14 +3931,14 @@
           "label": "先写阀门颜色，再写温室历史"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "传感器检测、控制器判断、阀门执行"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "根据系统运行的先后顺序整理说明。",
@@ -3958,18 +3958,18 @@
           "label": "房间里有一盏灯"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "窗外天气很冷"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "深夜缝补书包，并提前准备第二天的课本"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "从人物的动作和具体场景寻找情感依据。",
@@ -3985,11 +3985,11 @@
       "prompt": "这处细节主要表现了什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "父亲用行动照顾孩子"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "父亲不喜欢下雨"
         },
         {
@@ -4000,7 +4000,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把动作与人物关系联系起来理解。",
@@ -4016,7 +4016,7 @@
       "prompt": "哪项理解最有具体细节支持？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "老人不需要任何帮助"
         },
         {
@@ -4024,7 +4024,7 @@
           "label": "志愿者关心老人的生活，也留意健康"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "志愿者只想早点回家"
         }
       ],
@@ -4047,22 +4047,22 @@
       "prompt": "这句话和动作共同表达了什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "孩子感谢母亲的陪伴与支持"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "孩子不在意比赛"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "孩子想丢掉奖牌"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "结合语言和动作，而不是只看单个词语。",
@@ -4078,11 +4078,11 @@
       "prompt": "哪项理解更恰当？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "不同人物会用不同方式表达关爱"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只有陪伴才是爱"
         },
         {
@@ -4093,7 +4093,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "不要把一种表达方式当成唯一标准。",
@@ -4109,7 +4109,7 @@
       "prompt": "这两种表达方式有什么共同点？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "都只关注比赛结果"
         },
         {
@@ -4117,7 +4117,7 @@
           "label": "都在支持孩子成长，只是做法不同"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "都希望孩子不再尝试"
         }
       ],
@@ -4140,22 +4140,22 @@
       "prompt": "怎样回应更能尊重不同家庭的表达方式？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "每个家庭表达关爱的方式不同，可以从行动和细节理解"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只有送礼物才是关爱"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "你爸爸不说话就不关心你"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "理解情感时要尊重差异，不急着下结论。",
@@ -4171,11 +4171,11 @@
       "prompt": "哪项总结最准确？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只有奶奶表达了关心"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "他们表达方式不同，但都在关心家人"
         },
         {
@@ -4186,7 +4186,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "从多个具体事例中归纳共同点。",
@@ -4202,22 +4202,22 @@
       "prompt": "比较两篇文章时，最合适的角度是什么？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只比较文章标题"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只比较篇幅长短"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "比较人物行动、细节和情感表达方式"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "比较文本要看内容和表达，而不只看外在形式。",
@@ -4233,22 +4233,22 @@
       "prompt": "哪条读书笔记更有比较价值？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "一篇通过对话表现关心，另一篇通过行动细节表现关心"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "第一篇有三段，第二篇有四段"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "两篇都很好"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "指出相同主题下不同的表达手法。",
@@ -4299,18 +4299,18 @@
           "label": "两篇都写亲情，所以没有区别"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "第二篇更长"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "两篇主题相近，但分别通过含蓄的行动描写和直接的语言描写传达情感"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "完整比较要兼顾主题相同与表达差异。",
@@ -4326,7 +4326,7 @@
       "prompt": "表达观点时，哪种方式更有说服力？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "打断别人并重复自己的观点"
         },
         {
@@ -4334,7 +4334,7 @@
           "label": "先说观点，再给出经历或理由作为依据"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只说“我觉得就是这样”"
         }
       ],
@@ -4395,11 +4395,11 @@
       "prompt": "怎样表达更容易开展有效沟通？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "我想参加。我会提前确认路线、按时联系，并遵守约定，你们觉得还需要补充什么？"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "你们什么都不懂"
         },
         {
@@ -4410,7 +4410,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "表达自己的想法，也回应对方的担忧。",
@@ -4430,18 +4430,18 @@
           "label": "你错了，不用再说"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "我不想听你的理由"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "我听懂了你的担心。我仍认为可以尝试，因为我们能先制定安全计划"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "先回应对方观点，再给出自己的理由。",
@@ -4832,18 +4832,18 @@
           "label": "两座城市完全相同"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "诗人要搬去汴州"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "批评有人沉醉眼前繁华、忘记现实处境"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "联系反问句和历史背景。",
@@ -4894,18 +4894,18 @@
           "label": "不看原诗也能答题"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只记作者名字"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "借助注释和上下文理解古诗"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "从词语理解走向整首诗。",
@@ -4921,22 +4921,22 @@
       "prompt": "《示儿》前两句写遗憾，后两句写家祭时的嘱托。最突出的情感是？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "对旅行的兴奋"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "对国家统一的牵挂"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "对春景的喜爱"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "联系“九州同”和“告乃翁”。",
@@ -4952,7 +4952,7 @@
       "prompt": "《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "介绍杭州地理位置"
         },
         {
@@ -4960,7 +4960,7 @@
           "label": "通过热闹景象和反问形成讽刺、忧虑"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只赞美杭州景色"
         }
       ],
@@ -4987,18 +4987,18 @@
           "label": "只统计景物数量"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只看诗歌行数"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "景物、语气和前后句关系"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "从表达方式和情境变化推断情感。",
@@ -5014,7 +5014,7 @@
       "prompt": "《己亥杂诗》写“不拘一格降人才”，表达什么愿望？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "所有人做同一种工作"
         },
         {
@@ -5022,14 +5022,14 @@
           "label": "天气永远晴朗"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "社会更有生机并重视人才"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "理解“不拘一格”的含义。",
@@ -5049,18 +5049,18 @@
           "label": "诗句原文"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "诗人的日常对话"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "帮助理解诗歌的历史背景资料"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "区分文本与背景资料。",
@@ -5076,7 +5076,7 @@
       "prompt": "一段历史介绍没有来源和时间。怎样处理更稳妥？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只挑喜欢的句子"
         },
         {
@@ -5084,7 +5084,7 @@
           "label": "寻找可靠来源核对时间、人物和事件"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "直接当成事实"
         }
       ],
@@ -5107,22 +5107,22 @@
       "prompt": "介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "核对博物馆资料与现场信息并记录来源"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "混合材料不注明来源"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只用点赞最多的帖子"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "比较来源可靠性并保留出处。",
@@ -5138,22 +5138,22 @@
       "prompt": "说明古诗创作背景的展板，哪种结构最清楚？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "列出时间、地点、关键事件并注明来源"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "把猜测和事实混写"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只写结论"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用时间和证据组织背景。",
@@ -5238,22 +5238,22 @@
       "prompt": "公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "描述情况并建议增加保护提示和定期维护"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "编造事件引起关注"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "责骂所有游客"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先描述事实，再提出可执行建议。",
@@ -5269,22 +5269,22 @@
       "prompt": "写保护文化遗产倡议，哪项内容最完整？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只写口号"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只写“大家要爱护”"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "说明对象、问题、具体行动和理由"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "让观点、事实和行动建议互相支持。",
@@ -5300,22 +5300,22 @@
       "prompt": "想象二十年后的家乡，哪种想象更合理？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "结合交通、环境和科技想象可能变化"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只写未来会更好"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "无缘由出现魔法城市"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "合理想象要有现实依据。",
@@ -5373,18 +5373,18 @@
           "label": "随机排列想法"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只写学校外观"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "按早晨到校、课堂学习、课后活动描写"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "用时间顺序组织场景。",
@@ -5400,11 +5400,11 @@
       "prompt": "未来家乡短文写完后，怎样检查？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "检查变化依据、细节和段落连贯性"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只检查字数"
         },
         {
@@ -5415,7 +5415,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "从合理性、具体性和结构检查。",
@@ -5435,11 +5435,11 @@
           "label": "月光穿过松林，泉水沿石流淌"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "大雪覆盖城市"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "烈日照沙漠"
         }
       ],
@@ -5466,18 +5466,18 @@
           "label": "船舱里"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "天空中"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "远处寺院传到客船"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "联系“城外寒山寺”和“到客船”。",
@@ -5493,11 +5493,11 @@
       "prompt": "读一首写山水的诗，怎样把诗句转成画面？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只数每句字数"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "找景物、颜色、动作和时间词"
         },
         {
@@ -5508,7 +5508,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把关键词转化成可见可闻的线索。",
@@ -5528,11 +5528,11 @@
           "label": "远处草地隐约泛绿，近看不明显"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "画面没有草地"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "草地已成深绿森林"
         }
       ],
@@ -5555,11 +5555,11 @@
       "prompt": "观察校园四季，记录春花、夏荫、秋叶和冬霜。按什么顺序整理？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "想到哪写到哪"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "春夏秋冬时间顺序"
         },
         {
@@ -5570,7 +5570,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "留意季节变化线索。",
@@ -5586,22 +5586,22 @@
       "prompt": "介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "先写最远处再跳回入口"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "随机排列"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "从入口沿行走路线介绍"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "根据观察路线组织空间顺序。",
@@ -5617,7 +5617,7 @@
       "prompt": "连续三天观察同一棵树，怎样记录更可比？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只写最后一天"
         },
         {
@@ -5625,14 +5625,14 @@
           "label": "每天换时间地点"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "每天固定时间和位置"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "尽量控制观察条件。",
@@ -5648,22 +5648,22 @@
       "prompt": "景物报告写完后，怎样检查顺序？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "打乱所有段落"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "删掉方位词"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "确认时间或空间线索前后一致"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "检查读者能否跟随观察路线。",
@@ -5683,11 +5683,11 @@
           "label": "较静态的景物画面"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "天气突然变化"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "人物奔跑"
         }
       ],
@@ -5710,22 +5710,22 @@
       "prompt": "“清泉石上流”中哪个词最明显表现动态？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "石上"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "流"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "清泉"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "找表示动作或变化的词。",
@@ -5741,22 +5741,22 @@
       "prompt": "先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "两者无关"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只保留动态"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "静态交代环境，动态带来变化和生机"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "比较静态背景与动态事件。",
@@ -5803,11 +5803,11 @@
       "prompt": "“草色遥看近却无”表现早春景物什么特点？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "草木非常茂密"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "变化细微，远看隐约、近看不明显"
         },
         {
@@ -5818,7 +5818,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "比较远看和近看。",
@@ -5872,11 +5872,11 @@
       "prompt": "描写河边从清晨到日出，哪组细节体现变化？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "天色变亮、水面反光清晰、鸟声增多"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "河边一直很美"
         },
         {
@@ -5887,7 +5887,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "选择随时间改变的光线和声音。",
@@ -5934,22 +5934,22 @@
       "prompt": "古人读书常强调反复诵读和认真思考。“读”与“思”怎样配合？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "读后提出问题，再回到文本找依据"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只记页码"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只读得快"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "阅读不仅接收信息，也要主动思考。",
@@ -6031,18 +6031,18 @@
           "label": "只写日期"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只抄目录"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "记录内容、疑问、喜欢的片段和思考"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "留下能帮助重新理解的阅读证据。",
@@ -6062,11 +6062,11 @@
           "label": "按时间找关键事件和感受"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只看篇幅"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "数出现多少本书"
         }
       ],
@@ -6089,22 +6089,22 @@
       "prompt": "作者从兴趣阅读发展到主动查资料，哪项概括准确？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "阅读从兴趣逐渐发展为主动探究"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "作者只喜欢封面"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "作者一直没有变化"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "关注经历前后的变化。",
@@ -6120,11 +6120,11 @@
       "prompt": "采访同学阅读经历，怎样整理记录？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "打乱回答"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "按时间和主题分类并保留关键原话"
         },
         {
@@ -6135,7 +6135,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "尊重表达并按主题整理。",
@@ -6182,11 +6182,11 @@
       "prompt": "读书时容易被消息打断，哪项调整更有帮助？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "等空闲很多再读"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "设定短而固定的阅读时段"
         },
         {
@@ -6197,7 +6197,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "稳定的小习惯更容易坚持。",
@@ -6251,7 +6251,7 @@
       "prompt": "一本书较难，连续几页看不懂，怎样处理？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只翻页"
         },
         {
@@ -6259,7 +6259,7 @@
           "label": "标记疑问、查资料，换较易段落后再回来"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "放弃所有阅读"
         }
       ],
@@ -6282,22 +6282,22 @@
       "prompt": "一个月后复盘阅读习惯，记录什么最有用？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "阅读时间、完成情况、困难和调整"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "书的价格"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "买了多少书"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "复盘既看完成情况，也看障碍。",
@@ -6313,11 +6313,11 @@
       "prompt": "推荐一本书，哪种理由最有说服力？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "说明内容特点并举喜欢的具体片段"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "大家都说好"
         },
         {
@@ -6328,7 +6328,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "理由要具体并帮助听众了解书。",
@@ -6382,11 +6382,11 @@
       "prompt": "向喜欢科学的同学推荐自然观察书，重点介绍什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "作者衣服"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "书中的观察实验和自然现象"
         },
         {
@@ -6397,7 +6397,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "根据听众兴趣选择相关内容。",
@@ -6413,7 +6413,7 @@
       "prompt": "推荐稿写完后，哪项修改最有价值？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "增加感叹号"
         },
         {
@@ -6421,7 +6421,7 @@
           "label": "补充具体例子并检查是否适合目标读者"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "删掉理由"
         }
       ],
@@ -6444,22 +6444,22 @@
       "prompt": "从前面观察石塔，主要记录什么？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "内部重量"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "正面看到的宽和高方向轮廓"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "背面颜色"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "正视图表示从正面看到的形状。",
@@ -6475,22 +6475,22 @@
       "prompt": "从上面看石柱呈两行三列排列，俯视图最能表示什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "石柱在地面上的位置和排列"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "石柱颜色"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "石柱高度"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "俯视图相当于从正上方观察。",
@@ -6506,22 +6506,22 @@
       "prompt": "从左面观察建筑，怎样理解左视图？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "建筑用途"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "历史年代"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "从左侧看到的前后与高度关系"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "固定在左侧观察方向。",
@@ -6541,18 +6541,18 @@
           "label": "一个方向包含全部信息"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "三个图只是装饰"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "不同方向提供互补信息"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "每个视图只展示立体的一部分。",
@@ -6599,11 +6599,11 @@
       "prompt": "正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "左列一层、右列两层"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "左列两层、右列一层"
         },
         {
@@ -6614,7 +6614,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先满足高度，再检查占地。",
@@ -6630,22 +6630,22 @@
       "prompt": "只有正视图和俯视图，怎样搭建模型更稳妥？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "随意增加方块"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "先按俯视图定底层，再按正视图补高度并用左视图核对"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只按正视图搭"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先确定占地，再确定高度。",
@@ -6661,11 +6661,11 @@
       "prompt": "模型正视图一致但俯视图不一致，应该？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "检查底层方块位置并按俯视图调整"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "差不多即可"
         },
         {
@@ -6676,7 +6676,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "模型必须符合全部给定视图。",
@@ -6727,18 +6727,18 @@
           "label": "视图一定画错"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "模型必须一样"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "相同视图可能对应不止一种立体组合"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "投影视图不一定唯一确定立体。",
@@ -6754,11 +6754,11 @@
       "prompt": "两种模型都符合三视图，怎样进一步区分？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只看颜色"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "增加侧面、剖面或尺寸信息"
         },
         {
@@ -6769,7 +6769,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "需要更多约束信息。",
@@ -6785,7 +6785,7 @@
       "prompt": "“正视图一样，两个组合体一定一样。”这句话？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "正确，只要颜色相同"
         },
         {
@@ -6793,7 +6793,7 @@
           "label": "不正确，还要检查其他方向视图"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "正确，正视图含全部信息"
         }
       ],
@@ -6878,7 +6878,7 @@
       "prompt": "步道长120米，每天修20米，计划修6天。哪组知识可解决？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只用概率"
         },
         {
@@ -6886,14 +6886,14 @@
           "label": "只用角度"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "乘法、除法和数量关系"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "从总量、每天工作量和天数找关系。",
@@ -6909,11 +6909,11 @@
       "prompt": "整理数学知识，哪种方法最能体现联系？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "用实际问题连接数量关系、运算和图形模型"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "每个公式单独背"
         },
         {
@@ -6924,7 +6924,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "数学知识常在一个问题中共同使用。",
@@ -6944,11 +6944,11 @@
           "label": "找已知条件和问题目标"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "写随机公式"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "猜答案"
         }
       ],
@@ -6975,11 +6975,11 @@
           "label": "分别求两部分面积再相加"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只求最长边"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "把边长直接相加"
         }
       ],
@@ -7064,22 +7064,22 @@
       "prompt": "地砖之间无空隙、不重叠地铺满地面，叫什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "测周长"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "估时间"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "密铺"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "关注是否无缝隙、无重叠。",
@@ -7095,22 +7095,22 @@
       "prompt": "设计密铺图案最重要的条件是什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "所有图形同色"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "必须都是长方形"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "拼接处严密衔接，不留空隙也不重叠"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "检查顶点周围的角能否拼满一周。",
@@ -7126,7 +7126,7 @@
       "prompt": "用正方形和等边三角形设计地面图案，怎样验证密铺？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只数颜色"
         },
         {
@@ -7134,14 +7134,14 @@
           "label": "只看是否漂亮"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "画重复单元并检查边和顶点能否无缝连接"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "重复单元和顶点拼接是重点。",
@@ -7188,22 +7188,22 @@
       "prompt": "直路两端都种树，中间有5个等距间隔，需要几棵树？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "10棵"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "5棵"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "6棵"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "两端都种树时棵数比间隔数多1。",
@@ -7219,22 +7219,22 @@
       "prompt": "小路一侧有8个等长间隔，两端都种树，需要几棵？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "8棵"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "9棵"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "7棵"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "间隔数加1。",
@@ -7250,22 +7250,22 @@
       "prompt": "桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "13盏"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "11盏"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "12盏"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "把灯看作间隔端点，两端都计入。",
@@ -7312,22 +7312,22 @@
       "prompt": "如果文章借这块旧桥牌表达对村民互助的感激，主要运用了什么方式？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "按时间介绍天气"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "借物抒情"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "列数字说明"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "想一想物品是否承载着人物经历和情感。",
@@ -7347,18 +7347,18 @@
           "label": "只列出庆典的时间和地点"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只写庆典有多少张桌子"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "写下旧桥牌上留下的名字，以及它见证的互助经历"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "让物品特点与真实经历、情感联系起来。",
@@ -7374,22 +7374,22 @@
       "prompt": "怎样介绍这盏旧灯笼，才能表达它对村庄的意义？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "写灯笼的样子，再讲它照亮修桥夜晚的经历和自己的感受"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只写灯笼有多重"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只写灯笼的颜色和价格"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先写物品特点，再联系它承载的经历与感情。",
@@ -7409,11 +7409,11 @@
           "label": "借物抒情"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只按顺序列目录"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只说明书的尺寸"
         }
       ],
@@ -7436,7 +7436,7 @@
       "prompt": "如果想突出修复后的桥更稳固，怎样表达更有效？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "写很多与桥无关的天气"
         },
         {
@@ -7444,7 +7444,7 @@
           "label": "抓住桥面和栏杆的差异，把新旧两座桥作具体对比"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只说新桥很好看"
         }
       ],
@@ -7467,11 +7467,11 @@
       "prompt": "怎样写才能突出两个摊位整理情况的不同？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "选取货物摆放和地面干湿等细节，再作适度比较"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只写其中一个摊位很漂亮"
         },
         {
@@ -7482,7 +7482,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先选出能表现同一特点的细节，再比较差异。",
@@ -7498,22 +7498,22 @@
       "prompt": "怎样避免把两支小队写成简单的事项罗列？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "反复说他们都很努力"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "选取代表性动作，比较两队如何应对不同问题"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只写队员衣服的颜色"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "用典型行动和对照突出不同做法及其作用。",
@@ -7560,22 +7560,22 @@
       "prompt": "下面哪组材料最能支持这份报告的中心？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "每个人最喜欢的颜色"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "村民分工修桥、整理集市，并互相照看受损房屋的具体记录"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "村庄附近所有山峰的名称"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "材料要能说明报告的中心，而不是越多越好。",
@@ -7691,22 +7691,22 @@
       "prompt": "要制定大家认可的重建公约，第一步应该怎么做？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "马上由一个人决定"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只听声音最大的人"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "先听取不同意见，并明确共同目标"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "协商不是争输赢，要先听清每个人的理由。",
@@ -7760,22 +7760,22 @@
       "prompt": "怎样把大家的想法变成一份能执行的分工约定？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "让一个人完成所有工作"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "明确共同目标，再商量任务顺序、负责人和完成时间"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "每个人只做自己喜欢的事"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "约定要写清目标、分工和先后顺序。",
@@ -7791,11 +7791,11 @@
       "prompt": "班级公约已经制定，怎样检查它是否合理？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只看字数"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "看规则是否具体、公平、可执行并得到共同认可"
         },
         {
@@ -7806,7 +7806,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "从可执行性和共同认可度检查。",
@@ -7822,22 +7822,22 @@
       "prompt": "计算地毯面积时，2.4×1.5的积通常有几位小数？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "3位"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "1位"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "2位"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "先数两个因数各有几位小数，再把位数相加。",
@@ -7884,22 +7884,22 @@
       "prompt": "这块防雨布能覆盖多少平方米？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "90平方米"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "9平方米"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "0.9平方米"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "用长乘宽，先估算结果应接近4×2.5。",
@@ -7919,18 +7919,18 @@
           "label": "1.8"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "18"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "0.18"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "乘一个小于1的数，结果应比原数小。",
@@ -7950,11 +7950,11 @@
           "label": "约20"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "约200"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "约2"
         }
       ],
@@ -7977,7 +7977,7 @@
       "prompt": "精确计算后，100元预算够不够？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "够，实际只要18元"
         },
         {
@@ -7985,14 +7985,14 @@
           "label": "不够，18.6×5=186元"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "够，18.6×5=93元"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先估算，再算出准确总价与预算比较。",
@@ -8008,11 +8008,11 @@
       "prompt": "先估算再核算，110元够支付这6箱饮水吗？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "不够，约108元一定超过110元"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "够，17.8×6=106.8元"
         },
         {
@@ -8023,7 +8023,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把17.8看成18估算，再计算准确结果。",
@@ -8039,22 +8039,22 @@
       "prompt": "计算结果是0.48×2.1=10.08，怎样判断？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "无法判断"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "合理"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "不合理，结果应约1"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "估算0.5×2约等于1。",
@@ -8070,22 +8070,22 @@
       "prompt": "交换两个因数的位置，积不变，体现什么运算律？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "乘法结合律"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "乘法分配律"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "乘法交换律"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "观察两个算式只是交换了因数的位置。",
@@ -8132,22 +8132,22 @@
       "prompt": "哪种算式能利用乘法分配律简便计算总长度？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "2.8+1.2+3"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "3×(2.8+1.2)"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "3×2.8×1.2"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "两部分的组数相同，可以把相同的因数3提出来。",
@@ -8194,22 +8194,22 @@
       "prompt": "计算这块防水布的面积，应该用哪种运算？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "除法"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "乘法"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "加法"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "长方形面积等于长乘宽，两个长度都是小数。",
@@ -8229,11 +8229,11 @@
           "label": "27.2元"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "272元"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "11.7元"
         }
       ],
@@ -8287,22 +8287,22 @@
       "prompt": "小明买3.2千克苹果，每千克8.5元。总价是多少？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "272元"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "27.2元"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "11.7元"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "总价=单价×数量。",
@@ -8318,11 +8318,11 @@
       "prompt": "7.2÷3中，7.2表示72个十分之一。每份是多少？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "24"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "2.4"
         },
         {
@@ -8333,7 +8333,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把72个十分之一平均分成3份。",
@@ -8349,11 +8349,11 @@
       "prompt": "一根绳长9.6米，平均分成4段，每段多长？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "24米"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "2.4米"
         },
         {
@@ -8364,7 +8364,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "用总长度除以段数。",
@@ -8380,7 +8380,7 @@
       "prompt": "6.3升果汁平均分给3个小组，每组多少升？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "0.21升"
         },
         {
@@ -8388,14 +8388,14 @@
           "label": "21升"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "2.1升"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先按整数除法计算，再确定小数点。",
@@ -8415,18 +8415,18 @@
           "label": "0.42"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "42"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "4.2"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "把8.4平均分成2份。",
@@ -8442,7 +8442,7 @@
       "prompt": "计算4.8÷0.6时，怎样把除数变成整数？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "被除数除以10"
         },
         {
@@ -8450,14 +8450,14 @@
           "label": "只把除数乘10"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "被除数和除数同时乘10"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "商不变性质要求被除数和除数同时乘同一个数。",
@@ -8473,22 +8473,22 @@
       "prompt": "一卷彩带4.2米，每段0.7米，可以剪几段？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "60段"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "6段"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "0.6段"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把两个数同时扩大10倍。",
@@ -8539,11 +8539,11 @@
           "label": "126÷3"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "126÷30"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "12.6÷3"
         }
       ],
@@ -8632,11 +8632,11 @@
           "label": "1.17米"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "1.20米"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "1.16米"
         }
       ],
@@ -8659,22 +8659,22 @@
       "prompt": "商是2.666…，表示每人分到的米数，保留一位小数应写？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "3米"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "2.6米"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "2.7米"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "第三位小数是6，第二位需要进一。",
@@ -8690,22 +8690,22 @@
       "prompt": "1÷3=0.333…，这个小数有什么特点？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "小数部分全是0"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "小数部分某一数字不断重复"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "小数位数有限"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "观察小数部分是否无限重复。",
@@ -8752,22 +8752,22 @@
       "prompt": "把2÷11写成小数，商会出现重复数字。应怎样描述？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "循环小数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "整数"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "有限小数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "判断小数是否无限且有规律地重复。",
@@ -8783,22 +8783,22 @@
       "prompt": "0.125与0.666…相比，哪项正确？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "0.125是有限小数，0.666…是循环小数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "两者都是循环小数"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "两者都是有限小数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "比较小数位数是否结束或重复。",
@@ -8814,22 +8814,22 @@
       "prompt": "用计算器计算1÷9、2÷9、3÷9，观察商有什么规律？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "商都相同"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "商都是有限小数"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "小数部分分别重复1、2、3"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "观察循环节的变化。",
@@ -8845,11 +8845,11 @@
       "prompt": "计算1÷11、2÷11、3÷11，怎样记录发现？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "记录循环节并比较它们之间的关系"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只记最后一位"
         },
         {
@@ -8860,7 +8860,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用表格记录被除数和循环节。",
@@ -8880,11 +8880,11 @@
           "label": "分子每增加1，循环数字也增加1"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "所有商都等于1"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "结果随机变化"
         }
       ],
@@ -14106,22 +14106,22 @@
       "prompt": "观察并理解：一个积木塔从正面看三列高度为2、1、2，从左面看两列高度为2、2。若要知道每个底层格子是否放了积木，还缺少哪个视图？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "上面视图，确定底层哪些位置被占据"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只看正面，因为正面已经显示全部方块"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只看左面，因为左面可以代替其他方向"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
@@ -14141,11 +14141,11 @@
           "label": "上面视图，确定底层哪些位置被占据"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只看左面，因为左面可以代替其他方向"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只看正面，因为正面已经显示全部方块"
         }
       ],
@@ -14172,18 +14172,18 @@
           "label": "只看正面，因为正面已经显示全部方块"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "上面视图，确定底层哪些位置被占据"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只看左面，因为左面可以代替其他方向"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
@@ -14199,11 +14199,11 @@
       "prompt": "延迟复习：先回想方法，再完成：修复后的石像从正面看三列高度为2、2、1，从左面看两列高度为2、2。想确定方块在底面上的具体位置，应查看哪个视图？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "上面视图，确定底层哪些位置被占据"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只看左面，因为左面可以代替其他方向"
         },
         {
@@ -14214,7 +14214,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
@@ -14230,11 +14230,11 @@
       "prompt": "观察并理解：上面视图中第一行第1、2格有方块，第二行只有第1格有方块；正面看第一列最高2层、第二列最高1层。哪种摆法同时符合两个视图？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "三个占位格都摆2层"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "第一行第1格摆2层、第2格摆1层，第二行第1格摆1层"
         },
         {
@@ -14245,7 +14245,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
@@ -14261,11 +14261,11 @@
       "prompt": "把方法用于新情境：仓库底面是2×2格：第一行只有第1格占用，第二行第1、2格都占用；正面看第1列最高1层、第2列最高2层。哪种摆法符合信息？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "第一行第1格2层，第二行第1格1层、第2格1层"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "第一行第1格1层，第二行第1格1层、第2格2层"
         },
         {
@@ -14276,7 +14276,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
@@ -14296,11 +14296,11 @@
           "label": "第一行第2格1层，第二行第1格1层、第2格2层"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "三个占位格都摆2层"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "第一行第1格1层，第二行第1格1层、第2格2层"
         }
       ],
@@ -14323,22 +14323,22 @@
       "prompt": "延迟复习：先回想方法，再完成：石阵底面是2×2格：第一行第1、2格占用，第二行只有第2格占用；正面看第1列最高2层、第2列最高1层。哪种摆法符合信息？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "第一行第1格1层、第2格2层，第二行第2格1层"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "三个占位格都摆2层"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "第一行第1格2层、第2格1层，第二行第2格1层"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
@@ -14358,18 +14358,18 @@
           "label": "只再看一次正面"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "上面视图或具体位置的占位信息"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只知道组合体用了相同数量的方块"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
@@ -14447,7 +14447,7 @@
       "prompt": "延迟复习：先回想方法，再完成：两个展台从正面和左面看起来完全一样，但观察者怀疑内部位置不同。哪一种补充观察最能排除这种可能？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "上面视图或具体位置的占位信息"
         },
         {
@@ -14455,14 +14455,14 @@
           "label": "只知道组合体用了相同数量的方块"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只再看一次正面"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
@@ -14550,18 +14550,18 @@
           "label": "只要各位数字和是5的倍数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "末位必须是0"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "末位是偶数就一定同时能被2和5整除"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
@@ -14577,7 +14577,7 @@
       "prompt": "把方法用于新情境：仓库编号315需要快速判断能否同时被2和5整除。哪种判断正确？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只要各位数字和是5的倍数"
         },
         {
@@ -14585,7 +14585,7 @@
           "label": "末位必须是0"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "末位是偶数就一定同时能被2和5整除"
         }
       ],
@@ -14608,7 +14608,7 @@
       "prompt": "独立迁移挑战：仓库编号472需要快速判断能否同时被2和5整除。哪种判断正确？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "末位是偶数就一定同时能被2和5整除"
         },
         {
@@ -14616,14 +14616,14 @@
           "label": "只要各位数字和是5的倍数"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "末位必须是0"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
@@ -14639,22 +14639,22 @@
       "prompt": "延迟复习：先回想方法，再完成：仓库编号580需要快速判断能否同时被2和5整除。哪种判断正确？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "末位是偶数就一定同时能被2和5整除"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "末位必须是0"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "只要各位数字和是5的倍数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
@@ -14670,22 +14670,22 @@
       "prompt": "观察并理解：123各数位上的数字和是6。它能被3整除吗？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "只看个位数字就能判断"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只看百位数字就能判断"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "能，因为数位和能被3整除"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
@@ -14701,22 +14701,22 @@
       "prompt": "把方法用于新情境：246各数位上的数字和是12。它能被3整除吗？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "只看个位数字就能判断"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "只看百位数字就能判断"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "能，因为数位和能被3整除"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
@@ -14736,18 +14736,18 @@
           "label": "只看个位数字就能判断"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "不能，因为数位和不能被3整除"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "只看百位数字就能判断"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
@@ -14763,11 +14763,11 @@
       "prompt": "延迟复习：先回想方法，再完成：417各数位上的数字和是12。它能被3整除吗？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "能，因为数位和能被3整除"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "只看百位数字就能判断"
         },
         {
@@ -14778,7 +14778,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
@@ -14825,22 +14825,22 @@
       "prompt": "把方法用于新情境：33除了1和它本身以外还有其他正因数吗？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "合数，除了1和它本身还有其他正因数"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "质数，因为它是奇数"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "合数，因为它是偶数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
@@ -14856,11 +14856,11 @@
       "prompt": "独立迁移挑战：41除了1和它本身以外还有其他正因数吗？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "质数，只有1和它本身两个正因数"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "合数，因为它是偶数"
         },
         {
@@ -14871,7 +14871,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
@@ -14887,11 +14887,11 @@
       "prompt": "延迟复习：先回想方法，再完成：51除了1和它本身以外还有其他正因数吗？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "质数，因为它是奇数"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "合数，除了1和它本身还有其他正因数"
         },
         {
@@ -14902,7 +14902,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
@@ -14922,11 +14922,11 @@
           "label": "奇数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "无法判断"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "偶数"
         }
       ],
@@ -14949,11 +14949,11 @@
       "prompt": "把方法用于新情境：补给箱编号21与6相加，21是奇数、6是偶数。和是奇数还是偶数？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "奇数"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "偶数"
         },
         {
@@ -14964,7 +14964,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用几个奇数和偶数举例，观察个位变化。",
@@ -14980,22 +14980,22 @@
       "prompt": "独立迁移挑战：两支队伍人数分别为35人和12人。总人数的奇偶性是什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "奇数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "偶数"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "无法判断"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用几个奇数和偶数举例，观察个位变化。",
@@ -15015,11 +15015,11 @@
           "label": "奇数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "偶数"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "无法判断"
         }
       ],
@@ -15073,7 +15073,7 @@
       "prompt": "把方法用于新情境：木匠做了一个正方体骰子模型。这个正方体有多少个面、多少条棱和多少个顶点？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "8个面、12条棱、6个顶点"
         },
         {
@@ -15081,7 +15081,7 @@
           "label": "6个面、12条棱、8个顶点"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "6个面、8条棱、12个顶点"
         }
       ],
@@ -15108,11 +15108,11 @@
           "label": "6个面、12条棱、8个顶点"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "6个面、8条棱、12个顶点"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "8个面、12条棱、6个顶点"
         }
       ],
@@ -15135,11 +15135,11 @@
       "prompt": "延迟复习：先回想方法，再完成：仓库里一个长方体储物箱被转了方向。转动不会改变它的结构，它仍有多少个面、多少条棱和多少个顶点？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "6个面、8条棱、12个顶点"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "8个面、12条棱、6个顶点"
         },
         {
@@ -15438,22 +15438,22 @@
       "prompt": "观察并理解：一只运动水壶标注可装600毫升水。描述它能装多少液体时，应该使用哪个量？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "表面积；用平方厘米表示"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "容积；液体容量常用升和毫升表示"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "体积；只能用立方米表示"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
@@ -15473,18 +15473,18 @@
           "label": "体积；只能用立方米表示"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "容积；液体容量常用升和毫升表示"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "表面积；用平方厘米表示"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
@@ -15500,22 +15500,22 @@
       "prompt": "独立迁移挑战：两个瓶子的外形大小不同，比较它们各自能装多少饮料，应该比较哪个量？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "容积；液体容量常用升和毫升表示"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "体积；只能用立方米表示"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "表面积；用平方厘米表示"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
@@ -15531,22 +15531,22 @@
       "prompt": "延迟复习：先回想方法，再完成：药瓶标签写着容量250毫升。这里的“容量”对应哪个数学概念？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "表面积；用平方厘米表示"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "容积；液体容量常用升和毫升表示"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "体积；只能用立方米表示"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
@@ -15797,22 +15797,22 @@
       "prompt": "把方法用于新情境：把7个同样大小的饼平均分给9个人，每人分得多少个饼？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "7/9"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "9/7"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "16/9"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
@@ -15828,11 +15828,11 @@
       "prompt": "独立迁移挑战：把9个同样大小的饼平均分给12个人，每人分得多少个饼？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "9/12"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "21/12"
         },
         {
@@ -15843,7 +15843,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
@@ -15894,18 +15894,18 @@
           "label": "一定小于1"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "假分数，大于1"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "分子和分母相等才是真分数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
@@ -15952,22 +15952,22 @@
       "prompt": "独立迁移挑战：分数5/8属于哪一类？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "一定小于1"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "分子和分母相等才是真分数"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "真分数，小于1"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
@@ -15983,22 +15983,22 @@
       "prompt": "延迟复习：先回想方法，再完成：分数9/9属于哪一类？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "分子和分母相等才是真分数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "假分数，等于1"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "一定小于1"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
@@ -16150,11 +16150,11 @@
       "prompt": "观察并理解：把18/24约分成最简分数，结果是哪一个？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "7/14"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "9/12"
         },
         {
@@ -16185,18 +16185,18 @@
           "label": "7/14"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "9/12"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "3/5"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "找分子和分母的最大公因数，再同时除以它。",
@@ -16212,22 +16212,22 @@
       "prompt": "独立迁移挑战：把21/28约分成最简分数，结果是哪一个？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "7/14"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "3/4"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "9/12"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "找分子和分母的最大公因数，再同时除以它。",
@@ -16373,7 +16373,7 @@
       "prompt": "把方法用于新情境：比较3/4和5/8，哪一个分数较大？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "3/4"
         },
         {
@@ -16381,14 +16381,14 @@
           "label": "两个分数一样大"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "5/8"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "先通分成同分母分数，再比较分子。",
@@ -16404,7 +16404,7 @@
       "prompt": "独立迁移挑战：比较2/3和3/5，哪一个分数较大？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "3/5"
         },
         {
@@ -16412,7 +16412,7 @@
           "label": "2/3"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "两个分数一样大"
         }
       ],
@@ -16435,22 +16435,22 @@
       "prompt": "延迟复习：先回想方法，再完成：比较5/12和3/8，哪一个分数较大？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "3/8"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "两个分数一样大"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "5/12"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "先通分成同分母分数，再比较分子。",
@@ -16466,22 +16466,22 @@
       "prompt": "观察并理解：小数0.75化成最简分数，结果是哪一个？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "4/10"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "3/4"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "75/100"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "先写成分母为10、100或1000的分数，再约分。",
@@ -16497,22 +16497,22 @@
       "prompt": "把方法用于新情境：小数0.4化成最简分数，结果是哪一个？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "2/5"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "75/100"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "4/10"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先写成分母为10、100或1000的分数，再约分。",
@@ -16528,11 +16528,11 @@
       "prompt": "独立迁移挑战：小数0.625化成最简分数，结果是哪一个？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "75/100"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "5/8"
         },
         {
@@ -16543,7 +16543,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先写成分母为10、100或1000的分数，再约分。",
@@ -16563,18 +16563,18 @@
           "label": "75/100"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "1/5"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "4/10"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "先写成分母为10、100或1000的分数，再约分。",
@@ -16590,22 +16590,22 @@
       "prompt": "观察并理解：风车叶片绕中心顺时针转过90°。怎样准确描述这次运动？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "逆时针转过180°"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "沿直线平移"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "顺时针转过90°"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "旋转要同时说明固定点、方向和角度。",
@@ -16625,18 +16625,18 @@
           "label": "顺时针转过180°"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "逆时针转过90°"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "逆时针转过180°"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "旋转要同时说明固定点、方向和角度。",
@@ -16687,18 +16687,18 @@
           "label": "顺时针转过90°"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "逆时针转过90°"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "逆时针转过180°"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "旋转要同时说明固定点、方向和角度。",
@@ -16714,22 +16714,22 @@
       "prompt": "观察并理解：方格纸上点P在旋转中心右2格、上1格。绕中心顺时针转90°后，P在哪里？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "左2格、下1格"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "右1格、下2格"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "左1格、上2格"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "把点到中心的横向和纵向距离交换，再按顺时针方向确定位置。",
@@ -16745,7 +16745,7 @@
       "prompt": "把方法用于新情境：点Q在旋转中心左3格、上2格。绕中心顺时针转90°后，Q应到哪里？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "右3格、下2格"
         },
         {
@@ -16753,7 +16753,7 @@
           "label": "右2格、上3格"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "左2格、下3格"
         }
       ],
@@ -16776,22 +16776,22 @@
       "prompt": "独立迁移挑战：点R在旋转中心右1格、下4格。绕中心逆时针转90°后，R应到哪里？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "左4格、下1格"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "右1格、上4格"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "右4格、上1格"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "把点到中心的横向和纵向距离交换，再按顺时针方向确定位置。",
@@ -16838,11 +16838,11 @@
       "prompt": "观察并理解：一块三角形拼片绕固定点旋转90°后，哪项性质一定保持不变？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "图形的形状和大小，且每个点到旋转中心的距离不变"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "图形一定移动到原位置的右边"
         },
         {
@@ -16853,7 +16853,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "旋转会改变方向和位置，但不会拉伸或压缩图形。",
@@ -16869,22 +16869,22 @@
       "prompt": "把方法用于新情境：展览徽章绕中心旋转180°，虽然朝向改变，哪项性质不会改变？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "图形朝向和每个点的坐标都不变"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "图形一定移动到原位置的右边"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "图形的形状和大小，且每个点到旋转中心的距离不变"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "旋转会改变方向和位置，但不会拉伸或压缩图形。",
@@ -16900,7 +16900,7 @@
       "prompt": "独立迁移挑战：点A绕固定中心旋转到点A′。关于A和A′，哪项距离关系一定成立？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "点A和点A′到旋转中心的距离相等"
         },
         {
@@ -16908,14 +16908,14 @@
           "label": "点A′到旋转中心的距离比点A更近"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "点A′到旋转中心的距离比点A更远"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "旋转会改变方向和位置，但不会拉伸或压缩图形。",
@@ -16931,22 +16931,22 @@
       "prompt": "延迟复习：先回想方法，再完成：一个不规则图案绕中心转过270°后，哪项描述仍然正确？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "图形朝向和每个点的坐标都不变"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "图形一定移动到原位置的右边"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "图形的形状和大小，且每个点到旋转中心的距离不变"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "旋转会改变方向和位置，但不会拉伸或压缩图形。",
@@ -16962,7 +16962,7 @@
       "prompt": "观察并理解：设计四叶风车图案，四片叶子要围绕同一个中心均匀分布，最合适的做法是什么？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "每次只向右平移相同距离"
         },
         {
@@ -16970,14 +16970,14 @@
           "label": "每次随意改变中心和角度"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "围绕同一中心按固定角度重复旋转"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "固定中心和一致的角度间隔能形成规律。",
@@ -16997,18 +16997,18 @@
           "label": "每次随意改变中心和角度"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "围绕同一中心按固定角度重复旋转"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "每次只向右平移相同距离"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "固定中心和一致的角度间隔能形成规律。",
@@ -17024,7 +17024,7 @@
       "prompt": "独立迁移挑战：一枚标志由六个相同图案围绕中心组成。要让它们均匀分布，应该怎样旋转复制？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "每次随意改变中心和角度"
         },
         {
@@ -17032,7 +17032,7 @@
           "label": "围绕同一中心按固定角度重复旋转"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "每次只向右平移相同距离"
         }
       ],
@@ -17055,22 +17055,22 @@
       "prompt": "延迟复习：先回想方法，再完成：设计一个具有旋转规律的窗花，怎样保证每次复制都围绕同一中心保持相同角度间隔？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "每次只向右平移相同距离"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "围绕同一中心按固定角度重复旋转"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "每次随意改变中心和角度"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "固定中心和一致的角度间隔能形成规律。",
@@ -17090,18 +17090,18 @@
           "label": "5/14"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "5/7"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "1/2"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "分母相同，分数单位相同，只把分子相加或相减，分母不变。",
@@ -17148,22 +17148,22 @@
       "prompt": "独立迁移挑战：计算5/9-2/9，结果是多少？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "5/14"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "1/2"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "1/3"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "分母相同，分数单位相同，只把分子相加或相减，分母不变。",
@@ -17179,11 +17179,11 @@
       "prompt": "延迟复习：先回想方法，再完成：计算7/10-3/10，结果是多少？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "1/2"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "5/14"
         },
         {
@@ -17210,11 +17210,11 @@
       "prompt": "观察并理解：计算1/2+1/3，结果是多少？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "5/6"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "1/2"
         },
         {
@@ -17225,7 +17225,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先找分母的最小公倍数通分，再按同分母分数加减。",
@@ -17272,7 +17272,7 @@
       "prompt": "独立迁移挑战：计算2/3+1/4，结果是多少？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "11/12"
         },
         {
@@ -17280,14 +17280,14 @@
           "label": "1/2"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "2/5"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "先找分母的最小公倍数通分，再按同分母分数加减。",
@@ -17303,22 +17303,22 @@
       "prompt": "延迟复习：先回想方法，再完成：计算5/6-1/4，结果是多少？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "7/12"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "2/5"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "1/2"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先找分母的最小公倍数通分，再按同分母分数加减。",
@@ -17338,11 +17338,11 @@
           "label": "2/3"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "5/6"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "1/3"
         }
       ],
@@ -17365,11 +17365,11 @@
       "prompt": "把方法用于新情境：按运算顺序计算3/4-1/4+1/2，结果是多少？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "5/6"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "1/3"
         },
         {
@@ -17431,11 +17431,11 @@
           "label": "1"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "5/6"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "1/3"
         }
       ],
@@ -17458,7 +17458,7 @@
       "prompt": "观察并理解：一桶水原有3/4桶，用去1/3桶，还剩多少桶？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "5/12"
         },
         {
@@ -17466,14 +17466,14 @@
           "label": "2/3"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "1/4"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "剩余量=原有量-用去量，先通分再相减。",
@@ -17493,18 +17493,18 @@
           "label": "2/3"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "1/4"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "1/3"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "剩余量=原有量-用去量，先通分再相减。",
@@ -17520,7 +17520,7 @@
       "prompt": "独立迁移挑战：一桶水原有7/8桶，用去3/8桶，还剩多少桶？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "2/3"
         },
         {
@@ -17528,14 +17528,14 @@
           "label": "1/4"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "1/2"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "剩余量=原有量-用去量，先通分再相减。",
@@ -17722,11 +17722,11 @@
           "label": "5升"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "刻度间距不相等"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "10升"
         }
       ],
@@ -17811,22 +17811,22 @@
       "prompt": "延迟复习：先回想方法，再完成：一周降雨量记录为0、20、40、60毫米。要清楚绘制折线图，纵轴每一大格应表示多少毫米？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "刻度间距逐渐增大"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "10毫米"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "每一大格表示20毫米"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "折线统计图的刻度要等距，数据间隔相同就使用相同的刻度单位。",
@@ -17935,22 +17935,22 @@
       "prompt": "延迟复习：先回想方法，再完成：两条线路客流：东线从20升到28，西线从15升到19。哪条线路增加更多？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "西线，增加4"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "两条相同"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "东线，增加8"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "分别用末值减初值，再比较变化量。",
@@ -17966,22 +17966,22 @@
       "prompt": "观察并理解：某设备四天读数为3、6、8、9。哪项判断最符合数据？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "数据先下降再上升"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "整体上升，后两天增幅逐渐变小"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "每天增加相同数量"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "比较相邻数据的变化量，不只看最后一个数。",
@@ -17997,22 +17997,22 @@
       "prompt": "把方法用于新情境：水库水位四天为8、7、5、6。哪项判断有数据依据？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "水位始终不变"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "水位一直上升"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "先下降，最后一天略有回升"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "比较相邻数据的变化量，不只看最后一个数。",
@@ -18059,22 +18059,22 @@
       "prompt": "延迟复习：先回想方法，再完成：信号强度四次记录为9、7、4、3。哪项判断最有依据？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "每次下降数量相同"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "整体下降，最后一次下降幅度较小"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "整体持续上升"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "比较相邻数据的变化量，不只看最后一个数。",
@@ -18090,22 +18090,22 @@
       "prompt": "观察并理解：天平实验要找出一枚偏重的晶石。开始前，哪项已知条件最重要？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "确定晶石摆放顺序"
         },
         {
-          "id": "a",
+          "id": "b",
           "label": "确定次品偏重"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "确定晶石颜色"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先确认次品数量、轻重是否已知，以及天平能提供哪些结果。",
@@ -18121,22 +18121,22 @@
       "prompt": "把方法用于新情境：一批电池中有一节次品，但它可能偏轻也可能偏重。制定方案前必须先明确什么？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "次品轻重是否已知"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "电池外壳颜色"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "电池的品牌"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先确认次品数量、轻重是否已知，以及天平能提供哪些结果。",
@@ -18156,18 +18156,18 @@
           "label": "零件编号顺序"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "次品可能偏轻、偏重还是轻重未知"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "零件的颜色"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "先确认次品数量、轻重是否已知，以及天平能提供哪些结果。",
@@ -18187,11 +18187,11 @@
           "label": "次品轻重是否已知"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "砝码放在左盘还是右盘"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "砝码的颜色"
         }
       ],
@@ -18214,22 +18214,22 @@
       "prompt": "观察并理解：12枚晶石中有1枚偏重。第一次称量怎样分组，能最快缩小范围？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "分成一组11枚和一组1枚"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "每次只称1枚"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "分成3组，每组4枚，先称两组"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "天平有左重、右重、平衡三种结果，三等分能充分利用这三种可能。",
@@ -18280,11 +18280,11 @@
           "label": "分成3组，每组5枚"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "分成两组，一组7枚一组8枚"
         },
         {
-          "id": "b",
+          "id": "c",
           "label": "分成一组14枚和一组1枚"
         }
       ],
@@ -18406,22 +18406,22 @@
       "prompt": "观察并理解：27枚晶石中有1枚偏重，且已知偏重。哪种第一次称量最能平均分配可能性？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "分成一组26枚和一组1枚"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "随意取两组，数量不必接近"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "分成3组，每组9枚，称其中两组"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "三等分能让天平的三种结果都对应相近大小的候选范围。",
@@ -18437,22 +18437,22 @@
       "prompt": "把方法用于新情境：12个零件中有1个偏轻，已知偏轻。比较方案时，哪种更容易快速缩小范围？",
       "choices": [
         {
-          "id": "b",
+          "id": "a",
           "label": "分成3组，每组4个，先称两组"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "每次随意拿几件称量"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "每次只称1个和其余11个"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "三等分能让天平的三种结果都对应相近大小的候选范围。",
@@ -18468,7 +18468,7 @@
       "prompt": "独立迁移挑战：15枚晶石中有1枚偏重，已知偏重。为了让一次称量产生尽可能均衡的结果，应采用哪种方案？",
       "choices": [
         {
-          "id": "c",
+          "id": "a",
           "label": "分成3组，每组5枚，先称两组"
         },
         {
@@ -18476,14 +18476,14 @@
           "label": "逐枚与标准晶石比较"
         },
         {
-          "id": "a",
+          "id": "c",
           "label": "分成两组，一组7枚一组8枚"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "三等分能让天平的三种结果都对应相近大小的候选范围。",
