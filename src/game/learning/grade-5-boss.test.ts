@@ -243,3 +243,18 @@ describe("Second-semester chapter Boss assessments", () => {
     }
   });
 });
+
+describe("Chapter 5 Signal Sentinel assessment content", () => {
+  it("provides application and transfer assessments for every Chapter 5 objective", () => {
+    const ids = [...new Set(campaign.chapters.find(ch => ch.id === "ch5")!.quests.flatMap(q => q.activityObjectiveIds ?? []))];
+    const items = exercises.filter(e => e.id.startsWith("ch5-boss-"));
+    expect(items).toHaveLength(ids.length * 2);
+    for (const id of ids) {
+      const variants = items.filter(e => e.objectiveId === id);
+      expect(variants).toHaveLength(2);
+      expect(variants.map(e => e.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants.find(e => e.assessmentDifficulty === "basic")?.phase).toBe("apply");
+      expect(variants.find(e => e.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
+    }
+  });
+});
