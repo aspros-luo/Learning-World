@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import starterPack from "./grade-5-starter.json";
+import curriculum from "../content/curriculum/grade-5.json";
 import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
 import { resolveBossAssessmentPool } from "./boss-assessment";
@@ -15,6 +16,7 @@ describe("Boss prompt and response alignment", () => {
     for (const exercise of exercises) {
       expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
       expect(exercise.prompt, exercise.id).not.toContain("。。");
+      expect(exercise.prompt, exercise.id).not.toContain("？。");
       expect(exercise.prompt, exercise.id).not.toContain("请写出关键步骤，并用估算、代入或逆向检查验证结果");
       expect(exercise.prompt, exercise.id).not.toContain("请引用至少两处材料信息");
       if (exercise.answer.kind === "text" && !(exercise.answer.accepted?.length)) {
@@ -25,6 +27,31 @@ describe("Boss prompt and response alignment", () => {
 });
 
 describe("Chapter 1 Boss assessment content", () => {
+  it("uses the same task-specific self-review criteria for second-semester Boss responses", () => {
+    const objectiveIds = new Set(
+      curriculum.subjects.find((subject) => subject.id === "chinese")!.units
+        .filter((unit) => unit.volume === "second")
+        .flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
+    );
+    const lessonRubrics = new Map(
+      starterPack.exercises
+        .filter((exercise) => objectiveIds.has(exercise.objectiveId) && exercise.responseRubric)
+        .map((exercise) => [exercise.objectiveId, exercise.responseRubric]),
+    );
+    const responses = exercises.filter((exercise) =>
+      objectiveIds.has(exercise.objectiveId)
+      && exercise.answer.kind === "text"
+      && !(exercise.answer.accepted?.length),
+    );
+    expect(responses.length).toBeGreaterThan(0);
+    for (const exercise of responses) {
+      const lessonRubric = lessonRubrics.get(exercise.objectiveId)!;
+      expect(exercise.responseRubric?.criteria, exercise.id).toEqual(lessonRubric.criteria);
+      expect(exercise.responseRubric?.exemplar, exercise.id).toBe(lessonRubric.exemplar);
+      expect(exercise.responseRubric?.intro, exercise.id).toBe(lessonRubric.intro);
+    }
+  });
+
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
     expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(530);
