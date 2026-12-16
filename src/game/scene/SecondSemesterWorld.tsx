@@ -108,7 +108,7 @@ export function SecondSemesterWorld({ chapterId }: { chapterId: "ch6" | "ch7" | 
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const progress = profile?.campaignProgress ?? initialCampaignProgress;
   const nextQuest = getNextCampaignQuest(progress);
-  const positions = SECOND_SEMESTER_NPCS[chapterId];
+  const positions = SECOND_SEMESTER_NPCS[chapterId] as unknown as Record<string, { x: number; z: number; rot: number }>;
   const style = CHAPTER_STYLE[chapterId];
   return (
     <group>
