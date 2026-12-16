@@ -178,8 +178,7 @@
                   "enum": [
                     "chinese",
                     "math",
-                    "english",
-                    "integrated"
+                    "english"
                   ]
                 },
                 "title": {
