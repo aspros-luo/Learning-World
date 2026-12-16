@@ -652,7 +652,7 @@ export function LearningStudio() {
                       <div className="mt-2 flex items-center justify-between text-xs">
                         <span>⚡ {battleProgress.combo} 连击</span>
                         <span>能量 {battleProgress.energy}/100 · 护盾 {battleProgress.shieldCharges}</span>
-                        <span>目标 {battleProgress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</span>
+                        <span>已完成评估目标 {battleProgress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</span>
                       </div>
                       <div className="mt-2 grid grid-cols-3 gap-1">
                         {(Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][]).map(([id, skill]) => (
