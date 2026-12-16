@@ -1,4 +1,4 @@
-import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
+import { getCampaignQuestsForChapter, getQuestObjectiveIds } from "../content/campaigns/runtime";
 import type { LearningPhase, Subject } from "../learning/types";
 
 export type BossTier = "chapter" | "final";
@@ -534,6 +534,11 @@ export function recordCorrectBattleAnswer(
   if (!progress.activeBossId || progress.bossHealth <= 0) return { progress, feedback: null };
   const boss = getBoss(progress.activeBossId);
   if (!boss || (boss.requiredPhase && phase !== boss.requiredPhase)) return { progress, feedback: null };
+  const assessmentChapters = boss.assessmentChapterIds ?? [boss.chapterId];
+  const objectiveOwner = assessmentChapters
+    .flatMap(getCampaignQuestsForChapter)
+    .find((quest) => getQuestObjectiveIds(quest).includes(objectiveId));
+  if (!objectiveOwner || objectiveOwner.subject !== subject) return { progress, feedback: null };
   if (progress.completedObjectiveIds.includes(objectiveId)) {
     return {
       progress,
