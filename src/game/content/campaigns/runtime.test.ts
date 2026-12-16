@@ -223,7 +223,7 @@ describe("campaign runtime", () => {
   it("requires all mainline tasks and a defeated chapter Boss before unlocking the next chapter", () => {
     const completed = {
       ...markCampaignBridgeCrossed(initialCampaignProgress),
-      completedQuestIds: getCampaignQuests().map((quest) => quest.id),
+      completedQuestIds: getCampaignChapterIds().flatMap(getCampaignQuestsForChapter).map((quest) => quest.id),
     };
     expect(isChapterComplete(completed, "ch1")).toBe(false);
     expect(isChapterUnlocked(completed, "ch2")).toBe(false);
