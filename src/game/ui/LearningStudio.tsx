@@ -206,6 +206,90 @@ function CityGeometryWorkbench({ objectiveId }: { objectiveId: string }) {
   );
 }
 
+type SolidView = "front" | "left" | "top";
+
+function SolidViewWorkbench({ objectiveId }: { objectiveId: string }) {
+  const [view, setView] = useState<SolidView>("front");
+  const [variant, setVariant] = useState<"a" | "b">("a");
+  useEffect(() => {
+    setView("front");
+    setVariant("a");
+  }, [objectiveId]);
+
+  const stacks: number[][] = objectiveId === "ma5-u9-kp01"
+    ? [[2, 1, 2], [2, 0, 0]]
+    : objectiveId === "ma5-u9-kp03"
+      ? variant === "a" ? [[2, 0], [0, 2]] : [[0, 2], [2, 0]]
+      : [[2, 1], [1, 0]];
+  const columns = stacks[0]?.length ?? 0;
+  const projection = view === "front"
+    ? Array.from({ length: columns }, (_, column) => Math.max(...stacks.map((row) => row[column] ?? 0)))
+    : stacks.map((row) => Math.max(...row));
+
+  return (
+    <section className="mt-4 rounded-2xl border border-border bg-muted/40 p-3" data-testid="solid-view-workbench">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-bold">🧊 三视图观察台</h4>
+        <span className="text-xs text-muted-foreground">切换观察方向</span>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {(["front", "left", "top"] as const).map((direction) => (
+          <button
+            key={direction}
+            type="button"
+            className={view === direction ? "btn-primary" : "btn-secondary"}
+            aria-pressed={view === direction}
+            onClick={() => setView(direction)}
+          >
+            {direction === "front" ? "正面" : direction === "left" ? "左面" : "上面"}
+          </button>
+        ))}
+        {objectiveId === "ma5-u9-kp03" && (
+          <>
+            <button type="button" className={variant === "a" ? "btn-primary" : "btn-secondary"} aria-pressed={variant === "a"} onClick={() => setVariant("a")}>方案 A</button>
+            <button type="button" className={variant === "b" ? "btn-primary" : "btn-secondary"} aria-pressed={variant === "b"} onClick={() => setVariant("b")}>方案 B</button>
+          </>
+        )}
+      </div>
+      {view === "top" ? (
+        <div className="mt-3 inline-grid gap-2 rounded-xl bg-background p-3" style={{ gridTemplateColumns: `repeat(${columns}, minmax(3.5rem, 1fr))` }}>
+          {stacks.flatMap((row, rowIndex) => row.map((height, columnIndex) => (
+            <div
+              key={`${rowIndex}-${columnIndex}`}
+              className={height > 0 ? "grid h-12 min-w-14 place-items-center rounded-lg border-2 border-primary bg-primary/15 text-sm font-bold" : "grid h-12 min-w-14 place-items-center rounded-lg border border-dashed border-border text-xs text-muted-foreground"}
+            >
+              {height > 0 ? "有方块" : "空位"}
+            </div>
+          )))}
+        </div>
+      ) : (
+        <div className="mt-3 flex h-36 items-end justify-center gap-4 rounded-xl bg-background p-3">
+          {projection.map((height, index) => (
+            <div key={index} className="flex h-full min-w-12 flex-1 flex-col items-center justify-end gap-1">
+              <div className="flex flex-col-reverse gap-1">
+                {Array.from({ length: height }, (_, blockIndex) => (
+                  <div key={blockIndex} className="h-6 w-10 rounded border border-primary/50 bg-primary/20 shadow-sm" />
+                ))}
+              </div>
+              <span className="text-xs text-muted-foreground">{view === "front" ? `第${index + 1}列` : `第${index + 1}行`}</span>
+              <span className="text-xs font-semibold">{height} 层</span>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="mt-3 text-sm text-muted-foreground">
+        {objectiveId === "ma5-u9-kp03"
+          ? "观察方案 A 和 B：正面、左面的高度轮廓相同，但上面视图中的占位不同。两个方向的轮廓不能保证摆法唯一。"
+          : view === "front"
+            ? "正面视图只记录每一列能看到的最高层，不显示前后位置。"
+            : view === "left"
+              ? "左面视图只记录每一行能看到的最高层，也不能显示底面每个位置。"
+              : "上面视图显示底面占位。把它与正面、左面高度信息合起来，才能更完整地还原组合体。"}
+      </p>
+    </section>
+  );
+}
+
 export function LearningStudio() {
   const [open, setOpen] = useState(false);
   const [subject, setSubject] = useState<Subject>("math");
@@ -708,6 +792,9 @@ export function LearningStudio() {
                   )}
                   {exercise.objectiveId.startsWith("ma5-u6-") && (activeQuest?.id.startsWith("ch3-") || activeBoss?.chapterId === "ch3") && (
                     <CityGeometryWorkbench objectiveId={exercise.objectiveId} />
+                  )}
+                  {exercise.objectiveId.startsWith("ma5-u9-") && (
+                    <SolidViewWorkbench objectiveId={exercise.objectiveId} />
                   )}
                   <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
