@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
-  checkAnswer, initialProgress,
+  checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN, SECOND_SEMESTER_SPAWNS } from "./sim/world";
@@ -236,8 +236,8 @@ export const useGame = create<GameState>()(
         if (s.stage !== "clue") return;
         const res = checkAnswer(raw, s.wrongAttempts);
         if (res.correct) {
-          const tutorialProgress = useProfiles.getState().completeTutorialChallenge();
-          set({ ...tutorialProgress, feedback: res, mathOpen: false, celebrate: true });
+          useProfiles.getState().setTutorialStage("solved");
+          set({ ...completeChallenge(s), feedback: res, mathOpen: false, celebrate: true });
         } else {
           const counts = /^\d/.test(raw.trim());
           const wrongAttempts = counts ? s.wrongAttempts + 1 : s.wrongAttempts;
@@ -285,9 +285,6 @@ export const useGame = create<GameState>()(
           profileState.setTutorialProgress({
             ...initialLearnerTutorialProgress,
             stage: activeProfile.campaignProgress.crossedBridge ? "solved" : saved.stage ?? fallback.stage,
-            xp: saved.xp ?? fallback.xp,
-            coins: saved.coins ?? fallback.coins,
-            rewardClaimed: !!saved.rewardClaimed || activeProfile.campaignProgress.crossedBridge,
             crossedBridge: !!saved.crossedBridge || activeProfile.campaignProgress.crossedBridge,
             wrongAttempts: saved.wrongAttempts ?? fallback.wrongAttempts,
           });
