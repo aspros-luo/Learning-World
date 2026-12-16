@@ -68,6 +68,21 @@ describe("chapter Boss assessment", () => {
     expect(transfer.progress.completedObjectiveIds).toEqual(["ma5-u2-kp01"]);
   });
 
+  it("rejects Boss hits outside the assessment scope or with a mismatched subject", () => {
+    const started = startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS);
+    const foreignObjective = recordCorrectBattleAnswer(started, "en5-reading", "english", "transfer");
+    expect(foreignObjective.feedback).toBeNull();
+    expect(foreignObjective.progress.completedObjectiveIds).toEqual([]);
+
+    const wrongSubject = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "chinese", "transfer");
+    expect(wrongSubject.feedback).toBeNull();
+    expect(wrongSubject.progress.completedObjectiveIds).toEqual([]);
+
+    const valid = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math", "transfer");
+    expect(valid.feedback?.objectiveCount).toBe(1);
+    expect(valid.progress.completedObjectiveIds).toEqual(["ma5-u2-kp01"]);
+  });
+
   it("makes the advanced Boss require all twelve Chapter 1 objectives", () => {
     expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
