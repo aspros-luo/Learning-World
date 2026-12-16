@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, TRIAL_OBSTACLES, INTERACT_RANGE, INTERACTABLES, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_OBSTACLES, STREAM, getVillageObstacles, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, TRIAL_OBSTACLES, INTERACT_RANGE, INTERACTABLES, SECOND_SEMESTER_NPCS, getSecondSemesterObstacles, STREAM, getVillageObstacles, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
@@ -66,7 +66,7 @@ export function Player() {
             : activeChapterId === "ch5"
               ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, TRIAL_OBSTACLES, false)
               : activeChapterId in SECOND_SEMESTER_NPCS
-                ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, SECOND_SEMESTER_OBSTACLES, false)
+                ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, getSecondSemesterObstacles(activeChapterId), false)
                 : resolveMove(
                   playerLive.x, playerLive.z,
                   playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt,
