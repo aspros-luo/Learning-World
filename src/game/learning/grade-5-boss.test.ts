@@ -30,7 +30,7 @@ describe("Boss prompt and response alignment", () => {
 
 describe("Math Boss answer and feedback alignment", () => {
   it("keeps every numeric Math Boss answer visible in its explanation", () => {
-    for (const exercise of exercises.filter((item) => item.subject === "math" && item.answer.kind === "number")) {
+    for (const exercise of [...starterPack.exercises, ...exercises].filter((item) => item.subject === "math" && item.answer.kind === "number")) {
       const explanation = exercise.explanation ?? "";
       const accepted = exercise.answer.kind === "number" ? exercise.answer.accepted : [];
       const mentionsAcceptedAnswer = accepted.some((value) => {
