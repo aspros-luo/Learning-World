@@ -24554,6 +24554,468 @@
       "hint": "先整理條件、選擇方法，再檢查結果與情境是否相符。",
       "explanation": "正确策略是：先按规则完成操作，再用图、式或反向检查验证结果。数学学习不仅要得到结果，还要能说明方法并检查结果是否符合情境。",
       "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-zh5-u8-kp04",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch5-boss-basic-zh5-u8-kp04",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：zh5-u8-kp04。",
+      "prompt": "请阅读中继站的新记录，运用“zh5-u8-kp04”对应的能力说明你的判断。引用具体信息并解释理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "先从材料中找证据，再说明证据与判断之间的关系。",
+      "explanation": "本题考查在新材料中应用阅读、推理或表达方法，评价时关注证据、理由和结构。",
+      "assessmentDifficulty": "basic",
+      "responseRubric": {
+        "intro": "开放式表达题，请完成后逐项自评。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "引用具体材料信息"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明判断理由"
+          },
+          {
+            "id": "structure",
+            "label": "表达完整、有条理"
+          },
+          {
+            "id": "transfer",
+            "label": "独立运用所学方法"
+          }
+        ],
+        "exemplar": "我从记录中找到了关键细节，并说明它如何支持我的判断。"
+      }
+    },
+    {
+      "id": "ch5-boss-advanced-zh5-u8-kp04",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-zh5-u8-kp04",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：zh5-u8-kp04。",
+      "prompt": "请阅读中继站的新记录，运用“zh5-u8-kp04”对应的能力说明你的判断。引用具体信息并解释理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "先从材料中找证据，再说明证据与判断之间的关系。",
+      "explanation": "本题考查在新材料中应用阅读、推理或表达方法，评价时关注证据、理由和结构。",
+      "assessmentDifficulty": "advanced",
+      "responseRubric": {
+        "intro": "开放式表达题，请完成后逐项自评。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "引用具体材料信息"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明判断理由"
+          },
+          {
+            "id": "structure",
+            "label": "表达完整、有条理"
+          },
+          {
+            "id": "transfer",
+            "label": "独立运用所学方法"
+          }
+        ],
+        "exemplar": "我从记录中找到了关键细节，并说明它如何支持我的判断。"
+      }
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp01",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch5-boss-basic-ma5-u3-kp01",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：ma5-u3-kp01。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp01”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.4米"
+        },
+        {
+          "id": "b",
+          "label": "24米"
+        },
+        {
+          "id": "c",
+          "label": "0.24米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "9.6÷4=2.4米。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp01",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-ma5-u3-kp01",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：ma5-u3-kp01。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp01”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.1升"
+        },
+        {
+          "id": "b",
+          "label": "21升"
+        },
+        {
+          "id": "c",
+          "label": "0.21升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "9.6÷4=2.4米。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp02",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch5-boss-basic-ma5-u3-kp02",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：ma5-u3-kp02。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp02”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6段"
+        },
+        {
+          "id": "b",
+          "label": "0.6段"
+        },
+        {
+          "id": "c",
+          "label": "60段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "4.2÷0.7=42÷7=6段。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp02",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-ma5-u3-kp02",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：ma5-u3-kp02。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp02”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8桶"
+        },
+        {
+          "id": "b",
+          "label": "0.8桶"
+        },
+        {
+          "id": "c",
+          "label": "80桶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "4.2÷0.7=42÷7=6段。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp03",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch5-boss-basic-ma5-u3-kp03",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：ma5-u3-kp03。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp03”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.3元"
+        },
+        {
+          "id": "b",
+          "label": "3.4元"
+        },
+        {
+          "id": "c",
+          "label": "30元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "10÷3=3.333…，约3.3元。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp03",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-ma5-u3-kp03",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：ma5-u3-kp03。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp03”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.17米"
+        },
+        {
+          "id": "b",
+          "label": "1.16米"
+        },
+        {
+          "id": "c",
+          "label": "1.20米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "10÷3=3.333…，约3.3元。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp04",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch5-boss-basic-ma5-u3-kp04",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：ma5-u3-kp04。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp04”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "0.25"
+        },
+        {
+          "id": "b",
+          "label": "1.272727…"
+        },
+        {
+          "id": "c",
+          "label": "3.5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "27不断重复，属于循环小数。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp04",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-ma5-u3-kp04",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：ma5-u3-kp04。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp04”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "有限小数"
+        },
+        {
+          "id": "b",
+          "label": "循环小数"
+        },
+        {
+          "id": "c",
+          "label": "整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "27不断重复，属于循环小数。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp05",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch5-boss-basic-ma5-u3-kp05",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：ma5-u3-kp05。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp05”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记最后一位"
+        },
+        {
+          "id": "b",
+          "label": "记录循环节并比较它们之间的关系"
+        },
+        {
+          "id": "c",
+          "label": "不记录直接猜"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "记录结果后才能比较循环节的变化。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp05",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-ma5-u3-kp05",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：ma5-u3-kp05。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“ma5-u3-kp05”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分子每增加1，循环数字也增加1"
+        },
+        {
+          "id": "b",
+          "label": "结果随机变化"
+        },
+        {
+          "id": "c",
+          "label": "所有商都等于1"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "记录结果后才能比较循环节的变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-en5-expression",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "apply",
+      "context": "ch5-boss-basic-en5-expression",
+      "contextText": "信号中继站的校准记录换成了新数据。请把本章学到的方法用于新的中继站记录。目标：en5-expression。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“en5-expression”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "b",
+          "label": "I went forest tomorrow."
+        },
+        {
+          "id": "a",
+          "label": "I will go to the forest tomorrow."
+        },
+        {
+          "id": "c",
+          "label": "I am go forest."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "I will go… 表示将来计划。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch5-boss-advanced-en5-expression",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch5-boss-advanced-en5-expression",
+      "contextText": "信号中继站的校准记录换成了新数据。请独立迁移所学方法，不能照搬旧记录。目标：en5-expression。",
+      "prompt": "中继站提供了新的数据与条件。请运用本章方法解决与“en5-expression”相关的问题，选择最合理的策略。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I like the library because it is quiet."
+        },
+        {
+          "id": "b",
+          "label": "I library like quiet because."
+        },
+        {
+          "id": "c",
+          "label": "The library are quiet yesterday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先列出已知条件，再检查方法是否适用，最后验证结果。",
+      "explanation": "I will go… 表示将来计划。",
+      "assessmentDifficulty": "advanced"
     }
   ]
 }
