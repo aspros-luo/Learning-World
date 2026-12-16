@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { abandonBoss as abandonActiveBoss, getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
+import { completeChallenge, initialProgress, type Progress, type QuestStage } from "../sim/quest";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningPhase, LearningRecord, Subject } from "./types";
 import {
@@ -9,6 +10,15 @@ import {
   markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
+export interface LearnerTutorialProgress extends Progress {
+  wrongAttempts: number;
+}
+
+export const initialLearnerTutorialProgress: LearnerTutorialProgress = {
+  ...initialProgress,
+  wrongAttempts: 0,
+};
+
 export interface LearnerProfile {
   id: string;
   name: string;
@@ -16,6 +26,7 @@ export interface LearnerProfile {
   record: LearningRecord;
   campaignProgress: CampaignProgress;
   battleProgress: BattleProgress;
+  tutorialProgress?: LearnerTutorialProgress;
 }
 
 interface ProfileState {
@@ -30,6 +41,10 @@ interface ProfileState {
   completeFinalTrial: () => void;
   collectCampaignClue: (clueId: string) => void;
   markCampaignBridgeCrossed: () => void;
+  setTutorialProgress: (progress: LearnerTutorialProgress) => void;
+  setTutorialStage: (stage: QuestStage) => void;
+  setTutorialWrongAttempts: (wrongAttempts: number) => void;
+  completeTutorialChallenge: () => LearnerTutorialProgress;
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
@@ -50,11 +65,15 @@ const defaultProfile: LearnerProfile = {
 
 type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
 
-/** Rebuilds the legacy village tutorial state from the active learner's campaign record. */
-export function getProfileWorldProgress(profile: Pick<LearnerProfile, "campaignProgress"> | undefined) {
+/** Returns the active learner's persisted village tutorial state, with a safe legacy fallback. */
+export function getProfileWorldProgress(
+  profile: Pick<LearnerProfile, "campaignProgress" | "tutorialProgress"> | undefined,
+): LearnerTutorialProgress {
+  if (profile?.tutorialProgress) return { ...initialLearnerTutorialProgress, ...profile.tutorialProgress };
   const crossedBridge = profile?.campaignProgress.crossedBridge ?? false;
   return {
-    stage: crossedBridge ? "solved" as const : "none" as const,
+    ...initialLearnerTutorialProgress,
+    stage: crossedBridge ? "solved" : "none",
     crossedBridge,
     rewardClaimed: crossedBridge,
   };
@@ -147,6 +166,9 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         record: normalizedRecord,
         campaignProgress: normalizedProgress,
         battleProgress,
+        tutorialProgress: profile.tutorialProgress && typeof profile.tutorialProgress === "object"
+          ? { ...initialLearnerTutorialProgress, ...profile.tutorialProgress }
+          : undefined,
       };
     });
   const requestedActiveProfileId = saved.activeProfileId;
@@ -171,7 +193,7 @@ export const useProfiles = create<ProfileState>()(
         set((state) => ({
           profiles: [...state.profiles, {
             id, name, createdAt: Date.now(), record: emptyLearningRecord,
-            campaignProgress: initialCampaignProgress, battleProgress: initialBattleProgress,
+            campaignProgress: initialCampaignProgress, battleProgress: initialBattleProgress, tutorialProgress: initialLearnerTutorialProgress,
           }],
           activeProfileId: id,
         }));
@@ -232,14 +254,49 @@ export const useProfiles = create<ProfileState>()(
       })),
       markCampaignBridgeCrossed: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? { ...profile, campaignProgress: markBridgeCrossed(profile.campaignProgress) }
+          ? {
+            ...profile,
+            campaignProgress: markBridgeCrossed(profile.campaignProgress),
+            tutorialProgress: { ...getProfileWorldProgress(profile), crossedBridge: true },
+          }
           : profile),
       })),
+      setTutorialProgress: (tutorialProgress) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, tutorialProgress: { ...initialLearnerTutorialProgress, ...tutorialProgress } }
+          : profile),
+      })),
+      setTutorialStage: (stage) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, tutorialProgress: { ...getProfileWorldProgress(profile), stage } }
+          : profile),
+      })),
+      setTutorialWrongAttempts: (wrongAttempts) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          ? { ...profile, tutorialProgress: { ...getProfileWorldProgress(profile), wrongAttempts: Math.max(0, wrongAttempts) } }
+          : profile),
+      })),
+      completeTutorialChallenge: () => {
+        let completed = initialLearnerTutorialProgress;
+        set((state) => ({
+          profiles: state.profiles.map((profile) => {
+            if (profile.id !== state.activeProfileId) return profile;
+            const current = getProfileWorldProgress(profile);
+            completed = {
+              ...completeChallenge(current),
+              wrongAttempts: current.wrongAttempts,
+            };
+            return { ...profile, tutorialProgress: completed };
+          }),
+        }));
+        return completed;
+      },
       resetAllCampaignProgress: () => set((state) => ({
         profiles: state.profiles.map((profile) => ({
           ...profile,
           campaignProgress: initialCampaignProgress,
           battleProgress: initialBattleProgress,
+          tutorialProgress: initialLearnerTutorialProgress,
         })),
       })),
       resetActiveProgress: () => set((state) => ({
