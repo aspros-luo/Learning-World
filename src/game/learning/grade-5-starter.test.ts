@@ -136,6 +136,8 @@ describe("Grade 5 starter-pack integrity", () => {
       if (exercise.answer.kind !== "choice") continue;
       const choices = exercise.choices ?? [];
       expect(choices, exercise.id).toHaveLength(3);
+      expect(new Set(choices.map((choice) => choice.id)).size, exercise.id).toBe(3);
+      expect(new Set(choices.map((choice) => choice.label)).size, exercise.id).toBe(3);
       const key = `${exercise.subject}:${exercise.phase}`;
       const counts = groups.get(key) ?? [0, 0, 0];
       const position = choices.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id));
