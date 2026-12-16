@@ -16,7 +16,7 @@ const chapter2ObjectiveIds = [...new Set(chapter2.quests.flatMap((quest) => ques
 const chapter3ObjectiveIds = [...new Set(chapter3.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 
 describe("Grade 5 curriculum integration", () => {
-  it("keeps all 74 curriculum objectives connected to campaign, exercises and handbook cards", () => {
+  it("keeps all 150 curriculum objectives connected to campaign, exercises and handbook cards", () => {
     const curriculumIds = curriculum.subjects.flatMap((subject) => [
       ...subject.units.flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
       ...(subject.languageObjectives ?? []).map((objective) => objective.id),
@@ -24,7 +24,7 @@ describe("Grade 5 curriculum integration", () => {
     const campaignIds = [...new Set(campaign.chapters.flatMap((chapter) =>
       chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
     ))];
-    expect(curriculumIds).toHaveLength(74);
+    expect(curriculumIds).toHaveLength(150);
     expect(campaignIds).toHaveLength(74);
     expect(new Set(knowledgePack.cards.map((card) => card.objectiveId))).toEqual(new Set(curriculumIds));
     expect(new Set(exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(curriculumIds));
