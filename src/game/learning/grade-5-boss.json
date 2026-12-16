@@ -2491,7 +2491,7 @@
       "phase": "apply",
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-zh5-u6-kp03",
-      "contextText": "甲文通过母亲反复叮嘱表现关心；乙文通过父亲修理旧书桌表现关心。",
+      "contextText": "甲篇写奶奶把药和温水放在门口；乙篇写哥哥每天陪妹妹练习朗读。两篇都表现关心，但细节不同。",
       "prompt": "比较这两篇文章，哪种笔记最有价值？",
       "choices": [
         {
@@ -2523,7 +2523,7 @@
       "phase": "transfer",
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-zh5-u6-kp03",
-      "contextText": "两位居民讲述家人支持自己的经历：一位记得家人的鼓励，一位记得家人陪伴练习。",
+      "contextText": "两位学生讲述家人支持备考的经历：一位得到家人的鼓励，一位得到家人一起制定复习计划的帮助。",
       "prompt": "怎样组织比较段落，才能既保留两个人的经历又得出结论？",
       "choices": [
         {
