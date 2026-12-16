@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { useProfiles } from "../learning/profiles";
 import { getAvailableBosses, getBoss, getBossPhase } from "../battle/system";
 import { isChapterComplete } from "../content/campaigns/runtime";
-import { CITY_COLOSSUS_ARENA, FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, STORM_ALTAR, TRIAL_NPCS } from "../sim/world";
+import { CITY_COLOSSUS_ARENA, FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, STORM_ALTAR, TRIAL_NPCS, SECOND_SEMESTER_BOSS_ARENAS } from "../sim/world";
 
 const bossColors: Record<string, string> = {
   "ch1-bridge-guardian": "#9b8063",
@@ -16,6 +16,10 @@ const bossColors: Record<string, string> = {
   "ch3-city-colossus-advanced": "#8ab8d8",
   "ch4-echo-keeper": "#9b7bb8",
   "ch4-echo-keeper-advanced": "#c0a2d7",
+  "ch5-signal-sentinel": "#78a9dc", "ch5-signal-sentinel-advanced": "#b0d8f4",
+  "ch6-archive-sentinel": "#8e7ab8", "ch6-archive-sentinel-advanced": "#c1a7e6",
+  "ch7-workshop-core": "#7f9c85", "ch7-workshop-core-advanced": "#b2c99b",
+  "ch8-star-network": "#4d83bf", "ch8-star-network-advanced": "#91c7ef",
   "grade5-final-guardian": "#78a9dc",
   "grade5-final-guardian-advanced": "#b0d8f4",
 };
@@ -29,7 +33,8 @@ export function BossAvatar() {
     : chapterId === "ch2" ? [FOREST_GUARDIAN.x, 0, FOREST_GUARDIAN.z]
       : chapterId === "ch3" ? [CITY_COLOSSUS_ARENA.x, 0, CITY_COLOSSUS_ARENA.z]
         : chapterId === "ch4" ? [HERITAGE_ECHO_ARENA.x, 0, HERITAGE_ECHO_ARENA.z]
-          : [TRIAL_NPCS["star-guardian"].x, 0, TRIAL_NPCS["star-guardian"].z];
+          : chapterId === "ch5" ? [TRIAL_NPCS["star-guardian"].x, 0, TRIAL_NPCS["star-guardian"].z]
+            : [SECOND_SEMESTER_BOSS_ARENAS[chapterId as keyof typeof SECOND_SEMESTER_BOSS_ARENAS]?.x ?? 22, 0, SECOND_SEMESTER_BOSS_ARENAS[chapterId as keyof typeof SECOND_SEMESTER_BOSS_ARENAS]?.z ?? -20];
   const activeBoss = getBoss(battle?.activeBossId);
   const availableBosses = getAvailableBosses(battle ?? { defeatedBossIds: [] }, completed);
   const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, chapterId);
