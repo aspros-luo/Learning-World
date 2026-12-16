@@ -283,6 +283,8 @@ describe("campaign runtime", () => {
     expect(isChapterComplete({ ...progress, activeChapterId: "ch5", finalTrialCompleted: true }, "ch5")).toBe(true);
     expect(isChapterComplete(progress, "ch8")).toBe(false);
     expect(isChapterComplete(completeFinalTrial(progress), "ch8")).toBe(true);
+    const incompleteYear = { ...progress, completedQuestIds: progress.completedQuestIds.filter(id => id !== getCampaignQuestsForChapter("ch6")[0]?.id) };
+    expect(completeFinalTrial(incompleteYear).finalTrialCompleted).toBe(false);
     const legacyFlagProgress = { ...progress, finalTrialCompleted: true, bossClearedChapterIds: ["ch5"] };
     const completedFromLegacy = completeFinalTrial(legacyFlagProgress);
     expect(completedFromLegacy.bossClearedChapterIds).toContain("ch8");
