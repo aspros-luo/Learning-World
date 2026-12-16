@@ -47,16 +47,67 @@ export function Hud() {
   );
 }
 
-function StartScreen() {
-  const start = useGame((s) => s.start);
-  const stage = useGame((s) => s.stage);
+function LearnerProfilesPanel() {
   const profiles = useProfiles((state) => state.profiles);
   const activeProfileId = useProfiles((state) => state.activeProfileId);
   const selectProfile = useProfiles((state) => state.selectProfile);
   const addProfile = useProfiles((state) => state.addProfile);
   const [newLearnerName, setNewLearnerName] = useState("");
   const duplicateLearnerName = profiles.some((item) => item.name.toLocaleLowerCase() === newLearnerName.trim().toLocaleLowerCase());
-  const profile = profiles.find((item) => item.id === activeProfileId);
+
+  return (
+    <div className="rounded-2xl bg-muted/70 p-3 text-left">
+      <label className="block text-sm font-bold" htmlFor="active-learner">当前学习者</label>
+      <select
+        id="active-learner"
+        className="learning-answer mt-2 w-full"
+        value={activeProfileId}
+        onChange={(event) => selectProfile(event.target.value)}
+      >
+        {profiles.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.name} · {getCampaignChapterTitle(item.campaignProgress.activeChapterId)}
+          </option>
+        ))}
+      </select>
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <input
+          className="learning-answer min-w-0 flex-1"
+          value={newLearnerName}
+          maxLength={20}
+          onChange={(event) => setNewLearnerName(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && newLearnerName.trim() && !duplicateLearnerName) {
+              addProfile(newLearnerName);
+              setNewLearnerName("");
+            }
+          }}
+          placeholder="输入新学习者昵称"
+          aria-label="新学习者昵称"
+        />
+        <button
+          className="btn-secondary whitespace-nowrap"
+          disabled={!newLearnerName.trim() || duplicateLearnerName}
+          onClick={() => {
+            addProfile(newLearnerName);
+            setNewLearnerName("");
+          }}
+        >
+          添加学习者
+        </button>
+      </div>
+      {duplicateLearnerName && newLearnerName.trim() && (
+        <p className="mt-1 text-xs text-destructive">这个昵称已经存在，请换一个名字。</p>
+      )}
+      <p className="mt-2 text-xs text-muted-foreground">每位学习者的主线进度、练习记录和挑战记录分别保存。</p>
+    </div>
+  );
+}
+
+function StartScreen() {
+  const start = useGame((s) => s.start);
+  const stage = useGame((s) => s.stage);
+  const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const activeChapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
   const forest = activeChapterId === "ch2";
   const city = activeChapterId === "ch3";
@@ -71,51 +122,7 @@ function StartScreen() {
         <p className="mt-4 text-lg leading-relaxed text-foreground">
           {finalTrial ? "欢迎来到信号中继站！完成本章校准委托，解锁更远的档案谷与星辰航线。" : secondSemester ? (activeChapterId === "ch6" ? "欢迎来到记忆之门！寻找失落的童年录音，修复古典名著档案，并破解石阵与数字门锁。" : activeChapterId === "ch7" ? "欢迎来到地下工坊！追踪汉字的来路，修复储水系统，并用分数账册公平分配资源。" : "欢迎来到星辰远征终章！整合家国阅读、人物表达、策略推理与数学模型，完成网络最终校准。") : heritage ? "欢迎来到诗与文明的遗迹！走进诗人大讲堂，探索古诗、建筑和四时景物。" : city ? "欢迎来到智慧之城！和城市记录官、工程师及国际交流使者一起完成新的远征委托吧。" : forest ? "欢迎回到知识森林！寻找森林档案员、自然观察员和森林向导，完成新的探索委托吧。" : "晨光村的小桥被暴风雨冲坏啦！和村民聊聊天，动动脑筋解开谜题，帮大家把桥修好吧。"}
         </p>
-        <div className="mt-4 rounded-2xl bg-muted/70 p-3 text-left">
-          <label className="block text-sm font-bold" htmlFor="active-learner">当前学习者</label>
-          <select
-            id="active-learner"
-            className="learning-answer mt-2 w-full"
-            value={activeProfileId}
-            onChange={(event) => selectProfile(event.target.value)}
-          >
-            {profiles.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name} · {getCampaignChapterTitle(item.campaignProgress.activeChapterId)}
-              </option>
-            ))}
-          </select>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <input
-              className="learning-answer min-w-0 flex-1"
-              value={newLearnerName}
-              maxLength={20}
-              onChange={(event) => setNewLearnerName(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && newLearnerName.trim() && !duplicateLearnerName) {
-                  addProfile(newLearnerName);
-                  setNewLearnerName("");
-                }
-              }}
-              placeholder="输入新学习者昵称"
-              aria-label="新学习者昵称"
-            />
-            <button
-              className="btn-secondary whitespace-nowrap"
-              disabled={!newLearnerName.trim() || duplicateLearnerName}
-              onClick={() => {
-                addProfile(newLearnerName);
-                setNewLearnerName("");
-              }}
-            >
-              添加学习者
-            </button>
-          </div>
-          {duplicateLearnerName && newLearnerName.trim() && (
-            <p className="mt-1 text-xs text-destructive">这个昵称已经存在，请换一个名字。</p>
-          )}
-          <p className="mt-2 text-xs text-muted-foreground">每位学习者的主线进度、练习记录和挑战记录分别保存。</p>
-        </div>
+        <div className="mt-4"><LearnerProfilesPanel /></div>
         <ul className="mt-4 space-y-1 text-base text-muted-foreground">
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
           <li>平板：左下角摇杆走路，滑动屏幕转视角，点「对话」按钮</li>
@@ -471,6 +478,7 @@ function PauseMenu() {
         <h2 className="font-display text-3xl text-primary">休息一下</h2>
         <p className="mt-1 text-sm text-muted-foreground">进度会自动保存在这台设备上</p>
         <div className="mt-5 flex flex-col gap-3">
+          <LearnerProfilesPanel />
           <button className="btn-primary" onClick={() => setPaused(false)}>继续游戏</button>
           <button className="btn-secondary" onClick={() => { setPaused(false); setHelp(true); }}>操作说明</button>
           {confirm ? (
