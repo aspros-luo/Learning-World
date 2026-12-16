@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
-import { migrateProfileState, useProfiles } from "./profiles";
+import { getProfileWorldProgress, migrateProfileState, useProfiles } from "./profiles";
 import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
@@ -311,6 +311,17 @@ describe("learner profile progress", () => {
     useProfiles.getState().selectProfile(secondId);
     expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.campaignProgress.activeQuestId)
       .toBe("ch1-math-number-tools");
+  });
+
+  it("rebuilds the legacy village tutorial state from the selected learner's own campaign progress", () => {
+    expect(getProfileWorldProgress(undefined)).toEqual({
+      stage: "none", crossedBridge: false, rewardClaimed: false,
+    });
+    expect(getProfileWorldProgress({
+      campaignProgress: { ...initialCampaignProgress, crossedBridge: true },
+    })).toEqual({
+      stage: "solved", crossedBridge: true, rewardClaimed: true,
+    });
   });
 
   it("keeps the delayed-review schedule unchanged", () => {
