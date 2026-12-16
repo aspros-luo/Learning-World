@@ -7,6 +7,7 @@ import { ForestWorld } from "./ForestWorld";
 import { CityWorld } from "./CityWorld";
 import { HeritageWorld } from "./HeritageWorld";
 import { TrialWorld } from "./TrialWorld";
+import { SecondSemesterWorld } from "./SecondSemesterWorld";
 import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { BRIDGE, CARAVAN_ARRIVAL, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
@@ -724,6 +725,7 @@ export function World() {
   if (activeChapterId === "ch3") return <CityWorld />;
   if (activeChapterId === "ch4") return <HeritageWorld />;
   if (activeChapterId === "ch5") return <TrialWorld />;
+  if (activeChapterId === "ch6" || activeChapterId === "ch7" || activeChapterId === "ch8") return <SecondSemesterWorld chapterId={activeChapterId} />;
   return (
     <group>
       <Ground />
