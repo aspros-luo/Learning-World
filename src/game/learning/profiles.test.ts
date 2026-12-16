@@ -54,9 +54,6 @@ describe("learner profile progress", () => {
         ...baseProfile,
         tutorialProgress: {
           stage: "broken",
-          xp: -4,
-          coins: Number.NaN,
-          rewardClaimed: false,
           crossedBridge: true,
           wrongAttempts: -2,
         },
@@ -64,8 +61,7 @@ describe("learner profile progress", () => {
       activeProfileId: baseProfile.id,
     });
     expect(migrated.profiles[0]?.tutorialProgress).toMatchObject({
-      stage: "solved", xp: 0, coins: 0, rewardClaimed: true,
-      crossedBridge: true, wrongAttempts: 0,
+      stage: "solved", crossedBridge: true, wrongAttempts: 0,
     });
   });
 
@@ -344,15 +340,13 @@ describe("learner profile progress", () => {
     });
   });
 
-  it("isolates the unfinished bridge lesson, mistakes, and rewards between learners", () => {
+  it("isolates unfinished bridge stages and mistakes between learners", () => {
     const firstId = useProfiles.getState().activeProfileId;
     useProfiles.getState().setTutorialStage("clue");
     useProfiles.getState().setTutorialWrongAttempts(2);
-    const completed = useProfiles.getState().completeTutorialChallenge();
-    expect(completed).toMatchObject({
-      stage: "solved", xp: 20, coins: 10, rewardClaimed: true,
-      crossedBridge: false, wrongAttempts: 2,
-    });
+    useProfiles.getState().setTutorialStage("solved");
+    const completed = getProfileWorldProgress(useProfiles.getState().profiles[0]);
+    expect(completed).toMatchObject({ stage: "solved", crossedBridge: false, wrongAttempts: 2 });
 
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
