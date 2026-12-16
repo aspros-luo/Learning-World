@@ -3,6 +3,8 @@ import { Html } from "@react-three/drei";
 import { useRef } from "react";
 import * as THREE from "three";
 import { useGame } from "../store";
+import { getQuestWaypoint } from "../sim/navigation";
+import { initialProgress } from "../sim/quest";
 import { useProfiles } from "../learning/profiles";
 import { getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { SECOND_SEMESTER_BOSS_ARENAS, SECOND_SEMESTER_NPCS } from "../sim/world";
@@ -104,6 +106,43 @@ function Landmark({ chapterId }: { chapterId: keyof typeof CHAPTER_STYLE }) {
   );
 }
 
+
+function SecondSemesterWaypoint() {
+  const stage = useGame((state) => state.stage);
+  const xp = useGame((state) => state.xp);
+  const coins = useGame((state) => state.coins);
+  const rewardClaimed = useGame((state) => state.rewardClaimed);
+  const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
+  const campaign = profile?.campaignProgress ?? initialCampaignProgress;
+  const progress = { ...initialProgress, stage, xp, coins, rewardClaimed, crossedBridge: campaign.crossedBridge };
+  const target = getQuestWaypoint(progress, campaign);
+  const marker = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (marker.current) {
+      marker.current.position.y = 1.8 + Math.sin(clock.elapsedTime * 2.5) * 0.18;
+      marker.current.rotation.y = clock.elapsedTime * 0.8;
+    }
+  });
+  if (!target) return null;
+  return (
+    <group position={[target.x, 0, target.z]}>
+      <mesh position={[0, 0.08, 0]} rotation-x={-Math.PI / 2}>
+        <ringGeometry args={[0.7, 0.95, 32]} />
+        <meshBasicMaterial color="#ffd34e" transparent opacity={0.9} side={THREE.DoubleSide} />
+      </mesh>
+      <group ref={marker} position={[0, 1.8, 0]}>
+        <mesh>
+          <octahedronGeometry args={[0.22, 0]} />
+          <meshStandardMaterial color="#fff0a6" emissive="#ffb300" emissiveIntensity={1.2} />
+        </mesh>
+      </group>
+      <Html position={[0, 2.45, 0]} center distanceFactor={14} zIndexRange={[6, 0]}>
+        <div className="world-label world-label-near whitespace-nowrap">⬇️ 下一步：{target.label}</div>
+      </Html>
+    </group>
+  );
+}
+
 export function SecondSemesterWorld({ chapterId }: { chapterId: "ch6" | "ch7" | "ch8" }) {
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const progress = profile?.campaignProgress ?? initialCampaignProgress;
@@ -125,6 +164,7 @@ export function SecondSemesterWorld({ chapterId }: { chapterId: "ch6" | "ch7" | 
         <meshStandardMaterial color={style.path} roughness={1} />
       </mesh>
       <Landmark chapterId={chapterId} />
+      <SecondSemesterWaypoint />
       {Object.entries(positions).map(([id, position]) => (
         <SecondSemesterNpc
           key={id}
