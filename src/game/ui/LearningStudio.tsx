@@ -498,9 +498,9 @@ export function LearningStudio() {
                   {nextWaypoint
                     ? `下一步：${nextWaypoint.label}。关闭学习手册后，跟随冒险世界中的黄色指引标记前进。`
                     : chapterComplete
-                      ? campaignProgress.activeChapterId === "ch5"
-                        ? "星辰知识守护者已被击败，五年级远征完成！"
-                        : `${chapterTitle}的 Boss 已击败。你已经完成本章学习，可以直接前往下一章，不必返回之前的委托地点。`
+                      ? campaignProgress.activeChapterId === "ch8"
+                        ? "星辰知识守护者已被击败，五年级全年远征完成！"
+                        : `${chapterTitle}的守护者已击败。你已经完成本章学习，可以直接前往下一章，不必返回之前的委托地点。`
                       : "学习进度已经记录。关闭学习手册，查看左上角的下一步目标。"}
                 </p>
                 <button
@@ -509,7 +509,7 @@ export function LearningStudio() {
                 >
                   {chapterComplete && nextChapterId
                     ? `进入下一章：${getCampaignChapterTitle(nextChapterId)} →`
-                    : chapterComplete ? "完成五年级远征" : "返回冒险 · 跟随指引 →"}
+                    : chapterComplete ? (campaignProgress.activeChapterId === "ch8" ? "完成五年级远征" : "本章已完成") : "返回冒险 · 跟随指引 →"}
                 </button>
               </section>
             )}
