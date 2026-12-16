@@ -35,8 +35,8 @@ describe("second-semester handbook content quality", () => {
   });
 
   it("includes worked examples for second-semester Math cards", () => {
-    const math = knowledgePack.cards.filter(card => card.subject === "math" && card.objectiveId.startsWith("ma5-u"));
-    expect(math).toHaveLength(75);
+    const math = knowledgePack.cards.filter(card => card.subject === "math" && /^ma5-u(9|1[0-6])-/.test(card.objectiveId));
+    expect(math).toHaveLength(42);
     expect(math.every(card => card.example.includes("例题：") && card.example.includes("答案："))).toBe(true);
   });
 });
