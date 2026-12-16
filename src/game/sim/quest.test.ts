@@ -38,7 +38,7 @@ describe("bridge repair and village story rules", () => {
     const dialog = getDialog("scribe", "solved", progress);
     expect(dialog.name).toBe("村庄记录员");
     expect(dialog.choices[0]?.action).toBe("startChapterQuest");
-    expect(dialog.lines.join(" ")).toContain("观察记录");
+    expect(dialog.lines.join(" ")).toContain("调查记录");
   });
 
   it("shows only one next task when the player talks to the wrong NPC", () => {
@@ -71,6 +71,6 @@ describe("bridge repair and village story rules", () => {
     expect(dialog.choices[0]?.action).toBe("close");
     const completedDialog = getDialog("keeper", "solved", markCampaignBossDefeated(progress, "ch1"));
     expect(completedDialog.choices[0]?.action).toBe("close");
-    expect(completedDialog.lines.join(" ")).toContain("章节完成提示");
+    expect(completedDialog.lines.join(" ")).toContain("异常信号");
   });
 });

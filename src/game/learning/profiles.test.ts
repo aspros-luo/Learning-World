@@ -168,7 +168,7 @@ describe("learner profile progress", () => {
         ...profile, record,
         campaignProgress: {
           ...profile.campaignProgress, crossedBridge: true,
-          completedQuestIds: ["ch1-math-number-tools", "ch1-english-first-contact"],
+          completedQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter"],
         },
       })),
     }));

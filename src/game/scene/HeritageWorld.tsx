@@ -20,7 +20,6 @@ function HeritageWaypoint() {
   const target = getQuestWaypoint({
     stage, xp, coins, rewardClaimed,
     crossedBridge: campaign.crossedBridge,
-    lighthouseBriefed: campaign.lighthouseBriefed,
   }, campaign);
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {

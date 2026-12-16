@@ -37,7 +37,7 @@ describe("guided campaign navigation", () => {
       completedQuestIds: getCampaignQuests().map((quest) => quest.id),
     };
     expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, completed))
-      .toMatchObject({ x: STORM_ALTAR.x, z: STORM_ALTAR.z, label: "前往风暴核心，选择 Boss 难度" });
+      .toMatchObject({ x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" });
   });
 
   it("hides the waypoint while a learning lesson is active", () => {
@@ -135,7 +135,7 @@ describe("guided campaign navigation", () => {
       bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4"],
     };
     const solved = { ...initialProgress, stage: "solved" as const };
-    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: expect.stringContaining("Boss") });
+    expect(getQuestWaypoint(solved, ch5)).toMatchObject({ ...TRIAL_NPCS["star-guardian"], label: "前往星辰守护者，选择基础或进阶挑战" });
     expect(getQuestWaypoint(solved, markCampaignBossDefeated(ch5, "ch5"))).toBeNull();
   });
   

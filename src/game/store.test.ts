@@ -16,7 +16,7 @@ afterEach(() => {
     activeProfileId: "learner-default",
   });
   useGame.setState({
-    stage: "none", crossedBridge: false, lighthouseBriefed: false, started: false, dialog: null,
+    stage: "none", crossedBridge: false, started: false, dialog: null,
     learningOpen: false, poetAcademyOpen: false, mathOpen: false,
     paused: false, help: false, celebrate: false, pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   });

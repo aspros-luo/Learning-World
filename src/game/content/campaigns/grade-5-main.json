@@ -993,7 +993,7 @@
               "Read the signs, timetable and short messages. Check where to meet, when each place opens and which route the group should take."
             ],
             "prompt": "Read the visitor guide. Find the places, times, opening hours and route instructions, then choose a plan that works.",
-            "completed": "The visitors finish their tour with the correct route. They bring an old map of the signal relay station. When the relay becomes stable, the third signal fragment rises from the control panel and reveals the coordinates of the Heritage Ruins."
+            "completed": "访问团队顺利完成了城市导览。他们带来一张古老的中继站地图。中继站恢复稳定后，第三枚信号铭片从控制台升起，显现出文明遗迹的坐标。"
           }
         }
       ]

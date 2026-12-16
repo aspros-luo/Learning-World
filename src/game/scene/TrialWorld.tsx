@@ -15,7 +15,7 @@ function TrialWaypoint() {
   const coins = useGame((state) => state.coins);
   const rewardClaimed = useGame((state) => state.rewardClaimed);
   const campaign = useProfiles((state) => state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress ?? initialCampaignProgress);
-  const target = getQuestWaypoint({ stage, xp, coins, rewardClaimed, crossedBridge: campaign.crossedBridge, lighthouseBriefed: campaign.lighthouseBriefed }, campaign);
+  const target = getQuestWaypoint({ stage, xp, coins, rewardClaimed, crossedBridge: campaign.crossedBridge }, campaign);
   const marker = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (marker.current) {

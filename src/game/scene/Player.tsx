@@ -37,7 +37,7 @@ export function Player() {
     const activeProfile = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId);
     const campaignProgress = activeProfile?.campaignProgress;
     const activeChapterId = campaignProgress?.activeChapterId ?? "ch1";
-    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || s.finalTrialOpen || (s.poetAcademyOpen && activeChapterId === "ch4") || s.paused || s.celebrate || s.help;
+    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || (s.poetAcademyOpen && activeChapterId === "ch4") || s.paused || s.celebrate || s.help;
     const repaired = s.stage === "solved";
 
     let ix = 0, iz = 0;
@@ -104,9 +104,6 @@ export function Player() {
       const heritageNpc = id.startsWith("heritage-");
       const trialNpc = id.startsWith("trial-") || id === "star-guardian";
       if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : forestNpc || cityNpc || heritageNpc || trialNpc) return;
-      if (id === "observation-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "village-observation")) return;
-      if (id === "supply-crates" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "supply-manifest")) return;
-      if (id === "signal-beacon" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "distant-message")) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
       if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
       if (id === "heritage-inscription" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "heritage-inscription-observation")) return;

@@ -261,7 +261,7 @@ else if (a === "startMath") {
       },
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
-        crossedBridge: s.crossedBridge, lighthouseBriefed: s.lighthouseBriefed, pos: s.pos, wrongAttempts: s.wrongAttempts,
+        crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,
       }),
     },
   ),

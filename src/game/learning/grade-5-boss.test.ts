@@ -19,7 +19,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
     for (const objectiveId of objectives) {
-      const variants = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
+      const variants = exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-") && exercise.objectiveId === objectiveId);
       expect(variants).toHaveLength(2);
       expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"] satisfies AssessmentDifficulty[]);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply" satisfies LearningPhase);
@@ -193,7 +193,7 @@ describe("Grade 5 final guardian assessment content", () => {
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
       expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
-      expect(variants.every((exercise) => exercise.context.startsWith("star-guardian-final-"))).toBe(true);
+      expect(variants.every((exercise) => /^star-guardian-(basic|advanced)-/.test(exercise.context))).toBe(true);
     }
   });
 
