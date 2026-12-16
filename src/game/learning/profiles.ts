@@ -53,18 +53,27 @@ type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
 /** Adds campaign progress to legacy learner profiles without touching learning evidence. */
 export function migrateProfileState(persistedState: unknown): PersistedProfiles {
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
-  return {
-    profiles: (saved.profiles ?? [defaultProfile]).map((profile) => {
-      const legacyProgress = profile.campaignProgress ?? initialCampaignProgress;
-      const collectedClueIds = legacyProgress.collectedClueIds ?? [];
-      const completedQuestIds = legacyProgress.completedQuestIds ?? [];
+  const seenProfileIds = new Set<string>();
+  const sourceProfiles = (Array.isArray(saved.profiles) ? saved.profiles : []).filter((profile): profile is LearnerProfile => {
+    if (!profile || typeof profile !== "object"
+      || typeof profile.id !== "string" || !profile.id.trim()
+      || typeof profile.name !== "string") return false;
+    if (seenProfileIds.has(profile.id)) return false;
+    seenProfileIds.add(profile.id);
+    return true;
+  });
+  const profiles = (sourceProfiles.length > 0 ? sourceProfiles : [{ ...defaultProfile }]).map((profile) => {
+      const legacyProgress = profile.campaignProgress && typeof profile.campaignProgress === "object"
+        ? profile.campaignProgress : initialCampaignProgress;
+      const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds) ? legacyProgress.collectedClueIds : [];
+      const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds) ? legacyProgress.completedQuestIds : [];
       const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
       const battleProgress: BattleProgress = {
         ...initialBattleProgress,
         ...(profile.battleProgress ?? {}),
-        completedObjectiveIds: profile.battleProgress?.completedObjectiveIds ?? [],
-        coveredSubjects: profile.battleProgress?.coveredSubjects ?? [],
-        defeatedBossIds: profile.battleProgress?.defeatedBossIds ?? [],
+        completedObjectiveIds: Array.isArray(profile.battleProgress?.completedObjectiveIds) ? profile.battleProgress.completedObjectiveIds : [],
+        coveredSubjects: Array.isArray(profile.battleProgress?.coveredSubjects) ? profile.battleProgress.coveredSubjects : [],
+        defeatedBossIds: Array.isArray(profile.battleProgress?.defeatedBossIds) ? profile.battleProgress.defeatedBossIds : [],
         shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
       };
       const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
@@ -113,9 +122,22 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
           selfAssessmentAttempts: progress.selfAssessmentAttempts ?? 0,
         }])),
       };
-      return { ...profile, record: normalizedRecord, campaignProgress: normalizedProgress, battleProgress };
-    }),
-    activeProfileId: saved.activeProfileId ?? defaultProfile.id,
+      return {
+        ...profile,
+        name: profile.name.trim() || defaultProfile.name,
+        createdAt: Number.isFinite(profile.createdAt) ? profile.createdAt : 0,
+        record: normalizedRecord,
+        campaignProgress: normalizedProgress,
+        battleProgress,
+      };
+    });
+  const requestedActiveProfileId = saved.activeProfileId;
+  return {
+    profiles,
+    activeProfileId: typeof requestedActiveProfileId === "string"
+      && profiles.some((profile) => profile.id === requestedActiveProfileId)
+      ? requestedActiveProfileId
+      : profiles[0]!.id,
   };
 }
 
