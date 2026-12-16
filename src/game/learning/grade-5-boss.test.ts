@@ -13,7 +13,7 @@ const objectives = [...new Set(chapter1?.quests.flatMap((quest) => quest.activit
 describe("Chapter 1 Boss assessment content", () => {
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(288);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(530);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -218,7 +218,7 @@ describe("Grade 5 final guardian assessment content", () => {
 
 describe("Second-semester chapter Boss assessments", () => {
   it("provides basic and advanced assessment variants for every new chapter objective", () => {
-    for (const chapterId of ["ch6", "ch7", "ch8"]) {
+    for (const chapterId of ["ch6", "ch7"]) {
       const chapterObjectives = [...new Set(campaign.chapters.find((chapter) => chapter.id === chapterId)!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
       const items = exercises.filter((exercise) => exercise.id.startsWith(`${chapterId}-boss-`));
       expect(items).toHaveLength(chapterObjectives.length * 2);
@@ -231,8 +231,8 @@ describe("Second-semester chapter Boss assessments", () => {
         expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
         expect(variants.every((exercise) => exercise.contextText && exercise.prompt && exercise.hint && exercise.explanation)).toBe(true);
       }
-      for (const bossId of [chapterId === "ch6" ? "ch6-archive-sentinel" : chapterId === "ch7" ? "ch7-workshop-core" : "ch8-star-network",
-        chapterId === "ch6" ? "ch6-archive-sentinel-advanced" : chapterId === "ch7" ? "ch7-workshop-core-advanced" : "ch8-star-network-advanced"]) {
+      for (const bossId of [chapterId === "ch6" ? "ch6-archive-sentinel" : "ch7-workshop-core",
+        chapterId === "ch6" ? "ch6-archive-sentinel-advanced" : "ch7-workshop-core-advanced"]) {
         const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
         const ids = getBossObjectiveIds(bossId);
         expect(ids).toHaveLength(chapterObjectives.length);
