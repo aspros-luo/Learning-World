@@ -10,6 +10,20 @@ const exercises = bossPack.exercises as Exercise[];
 const chapter1 = campaign.chapters.find((item) => item.id === "ch1");
 const objectives = [...new Set(chapter1?.quests.flatMap((quest) => quest.activityObjectiveIds ?? []) ?? [])];
 
+describe("Boss prompt and response alignment", () => {
+  it("does not ask learners to submit work that the answer control cannot capture", () => {
+    for (const exercise of exercises) {
+      expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
+      expect(exercise.prompt, exercise.id).not.toContain("。。");
+      expect(exercise.prompt, exercise.id).not.toContain("请写出关键步骤，并用估算、代入或逆向检查验证结果");
+      expect(exercise.prompt, exercise.id).not.toContain("请引用至少两处材料信息");
+      if (exercise.answer.kind === "text" && !(exercise.answer.accepted?.length)) {
+        expect(exercise.responseRubric, exercise.id).toBeDefined();
+      }
+    }
+  });
+});
+
 describe("Chapter 1 Boss assessment content", () => {
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
