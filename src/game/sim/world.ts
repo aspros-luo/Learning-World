@@ -307,3 +307,13 @@ export const SECOND_SEMESTER_OBSTACLES: Circle[] = [
   { x: 0, z: -17, r: 2.8 }, { x: 12, z: 17, r: 2.4 },
   { x: 22, z: -20, r: 2.2 },
 ];
+
+export function getSecondSemesterObstacles(chapterId: string): Circle[] {
+  const positions = SECOND_SEMESTER_NPCS[chapterId as keyof typeof SECOND_SEMESTER_NPCS];
+  const arena = SECOND_SEMESTER_BOSS_ARENAS[chapterId as keyof typeof SECOND_SEMESTER_BOSS_ARENAS];
+  return [
+    ...SECOND_SEMESTER_OBSTACLES,
+    ...Object.values(positions ?? {}).map((npc) => ({ x: npc.x, z: npc.z, r: 0.72 })),
+    ...(arena ? [{ x: arena.x, z: arena.z, r: arena.r }] : []),
+  ];
+}
