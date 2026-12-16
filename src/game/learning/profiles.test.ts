@@ -34,6 +34,40 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.record).toEqual(legacyRecord);
   });
 
+  it("restores a default learner when persisted profiles are empty or unusable", () => {
+    const empty = migrateProfileState({ profiles: [], activeProfileId: "missing" });
+    expect(empty.profiles).toHaveLength(1);
+    expect(empty.activeProfileId).toBe(empty.profiles[0]?.id);
+    expect(empty.profiles[0]?.campaignProgress).toEqual(initialCampaignProgress);
+
+    const invalid = migrateProfileState({
+      profiles: [{ id: "", name: "无效档案" } as never],
+      activeProfileId: "missing",
+    });
+    expect(invalid.profiles).toHaveLength(1);
+    expect(invalid.activeProfileId).toBe(invalid.profiles[0]?.id);
+  });
+
+  it("falls back to an existing learner when the saved active profile ID is stale", () => {
+    const migrated = migrateProfileState({
+      profiles: [{ ...baseProfile, id: "learner-one" }],
+      activeProfileId: "learner-that-no-longer-exists",
+    });
+    expect(migrated.activeProfileId).toBe("learner-one");
+  });
+
+  it("drops duplicate learner IDs rather than making profile selection ambiguous", () => {
+    const migrated = migrateProfileState({
+      profiles: [
+        { ...baseProfile, id: "learner-one" },
+        { ...baseProfile, id: "learner-one", name: "重复档案" },
+      ],
+      activeProfileId: "learner-one",
+    });
+    expect(migrated.profiles).toHaveLength(1);
+    expect(migrated.profiles[0]?.name).toBe(baseProfile.name);
+  });
+
   it("preserves an existing save in the expanded sixth chapter during migration", () => {
     const migrated = migrateProfileState({
       profiles: [{
