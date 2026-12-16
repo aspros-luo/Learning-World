@@ -4027,7 +4027,7 @@
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-practice-kp01",
       "contextText": "工坊要用正方形瓷砖铺满一块地面，图案需要不断重复且不能留下缝隙。",
-      "prompt": "设计密铺图案最重要的条件是什么？",
+      "prompt": "铺设这块不规则地面时，怎样判断重复图案能够连续密铺？",
       "choices": [
         {
           "id": "a",
