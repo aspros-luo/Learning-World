@@ -269,7 +269,7 @@ describe("campaign runtime", () => {
   it("marks the final trial complete only after the final chapter Boss is defeated", () => {
     const finalChapterId = getCampaignChapterIds().at(-1)!;
     const finalQuests = getCampaignQuestsForChapter(finalChapterId);
-    const progress = { ...initialCampaignProgress, activeChapterId: finalChapterId, completedQuestIds: finalQuests.map((quest) => quest.id) };
+    const progress = { ...initialCampaignProgress, activeChapterId: finalChapterId, completedQuestIds: getCampaignQuests().map((quest) => quest.id) };
     const defeated = markCampaignBossDefeated(progress, finalChapterId);
     expect(defeated.finalTrialCompleted).toBe(true);
     expect(defeated.bossClearedChapterIds).toContain(finalChapterId);
@@ -279,7 +279,7 @@ describe("campaign runtime", () => {
 
   it("preserves legacy fifth-chapter final-trial saves while moving the new final trial to Chapter 8", () => {
     const finalQuests = getCampaignQuestsForChapter("ch8");
-    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: finalQuests.map((quest) => quest.id) };
+    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: getCampaignQuests().map((quest) => quest.id) };
     expect(isChapterComplete({ ...progress, activeChapterId: "ch5", finalTrialCompleted: true }, "ch5")).toBe(true);
     expect(isChapterComplete(progress, "ch8")).toBe(false);
     expect(isChapterComplete(completeFinalTrial(progress), "ch8")).toBe(true);
