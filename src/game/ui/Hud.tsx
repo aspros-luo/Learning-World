@@ -226,7 +226,7 @@ function QuestTracker() {
     : waypoint?.label
       ? waypoint.label
       : chapterComplete
-        ? campaignProgress.activeChapterId === "ch5" ? "五年级远征已完成" : `本章已通关，准备进入${getCampaignChapterTitle(nextChapterId ?? "ch5")}`
+        ? campaignProgress.activeChapterId === "ch8" ? "五年级远征已完成" : `本章已通关，准备进入${getCampaignChapterTitle(nextChapterId ?? "ch8")}`
         : "本章主线课程已完成。选择基础或进阶 Boss，击败它进入下一章";
   const reopen = () => useGame.setState({ mathOpen: true, feedback: null });
   const enterNextChapter = () => useGame.getState().advanceToNextChapter();
