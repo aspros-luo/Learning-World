@@ -2,7 +2,7 @@ import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "
 import type { Progress } from "./quest";
 import {
   BRIDGE, CITY_BLUEPRINT_BOARD, CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE,
-  FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, STORM_ALTAR, STORM_ALTAR_APPROACH, TRIAL_NPCS,
+  FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, STORM_ALTAR, STORM_ALTAR_APPROACH, TRIAL_NPCS, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS,
 } from "./world";
 
 export interface QuestWaypoint {
@@ -54,7 +54,9 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
     if (campaign.activeChapterId === "ch2") return { ...FOREST_GUARDIAN, label: "前往森林守护者，选择基础或进阶挑战" };
     if (campaign.activeChapterId === "ch3") return { ...CITY_COLOSSUS_ARENA, label: "前往齿轮巨像，选择基础或进阶挑战" };
     if (campaign.activeChapterId === "ch4") return { ...HERITAGE_ECHO_ARENA, label: "前往回响守护者，选择基础或进阶挑战" };
-    if (campaign.activeChapterId === "ch5") return { ...TRIAL_NPCS["star-guardian"], label: "前往星辰守护者，选择基础或进阶挑战" };
+    if (campaign.activeChapterId === "ch5") return { ...TRIAL_NPCS["star-guardian"], label: "前往中继站守卫，选择基础或进阶挑战" };
+    const secondArena = SECOND_SEMESTER_BOSS_ARENAS[campaign.activeChapterId as keyof typeof SECOND_SEMESTER_BOSS_ARENAS];
+    if (secondArena) return { ...secondArena, label: "前往本章守护者，选择基础或进阶挑战" };
     return null;
   }
 
@@ -62,8 +64,12 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
   if (missingClue && CLUE_WAYPOINTS[missingClue]) return CLUE_WAYPOINTS[missingClue];
 
   const npcId = nextQuest.npcId;
-  if (!npcId || !CAMPAIGN_NPCS[npcId]) return null;
-  return { ...CAMPAIGN_NPCS[npcId], label: `找${NPC_LABELS[npcId] ?? "任务伙伴"}：${nextQuest.title}` };
+  if (!npcId) return null;
+  const chapterNpc = SECOND_SEMESTER_NPCS[campaign.activeChapterId as keyof typeof SECOND_SEMESTER_NPCS];
+  const chapterPosition = chapterNpc?.[npcId as keyof typeof chapterNpc];
+  const position = chapterPosition ?? CAMPAIGN_NPCS[npcId];
+  if (!position) return null;
+  return { ...position, label: `找${NPC_LABELS[npcId] ?? "任务伙伴"}：${nextQuest.title}` };
 }
 
 
@@ -74,6 +80,7 @@ const BOSS_ARENAS = {
   ch3: CITY_COLOSSUS_ARENA,
   ch4: HERITAGE_ECHO_ARENA,
   ch5: TRIAL_NPCS["star-guardian"],
+  ...SECOND_SEMESTER_BOSS_ARENAS,
 } as const;
 
 /** Every chapter Boss is a world encounter, not a remote action from the HUD. */
