@@ -163,7 +163,12 @@
                 "title",
                 "learningGoals",
                 "contentStatus",
-                "requiredActivityPhases"
+                "requiredActivityPhases",
+                "masteryGate",
+                "activityObjectiveIds",
+                "npcId",
+                "storyBeat",
+                "dialogue"
               ],
               "properties": {
                 "id": {
@@ -173,7 +178,8 @@
                   "enum": [
                     "chinese",
                     "math",
-                    "english"
+                    "english",
+                    "integrated"
                   ]
                 },
                 "title": {
@@ -183,7 +189,8 @@
                   "type": "array",
                   "items": {
                     "type": "string"
-                  }
+                  },
+                  "minItems": 1
                 },
                 "contentStatus": {
                   "enum": [
@@ -196,7 +203,8 @@
                   "type": "array",
                   "items": {
                     "type": "string"
-                  }
+                  },
+                  "uniqueItems": true
                 },
                 "masteryGate": {
                   "type": "boolean"
@@ -223,7 +231,8 @@
                     "type": "string",
                     "minLength": 1
                   },
-                  "uniqueItems": true
+                  "uniqueItems": true,
+                  "minItems": 1
                 },
                 "requiredActivityPhases": {
                   "type": "array",
@@ -300,7 +309,29 @@
                   "additionalProperties": false
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "sourceKnowledgePointIds"
+                  ],
+                  "properties": {
+                    "sourceKnowledgePointIds": {
+                      "minItems": 1
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "sourceLanguageObjectiveIds"
+                  ],
+                  "properties": {
+                    "sourceLanguageObjectiveIds": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
             }
           }
         },
