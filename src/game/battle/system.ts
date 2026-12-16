@@ -481,16 +481,96 @@ export const BOSS_CATALOG: BossDefinition[] = [
     ]
   },
   {
-    id: "grade5-final-guardian", chapterId: "ch5", title: "星辰知识守护者", subtitle: "五年级全年综合课堂 · 基础挑战",
+    "id": "ch5-signal-sentinel",
+    "chapterId": "ch5",
+    "title": "中继站守卫",
+    "subtitle": "信号试炼 · 基础挑战",
+    "assessmentPoolId": "ch5-boss",
+    "tier": "chapter",
+    "difficulty": "basic",
+    "requiredPhase": "apply",
+    "scenarioTitle": "中继站校准",
+    "scenarioDescription": "中继站守卫要求你使用小数除法、规律发现和资料表达完成一组新的校准任务。",
+    "assessmentObjectiveOrder": [
+      "zh5-u8-kp04",
+      "ma5-u3-kp01",
+      "ma5-u3-kp02",
+      "ma5-u3-kp03",
+      "ma5-u3-kp04",
+      "ma5-u3-kp05",
+      "en5-expression"
+    ],
+    "requiredQuestIds": [
+      "ch5-expedition-report",
+      "ch5-decimal-division",
+      "ch5-quotient-patterns",
+      "ch5-calculator-discovery",
+      "ch5-expedition-presentation"
+    ],
+    "maxHealth": 145,
+    "rewardXp": 110,
+    "rewardCoins": 45,
+    "requiredSubjects": [
+      "chinese",
+      "math",
+      "english"
+    ],
+    "minimumUniqueObjectives": 5,
+    "assessmentChapterIds": [
+      "ch5"
+    ]
+  },
+  {
+    "id": "ch5-signal-sentinel-advanced",
+    "chapterId": "ch5",
+    "title": "中继站守卫·核心形态",
+    "subtitle": "信号试炼 · 独立迁移",
+    "assessmentPoolId": "ch5-boss",
+    "tier": "chapter",
+    "difficulty": "advanced",
+    "requiredPhase": "transfer",
+    "scenarioTitle": "中继站独立校准",
+    "scenarioDescription": "核心形态改变了数据和材料，你必须独立迁移方法，解释规律并核验结果。",
+    "assessmentObjectiveOrder": [
+      "zh5-u8-kp04",
+      "ma5-u3-kp01",
+      "ma5-u3-kp02",
+      "ma5-u3-kp03",
+      "ma5-u3-kp04",
+      "ma5-u3-kp05",
+      "en5-expression"
+    ],
+    "requiredQuestIds": [
+      "ch5-expedition-report",
+      "ch5-decimal-division",
+      "ch5-quotient-patterns",
+      "ch5-calculator-discovery",
+      "ch5-expedition-presentation"
+    ],
+    "maxHealth": 205,
+    "rewardXp": 170,
+    "rewardCoins": 75,
+    "requiredSubjects": [
+      "chinese",
+      "math",
+      "english"
+    ],
+    "minimumUniqueObjectives": 6,
+    "assessmentChapterIds": [
+      "ch5"
+    ]
+  },
+  {
+    id: "grade5-final-guardian", chapterId: "ch8", title: "星辰知识守护者", subtitle: "五年级全年综合课堂 · 基础挑战",
     assessmentPoolId: "grade5-final-boss",
     scenarioTitle: "五年级星辰网络启动",
     scenarioDescription: "四枚铭片已经汇合。守护者逐一校验全年150个课程目标中的情境应用能力，题目覆盖语文、数学和英语；每个知识目标只计入一次，必须完成足够的不同目标并覆盖三科才能启动网络。",
-    tier: "final", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
+    tier: "final", difficulty: "basic", requiredPhase: "apply", requiredQuestIds: ["ch1-math-number-tools","ch1-chinese-observation","ch1-english-first-contact","ch1-village-charter","ch1-english-caravan-reply","ch1-market-reconstruction","ch1-festival-story","ch1-festival-plan","ch1-chinese-reconstruction-report","ch1-math-festival-audit","ch2-archive-search","ch2-trail-investigation","ch2-folk-story","ch2-story-memory","ch2-forest-symmetry","ch2-signal-pattern-design","ch2-seed-supply-model","ch2-chance-trial","ch2-english-visitor-message","ch3-exhibit-features","ch3-accurate-explanations","ch3-family-letters","ch3-square-survey","ch3-public-plaza-map","ch3-community-forum","ch3-city-guide","ch4-poem-archive","ch4-history-record","ch4-future-vision","ch4-seasonal-landscape","ch4-dynamic-landscape","ch4-reading-habits","ch4-book-recommendation","ch4-ruins-view","ch4-knowledge-network","ch4-tiling-garden","ch4-visitor-guide","ch5-expedition-report","ch5-decimal-division","ch5-quotient-patterns","ch5-calculator-discovery","ch5-expedition-presentation","ch6-childhood-memories","ch6-classic-archive","ch6-stone-observatory","ch6-number-gate","ch7-character-laboratory","ch7-volume-workshop","ch7-fraction-ledger","ch8-frontier-letters","ch8-portrait-gallery","ch8-strategy-crossing","ch8-heritage-expedition","ch8-language-theatre","ch8-rotation-engine","ch8-fraction-energy","ch8-signal-statistics","ch8-faulty-crystal"],
     maxHealth: 260, rewardXp: 250, rewardCoins: 120, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 75,
     assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"],
   },
   {
-    id: "grade5-final-guardian-advanced", chapterId: "ch5", title: "星辰知识守护者·终极形态", subtitle: "五年级全年综合课堂 · 进阶挑战",
+    id: "grade5-final-guardian-advanced", chapterId: "ch8", title: "星辰知识守护者·终极形态", subtitle: "五年级全年综合课堂 · 进阶挑战",
     assessmentPoolId: "grade5-final-boss",
     scenarioTitle: "星辰网络独立迁移校验",
     scenarioDescription: "终极形态将全年知识放进陌生情境，要求独立迁移而非重复背题。你需要覆盖足够多的不同知识目标，并综合运用语文、数学和英语完成最后校准。",
