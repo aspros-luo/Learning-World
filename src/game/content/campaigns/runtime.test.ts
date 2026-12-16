@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  activateChapter, completeFinalTrial, completeQuest, getCampaignQuests, getCampaignQuestsForChapter,
+  activateChapter, completeFinalTrial, completeQuest, getCampaignChapterIds, getCampaignQuests, getCampaignQuestsForChapter,
   getNextCampaignChapterId, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
   isChapterUnlocked, isQuestActivityComplete, isQuestAvailable, markCampaignBossDefeated,
   markCampaignBridgeCrossed, startQuest,
@@ -26,8 +26,9 @@ describe("campaign runtime", () => {
   });
 
   it("derives chapter progression from campaign order", () => {
-    expect(["ch1", "ch2", "ch3", "ch4"].map(getNextCampaignChapterId)).toEqual(["ch2", "ch3", "ch4", "ch5"]);
-    expect(getNextCampaignChapterId("ch5")).toBeUndefined();
+    expect(getCampaignChapterIds()).toEqual(["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]);
+    expect(getCampaignChapterIds().slice(0, -1).map(getNextCampaignChapterId)).toEqual(["ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]);
+    expect(getNextCampaignChapterId("ch8")).toBeUndefined();
     expect(getNextCampaignChapterId("unknown")).toBeUndefined();
   });
 
@@ -297,6 +298,29 @@ describe("campaign runtime", () => {
       const items = exercises.filter((exercise) => exercise.objectiveId === id);
       expect(items.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
       expect(new Set(items.map((exercise) => exercise.context)).size).toBe(4);
+    }
+  });
+});
+
+describe("second-semester campaign structure", () => {
+  it("keeps the 16 second-semester commissions in a linear three-chapter journey", () => {
+    const expected = {
+      ch6: ["ch6-childhood-memories", "ch6-classic-archive", "ch6-stone-observatory", "ch6-number-gate"],
+      ch7: ["ch7-character-laboratory", "ch7-volume-workshop", "ch7-fraction-ledger"],
+      ch8: ["ch8-frontier-letters", "ch8-portrait-gallery", "ch8-strategy-crossing", "ch8-heritage-expedition", "ch8-language-theatre", "ch8-rotation-engine", "ch8-fraction-energy", "ch8-signal-statistics", "ch8-faulty-crystal"],
+    };
+    for (const [chapterId, questIds] of Object.entries(expected)) {
+      const quests = getCampaignQuestsForChapter(chapterId);
+      expect(quests.map((quest) => quest.id)).toEqual(questIds);
+      expect(quests.every((quest) => quest.masteryGate)).toBe(true);
+      expect(quests.every((quest) => quest.requiredActivityPhases.join(",") === "understand,apply")).toBe(true);
+      for (const quest of quests) {
+        expect(quest.learningGoals.length, quest.id).toBeGreaterThan(0);
+        expect(quest.storyBeat, quest.id).toBeTruthy();
+        expect(quest.dialogue?.prompt, quest.id).toBeTruthy();
+        expect(quest.sourceUnitIds?.length, quest.id).toBe(1);
+        expect(quest.activityObjectiveIds?.length, quest.id).toBeGreaterThan(0);
+      }
     }
   });
 });
