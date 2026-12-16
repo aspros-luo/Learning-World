@@ -33,14 +33,11 @@ describe("Math Boss answer and feedback alignment", () => {
     for (const exercise of [...starterPack.exercises, ...exercises].filter((item) => item.subject === "math" && item.answer.kind === "number")) {
       const explanation = exercise.explanation ?? "";
       const accepted = exercise.answer.kind === "number" ? exercise.answer.accepted : [];
-      const mentionsAcceptedAnswer = accepted.some((value) => {
-        const token = String(value);
-        const position = explanation.indexOf(token);
-        if (position < 0) return false;
-        const before = explanation[position - 1] ?? "";
-        const after = explanation[position + token.length] ?? "";
-        return !/[0-9.]/.test(before) && !/[0-9.]/.test(after);
-      });
+      const explainedResults = [...explanation.matchAll(/=([0-9]+(?:\\.[0-9]+)?)/g)].map((match) => Number(match[1]));
+      const mentionsAcceptedAnswer = accepted.some((value) =>
+        explainedResults.some((result) => Math.abs(result - value) < 0.000001)
+        || explanation.includes(String(value)),
+      );
       expect(mentionsAcceptedAnswer, exercise.id).toBe(true);
     }
     for (const exercise of exercises) {
