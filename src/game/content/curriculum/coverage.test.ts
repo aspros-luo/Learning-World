@@ -10,6 +10,7 @@ const curriculum: CurriculumMap = {
       verification: "verified",
       units: [{
         id: "zh-u1",
+        sourceStatus: "verified",
         knowledgePoints: [{ id: "zh-k1", title: "阅读", sourceStatus: "verified" }],
       }],
     },
@@ -19,6 +20,7 @@ const curriculum: CurriculumMap = {
       verification: "verified",
       units: [{
         id: "ma-u1",
+        sourceStatus: "verified",
         knowledgePoints: [{ id: "ma-k1", title: "计算", sourceStatus: "verified" }],
       }],
     },
@@ -76,6 +78,24 @@ describe("buildCurriculumCoverage", () => {
     expect(report.totalKnowledgePoints).toBe(3);
     expect(report.linkedKnowledgePoints).toBe(3);
     expect(report.issues).toEqual([]);
+  });
+
+  it("blocks readiness when a textbook unit source is still provisional", () => {
+    const provisional: CurriculumMap = {
+      ...curriculum,
+      subjects: curriculum.subjects.map((subject) => subject.id === "math"
+        ? {
+          ...subject,
+          units: [{ ...subject.units[0]!, sourceStatus: "provisional" as const }],
+        }
+        : subject),
+    };
+    const report = buildCurriculumCoverage(provisional, validCampaign);
+    expect(report.ready).toBe(false);
+    expect(report.issues).toContainEqual(expect.objectContaining({
+      code: "UNIT_SOURCE_NOT_VERIFIED",
+      id: "ma-u1",
+    }));
   });
 
   it("blocks readiness when an individual textbook objective is still provisional", () => {
