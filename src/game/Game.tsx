@@ -49,6 +49,9 @@ export default function Game() {
     const profile = useProfiles.getState().profiles.find((item) => item.id === activeProfileId);
     const chapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
     const spawn = chapterId === "ch2" ? FOREST_SPAWN : chapterId === "ch3" ? CITY_SPAWN : chapterId === "ch4" ? HERITAGE_SPAWN : chapterId === "ch5" ? TRIAL_SPAWN : SECOND_SEMESTER_SPAWNS[chapterId as keyof typeof SECOND_SEMESTER_SPAWNS] ?? SPAWN;
+    input.keys.clear();
+    input.joyX = 0;
+    input.joyY = 0;
     useGame.setState((state) => ({
       pos: { x: spawn.x, z: spawn.z, rot: spawn.rot },
       nearby: null,
