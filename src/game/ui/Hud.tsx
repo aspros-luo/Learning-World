@@ -155,7 +155,7 @@ function BattlePanel() {
             <strong className="text-primary">⚡ {progress.combo} 连击</strong>
             <span>能量 {progress.energy}/100 · 护盾 {progress.shieldCharges}</span>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">有效知识目标：{progress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</p>
+          <p className="mt-2 text-xs text-muted-foreground">已完成评估目标：{progress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</p>
           <p className="text-xs text-muted-foreground">学科覆盖：{activeBoss.requiredSubjects.map((subject) => `${subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语"}${progress.coveredSubjects.includes(subject) ? " ✓" : " ·"}`).join("　")}</p>
           {!coverageReady && <p className="text-xs font-semibold text-secondary-foreground">还需要覆盖更多不同知识目标和学科，才能完成最后一击。</p>}
           <button className="btn-primary mt-3 w-full" onClick={() => openLearning(true)}>继续挑战学习</button>
