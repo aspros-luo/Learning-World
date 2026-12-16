@@ -4227,8 +4227,8 @@
           "The caravan is by the stone bridge."
         ]
       },
-      "hint": "用 The caravan is near... 开头，再补上地点。",
-      "explanation": "The caravan is near the old tree. 使用了主语 The caravan、be 动词 is 和地点短语 near the old tree。",
+      "hint": "用 The caravan is beside... 开头，再补上地点。",
+      "explanation": "The caravan is beside the stone bridge. 使用了主语 The caravan、be 动词 is 和地点短语 beside the stone bridge。by the stone bridge 也可以表达相近的地点关系。",
       "assessmentDifficulty": "basic"
     },
     {
