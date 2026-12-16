@@ -265,7 +265,7 @@ export const useProfiles = create<ProfileState>()(
           ? {
             ...profile,
             campaignProgress: markBridgeCrossed(profile.campaignProgress),
-            tutorialProgress: { ...getProfileWorldProgress(profile), crossedBridge: true },
+            tutorialProgress: normalizeTutorialProgress({ ...getProfileWorldProgress(profile), stage: "solved", rewardClaimed: true, crossedBridge: true }, true),
           }
           : profile),
       })),
