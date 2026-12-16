@@ -57,6 +57,7 @@ export interface CoverageIssue {
     | "DUPLICATE_UNIT_ID"
     | "DUPLICATE_QUEST_ID"
     | "DUPLICATE_KNOWLEDGE_POINT_ID"
+    | "KNOWLEDGE_POINT_SOURCE_NOT_VERIFIED"
     | "QUEST_WITHOUT_MASTERY_GATE"
     | "LANGUAGE_OBJECTIVE_WITHOUT_QUEST"
     | "UNKNOWN_LANGUAGE_OBJECTIVE_REFERENCE"
@@ -145,6 +146,14 @@ export function buildCurriculumCoverage(
         }
         pointOwners.set(point.id, subject.id);
         activityOwners.set(point.id, subject.id);
+        if (point.sourceStatus !== "verified") {
+          issues.push({
+            code: "KNOWLEDGE_POINT_SOURCE_NOT_VERIFIED",
+            subject: subject.id,
+            id: point.id,
+            message: `知识点来源尚未核验：${point.id}`,
+          });
+        }
       }
     }
 
