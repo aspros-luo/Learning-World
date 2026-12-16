@@ -713,12 +713,12 @@ export function LearningStudio() {
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
                   {exercise.responseRubric ? (
                     <div className="mt-4 space-y-3">
-                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的复述（建议 2–4 句话）</label>
+                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答</label>
                       <textarea id="learning-response" className="learning-answer min-h-32 w-full resize-y" rows={4} value={answer} onChange={(event) => {
                         setAnswer(event.target.value);
                         setFeedback(null);
                         setBattleFeedback(null);
-                      }} placeholder="先说故事发生了什么，再写人物做了什么，最后说结果……" />
+                      }} placeholder="根据题目要求完成表达；写清主要内容、依据或过程……" />
                       <div className="rounded-xl border border-border p-3">
                         <p className="text-sm font-bold">🧭 对照表达清单自我检查</p>
                         <p className="mt-1 text-xs text-muted-foreground">{exercise.responseRubric.intro}</p>
