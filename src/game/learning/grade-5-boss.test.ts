@@ -182,7 +182,7 @@ const finalObjectiveIds = [...new Set(campaign.chapters.flatMap((chapter) =>
 ))];
 
 describe("Grade 5 final guardian assessment content", () => {
-  it("provides an independent final assessment variant for all 74 yearly objectives", () => {
+  it("provides a dedicated final assessment entry for all 74 yearly objectives", () => {
     expect(finalObjectiveIds).toHaveLength(74);
     const items = exercises.filter((exercise) => exercise.id.startsWith("grade5-final-boss-"));
     expect(items).toHaveLength(148);
