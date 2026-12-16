@@ -39,6 +39,8 @@ describe("Grade 5 starter-pack integrity", () => {
       expect(exercise.prompt, exercise.id).not.toContain("。。");
       expect(exercise.prompt, exercise.id).not.toContain("，，");
       expect(exercise.prompt, exercise.id).not.toContain("？。");
+      expect(exercise.prompt, exercise.id).not.toContain("！。");
+      expect(exercise.prompt, exercise.id).not.toContain("，，");
     }
   });
 
