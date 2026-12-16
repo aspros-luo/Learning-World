@@ -118,6 +118,10 @@ describe("second-semester lesson quality", () => {
       expect(items).toHaveLength(4);
       expect(items.every(exercise => exercise.contextText.includes("【") && exercise.contextText.length > 35)).toBe(true);
       expect(items.every(exercise => exercise.answer.kind === "text" && exercise.responseRubric?.criteria.some(item => item.id === "evidence"))).toBe(true);
+      expect(new Set(items.filter(exercise => exercise.phase !== "review").map(exercise => exercise.contextText)).size, objectiveId).toBe(3);
+      const review = items.find(exercise => exercise.phase === "review")!;
+      expect(review.prompt).toContain("不看前面的范例");
+      expect(review.prompt).toContain("举一个新例子");
       expect(items.every(exercise => !exercise.contextText.includes("提供了一份新的学习材料"))).toBe(true);
     }
   });
