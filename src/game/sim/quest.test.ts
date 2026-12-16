@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  completeQuest, getCampaignQuests, getCampaignQuestsForChapter, initialCampaignProgress, markCampaignBossDefeated, startQuest,
+  completeQuest, getCampaignQuestsForChapter, initialCampaignProgress, markCampaignBossDefeated, startQuest,
 } from "../content/campaigns/runtime";
 import { checkAnswer, completeChallenge, initialProgress, objectiveText, getDialog, checklist } from "./quest";
 
@@ -53,7 +53,7 @@ describe("bridge repair and village story rules", () => {
       ...initialCampaignProgress,
       activeChapterId: "ch2",
       bossClearedChapterIds: ["ch1"],
-      completedQuestIds: getCampaignQuests().map((quest) => quest.id),
+      completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id),
     };
     for (const quest of forestQuests) {
       const dialog = getDialog(quest.npcId as "forest-archivist" | "forest-naturalist" | "forest-scout", "solved", progress);
@@ -65,7 +65,7 @@ describe("bridge repair and village story rules", () => {
 
   it("makes the Boss the last lesson after all ten mainline courses", () => {
     let progress = { ...initialCampaignProgress, crossedBridge: true };
-    for (const quest of getCampaignQuests()) progress = completeQuest(startQuest(progress, quest.id), quest.id);
+    for (const quest of getCampaignQuestsForChapter("ch1")) progress = completeQuest(startQuest(progress, quest.id), quest.id);
     const dialog = getDialog("chief", "solved", progress);
     expect(dialog.lines.join(" ")).toContain("基础或进阶 Boss");
     expect(dialog.choices[0]?.action).toBe("close");
