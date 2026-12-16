@@ -266,21 +266,23 @@ describe("campaign runtime", () => {
     }
   });
 
-  it("marks the final trial complete when the final Boss is defeated", () => {
-    const finalQuests = getCampaignQuestsForChapter("ch5");
-    const progress = { ...initialCampaignProgress, activeChapterId: "ch5", completedQuestIds: finalQuests.map((quest) => quest.id) };
-    const defeated = markCampaignBossDefeated(progress, "ch5");
+  it("marks the final trial complete only after the final chapter Boss is defeated", () => {
+    const finalChapterId = getCampaignChapterIds().at(-1)!;
+    const finalQuests = getCampaignQuestsForChapter(finalChapterId);
+    const progress = { ...initialCampaignProgress, activeChapterId: finalChapterId, completedQuestIds: finalQuests.map((quest) => quest.id) };
+    const defeated = markCampaignBossDefeated(progress, finalChapterId);
     expect(defeated.finalTrialCompleted).toBe(true);
-    expect(defeated.bossClearedChapterIds).toContain("ch5");
-    expect(defeated.completedQuestIds).toContain("ch5-final-mastery");
-    expect(isChapterComplete(defeated, "ch5")).toBe(true);
+    expect(defeated.bossClearedChapterIds).toContain(finalChapterId);
+    expect(defeated.completedQuestIds).toContain(`${finalChapterId}-final-mastery`);
+    expect(isChapterComplete(defeated, finalChapterId)).toBe(true);
   });
 
-  it("preserves the legacy final-trial completion path for existing saves", () => {
-    const finalQuests = getCampaignQuestsForChapter("ch5");
-    const progress = { ...initialCampaignProgress, activeChapterId: "ch5", completedQuestIds: finalQuests.map((quest) => quest.id) };
-    expect(isChapterComplete(progress, "ch5")).toBe(false);
-    expect(isChapterComplete(completeFinalTrial(progress), "ch5")).toBe(true);
+  it("preserves legacy fifth-chapter final-trial saves while moving the new final trial to Chapter 8", () => {
+    const finalQuests = getCampaignQuestsForChapter("ch8");
+    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: finalQuests.map((quest) => quest.id) };
+    expect(isChapterComplete({ ...progress, activeChapterId: "ch5", finalTrialCompleted: true }, "ch5")).toBe(true);
+    expect(isChapterComplete(progress, "ch8")).toBe(false);
+    expect(isChapterComplete(completeFinalTrial(progress), "ch8")).toBe(true);
   });
 
   it("retains four-phase content coverage across all eight chapters", () => {
@@ -333,6 +335,7 @@ describe("second-semester Boss gates", () => {
       const complete = quests.map(quest => quest.id);
       expect(isChapterComplete({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: incomplete }, chapterId)).toBe(false);
       expect(isChapterComplete({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: complete }, chapterId)).toBe(false);
+      expect(isChapterComplete(markCampaignBossDefeated({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: complete }, chapterId), chapterId)).toBe(true);
       expect(getNextCampaignChapterId(chapterId)).toBe(chapterId === "ch6" ? "ch7" : chapterId === "ch7" ? "ch8" : undefined);
     }
   });
