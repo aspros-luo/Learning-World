@@ -34,8 +34,12 @@ describe("Math Boss answer and feedback alignment", () => {
       const explanation = exercise.explanation ?? "";
       const accepted = exercise.answer.kind === "number" ? exercise.answer.accepted : [];
       const mentionsAcceptedAnswer = accepted.some((value) => {
-        const escaped = String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\  it("keeps trapezoid and composite-area calculations consistent with their story data", () => {");
-        return new RegExp(`(^|[^0-9.])${escaped}([^0-9.]|$)`).test(explanation);
+        const token = String(value);
+        const position = explanation.indexOf(token);
+        if (position < 0) return false;
+        const before = explanation[position - 1] ?? "";
+        const after = explanation[position + token.length] ?? "";
+        return !/[0-9.]/.test(before) && !/[0-9.]/.test(after);
       });
       expect(mentionsAcceptedAnswer, exercise.id).toBe(true);
     }
