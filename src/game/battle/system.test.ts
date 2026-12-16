@@ -160,7 +160,13 @@ describe("chapter Boss assessment", () => {
     const finalQuests = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"].flatMap(id => getCampaignQuestsForChapter(id).map(quest => quest.id)).sort();
     const finalBosses = BOSS_CATALOG.filter((boss) => boss.chapterId === "ch8" && boss.tier === "final");
     expect(finalBosses.map((boss) => boss.difficulty).sort()).toEqual(["advanced", "basic"]);
-    for (const boss of finalBosses) expect([...boss.requiredQuestIds].sort()).toEqual(finalQuests);
+    for (const boss of finalBosses) {
+      expect([...boss.requiredQuestIds].sort()).toEqual(finalQuests);
+      expect([...(boss.assessmentChapterIds ?? [])].sort()).toEqual(["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]);
+    }
+    const oneQuestMissing = finalQuests.slice(1);
+    expect(getAvailableBosses(initialBattleProgress, oneQuestMissing)).toEqual([]);
+    expect(startBoss(initialBattleProgress, "grade5-final-guardian-advanced", oneQuestMissing)).toEqual(initialBattleProgress);
   });
 
   it("assigns application to every basic Boss and independent transfer to every advanced Boss", () => {
