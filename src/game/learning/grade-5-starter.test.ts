@@ -33,6 +33,14 @@ describe("Grade 5 starter-pack integrity", () => {
     }
   });
 
+  it("keeps learner-facing prompts free of duplicated punctuation", () => {
+    for (const exercise of exercises) {
+      expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
+      expect(exercise.prompt, exercise.id).not.toContain("。。");
+      expect(exercise.prompt, exercise.id).not.toContain("，，");
+    }
+  });
+
   it("uses distinct question wording across phases for each objective", () => {
     const byObjective = new Map<string, Exercise[]>();
     for (const exercise of exercises) {
