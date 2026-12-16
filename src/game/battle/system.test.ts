@@ -13,8 +13,8 @@ const CH1_QUESTS = [
 
 describe("chapter Boss assessment", () => {
   it("presents each chapter Boss as one character with basic and advanced forms", () => {
-    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
-      const tier = chapterId === "ch5" ? "final" : "chapter";
+    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"]) {
+      const tier = "chapter";
       const pair = BOSS_CATALOG.filter((boss) => boss.chapterId === chapterId && boss.tier === tier);
       const basic = pair.find((boss) => boss.difficulty === "basic");
       const advanced = pair.find((boss) => boss.difficulty === "advanced");
@@ -151,12 +151,16 @@ describe("chapter Boss assessment", () => {
   });
 
   it("provides exactly one freely selectable basic and advanced Boss for every chapter", () => {
-    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5"]) {
+    for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"]) {
       const quests = getCampaignQuestsForChapter(chapterId).map((quest) => quest.id).sort();
-      const bosses = BOSS_CATALOG.filter((boss) => boss.chapterId === chapterId);
+      const bosses = BOSS_CATALOG.filter((boss) => boss.chapterId === chapterId && boss.tier === "chapter");
       expect(bosses.map((boss) => boss.difficulty).sort()).toEqual(["advanced", "basic"]);
       for (const boss of bosses) expect([...boss.requiredQuestIds].sort()).toEqual(quests);
     }
+    const finalQuests = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"].flatMap(id => getCampaignQuestsForChapter(id).map(quest => quest.id)).sort();
+    const finalBosses = BOSS_CATALOG.filter((boss) => boss.chapterId === "ch8" && boss.tier === "final");
+    expect(finalBosses.map((boss) => boss.difficulty).sort()).toEqual(["advanced", "basic"]);
+    for (const boss of finalBosses) expect([...boss.requiredQuestIds].sort()).toEqual(finalQuests);
   });
 
   it("assigns application to every basic Boss and independent transfer to every advanced Boss", () => {
@@ -174,7 +178,10 @@ describe("chapter Boss assessment", () => {
       .toEqual(initialBattleProgress);
     expect(startBoss(initialBattleProgress, "ch2-forest-warden", ch2QuestIds))
       .toMatchObject({ activeBossId: "ch2-forest-warden" });
-    expect(getBossObjectiveIds("grade5-final-guardian")).toHaveLength(74);
-    expect(getBossObjectiveIds("grade5-final-guardian-advanced")).toHaveLength(74);
+    expect(getBossObjectiveIds("ch5-signal-sentinel")).toHaveLength(7);
+    expect(getBossObjectiveIds("ch6-archive-sentinel")).toHaveLength(17);
+    expect(getBossObjectiveIds("ch7-workshop-core")).toHaveLength(21);
+    expect(getBossObjectiveIds("grade5-final-guardian")).toHaveLength(150);
+    expect(getBossObjectiveIds("grade5-final-guardian-advanced")).toHaveLength(150);
   });
 });
