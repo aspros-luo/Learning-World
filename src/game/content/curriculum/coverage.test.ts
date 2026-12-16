@@ -127,6 +127,22 @@ describe("buildCurriculumCoverage", () => {
     }));
   });
 
+  it("rejects duplicate campaign quest IDs because progress is keyed by quest ID", () => {
+    const duplicated: Campaign = {
+      chapters: [{
+        quests: [
+          ...validCampaign.chapters[0]!.quests,
+          { ...validCampaign.chapters[0]!.quests[0]!, id: "ma-q1" },
+        ],
+      }],
+    };
+    const report = buildCurriculumCoverage(curriculum, duplicated);
+    expect(report.issues).toContainEqual(expect.objectContaining({
+      code: "DUPLICATE_QUEST_ID",
+      questId: "ma-q1",
+    }));
+  });
+
   it("allows an integrated quest to cover objectives from more than one subject", () => {
     const integrated: Campaign = {
       chapters: [{
