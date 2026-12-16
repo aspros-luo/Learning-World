@@ -107,3 +107,30 @@ describe("Grade 5 starter-pack integrity", () => {
     )).toBe(false);
   });
 });
+
+describe("second-semester lesson quality", () => {
+  const lowerUnits = curriculum.subjects.flatMap(subject => subject.units.filter(unit => unit.volume === "second").map(unit => ({ subject: subject.id, unit })));
+  it("provides original source material and open evidence rubrics for every second-semester Chinese objective", () => {
+    const ids = lowerUnits.filter(item => item.subject === "chinese").flatMap(item => item.unit.knowledgePoints.map(point => point.id));
+    expect(ids).toHaveLength(34);
+    for (const objectiveId of ids) {
+      const items = exercises.filter(exercise => exercise.objectiveId === objectiveId);
+      expect(items).toHaveLength(4);
+      expect(items.every(exercise => exercise.contextText.includes("【") && exercise.contextText.length > 35)).toBe(true);
+      expect(items.every(exercise => exercise.answer.kind === "text" && exercise.responseRubric?.criteria.some(item => item.id === "evidence"))).toBe(true);
+      expect(items.every(exercise => !exercise.contextText.includes("提供了一份新的学习材料"))).toBe(true);
+    }
+  });
+
+  it("uses concrete numerical data or spatial models for every second-semester Math objective", () => {
+    const ids = lowerUnits.filter(item => item.subject === "math").flatMap(item => item.unit.knowledgePoints.map(point => point.id));
+    expect(ids).toHaveLength(42);
+    for (const objectiveId of ids) {
+      const items = exercises.filter(exercise => exercise.objectiveId === objectiveId);
+      expect(items).toHaveLength(4);
+      expect(items.every(exercise => exercise.contextText.includes("【") && exercise.prompt.length > 20)).toBe(true);
+      expect(items.every(exercise => exercise.answer.kind === "number" || (exercise.answer.kind === "choice" && exercise.choices?.length === 3))).toBe(true);
+      expect(items.every(exercise => !exercise.prompt.includes("选择解决策略"))).toBe(true);
+    }
+  });
+});
