@@ -6,6 +6,7 @@ import curriculum from "../content/curriculum/grade-5.json";
 import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
 import { resolveBossAssessmentPool } from "./boss-assessment";
+import { getMinimumResponseCharacters } from "./response-validation";
 
 const exercises = bossPack.exercises as Exercise[];
 const chapter1 = campaign.chapters.find((item) => item.id === "ch1");
@@ -15,6 +16,8 @@ describe("Boss prompt and response alignment", () => {
   it("does not ask learners to submit work that the answer control cannot capture", () => {
     for (const exercise of exercises) {
       expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
+      expect(exercise.hint, exercise.id).toBeTruthy();
+      expect(exercise.explanation, exercise.id).toBeTruthy();
       expect(exercise.prompt, exercise.id).not.toContain("。。");
       expect(exercise.prompt, exercise.id).not.toContain("？。");
       expect(exercise.prompt, exercise.id).not.toContain("！。");
@@ -84,6 +87,21 @@ describe("Math Boss answer and feedback alignment", () => {
 });
 
 describe("Chapter 1 Boss assessment content", () => {
+  it("requires a real response and a complete task-specific reflection rubric for every Boss writing task", () => {
+    const open = exercises.filter((exercise) => exercise.responseRubric);
+    expect(open).toHaveLength(96);
+    for (const exercise of open) {
+      const rubric = exercise.responseRubric!;
+      expect(exercise.answer.kind, exercise.id).toBe("text");
+      expect(rubric.intro, exercise.id).toBeTruthy();
+      expect(rubric.exemplar, exercise.id).toBeTruthy();
+      expect(rubric.criteria, exercise.id).toHaveLength(4);
+      expect(new Set(rubric.criteria.map((item) => item.id)).size, exercise.id).toBe(4);
+      expect(rubric.criteria.every((item) => item.label.trim().length >= 8), exercise.id).toBe(true);
+      expect(getMinimumResponseCharacters(exercise), exercise.id).toBeGreaterThanOrEqual(45);
+    }
+  });
+
   it("uses the same task-specific self-review criteria for second-semester Boss responses", () => {
     const objectiveIds = new Set(
       curriculum.subjects.find((subject) => subject.id === "chinese")!.units

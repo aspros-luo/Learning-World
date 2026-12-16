@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
-import { getProfileWorldProgress, initialLearnerTutorialProgress, migrateProfileState, useProfiles } from "./profiles";
-import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
-import { initialBattleProgress } from "../battle/system";
+import { getProfileWorldProgress, initialLearnerTutorialProgress, migrateProfileState, normalizeBattleProgress, useProfiles } from "./profiles";
+import { getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getBoss, initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
 
 const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
@@ -63,6 +63,37 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.tutorialProgress).toMatchObject({
       stage: "solved", crossedBridge: true, wrongAttempts: 0,
     });
+  });
+
+  it("restores a partial Boss encounter and clamps malformed battle fields", () => {
+    const restored = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: 42,
+      combo: -3,
+      energy: 140,
+      shieldCharges: 99,
+      defeatedBossIds: ["unknown-boss"],
+      completedObjectiveIds: ["ma5-u2-kp01", "grade5-final-objective", 12],
+      coveredSubjects: ["math", "invalid"],
+      totalCorrectHits: -1,
+    });
+    expect(restored).toMatchObject({
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: 42,
+      combo: 0,
+      energy: 100,
+      shieldCharges: 3,
+      defeatedBossIds: [],
+      completedObjectiveIds: ["ma5-u2-kp01"],
+      coveredSubjects: ["math"],
+      totalCorrectHits: 0,
+    });
+
+    const defeated = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian",
+      defeatedBossIds: ["ch1-bridge-guardian"],
+    });
+    expect(defeated.activeBossId).toBeNull();
   });
 
   it("falls back to an existing learner when the saved active profile ID is stale", () => {
@@ -162,12 +193,13 @@ describe("learner profile progress", () => {
     });
     expect(useProfiles.getState().submit(makeExercise("understand"), "1")).toBe(true);
     const before = useProfiles.getState().profiles[0]!.record.attempts.length;
-    expect(useProfiles.getState().submit(makeExercise("apply", true), "勇士救鸟。", true)).toBe(false);
+    expect(useProfiles.getState().submit(makeExercise("apply", true), "勇士救鸟。")).toBe(false);
+    expect(useProfiles.getState().submit(makeExercise("apply", true), "啊".repeat(80))).toBe(false);
     expect(useProfiles.getState().profiles[0]!.record.attempts).toHaveLength(before);
 
-    const retelling = "勇士听见小鸟在树上呼救，便爬上树轻轻托住鸟巢，把它放回稳固的树枝上。小鸟安稳下来，勇士确认它安全后才离开。";
-    expect(retelling.length).toBeGreaterThanOrEqual(30);
-    expect(useProfiles.getState().submit(makeExercise("apply", true), retelling, true)).toBe(true);
+    const retelling = "勇士听见小鸟在树上呼救，便爬上树轻轻托住鸟巢，把它放回稳固的树枝上。他先观察树枝是否牢固，再慢慢把鸟巢放好。小鸟安稳下来，勇士确认它安全后才离开。这样既帮助了小鸟，也避免再次伤害它。";
+    expect(retelling.length).toBeGreaterThanOrEqual(60);
+    expect(useProfiles.getState().submit(makeExercise("apply", true), retelling)).toBe(true);
     const progress = useProfiles.getState().profiles[0]!.record.objectives["ma5-u2-kp01"]!;
     expect(progress.selfAssessmentAttempts).toBe(1);
     expect(progress.successfulPhases).toContain("apply");
@@ -189,20 +221,65 @@ describe("learner profile progress", () => {
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-math-number-tools");
 
-    const makeExercise = (objectiveId: string, phase: "understand" | "apply", context: string) => ({
+    const makeExercise = (objectiveId: string, phase: "understand" | "apply" | "transfer", context: string) => ({
       id: `${phase}-${objectiveId}-${context}`, objectiveId, subject: "math" as const,
       phase, context, prompt: "计算并检查。",
       answer: { kind: "number" as const, accepted: [1] }, hint: "想一想。", explanation: "检查结果。",
     });
-    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "understand", "bridge"), "1")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "understand", "bridge"), "1", "ch1-math-number-tools")).toBe(true);
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-math-number-tools");
-    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "apply", "market"), "1")).toBe(true);
-    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "understand", "workshop"), "1")).toBe(true);
-    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "apply", "fair"), "1")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "apply", "market"), "1", "ch1-math-number-tools")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "understand", "workshop"), "1", "ch1-math-number-tools")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "apply", "fair"), "1", "ch1-math-number-tools")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp01", "transfer", "rescue"), "1", "ch1-math-number-tools")).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("ma5-u2-kp05", "transfer", "festival"), "1", "ch1-math-number-tools")).toBe(true);
     useProfiles.getState().completeCampaignQuest("ch1-math-number-tools");
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.completedQuestIds).toContain("ch1-math-number-tools");
+  });
+
+  it("restores an interrupted commission without borrowing prior global phase results", () => {
+    const questId = "ch1-math-number-tools";
+    const objectiveId = "ma5-u2-kp01";
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          crossedBridge: true,
+          activeQuestId: questId,
+          questEvidence: { [questId]: { [objectiveId]: ["understand"] } },
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    const restored = migrated.profiles[0]!;
+    expect(restored.campaignProgress.activeQuestId).toBe(questId);
+    expect(restored.campaignProgress.questEvidence[questId]?.[objectiveId]).toEqual(["understand"]);
+    expect(restored.campaignProgress.completedQuestIds).not.toContain(questId);
+  });
+
+  it("finishes a quest during recovery when its final evidence was saved before a crash", () => {
+    const quest = getCampaignQuestsForChapter("ch1").find((item) => item.id === "ch1-math-number-tools")!;
+    const questEvidence = {
+      [quest.id]: Object.fromEntries(getQuestObjectiveIds(quest).map((id) => [id, quest.requiredActivityPhases])),
+    };
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          crossedBridge: true,
+          activeQuestId: quest.id,
+          questEvidence,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    const progress = migrated.profiles[0]!.campaignProgress;
+    expect(progress.activeQuestId).toBeNull();
+    expect(progress.completedQuestIds).toContain(quest.id);
   });
 
   it("preserves completed old chapters when migrating a legacy save", () => {
@@ -252,7 +329,7 @@ describe("learner profile progress", () => {
     expect(restored.battleProgress.totalCorrectHits).toBe(3);
   });
 
-  it("auto-completes a transfer lesson when the learner already has the required evidence", () => {
+  it("does not reuse old objective mastery as evidence for a new story quest", () => {
     let record = emptyLearningRecord;
     let attemptedAt = 1;
     for (const objectiveId of ["en5-vocabulary-in-context", "en5-dialogue"]) {
@@ -276,8 +353,8 @@ describe("learner profile progress", () => {
     }));
     useProfiles.getState().startCampaignQuest("ch1-english-caravan-reply");
     const campaign = useProfiles.getState().profiles[0]!.campaignProgress;
-    expect(campaign.activeQuestId).toBeNull();
-    expect(campaign.completedQuestIds).toContain("ch1-english-caravan-reply");
+    expect(campaign.activeQuestId).toBe("ch1-english-caravan-reply");
+    expect(campaign.completedQuestIds).not.toContain("ch1-english-caravan-reply");
   });
 
   it("records a Boss victory as the chapter completion milestone", () => {
@@ -328,6 +405,34 @@ describe("learner profile progress", () => {
     useProfiles.getState().selectProfile(secondId);
     expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.campaignProgress.activeQuestId)
       .toBe("ch1-math-number-tools");
+  });
+
+  it("keeps an interrupted Boss encounter isolated and resumable per learner", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          completedQuestIds: CH1_QUEST_IDS,
+        },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "apply");
+    const firstProgress = useProfiles.getState().profiles[0]!.battleProgress;
+    expect(firstProgress.activeBossId).toBe("ch1-bridge-guardian");
+    expect(firstProgress.completedObjectiveIds).toContain("ma5-u2-kp01");
+
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.battleProgress.activeBossId).toBeNull();
+
+    useProfiles.getState().selectProfile(baseProfile.id);
+    const restored = useProfiles.getState().profiles.find((profile) => profile.id === baseProfile.id)?.battleProgress;
+    expect(restored?.activeBossId).toBe("ch1-bridge-guardian");
+    expect(restored?.completedObjectiveIds).toContain("ma5-u2-kp01");
+    expect(restored?.bossHealth).toBeLessThan(getBoss("ch1-bridge-guardian")!.maxHealth);
   });
 
   it("rebuilds a safe tutorial state for legacy learners without a tutorial record", () => {

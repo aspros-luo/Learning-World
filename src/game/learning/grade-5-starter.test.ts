@@ -3,6 +3,7 @@ import pack from "./grade-5-starter.json";
 import curriculum from "../content/curriculum/grade-5.json";
 import campaign from "../content/campaigns/grade-5-main.json";
 import type { Exercise, LearningPhase } from "./types";
+import { getMinimumResponseCharacters } from "./response-validation";
 
 const exercises = pack.exercises as Exercise[];
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
@@ -36,6 +37,8 @@ describe("Grade 5 starter-pack integrity", () => {
   it("keeps learner-facing prompts free of duplicated punctuation", () => {
     for (const exercise of exercises) {
       expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
+      expect(exercise.hint, exercise.id).toBeTruthy();
+      expect(exercise.explanation, exercise.id).toBeTruthy();
       expect(exercise.prompt, exercise.id).not.toContain("。。");
       expect(exercise.prompt, exercise.id).not.toContain("，，");
       expect(exercise.prompt, exercise.id).not.toContain("？。");
@@ -53,6 +56,21 @@ describe("Grade 5 starter-pack integrity", () => {
     }
     for (const [objectiveId, group] of byObjective) {
       expect(new Set(group.map((exercise) => exercise.prompt.trim().toLowerCase())).size, objectiveId).toBe(4);
+    }
+  });
+
+  it("requires a real response and a complete task-specific reflection rubric for every open task", () => {
+    const open = exercises.filter((exercise) => exercise.responseRubric);
+    expect(open).toHaveLength(148);
+    for (const exercise of open) {
+      const rubric = exercise.responseRubric!;
+      expect(exercise.answer.kind, exercise.id).toBe("text");
+      expect(rubric.intro, exercise.id).toBeTruthy();
+      expect(rubric.exemplar, exercise.id).toBeTruthy();
+      expect(rubric.criteria, exercise.id).toHaveLength(4);
+      expect(new Set(rubric.criteria.map((item) => item.id)).size, exercise.id).toBe(4);
+      expect(rubric.criteria.every((item) => item.label.trim().length >= 8), exercise.id).toBe(true);
+      expect(getMinimumResponseCharacters(exercise), exercise.id).toBeGreaterThanOrEqual(45);
     }
   });
 

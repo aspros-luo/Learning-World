@@ -1,13 +1,14 @@
 import { create } from "zustand";
-import { abandonBoss as abandonActiveBoss, getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
+import { abandonBoss as abandonActiveBoss, getBoss, getBossObjectiveIds, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import type { QuestStage } from "../sim/quest";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import type { Exercise, LearningPhase, LearningRecord, Subject } from "./types";
+import { hasSubstantiveResponse } from "./response-validation";
 import {
   activateChapter, getCampaignChapterIds, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
   initialCampaignProgress, isChapterUnlocked, isQuestActivityComplete, isQuestAvailable,
-  markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, startQuest, type CampaignProgress,
+  markCampaignBossDefeated, markCampaignBridgeCrossed as markBridgeCrossed, normalizeQuestEvidence, recordQuestActivity, startQuest, type CampaignProgress,
 } from "../content/campaigns/runtime";
 
 export interface LearnerTutorialProgress {
@@ -38,7 +39,7 @@ interface ProfileState {
   addProfile: (name: string) => void;
   activateCampaignChapter: (chapterId: string) => void;
   selectProfile: (id: string) => void;
-  submit: (exercise: Exercise, answer: string, rubricComplete?: boolean) => boolean;
+  submit: (exercise: Exercise, answer: string, questId?: string) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
   completeFinalTrial: () => void;
@@ -86,6 +87,41 @@ export function getProfileWorldProgress(
   return normalizeTutorialProgress(profile?.tutorialProgress, profile?.campaignProgress.crossedBridge ?? false);
 }
 
+/** Restores a safe, resumable Boss state from partially corrupted local storage. */
+export function normalizeBattleProgress(value: unknown): BattleProgress {
+  const saved = value && typeof value === "object" ? value as Partial<BattleProgress> : {};
+  const defeatedBossIds = [...new Set((Array.isArray(saved.defeatedBossIds) ? saved.defeatedBossIds : [])
+    .filter((id): id is string => typeof id === "string" && !!getBoss(id)))];
+  const requestedBoss = typeof saved.activeBossId === "string" ? getBoss(saved.activeBossId) : undefined;
+  const activeBoss = requestedBoss && !defeatedBossIds.includes(requestedBoss.id) ? requestedBoss : undefined;
+  const finiteInt = (input: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
+    Number.isFinite(input) ? Math.min(max, Math.max(0, Math.floor(input as number))) : fallback;
+  const objectiveScope = activeBoss ? new Set(getBossObjectiveIds(activeBoss.id)) : null;
+  const completedObjectiveIds = [...new Set((Array.isArray(saved.completedObjectiveIds) ? saved.completedObjectiveIds : [])
+    .filter((id): id is string => typeof id === "string" && id.trim().length > 0
+      && (!objectiveScope || objectiveScope.has(id))))];
+  const validSubjects: Subject[] = ["chinese", "math", "english"];
+  const coveredSubjects = [...new Set((Array.isArray(saved.coveredSubjects) ? saved.coveredSubjects : [])
+    .filter((subject): subject is Subject => validSubjects.includes(subject as Subject)
+      && (!activeBoss || activeBoss.requiredSubjects.includes(subject as Subject)))];
+  return {
+    activeBossId: activeBoss?.id ?? null,
+    bossHealth: activeBoss
+      ? Math.max(1, Math.min(activeBoss.maxHealth, finiteInt(saved.bossHealth, activeBoss.maxHealth)))
+      : initialBattleProgress.bossHealth,
+    combo: finiteInt(saved.combo, 0),
+    energy: finiteInt(saved.energy, 0, 100),
+    shieldCharges: finiteInt(saved.shieldCharges, 0, 3),
+    defeatedBossIds,
+    completedObjectiveIds,
+    coveredSubjects,
+    totalCorrectHits: finiteInt(saved.totalCorrectHits, 0),
+    totalSkillsUsed: finiteInt(saved.totalSkillsUsed, 0),
+    earnedXp: finiteInt(saved.earnedXp, 0),
+    earnedCoins: finiteInt(saved.earnedCoins, 0),
+  };
+}
+
 /** Adds campaign progress to legacy learner profiles without touching learning evidence. */
 export function migrateProfileState(persistedState: unknown): PersistedProfiles {
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
@@ -112,14 +148,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds) ? legacyProgress.collectedClueIds : [];
       const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds) ? legacyProgress.completedQuestIds : [];
       const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
-      const battleProgress: BattleProgress = {
-        ...initialBattleProgress,
-        ...(profile.battleProgress ?? {}),
-        completedObjectiveIds: Array.isArray(profile.battleProgress?.completedObjectiveIds) ? profile.battleProgress.completedObjectiveIds : [],
-        coveredSubjects: Array.isArray(profile.battleProgress?.coveredSubjects) ? profile.battleProgress.coveredSubjects : [],
-        defeatedBossIds: Array.isArray(profile.battleProgress?.defeatedBossIds) ? profile.battleProgress.defeatedBossIds : [],
-        shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
-      };
+      const battleProgress = normalizeBattleProgress(profile.battleProgress);
       const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
       const chapterOrder = getCampaignChapterIds();
       const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
@@ -149,6 +178,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         activeChapterId,
         finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
         bossClearedChapterIds: [...bossClearedChapterIds],
+        questEvidence: normalizeQuestEvidence(legacyProgress.questEvidence),
       };
       const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
         ? campaignProgress
@@ -157,6 +187,11 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
+      const activeQuest = getCampaignQuest(normalizedProgress.activeQuestId);
+      const recoveredCampaignProgress = activeQuest
+        && isQuestActivityComplete(activeQuest, normalizedProgress.questEvidence)
+        ? completeQuest(normalizedProgress, activeQuest.id)
+        : normalizedProgress;
       const record = profile.record ?? emptyLearningRecord;
       const normalizedRecord: LearningRecord = {
         ...record,
@@ -171,7 +206,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         name: uniqueName,
         createdAt: Number.isFinite(profile.createdAt) ? profile.createdAt : 0,
         record: normalizedRecord,
-        campaignProgress: normalizedProgress,
+        campaignProgress: recoveredCampaignProgress,
         battleProgress,
         tutorialProgress: profile.tutorialProgress && typeof profile.tutorialProgress === "object"
           ? normalizeTutorialProgress(profile.tutorialProgress, campaignProgress.crossedBridge)
@@ -208,16 +243,22 @@ export const useProfiles = create<ProfileState>()(
       selectProfile: (id) => set((state) =>
         state.profiles.some((profile) => profile.id === id) ? { activeProfileId: id } : {},
       ),
-      submit: (exercise, answer, rubricComplete) => {
+      submit: (exercise, answer, questId) => {
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
         if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
-        if (exercise.responseRubric && (answer.trim().length < exercise.responseRubric.minimumCharacters || !rubricComplete)) return false;
-        const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? !!rubricComplete : undefined);
+        if (exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
+        if (questId && profile.campaignProgress.activeQuestId !== questId) return false;
+        const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined);
         set((current) => ({
-          profiles: current.profiles.map((item) =>
-            item.id === profile.id ? { ...item, record: recordAttempt(item.record, attempt) } : item,
-          ),
+          profiles: current.profiles.map((item) => {
+            if (item.id !== profile.id) return item;
+            const record = recordAttempt(item.record, attempt);
+            const campaignProgress = questId && attempt.correct
+              ? recordQuestActivity(item.campaignProgress, questId, exercise.objectiveId, exercise.phase)
+              : item.campaignProgress;
+            return { ...item, record, campaignProgress };
+          }),
         }));
         return attempt.correct;
       },
@@ -232,10 +273,7 @@ export const useProfiles = create<ProfileState>()(
           const quest = getCampaignQuest(questId);
           if (!quest) return profile;
           const started = startQuest(profile.campaignProgress, questId);
-          const campaignProgress = isQuestActivityComplete(quest, profile.record.objectives)
-            ? completeQuest(started, questId)
-            : started;
-          return { ...profile, campaignProgress };
+          return { ...profile, campaignProgress: started };
         }),
       })),
       completeCampaignQuest: (questId) => set((state) => {
@@ -244,7 +282,7 @@ export const useProfiles = create<ProfileState>()(
         return {
           profiles: state.profiles.map((profile) => {
             if (profile.id !== state.activeProfileId
-              || !isQuestActivityComplete(quest, profile.record.objectives)) return profile;
+              || !isQuestActivityComplete(quest, profile.campaignProgress.questEvidence)) return profile;
             return { ...profile, campaignProgress: completeQuest(profile.campaignProgress, questId) };
           }),
         };
@@ -350,8 +388,12 @@ export const useProfiles = create<ProfileState>()(
     }),
     {
       name: "learning-world-profiles-v1",
-      version: 8,
+      version: 9,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...migrateProfileState(persistedState),
+      }),
       partialize: (state) => ({
         profiles: state.profiles,
         activeProfileId: state.activeProfileId,

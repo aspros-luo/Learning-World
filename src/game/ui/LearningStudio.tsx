@@ -3,9 +3,11 @@ import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
-import type { Exercise, KnowledgeCard, LearningPhase, ObjectiveProgress, Subject } from "../learning/types";
+import type { Exercise, KnowledgeCard, LearningPhase, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
+import { getMinimumResponseCharacters, hasSubstantiveResponse } from "../learning/response-validation";
+import { getLearningDraftKey, useLearningDrafts } from "../learning/drafts";
 import { calculateCityArea } from "../learning/city-geometry";
 import { getSolidViewHeights, getSolidViewOccupancy, getSolidViewStacks } from "../learning/solid-view";
 import { useGame } from "../store";
@@ -24,11 +26,11 @@ const phaseNames: Record<LearningPhase, string> = { understand: "理解", apply:
 
 function getPendingQuestStep(
   quest: NonNullable<ReturnType<typeof getCampaignQuest>>,
-  objectives: Record<string, ObjectiveProgress | undefined>,
+  questEvidence: Record<string, Record<string, LearningPhase[]>>,
 ): { objectiveId: string; phase: "understand" | "apply" | "transfer" | "review" } | null {
   const phases: LearningPhase[] = quest.requiredActivityPhases ?? ["understand", "apply"];
   for (const phase of phases) {
-    const objectiveId = getQuestObjectiveIds(quest).find((id) => !objectives[id]?.successfulPhases.includes(phase));
+    const objectiveId = getQuestObjectiveIds(quest).find((id) => !questEvidence[quest.id]?.[id]?.includes(phase));
     if (objectiveId) return { objectiveId, phase };
   }
   return null;
@@ -315,6 +317,8 @@ export function LearningStudio() {
   const profiles = useProfiles((s) => s.profiles);
   const activeId = useProfiles((s) => s.activeProfileId);
   const submit = useProfiles((s) => s.submit);
+  const saveDraft = useLearningDrafts((s) => s.saveDraft);
+  const clearDraft = useLearningDrafts((s) => s.clearDraft);
   const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
   const recordIncorrectBattleAnswer = useProfiles((s) => s.recordIncorrectBattleAnswer);
   const useBattleSkill = useProfiles((s) => s.useBattleSkill);
@@ -367,7 +371,7 @@ export function LearningStudio() {
     const record = profile?.record ?? emptyLearningRecord;
     if (activeQuest && activeQuestSubject) {
       setSubject(activeQuestSubject);
-      const pendingStep = getPendingQuestStep(activeQuest, record.objectives);
+      const pendingStep = getPendingQuestStep(activeQuest, campaignProgress.questEvidence);
       const firstExercise = pendingStep
         ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, record))
         : undefined;
@@ -386,7 +390,7 @@ export function LearningStudio() {
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
-    const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, record.objectives) : null;
+    const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, campaignProgress.questEvidence) : null;
     const sourceExercises = activeBoss ? activeBossExercises : exercises;
     return sourceExercises.filter((exercise) =>
       exercise.subject === subject &&
@@ -419,7 +423,7 @@ export function LearningStudio() {
   const record = profile?.record ?? emptyLearningRecord;
   const recommendedExercise = useMemo(() => {
     if (activeQuest && activeQuestSubject) {
-      const pendingStep = getPendingQuestStep(activeQuest, record.objectives);
+      const pendingStep = getPendingQuestStep(activeQuest, campaignProgress.questEvidence);
       if (pendingStep) {
         const first = exercises.find((item) =>
           item.objectiveId === pendingStep.objectiveId
@@ -456,12 +460,13 @@ export function LearningStudio() {
     : handbookExercise;
   const isMainlineFirstTeaching = !!activeQuest && exercise?.phase === "understand";
   useEffect(() => {
-    setAnswer("");
-    setRubricChecks([]);
+    const draft = exercise ? useLearningDrafts.getState().drafts[getLearningDraftKey(activeId, exercise.id)] : undefined;
+    setAnswer(draft?.answer ?? "");
+    setRubricChecks(draft?.rubricChecks ?? []);
     setFeedback(null);
     setShowHint(false);
     setKnowledgeCardOpen(isMainlineFirstTeaching);
-  }, [exercise?.id, activeId, activeQuest?.id, isMainlineFirstTeaching]);
+  }, [exercise?.id, activeId, activeQuest?.id, isMainlineFirstTeaching, open]);
 
   useEffect(() => {
     if (activeQuest?.id || activeBossId) setBattleFeedback(null);
@@ -487,7 +492,7 @@ export function LearningStudio() {
     if (activeBossId || (activeQuestSubject && nextSubject !== activeQuestSubject)) return;
     setSubject(nextSubject);
     const currentRecord = profile?.record ?? emptyLearningRecord;
-    const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, currentRecord.objectives) : null;
+    const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, campaignProgress.questEvidence) : null;
     const nextAvailableExercise = activeQuest && pendingStep
       ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, currentRecord))
       : nextExercise(
@@ -505,26 +510,23 @@ export function LearningStudio() {
 
   const handleSubmit = () => {
     if (!exercise || !answer.trim()) return;
-    const rubricComplete = exercise.responseRubric
-      ? answer.trim().length >= exercise.responseRubric.minimumCharacters
-        && exercise.responseRubric.criteria.every((criterion) => rubricChecks.includes(criterion.id))
-      : undefined;
-    const selfReviewedResponse = !!exercise.responseRubric;
-    const correct = submit(exercise, answer, rubricComplete);
+    const isOpenResponse = !!exercise.responseRubric;
+    const correct = submit(exercise, answer, activeQuest?.id);
     setFeedback(correct ? "correct" : "wrong");
+    if (correct && activeId) clearDraft(activeId, exercise.id);
     setBattleFeedback(null);
     if (activeBossId) {
       if (correct) {
         const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
-          selfReviewedResponse
-            ? "🎉 守护者已被击败！这道开放表达已完成自评并计入剧情挑战（非自动评分）；系统没有自动评判全文质量，知识掌握仍单独记录。"
+          isOpenResponse
+            ? "🎉 守护者已被击败！这道开放表达已提交并计入剧情挑战（非自动评分）；系统没有自动评判全文质量，知识掌握仍单独记录。"
             : "🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。",
         );
         else if (hit) setBattleFeedback(
-          selfReviewedResponse
-            ? "表达任务已完成自检，并计入本次剧情挑战（非自动评分）。造成 " + hit.damage + " 点挑战进度 · 已覆盖 " + hit.objectiveCount + " 个不同目标；知识掌握仍单独记录。"
+          isOpenResponse
+            ? "开放表达已提交并计入本次剧情挑战（非自动评分）。造成 " + hit.damage + " 点挑战进度 · 已覆盖 " + hit.objectiveCount + " 个不同目标；知识掌握仍单独记录。"
             : "命中！造成 " + hit.damage + " 点伤害 · " + hit.combo + " 连击 · 能量 " + hit.energy + "/100 · 已覆盖 " + hit.objectiveCount + " 个不同目标。",
         );
         const latestBattle = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
@@ -542,10 +544,15 @@ export function LearningStudio() {
     if (!correct || !activeQuest || !profile) return;
 
     const latestProfile = useProfiles.getState().profiles.find((item) => item.id === activeId);
-    if (latestProfile && isQuestActivityComplete(activeQuest, latestProfile.record.objectives)) {
+    if (latestProfile && isQuestActivityComplete(activeQuest, latestProfile.campaignProgress.questEvidence)) {
       setCompletedQuestTitle(activeQuest.title);
       completeCampaignQuest(activeQuest.id);
     }
+  };
+
+  const persistDraft = (nextAnswer: string, nextChecks = rubricChecks) => {
+    if (!activeId || !exercise?.responseRubric) return;
+    saveDraft(activeId, exercise.id, { answer: nextAnswer, rubricChecks: nextChecks, updatedAt: Date.now() });
   };
 
   const close = () => {
@@ -781,20 +788,28 @@ export function LearningStudio() {
                   <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
                   {exercise.responseRubric ? (
                     <div className="mt-4 space-y-3">
-                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答（至少 {exercise.responseRubric.minimumCharacters} 个字符）</label>
+                      <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答（至少 {getMinimumResponseCharacters(exercise)} 个字符）</label>
                       <textarea id="learning-response" className="learning-answer min-h-32 w-full resize-y" rows={4} value={answer} onChange={(event) => {
                         setAnswer(event.target.value);
+                        persistDraft(event.target.value);
                         setFeedback(null);
                         setBattleFeedback(null);
                       }} placeholder="根据题目要求完成表达；写清主要内容、依据或过程……" />
+                      {answer.trim().length >= getMinimumResponseCharacters(exercise) && !hasSubstantiveResponse(exercise, answer) && (
+                        <p className="mt-2 text-xs text-amber-700">请用自己的话补充不同的词句和具体内容，不要重复字符凑字数。</p>
+                      )}
                       <div className="rounded-xl border border-border p-3">
-                        <p className="text-sm font-bold">🧭 对照表达清单自我检查</p>
+                        <p className="text-sm font-bold">🧭 对照表达清单自我检查（可选，不替代实际表达）</p>
                         <p className="mt-1 text-xs text-muted-foreground">{exercise.responseRubric.intro}</p>
                         <div className="mt-2 space-y-2">
                           {exercise.responseRubric.criteria.map((criterion) => (
                             <label key={criterion.id} className="flex items-start gap-2 text-sm">
                               <input type="checkbox" checked={rubricChecks.includes(criterion.id)} onChange={(event) => {
-                                setRubricChecks((current) => event.target.checked ? [...current, criterion.id] : current.filter((id) => id !== criterion.id));
+                                const next = event.target.checked
+                                  ? [...rubricChecks, criterion.id]
+                                  : rubricChecks.filter((id) => id !== criterion.id);
+                                setRubricChecks(next);
+                                persistDraft(answer, next);
                                 setFeedback(null);
                               }} />
                               <span>{criterion.label}</span>
@@ -806,6 +821,7 @@ export function LearningStudio() {
                         <div className="rounded-xl bg-muted p-3 text-sm">
                           <p className="font-semibold">参考表达（不是唯一答案）</p>
                           <p className="mt-1">{exercise.responseRubric.exemplar}</p>
+                          <p className="mt-2 text-xs text-muted-foreground">示例不是唯一答案。对照上面的表达清单，想一想自己是否写出了具体细节、依据和清楚的组织；如果下次重写，你会补充哪一点？</p>
                         </div>
                       )}
                     </div>
@@ -829,7 +845,7 @@ export function LearningStudio() {
                     }} placeholder="写下你的答案" />
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct" || (!!exercise.responseRubric && (answer.trim().length < exercise.responseRubric.minimumCharacters || exercise.responseRubric.criteria.some((criterion) => !rubricChecks.includes(criterion.id))))} onClick={handleSubmit}>
+                    <button className="btn-primary" disabled={!answer.trim() || feedback === "correct" || (!!exercise.responseRubric && !hasSubstantiveResponse(exercise, answer))} onClick={handleSubmit}>
                       {feedback === "correct" ? "已记录 ✓" : "提交答案"}
                     </button>
                     {feedback === "correct" && recommendedExercise && recommendedExercise.id !== exercise.id && (
@@ -846,11 +862,11 @@ export function LearningStudio() {
                   {battleFeedback && <p className="feedback mt-3" role="status">{battleFeedback}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
-                      {feedback === "correct" ? (exercise.responseRubric ? "表达任务已完成自检。清单帮助你检查结构与细节，但不代表系统已经自动判断了全文质量；可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? `先补充内容（至少 ${exercise.responseRubric.minimumCharacters} 个字符），并逐项对照清单检查；如果某项不符合，就修改后再提交。` : "这次还不正确，看看提示，再试一次。"}
+                      {feedback === "correct" ? (exercise.responseRubric ? "表达任务已提交。系统只检查文本长度和明显的重复填充；清单用于自我反思，不代表系统已经判断全文质量。可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? `请补充更具体的表达（至少 ${getMinimumResponseCharacters(exercise)} 个字符），再对照清单检查是否有细节、依据和清楚的组织。` : "这次还不正确，看看提示，再试一次。"}
                       <p className="mt-1 text-sm">{exercise.explanation}</p>
                       {feedback === "correct" && activeQuest && isQuestActivityComplete(
                         activeQuest,
-                        useProfiles.getState().profiles.find((item) => item.id === activeId)?.record.objectives ?? {},
+                        useProfiles.getState().profiles.find((item) => item.id === activeId)?.campaignProgress.questEvidence ?? {},
                       ) && <p className="mt-2 font-bold">委托已完成！故事进度已更新，知识掌握仍会继续独立追踪。</p>}
                     </div>
                   )}

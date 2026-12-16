@@ -1,5 +1,4 @@
 import campaignData from "./grade-5-main.json";
-import type { ObjectiveProgress } from "../../learning/types";
 
 export interface CampaignQuestDefinition {
   id: string;
@@ -41,6 +40,8 @@ export interface CampaignProgress {
   activeChapterId: string;
   finalTrialCompleted: boolean;
   bossClearedChapterIds: string[];
+  /** Activity phases completed inside each concrete quest; never inferred from global mastery. */
+  questEvidence: Record<string, Record<string, Array<"understand" | "apply" | "transfer" | "review">>>;
 }
 
 export const initialCampaignProgress: CampaignProgress = {
@@ -52,6 +53,7 @@ export const initialCampaignProgress: CampaignProgress = {
   activeChapterId: "ch1",
   finalTrialCompleted: false,
   bossClearedChapterIds: [],
+  questEvidence: {},
 };
 
 export function markCampaignBridgeCrossed(progress: CampaignProgress): CampaignProgress {
@@ -152,6 +154,32 @@ export function getQuestObjectiveIds(quest: CampaignQuestDefinition): string[] {
   return quest.activityObjectiveIds ?? getQuestSourceObjectiveIds(quest);
 }
 
+export function normalizeQuestEvidence(value: unknown): CampaignProgress["questEvidence"] {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const normalized: CampaignProgress["questEvidence"] = {};
+  for (const [questId, rawObjectives] of Object.entries(value)) {
+    const quest = getCampaignQuest(questId);
+    if (!quest || !rawObjectives || typeof rawObjectives !== "object" || Array.isArray(rawObjectives)) continue;
+    const objectiveEvidence: CampaignProgress["questEvidence"][string] = {};
+    for (const [objectiveId, rawPhases] of Object.entries(rawObjectives)) {
+      if (!getQuestObjectiveIds(quest).includes(objectiveId) || !Array.isArray(rawPhases)) continue;
+      const rawPhaseSet = new Set(rawPhases.filter((phase): phase is "understand" | "apply" | "transfer" | "review" =>
+        typeof phase === "string"
+        && ["understand", "apply", "transfer", "review"].includes(phase)
+        && quest.requiredActivityPhases.includes(phase as "understand" | "apply" | "transfer" | "review"),
+      ));
+      const phases: Array<"understand" | "apply" | "transfer" | "review"> = [];
+      for (const phase of quest.requiredActivityPhases) {
+        if (!rawPhaseSet.has(phase)) break;
+        phases.push(phase);
+      }
+      if (phases.length > 0) objectiveEvidence[objectiveId] = phases;
+    }
+    if (Object.keys(objectiveEvidence).length > 0) normalized[questId] = objectiveEvidence;
+  }
+  return normalized;
+}
+
 export function getCampaignClues(): CampaignClueDefinition[] {
   return campaign.explorationClues ?? [];
 }
@@ -174,14 +202,40 @@ export function isCampaignClueAvailable(progress: CampaignProgress, clueId: stri
 }
 
 /** Completing a story activity is deliberately separate from proving long-term mastery. */
+export function recordQuestActivity(
+  progress: CampaignProgress,
+  questId: string,
+  objectiveId: string,
+  phase: "understand" | "apply" | "transfer" | "review",
+): CampaignProgress {
+  const quest = getCampaignQuest(questId);
+  if (!quest || !getQuestObjectiveIds(quest).includes(objectiveId) || !quest.requiredActivityPhases.includes(phase)) return progress;
+  const current = progress.questEvidence?.[questId]?.[objectiveId] ?? [];
+  if (current.includes(phase)) return progress;
+  const phaseIndex = quest.requiredActivityPhases.indexOf(phase);
+  const requiredEarlierPhases = quest.requiredActivityPhases.slice(0, phaseIndex);
+  if (!requiredEarlierPhases.every((requiredPhase) => current.includes(requiredPhase))) return progress;
+  return {
+    ...progress,
+    questEvidence: {
+      ...(progress.questEvidence ?? {}),
+      [questId]: {
+        ...(progress.questEvidence?.[questId] ?? {}),
+        [objectiveId]: [...current, phase],
+      },
+    },
+  };
+}
+
+/** A quest requires evidence produced during that quest, not a previous global objective result. */
 export function isQuestActivityComplete(
   quest: CampaignQuestDefinition,
-  objectives: Record<string, ObjectiveProgress>,
+  questEvidence: CampaignProgress["questEvidence"],
 ): boolean {
   const objectiveIds = getQuestObjectiveIds(quest);
   const requiredPhases = quest.requiredActivityPhases;
   return objectiveIds.length > 0 && objectiveIds.every((id) =>
-    requiredPhases.every((phase) => objectives[id]?.successfulPhases.includes(phase)),
+    requiredPhases.every((phase) => questEvidence[quest.id]?.[id]?.includes(phase)),
   );
 }
 

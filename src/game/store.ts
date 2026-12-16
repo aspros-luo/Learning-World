@@ -74,9 +74,26 @@ export function migrateGameSave(persistedState: unknown, version: number): Saved
       wrongAttempts: saved.wrongAttempts ?? fallback.wrongAttempts,
     });
   }
+  const defaults = savedDefaults();
+  const validStages = ["none", "accepted", "clue", "solved"] as const;
+  const rawPosition = saved.pos && typeof saved.pos === "object" ? saved.pos : defaults.pos;
+  const finiteCoordinate = (value: unknown, fallback: number) =>
+    Number.isFinite(value) && Math.abs(value as number) <= 100 ? value as number : fallback;
+  const finiteCounter = (value: unknown, fallback: number, max = 1_000_000) =>
+    Number.isFinite(value) ? Math.max(0, Math.min(max, Math.floor(value as number))) : fallback;
   return {
-    ...savedDefaults(),
-    ...saved,
+    ...defaults,
+    stage: validStages.includes(saved.stage as typeof validStages[number]) ? saved.stage! : defaults.stage,
+    xp: finiteCounter(saved.xp, defaults.xp),
+    coins: finiteCounter(saved.coins, defaults.coins),
+    rewardClaimed: typeof saved.rewardClaimed === "boolean" ? saved.rewardClaimed : defaults.rewardClaimed,
+    crossedBridge: typeof saved.crossedBridge === "boolean" ? saved.crossedBridge : defaults.crossedBridge,
+    wrongAttempts: finiteCounter(saved.wrongAttempts, defaults.wrongAttempts, 10_000),
+    pos: {
+      x: finiteCoordinate(rawPosition.x, defaults.pos.x),
+      z: finiteCoordinate(rawPosition.z, defaults.pos.z),
+      rot: Number.isFinite(rawPosition.rot) ? (rawPosition.rot as number) % (Math.PI * 2) : defaults.pos.rot,
+    },
   };
 }
 
@@ -237,8 +254,12 @@ export const useGame = create<GameState>()(
     }),
     {
       name: SAVE_KEY,
-      version: 3,
+      version: 4,
       migrate: migrateGameSave,
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...migrateGameSave(persistedState, 4),
+      }),
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
         crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,

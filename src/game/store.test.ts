@@ -39,6 +39,24 @@ describe("village campaign flow", () => {
       .toMatchObject({ stage: "solved", crossedBridge: true, wrongAttempts: 2 });
   });
 
+  it("recovers malformed world save fields to safe values", () => {
+    const migrated = migrateGameSave({
+      stage: "corrupted",
+      xp: -8,
+      coins: Number.POSITIVE_INFINITY,
+      rewardClaimed: "yes",
+      crossedBridge: false,
+      wrongAttempts: -2,
+      pos: { x: Number.NaN, z: 9999, rot: Number.POSITIVE_INFINITY },
+    }, 3);
+    expect(migrated.stage).toBe("none");
+    expect(migrated.xp).toBe(0);
+    expect(migrated.coins).toBe(0);
+    expect(migrated.rewardClaimed).toBe(false);
+    expect(migrated.wrongAttempts).toBe(0);
+    expect(migrated.pos).toEqual({ x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot });
+  });
+
   it("does not overwrite a learner's newer tutorial state during legacy migration", () => {
     useProfiles.getState().setTutorialStage("clue");
     migrateGameSave({ stage: "solved", crossedBridge: true, wrongAttempts: 1 }, 2);
