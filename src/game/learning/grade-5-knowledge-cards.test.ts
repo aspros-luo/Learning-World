@@ -26,3 +26,17 @@ describe("Grade 5 handbook knowledge cards", () => {
     expect(new Set(knowledgePack.cards.map((card) => card.subject))).toEqual(new Set(["chinese", "math", "english"]));
   });
 });
+
+describe("second-semester handbook content quality", () => {
+  it("includes specific Chinese evidence and writing guidance rather than generic placeholders", () => {
+    const chinese = knowledgePack.cards.filter(card => card.subject === "chinese" && card.objectiveId.startsWith("zh5-u9"));
+    expect(chinese.length).toBeGreaterThan(0);
+    expect(chinese.every(card => card.example.includes("材料：") && card.remember.length > 20)).toBe(true);
+  });
+
+  it("includes worked examples for second-semester Math cards", () => {
+    const math = knowledgePack.cards.filter(card => card.subject === "math" && card.objectiveId.startsWith("ma5-u"));
+    expect(math).toHaveLength(75);
+    expect(math.every(card => card.example.includes("例题：") && card.example.includes("答案："))).toBe(true);
+  });
+});
