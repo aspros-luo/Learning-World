@@ -107,7 +107,7 @@ export function completeFinalTrial(progress: CampaignProgress): CampaignProgress
   const finalQuests = getCampaignQuestsForChapter(finalChapterId);
   const allFinalQuestsComplete = finalQuests.length > 0
     && finalQuests.every((quest) => progress.completedQuestIds.includes(quest.id));
-  const allCampaignQuests = getCampaignQuests();
+  const allCampaignQuests = getCampaignChapterIds().flatMap(getCampaignQuestsForChapter);
   const allCampaignQuestsComplete = allCampaignQuests.length > 0
     && allCampaignQuests.every((quest) => progress.completedQuestIds.includes(quest.id));
   if (progress.activeChapterId !== finalChapterId || !allFinalQuestsComplete || !allCampaignQuestsComplete || progress.bossClearedChapterIds.includes(finalChapterId)) return progress;
