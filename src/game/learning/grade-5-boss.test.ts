@@ -102,6 +102,22 @@ describe("Chapter 1 Boss assessment content", () => {
   });
 
   it("covers Chinese, Math, and English in both Boss difficulties", () => {
+  it("balances the visible correct-option position within each subject and phase", () => {
+    const groups = new Map<string, number[]>();
+    for (const exercise of exercises) {
+      if (exercise.answer.kind !== "choice" || exercise.choices?.length !== 3) continue;
+      const key = `${exercise.subject}:${exercise.phase}`;
+      const counts = groups.get(key) ?? [0, 0, 0];
+      const position = exercise.choices.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id));
+      expect(position, exercise.id).toBeGreaterThanOrEqual(0);
+      counts[position] = (counts[position] ?? 0) + 1;
+      groups.set(key, counts);
+    }
+    for (const [key, counts] of groups) {
+      expect(Math.max(...counts) - Math.min(...counts), key).toBeLessThanOrEqual(1);
+    }
+  });
+
     for (const difficulty of ["basic", "advanced"] as const) {
       const subjects = new Set(exercises.filter((exercise) => exercise.assessmentDifficulty === difficulty).map((exercise) => exercise.subject));
       expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
