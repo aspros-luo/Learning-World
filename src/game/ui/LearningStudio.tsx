@@ -749,12 +749,14 @@ export function LearningStudio() {
                   {!activeBoss && knowledgeCard && (
                     <div className="mt-3">
                       {isMainlineFirstTeaching ? (
-                        <section className="rounded-xl border-2 border-primary/30 bg-muted p-3" aria-label={`本节知识：${knowledgeCard.title}`}>
+                        <section className="rounded-xl border-2 border-primary/30 bg-muted p-3" aria-label={`本节知识：${knowledgeCard.title}`} data-testid="mainline-lesson-primer">
                           <p className="text-xs font-bold tracking-wide text-secondary-foreground">本节知识讲解 · 先理解，再练习</p>
                           <h3 className="mt-1 font-semibold">{knowledgeCard.title}</h3>
                           <p className="mt-2 text-sm">{knowledgeCard.summary}</p>
                           <p className="mt-2 text-sm"><strong>记住：</strong>{knowledgeCard.remember}</p>
-                          <p className="mt-2 text-sm text-muted-foreground"><strong>例子：</strong>{knowledgeCard.example}</p>
+                          {feedback === "correct" && (
+                            <p className="mt-2 text-sm text-muted-foreground"><strong>参考例子：</strong>{knowledgeCard.example}</p>
+                          )}
                         </section>
                       ) : (
                         <>
