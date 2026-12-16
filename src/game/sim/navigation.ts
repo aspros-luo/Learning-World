@@ -66,7 +66,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
   const npcId = nextQuest.npcId;
   if (!npcId) return null;
   const chapterNpc = SECOND_SEMESTER_NPCS[campaign.activeChapterId as keyof typeof SECOND_SEMESTER_NPCS];
-  const chapterPosition = chapterNpc?.[npcId as keyof typeof chapterNpc];
+  const chapterPosition = chapterNpc ? (chapterNpc as Record<string, { x: number; z: number; rot: number }>)[npcId] : undefined;
   const position = chapterPosition ?? CAMPAIGN_NPCS[npcId];
   if (!position) return null;
   return { ...position, label: `找${NPC_LABELS[npcId] ?? "任务伙伴"}：${nextQuest.title}` };
