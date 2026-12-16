@@ -304,7 +304,7 @@ export const SECOND_SEMESTER_BOSS_ARENAS = {
 
 export const SECOND_SEMESTER_OBSTACLES: Circle[] = [
   { x: -22, z: -15, r: 2.2 }, { x: -12, z: 15, r: 2.5 },
-  { x: 0, z: -17, r: 2.8 }, { x: 12, z: 17, r: 2.4 },
+  { x: 0, z: -17, r: 2.8 }, { x: 18, z: 20, r: 2.4 },
   { x: 22, z: -20, r: 2.2 },
 ];
 
