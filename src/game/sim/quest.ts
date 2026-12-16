@@ -83,6 +83,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者",
     "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导",
     "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者",
+    merchant: "资源调度员",
   };
   const chapterNpcIds: Record<string, string[]> = {
     ch2: ["forest-archivist", "forest-naturalist", "forest-scout"],
