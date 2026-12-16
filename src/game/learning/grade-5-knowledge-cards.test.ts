@@ -4,11 +4,11 @@ import knowledgePack from "./grade-5-knowledge-cards.json";
 import starterPack from "./grade-5-starter.json";
 
 describe("Grade 5 handbook knowledge cards", () => {
-  it("provides one reference card for every mainline objective across all five chapters", () => {
+  it("provides one reference card for every mainline objective across all eight chapters", () => {
     const objectiveIds = new Set(campaign.chapters.flatMap((chapter) =>
       chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []),
     ));
-    expect(objectiveIds.size).toBe(74);
+    expect(objectiveIds.size).toBe(150);
     expect(knowledgePack.cards).toHaveLength(objectiveIds.size);
     expect(new Set(knowledgePack.cards.map((card) => card.objectiveId))).toEqual(objectiveIds);
     expect(new Set(knowledgePack.cards.map((card) => card.objectiveId)).size).toBe(knowledgePack.cards.length);
