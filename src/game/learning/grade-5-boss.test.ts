@@ -184,6 +184,19 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
     }
   });
 
+  it("keeps English answer feedback consistent with the assessment's location prompt", () => {
+    const exercise = exercises.find((item) => item.id === "ch4-boss-basic-en5-sentence-building")!;
+    expect(exercise.prompt).toContain("stone bridge");
+    expect(exercise.answer).toMatchObject({
+      kind: "text",
+      accepted: ["The caravan is beside the stone bridge.", "The caravan is by the stone bridge."],
+    });
+    expect(exercise.hint).toContain("beside");
+    expect(exercise.explanation).toContain("beside the stone bridge");
+    expect(exercise.hint).not.toContain("old tree");
+    expect(exercise.explanation).not.toContain("old tree");
+  });
+
   it("uses new heritage assessment contexts rather than replaying handbook contexts", () => {
     for (const assessment of exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-"))) {
       const mainlineContexts = starterPack.exercises
