@@ -130,6 +130,22 @@ describe("Grade 5 starter-pack integrity", () => {
   });
 
   it("gives English learners task-specific hints instead of one generic hint", () => {
+  it("balances the visible correct-option position within each subject and phase", () => {
+    const groups = new Map<string, number[]>();
+    for (const exercise of exercises) {
+      if (exercise.answer.kind !== "choice" || exercise.choices?.length !== 3) continue;
+      const key = `${exercise.subject}:${exercise.phase}`;
+      const counts = groups.get(key) ?? [0, 0, 0];
+      const position = exercise.choices.findIndex((choice) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choice.id));
+      expect(position, exercise.id).toBeGreaterThanOrEqual(0);
+      counts[position] = (counts[position] ?? 0) + 1;
+      groups.set(key, counts);
+    }
+    for (const [key, counts] of groups) {
+      expect(Math.max(...counts) - Math.min(...counts), key).toBeLessThanOrEqual(1);
+    }
+  });
+
     const english = exercises.filter((exercise) => exercise.subject === "english");
     expect(english).toHaveLength(24);
     expect(english.every((exercise) => exercise.hint.trim().length > 0)).toBe(true);
