@@ -70,6 +70,15 @@ export function getCampaignChapterIds(): string[] {
   return campaign.chapters.map((chapter) => chapter.id);
 }
 
+/** Returns every mainline quest across all chapters. */
+export function getAllCampaignQuests(): CampaignQuestDefinition[] {
+  return campaign.chapters.flatMap((chapter) => chapter.quests);
+}
+
+/**
+ * @deprecated This legacy helper returns only Chapter 1. Use getCampaignQuestsForChapter
+ * for a specific chapter or getAllCampaignQuests for year-wide operations.
+ */
 export function getCampaignQuests(): CampaignQuestDefinition[] {
   return getCampaignQuestsForChapter("ch1");
 }
@@ -107,7 +116,7 @@ export function completeFinalTrial(progress: CampaignProgress): CampaignProgress
   const finalQuests = getCampaignQuestsForChapter(finalChapterId);
   const allFinalQuestsComplete = finalQuests.length > 0
     && finalQuests.every((quest) => progress.completedQuestIds.includes(quest.id));
-  const allCampaignQuests = getCampaignChapterIds().flatMap(getCampaignQuestsForChapter);
+  const allCampaignQuests = getAllCampaignQuests();
   const allCampaignQuestsComplete = allCampaignQuests.length > 0
     && allCampaignQuests.every((quest) => progress.completedQuestIds.includes(quest.id));
   if (progress.activeChapterId !== finalChapterId || !allFinalQuestsComplete || !allCampaignQuestsComplete || progress.bossClearedChapterIds.includes(finalChapterId)) return progress;
