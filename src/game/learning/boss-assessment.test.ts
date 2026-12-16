@@ -65,3 +65,19 @@ describe("Boss assessment selection", () => {
     expect(advanced?.phase).toBe("transfer");
   });
 });
+
+describe("Second-semester Boss assessment selection", () => {
+  it("selects complete dedicated pools for Chapters 5–8 and the full-year final", () => {
+    for (const chapterId of ["ch5", "ch6", "ch7", "ch8"]) {
+      const chapter = campaign.chapters.find(item => item.id === chapterId)!;
+      const ids = [...new Set(chapter.quests.flatMap(quest => quest.activityObjectiveIds ?? []))];
+      const boss = BOSS_CATALOG.find(item => item.chapterId === chapterId && item.difficulty === "basic" && item.tier === "chapter")!;
+      const pool = resolveBossAssessmentPool(boss, ids, courseExercises, assessmentExercises);
+      expect(pool.usesDedicatedPool).toBe(true);
+      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length);
+    }
+    const finalBoss = BOSS_CATALOG.find(item => item.id === "grade5-final-guardian")!;
+    expect(finalBoss.chapterId).toBe("ch8");
+    expect(finalBoss.requiredQuestIds.length).toBe(campaign.chapters.reduce((n,ch)=>n+ch.quests.length,0));
+  });
+});
