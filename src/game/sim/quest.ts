@@ -135,14 +135,14 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
 
   if (progress && npc === "star-guardian") {
     if (isChapterComplete(progress, "ch5")) return {
-      name: "星辰守护者",
-      lines: ["你击败了星辰知识守护者！五年级远征到这里告一段落。真正的学习仍会继续：回到学习手册，按计划完成延迟复习，让今天的能力留得更久。"],
-      choices: [{ label: "完成五年级远征", action: "close" }],
+      name: "中继站守卫",
+      lines: ["中继站已经恢复稳定！但这只是远征的下一站，旧档案谷、地下工坊和星辰中枢仍等待你去探索。"],
+      choices: [{ label: "继续远征", action: "close" }],
     };
     const nextQuest = getNextCampaignQuest(progress, "ch5");
     return nextQuest
-      ? { name: "星辰守护者", lines: [`远征档案还差最后几项。先完成“${nextQuest.title}”，再来迎接最后一节课。`], choices: [{ label: "继续完成主线", action: "close" }] }
-      : { name: "星辰守护者", lines: ["全年主线课程已经完成。最后一节课就是综合 Boss：你可以自由选择基础或进阶版本，击败其中一个就能完成五年级远征。"], choices: [{ label: "打开 Boss 挑战", action: "close" }] };
+      ? { name: "中继站守卫", lines: [`中继站校准档案还差几项。先完成“${nextQuest.title}”，再来迎接本章守卫者试炼。`], choices: [{ label: "继续完成主线", action: "close" }] }
+      : { name: "中继站守卫", lines: ["本章主线委托已经完成。你可以选择基础或进阶守卫者试炼，击败其中一个就能解锁下一段远征。"], choices: [{ label: "打开 Boss 挑战", action: "close" }] };
   }
 
   if (progress && npc === "forest-pattern-stone") {
