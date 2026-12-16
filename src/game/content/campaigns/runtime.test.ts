@@ -283,6 +283,10 @@ describe("campaign runtime", () => {
     expect(isChapterComplete({ ...progress, activeChapterId: "ch5", finalTrialCompleted: true }, "ch5")).toBe(true);
     expect(isChapterComplete(progress, "ch8")).toBe(false);
     expect(isChapterComplete(completeFinalTrial(progress), "ch8")).toBe(true);
+    const legacyFlagProgress = { ...progress, finalTrialCompleted: true, bossClearedChapterIds: ["ch5"] };
+    const completedFromLegacy = completeFinalTrial(legacyFlagProgress);
+    expect(completedFromLegacy.bossClearedChapterIds).toContain("ch8");
+    expect(isChapterComplete(completedFromLegacy, "ch8")).toBe(true);
   });
 
   it("retains four-phase content coverage across all eight chapters", () => {
