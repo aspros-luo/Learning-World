@@ -62,7 +62,15 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
     seenProfileIds.add(profile.id);
     return true;
   });
+  const seenProfileNames = new Set<string>();
   const profiles = (sourceProfiles.length > 0 ? sourceProfiles : [{ ...defaultProfile }]).map((profile) => {
+      const baseName = profile.name.trim() || defaultProfile.name;
+      let uniqueName = baseName;
+      let suffix = 2;
+      while (seenProfileNames.has(uniqueName.toLocaleLowerCase())) {
+        uniqueName = `${baseName} ${suffix++}`;
+      }
+      seenProfileNames.add(uniqueName.toLocaleLowerCase());
       const legacyProgress = profile.campaignProgress && typeof profile.campaignProgress === "object"
         ? profile.campaignProgress : initialCampaignProgress;
       const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds) ? legacyProgress.collectedClueIds : [];
@@ -124,7 +132,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       };
       return {
         ...profile,
-        name: profile.name.trim() || defaultProfile.name,
+        name: uniqueName,
         createdAt: Number.isFinite(profile.createdAt) ? profile.createdAt : 0,
         record: normalizedRecord,
         campaignProgress: normalizedProgress,
