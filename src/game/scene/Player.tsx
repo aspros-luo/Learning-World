@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
 import { cam, input, playerLive } from "../input";
-import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, TRIAL_OBSTACLES, INTERACT_RANGE, INTERACTABLES, STREAM, getVillageObstacles, resolveMove } from "../sim/world";
+import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, TRIAL_OBSTACLES, INTERACT_RANGE, INTERACTABLES, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_OBSTACLES, STREAM, getVillageObstacles, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
 import { initialCampaignProgress, isCampaignClueAvailable } from "../content/campaigns/runtime";
 
@@ -65,7 +65,9 @@ export function Player() {
             ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, HERITAGE_OBSTACLES, false)
             : activeChapterId === "ch5"
               ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, TRIAL_OBSTACLES, false)
-              : resolveMove(
+              : activeChapterId in SECOND_SEMESTER_NPCS
+                ? resolveMove(playerLive.x, playerLive.z, playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt, true, SECOND_SEMESTER_OBSTACLES, false)
+                : resolveMove(
                   playerLive.x, playerLive.z,
                   playerLive.x + mx * SPEED * dt, playerLive.z + mz * SPEED * dt,
                   repaired,
@@ -103,11 +105,12 @@ export function Player() {
       const cityNpc = id.startsWith("city-");
       const heritageNpc = id.startsWith("heritage-");
       const trialNpc = id.startsWith("trial-") || id === "star-guardian";
-      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : forestNpc || cityNpc || heritageNpc || trialNpc) return;
+      const chapterNpcs = SECOND_SEMESTER_NPCS[activeChapterId as keyof typeof SECOND_SEMESTER_NPCS];
+      if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : chapterNpcs ? !(id in chapterNpcs) : forestNpc || cityNpc || heritageNpc || trialNpc) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
       if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
       if (id === "heritage-inscription" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "heritage-inscription-observation")) return;
-      const n = INTERACTABLES[id];
+      const n = chapterNpcs?.[id as keyof typeof chapterNpcs] ?? INTERACTABLES[id];
       const d = Math.hypot(n.x - playerLive.x, n.z - playerLive.z);
       if (d < best) { best = d; near = id; }
     });
