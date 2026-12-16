@@ -130,6 +130,8 @@ describe("second-semester lesson quality", () => {
       expect(items).toHaveLength(4);
       expect(items.every(exercise => exercise.contextText.includes("【") && exercise.prompt.length > 20)).toBe(true);
       expect(items.every(exercise => exercise.answer.kind === "number" || (exercise.answer.kind === "choice" && exercise.choices?.length === 3))).toBe(true);
+      expect(new Set(items.map(exercise => exercise.contextText)).size, objectiveId).toBe(4);
+      expect(new Set(items.map(exercise => exercise.prompt.replace(/^(观察并理解|把方法用于新情境|独立迁移挑战|延迟复习：先回想方法，再完成)：/, ""))).size, objectiveId).toBe(4);
       expect(items.every(exercise => !exercise.prompt.includes("选择解决策略"))).toBe(true);
     }
   });
