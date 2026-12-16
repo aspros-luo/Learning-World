@@ -144,8 +144,12 @@ export function getCampaignQuest(id: string | null | undefined): CampaignQuestDe
   return campaign.chapters.flatMap((chapter) => chapter.quests).find((quest) => quest.id === id);
 }
 
+export function getQuestSourceObjectiveIds(quest: CampaignQuestDefinition): string[] {
+  return [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
+}
+
 export function getQuestObjectiveIds(quest: CampaignQuestDefinition): string[] {
-  return quest.activityObjectiveIds ?? [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
+  return quest.activityObjectiveIds ?? getQuestSourceObjectiveIds(quest);
 }
 
 export function getCampaignClues(): CampaignClueDefinition[] {
