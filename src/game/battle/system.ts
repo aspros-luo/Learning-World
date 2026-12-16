@@ -426,10 +426,10 @@ export const BOSS_CATALOG: BossDefinition[] = [
     assessmentPoolId: "grade5-final-boss",
     scenarioTitle: "星辰网络独立迁移校验",
     scenarioDescription: "终极形态将全年知识放进陌生情境，要求独立迁移而非重复背题。你需要覆盖足够多的不同知识目标，并综合运用语文、数学和英语完成最后校准。",
-    tier: "final", difficulty: "advanced", requiredQuestIds: ["ch5-decimal-division", "ch5-quotient-patterns", "ch5-expedition-presentation", "ch5-calculator-discovery", "ch5-expedition-report"],
+    tier: "final", difficulty: "advanced", requiredQuestIds: ["ch1-math-number-tools","ch1-chinese-observation","ch1-english-first-contact","ch1-village-charter","ch1-english-caravan-reply","ch1-market-reconstruction","ch1-festival-story","ch1-festival-plan","ch1-chinese-reconstruction-report","ch1-math-festival-audit","ch2-archive-search","ch2-trail-investigation","ch2-folk-story","ch2-story-memory","ch2-forest-symmetry","ch2-signal-pattern-design","ch2-seed-supply-model","ch2-chance-trial","ch2-english-visitor-message","ch3-exhibit-features","ch3-accurate-explanations","ch3-family-letters","ch3-square-survey","ch3-public-plaza-map","ch3-community-forum","ch3-city-guide","ch4-poem-archive","ch4-history-record","ch4-future-vision","ch4-seasonal-landscape","ch4-dynamic-landscape","ch4-reading-habits","ch4-book-recommendation","ch4-ruins-view","ch4-knowledge-network","ch4-tiling-garden","ch4-visitor-guide","ch5-expedition-report","ch5-decimal-division","ch5-quotient-patterns","ch5-calculator-discovery","ch5-expedition-presentation","ch6-childhood-memories","ch6-classic-archive","ch6-stone-observatory","ch6-number-gate","ch7-character-laboratory","ch7-volume-workshop","ch7-fraction-ledger","ch8-frontier-letters","ch8-portrait-gallery","ch8-strategy-crossing","ch8-heritage-expedition","ch8-language-theatre","ch8-rotation-engine","ch8-fraction-energy","ch8-signal-statistics","ch8-faulty-crystal"],
     maxHealth: 360, rewardXp: 400, rewardCoins: 220, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 120,
     requiredPhase: "transfer",
-    assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
+    assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"],
   },
 ];
 
