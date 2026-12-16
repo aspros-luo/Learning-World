@@ -53,6 +53,13 @@ export default function Game() {
       pos: { x: spawn.x, z: spawn.z, rot: spawn.rot },
       nearby: null,
       dialog: null,
+      mathOpen: false,
+      feedback: null,
+      celebrate: false,
+      paused: false,
+      help: false,
+      learningOpen: false,
+      poetAcademyOpen: false,
       resetNonce: state.resetNonce + 1,
     }));
   }, [activeProfileId]);
