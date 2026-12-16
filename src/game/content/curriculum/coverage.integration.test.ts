@@ -22,6 +22,7 @@ describe("Grade 5 production curriculum coverage",()=>{
   expect(r.subjects.english.totalKnowledgePoints).toBe(6);
   expect(r.subjects.english.linkedKnowledgePoints).toBe(6);
   expect(r.issues.filter(x=>x.code==="SUBJECT_NOT_VERIFIED").map(x=>x.subject).sort()).toEqual(["chinese","math"]);
+  expect(r.issues.filter(x=>x.code==="UNIT_SOURCE_NOT_VERIFIED")).toHaveLength(33);
   expect(r.issues.filter(x=>x.code==="KNOWLEDGE_POINT_SOURCE_NOT_VERIFIED")).toHaveLength(144);
  });
  it("adds 16 second-semester commissions across three narrative chapters",()=>{
