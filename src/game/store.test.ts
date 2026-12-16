@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { useGame } from "./store";
+import { migrateGameSave, useGame } from "./store";
 import { BRIDGE_FAR_BANK_X, CITY_COLOSSUS_ARENA, FOREST_SPAWN, HERITAGE_ECHO_ARENA, SPAWN, TRIAL_NPCS, SECOND_SEMESTER_SPAWNS, SECOND_SEMESTER_BOSS_ARENAS } from "./sim/world";
 import { getProfileWorldProgress, initialLearnerTutorialProgress, useProfiles } from "./learning/profiles";
 import { getCampaignQuestsForChapter, initialCampaignProgress, isFirstChapterComplete } from "./content/campaigns/runtime";
@@ -23,6 +23,30 @@ afterEach(() => {
 });
 
 describe("village campaign flow", () => {
+  it("migrates the old device save into the active learner's bridge tutorial state", () => {
+    const migrated = migrateGameSave({
+      stage: "solved",
+      xp: 20,
+      coins: 10,
+      rewardClaimed: true,
+      crossedBridge: true,
+      wrongAttempts: 2,
+    }, 2);
+
+    expect(migrated).toMatchObject({ stage: "solved", xp: 20, coins: 10, rewardClaimed: true, crossedBridge: true });
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.crossedBridge).toBe(true);
+    expect(useProfiles.getState().profiles[0]?.tutorialProgress)
+      .toMatchObject({ stage: "solved", crossedBridge: true, wrongAttempts: 2 });
+  });
+
+  it("does not overwrite a learner's newer tutorial state during legacy migration", () => {
+    useProfiles.getState().setTutorialStage("clue");
+    migrateGameSave({ stage: "solved", crossedBridge: true, wrongAttempts: 1 }, 2);
+    expect(getProfileWorldProgress(useProfiles.getState().profiles[0])).toMatchObject({
+      stage: "clue", crossedBridge: false, wrongAttempts: 0,
+    });
+  });
+
   it("isolates the repaired bridge stage while keeping rewards shared by the device", () => {
     useProfiles.getState().setTutorialStage("clue");
     useGame.setState({ stage: "clue" });
