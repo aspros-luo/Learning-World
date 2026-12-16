@@ -89,6 +89,9 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     ch3: ["city-scribe", "city-engineer", "city-ambassador"],
     ch4: ["heritage-poet", "heritage-surveyor", "heritage-guide"],
     ch5: ["trial-archivist", "trial-engineer", "trial-envoy"],
+    ch6: ["heritage-poet", "forest-archivist", "heritage-surveyor", "forest-naturalist"],
+    ch7: ["city-scribe", "city-engineer", "merchant"],
+    ch8: ["heritage-poet", "city-scribe", "forest-scout", "heritage-guide", "city-ambassador", "city-engineer", "merchant", "trial-engineer", "trial-envoy"],
   };
   if (progress && chapterNpcIds[progress.activeChapterId]?.includes(npc)) {
     const chapterId = progress.activeChapterId;
