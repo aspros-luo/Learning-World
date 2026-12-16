@@ -2705,7 +2705,7 @@
         "tolerance": 0.01
       },
       "hint": "梯形面积等于上底加下底的和乘高再除以2。",
-      "explanation": "(4.5+7.5)×3÷2=18（平方米）。"
+      "explanation": "(6+9)×4÷2=30（平方米）。"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp03",
@@ -2743,7 +2743,7 @@
         "tolerance": 0.01
       },
       "hint": "分别计算两部分面积，再相加。",
-      "explanation": "12×8+4×3÷2=96+6=102（平方米）。"
+      "explanation": "9×6+4×3÷2=54+6=60（平方米）。"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp04",
@@ -3930,20 +3930,6 @@
       "context": "echo-keeper-advanced-ma5-u8-kp01",
       "contextText": "一条长120米的步道已经修完全长的2/5。",
       "prompt": "已经修完多少米？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "乘法、除法和数量关系"
-        },
-        {
-          "id": "b",
-          "label": "只用角度"
-        },
-        {
-          "id": "c",
-          "label": "只用概率"
-        }
-      ],
       "answer": {
         "kind": "number",
         "accepted": [
@@ -3951,8 +3937,8 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "从总量、每天工作量和天数找关系。",
-      "explanation": "120÷20=6，也可用20×6验算。",
+      "hint": "用总长度乘以已修比例2/5，也可以先除以5再乘2。",
+      "explanation": "120×2/5=48（米）。",
       "assessmentDifficulty": "advanced"
     },
     {
@@ -3963,20 +3949,6 @@
       "context": "echo-keeper-basic-ma5-u8-kp02",
       "contextText": "一块组合花坛由长8米、宽5米的长方形和底6米、高4米的三角形组成，两部分不重叠。",
       "prompt": "组合花坛的总面积是多少平方米？",
-      "choices": [
-        {
-          "id": "a",
-          "label": "分别求两部分面积再相加"
-        },
-        {
-          "id": "b",
-          "label": "把边长直接相加"
-        },
-        {
-          "id": "c",
-          "label": "只求最长边"
-        }
-      ],
       "answer": {
         "kind": "number",
         "accepted": [
@@ -3984,8 +3956,8 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "选择与图形结构相匹配的方法。",
-      "explanation": "分解基本图形，分别求面积再相加。",
+      "hint": "先算长方形面积，再算三角形面积，最后相加。",
+      "explanation": "8×5+6×4÷2=40+12=52（平方米）。",
       "assessmentDifficulty": "basic"
     },
     {
