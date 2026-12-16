@@ -8,7 +8,12 @@ const exercises = pack.exercises as Exercise[];
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
 
 describe("Grade 5 starter-pack integrity", () => {
-  it("covers all 150 objectives with all four learning phases and distinct contexts", () => {
+  it("covers all 150 objectives with all four learning phases and meaningful context variation", () => {
+    const delayedRecallObjectives = new Set(
+      curriculum.subjects.find((subject) => subject.id === "chinese")!.units
+        .filter((unit) => unit.volume === "second")
+        .flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
+    );
     const byObjective = new Map<string, Exercise[]>();
     for (const exercise of exercises) {
       const group = byObjective.get(exercise.objectiveId) ?? [];
@@ -23,6 +28,8 @@ describe("Grade 5 starter-pack integrity", () => {
       expect(group, objectiveId).toHaveLength(4);
       expect(new Set(group.map((exercise) => exercise.phase)), objectiveId).toEqual(new Set(requiredPhases));
       expect(new Set(group.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+      expect(new Set(group.map((exercise) => exercise.contextText)).size, objectiveId)
+        .toBe(delayedRecallObjectives.has(objectiveId) ? 3 : 4);
     }
   });
 
