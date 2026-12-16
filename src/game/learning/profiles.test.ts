@@ -34,6 +34,24 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.record).toEqual(legacyRecord);
   });
 
+  it("preserves an existing save in the expanded sixth chapter during migration", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch6",
+          completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id),
+          bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5"],
+          finalTrialCompleted: true,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.campaignProgress.activeChapterId).toBe("ch6");
+    expect(migrated.profiles[0]?.campaignProgress.completedQuestIds).toContain("ch5-expedition-report");
+  });
+
   it("backfills verified learning phases for legacy progress without weakening old mastery evidence", () => {
     const legacyProgress = {
       objectiveId: "objective-1", subject: "math" as const, status: "learning" as const,
