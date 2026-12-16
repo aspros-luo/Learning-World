@@ -795,16 +795,16 @@
       "phase": "transfer",
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-zh5-u2-kp02",
-      "contextText": "救援队收到一份路线说明，需要确认集合点是否在古树旁。",
-      "prompt": "哪种方法更合适？",
+      "contextText": "救援队的路线卡写着：“经过古树后，集合点就在它的东侧。”队员需要确认“它”指向哪里。",
+      "prompt": "怎样阅读这条路线说明，才能避免走错集合点？",
       "choices": [
         {
           "id": "a",
-          "label": "快速扫过所有页，不核对地点"
+          "label": "只扫过所有页，不核对代词指向"
         },
         {
           "id": "b",
-          "label": "围绕集合点关键词定位，再读完整句确认关系"
+          "label": "先定位“古树”和“它”，再读完整句确认指代关系"
         },
         {
           "id": "c",
@@ -1819,20 +1819,20 @@
       "phase": "transfer",
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-ma5-u7-kp02",
-      "contextText": "两个转盘面积相同。甲有4个相等区域，其中3个是绿色；乙只有1个绿色区域。",
-      "prompt": "哪个转盘更容易停在绿色？",
+      "contextText": "转盘甲平均分成5格，其中4格为绿色；转盘乙平均分成3格，其中2格为绿色。每次转动都等可能停在任一格。",
+      "prompt": "哪一个转盘停在绿色区域的可能性更大？",
       "choices": [
         {
           "id": "a",
-          "label": "乙"
+          "label": "转盘乙"
         },
         {
           "id": "b",
-          "label": "甲"
+          "label": "转盘甲"
         },
         {
           "id": "c",
-          "label": "一样大"
+          "label": "两个转盘一样"
         }
       ],
       "answer": {
@@ -1915,20 +1915,20 @@
       "phase": "apply",
       "assessmentDifficulty": "basic",
       "context": "forest-warden-basic-ma5-u7-kp04",
-      "contextText": "两名玩家各抽一张卡。甲有3张中奖卡，乙只有1张中奖卡，其余都是空白卡。",
-      "prompt": "这套规则公平吗？",
+      "contextText": "抽奖箱甲有5张卡，其中2张中奖；抽奖箱乙也有5张卡，其中1张中奖。两位玩家分别从自己的箱子抽一张。",
+      "prompt": "这两个抽奖机会公平吗？",
       "choices": [
         {
           "id": "a",
-          "label": "公平，卡片总数一样就行"
+          "label": "公平，因为两个箱子的卡片总数相同"
         },
         {
           "id": "b",
-          "label": "不公平，两人的中奖机会不同"
+          "label": "不公平，因为两人的中奖可能性不同"
         },
         {
           "id": "c",
-          "label": "公平，因为每人都能抽一次"
+          "label": "公平，因为每个人都只抽一次"
         }
       ],
       "answer": {
@@ -2363,20 +2363,20 @@
       "phase": "apply",
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-zh5-u6-kp01",
-      "contextText": "一封居民来信写道：父亲下班很晚，仍把孩子第二天要用的模型材料分类装好，并在桌上留下一张提醒纸条。",
-      "prompt": "哪项理解最有具体细节支持？",
+      "contextText": "居民回忆：修桥前一晚，木匠把工具按用途分装，在每个箱子上贴好标签，还把第二天的工作路线画给新学徒看。",
+      "prompt": "哪项人物理解最有具体细节支持？",
       "choices": [
         {
           "id": "a",
-          "label": "父亲只关心模型是否漂亮"
+          "label": "木匠只在意工具数量"
         },
         {
           "id": "b",
-          "label": "父亲通过提前整理材料和留言表达细致关心"
+          "label": "木匠做事有条理，也愿意帮助新学徒做好准备"
         },
         {
           "id": "c",
-          "label": "父亲不希望孩子参加活动"
+          "label": "木匠不愿意让别人参与修桥"
         }
       ],
       "answer": {
@@ -2695,12 +2695,12 @@
       "phase": "apply",
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-ma5-u6-kp03",
-      "contextText": "城市花坛是梯形，上底4.5米、下底7.5米、高3米。",
-      "prompt": "花坛面积是多少平方米？",
+      "contextText": "城市花坛是梯形，上底6米、下底9米、高4米。",
+      "prompt": "这座梯形花坛的面积是多少平方米？",
       "answer": {
         "kind": "number",
         "accepted": [
-          18
+          30
         ],
         "tolerance": 0.01
       },
@@ -2733,12 +2733,12 @@
       "phase": "apply",
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-ma5-u6-kp04",
-      "contextText": "广场铺地区域由一个12米×8米的长方形和一个底4米、高3米的三角形组成，两部分不重叠。",
-      "prompt": "总面积是多少平方米？",
+      "contextText": "广场铺地区域由一个9米×6米的长方形和一个底4米、高3米的三角形组成，两部分不重叠。",
+      "prompt": "铺地区域的总面积是多少平方米？",
       "answer": {
         "kind": "number",
         "accepted": [
-          102
+          60
         ],
         "tolerance": 0.01
       },
@@ -2872,20 +2872,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u4-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
-      "prompt": "《题临安邸》中“汴州”是北宋旧都。“直把杭州作汴州”表达什么？",
+      "contextText": "石碑刻着原创诗句：“遗民泪尽胡尘里，南望王师又一年。”注：遗民指故国沦陷后仍留在原地的人；王师指朝廷军队。",
+      "prompt": "结合注释，这两句主要表达什么情感？",
       "choices": [
         {
           "id": "a",
-          "label": "两座城市完全相同"
+          "label": "赞美田园生活的悠闲"
         },
         {
           "id": "b",
-          "label": "批评有人沉醉眼前繁华、忘记现实处境"
+          "label": "对故国的牵挂以及盼望收复失地的心情"
         },
         {
           "id": "c",
-          "label": "诗人要搬去汴州"
+          "label": "描写边地山川的壮丽"
         }
       ],
       "answer": {
@@ -2904,26 +2904,26 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u4-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读古诗遇到不懂的词，手边有注释。最合适的做法是？",
-      "prompt": "读古诗遇到不懂的词，手边有注释。最合适的做法是？",
+      "contextText": "档案引用诗句：“但使龙城飞将在，不教胡马度阴山。”注：飞将指善战的将领。",
+      "prompt": "结合注释和边塞背景，诗句寄托了怎样的愿望？",
       "choices": [
         {
           "id": "a",
-          "label": "只背注释"
+          "label": "希望有能将守卫边疆，保护家园"
         },
         {
           "id": "b",
-          "label": "把词义放回整句，再联系上下文理解"
+          "label": "希望离开家乡远行"
         },
         {
           "id": "c",
-          "label": "只看诗题猜意思"
+          "label": "只是在介绍马匹的种类"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "注释是理解诗句的工具。",
@@ -2936,26 +2936,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u4-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
-      "prompt": "《题临安邸》写西湖歌舞并发出反问，主要用什么方式表达态度？",
+      "contextText": "新发现的诗句写道：“市桥灯火明如昼，远岭烽烟起未平。”诗人把繁华街市与远处烽烟放在同一画面。",
+      "prompt": "这种安排最突出哪种表达效果？",
       "choices": [
         {
           "id": "a",
-          "label": "只赞美杭州景色"
+          "label": "通过繁华与危急的对照表达忧虑"
         },
         {
           "id": "b",
-          "label": "通过热闹景象和反问形成讽刺、忧虑"
+          "label": "按时间顺序记录一天的活动"
         },
         {
           "id": "c",
-          "label": "介绍杭州地理位置"
+          "label": "只为了介绍两处地名"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "比较表面景象与诗句态度。",
@@ -2968,20 +2968,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u4-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
-      "prompt": "一首诗先写安静村庄，再写远处警报声，最后表达对家园的担忧。分析情感要关注什么？",
+      "contextText": "另一段诗句写道：“庭前花影静，城外角声急。”前句安静，后句传来急促号角声。",
+      "prompt": "分析这段诗句的情感，最应关注什么？",
       "choices": [
         {
           "id": "a",
-          "label": "只统计景物数量"
+          "label": "每句的字数是否相同"
         },
         {
           "id": "b",
-          "label": "景物、语气和前后句关系"
+          "label": "静景与急促声音的对照以及语气变化"
         },
         {
           "id": "c",
-          "label": "只看诗歌行数"
+          "label": "诗中出现了多少种景物"
         }
       ],
       "answer": {
@@ -3000,20 +3000,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u4-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。一段历史介绍没有来源和时间。怎样处理更稳妥？",
-      "prompt": "一段历史介绍没有来源和时间。怎样处理更稳妥？",
+      "contextText": "旧桥档案称桥梁建于北宋，但没有注明出处，附带的照片也没有拍摄日期。",
+      "prompt": "准备把这段历史写进导览词，第一步应该怎样做？",
       "choices": [
         {
           "id": "a",
-          "label": "直接当成事实"
+          "label": "直接把档案中的说法当成确定事实"
         },
         {
           "id": "b",
-          "label": "寻找可靠来源核对时间、人物和事件"
+          "label": "寻找可靠档案并交叉核对年代和来源"
         },
         {
           "id": "c",
-          "label": "只挑喜欢的句子"
+          "label": "补写一个听起来合理的传说"
         }
       ],
       "answer": {
@@ -3032,20 +3032,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u4-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
-      "prompt": "介绍古建筑时有现场照片、博物馆说明和网络帖子。哪种做法最可靠？",
+      "contextText": "同一座城门的年代，博物馆档案、游客博客和社交平台转发给出了不同说法。",
+      "prompt": "怎样处理这些资料冲突最可靠？",
       "choices": [
         {
           "id": "a",
-          "label": "只用点赞最多的帖子"
+          "label": "采用点赞最多的帖子"
         },
         {
           "id": "b",
-          "label": "核对博物馆资料与现场信息并记录来源"
+          "label": "追溯原始记录，比较证据并注明采用的来源"
         },
         {
           "id": "c",
-          "label": "混合材料不注明来源"
+          "label": "把三种说法拼在一起，不说明出处"
         }
       ],
       "answer": {
@@ -3064,26 +3064,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u4-kp04",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。班级介绍家乡纪念地，哪项材料适合作为依据？",
-      "prompt": "班级介绍家乡纪念地，哪项材料适合作为依据？",
+      "contextText": "学校准备介绍旧水塔：现场照片显示有三层平台，市志记载了修建年代；网络留言声称地下有密道，但没有出处。",
+      "prompt": "哪组材料适合作为介绍水塔的主要依据？",
       "choices": [
         {
           "id": "a",
-          "label": "未经核实的听说"
+          "label": "现场观察记录和市志，并注明来源"
         },
         {
           "id": "b",
-          "label": "现场观察记录和纪念地公开介绍"
+          "label": "没有来源的网络传言"
         },
         {
           "id": "c",
-          "label": "随意编造的故事"
+          "label": "为了故事精彩而编造的情节"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "选择可查证材料。",
@@ -3096,20 +3096,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u4-kp04",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
-      "prompt": "公园纪念碑被涂画，你想提出建议。哪种表达更有建设性？",
+      "contextText": "古城墙出现裂缝，有游客建议立即拆除整段城墙。你要写一条保护建议。",
+      "prompt": "哪种表达更有建设性？",
       "choices": [
         {
           "id": "a",
-          "label": "责骂所有游客"
+          "label": "责骂所有游客，不提出具体办法"
         },
         {
           "id": "b",
-          "label": "描述情况并建议增加保护提示和定期维护"
+          "label": "说明裂缝位置，建议专业评估并设置临时保护措施"
         },
         {
           "id": "c",
-          "label": "编造事件引起关注"
+          "label": "传播未经核实的危险消息"
         }
       ],
       "answer": {
@@ -3128,20 +3128,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u4-kp05",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。写未来家乡交通，哪项细节最具体？",
-      "prompt": "写未来家乡交通，哪项细节最具体？",
+      "contextText": "未来村道计划增加路灯、实时公交牌、雨天遮雨棚和无障碍步道。",
+      "prompt": "哪项细节最能让读者具体想象交通变化？",
       "choices": [
         {
           "id": "a",
-          "label": "交通很先进"
+          "label": "未来交通会变得非常先进"
         },
         {
           "id": "b",
-          "label": "公交站显示实时到站，街道增加安全步行道"
+          "label": "公交牌显示到站时间，路口还有安全步行道"
         },
         {
           "id": "c",
-          "label": "所有人都不用出门"
+          "label": "以后大家都不需要出门"
         }
       ],
       "answer": {
@@ -3160,26 +3160,26 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u4-kp05",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。写未来学校生活，哪种顺序更清楚？",
-      "prompt": "写未来学校生活，哪种顺序更清楚？",
+      "contextText": "你要向外地同学介绍未来学校的一天：入校、课堂、午休、社团和放学。",
+      "prompt": "怎样组织介绍内容最清楚？",
       "choices": [
         {
           "id": "a",
-          "label": "随机排列想法"
+          "label": "按一天的使用顺序，从入校写到放学"
         },
         {
           "id": "b",
-          "label": "按早晨到校、课堂学习、课后活动描写"
+          "label": "把所有想法随机排列"
         },
         {
           "id": "c",
-          "label": "只写学校外观"
+          "label": "只列出学校里有哪些设备"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "用时间顺序组织场景。",
@@ -3192,20 +3192,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u7-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
-      "prompt": "《枫桥夜泊》写“夜半钟声到客船”。钟声从哪里来？",
+      "contextText": "遗迹石壁上刻着原创诗句：“孤灯照石阶，晚风过竹门。”",
+      "prompt": "哪幅画面最贴近这两句诗？",
       "choices": [
         {
           "id": "a",
-          "label": "船舱里"
+          "label": "月光下的大海停着一艘大船"
         },
         {
           "id": "b",
-          "label": "远处寺院传到客船"
+          "label": "石阶旁亮着一盏灯，晚风轻轻吹过竹门"
         },
         {
           "id": "c",
-          "label": "天空中"
+          "label": "烈日下金色麦田一望无际"
         }
       ],
       "answer": {
@@ -3224,20 +3224,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u7-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读一首写山水的诗，怎样把诗句转成画面？",
-      "prompt": "读一首写山水的诗，怎样把诗句转成画面？",
+      "contextText": "新诗句写道：“小舟穿芦苇，月影随波碎。”",
+      "prompt": "把诗句转成脑海中的画面时，最应该关注哪些要素？",
       "choices": [
         {
           "id": "a",
-          "label": "找景物、颜色、动作和时间词"
+          "label": "小舟、芦苇、月影和水波之间的动作关系"
         },
         {
           "id": "b",
-          "label": "只数每句字数"
+          "label": "每句诗有多少个字"
         },
         {
           "id": "c",
-          "label": "猜诗人年龄"
+          "label": "猜测作者的年龄"
         }
       ],
       "answer": {
@@ -3256,20 +3256,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u7-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
-      "prompt": "介绍花园入口、池塘、花坛和凉亭，哪种顺序合适？",
+      "contextText": "博物馆导览路线依次经过入口、青铜器厅、壁画厅，最后到达庭院。",
+      "prompt": "按什么顺序介绍，听众最容易形成空间印象？",
       "choices": [
         {
           "id": "a",
-          "label": "从入口沿行走路线介绍"
+          "label": "从入口开始，沿实际行走路线依次介绍"
         },
         {
           "id": "b",
-          "label": "先写最远处再跳回入口"
+          "label": "先介绍庭院，再突然跳回入口"
         },
         {
           "id": "c",
-          "label": "随机排列"
+          "label": "把四个地点随机排列"
         }
       ],
       "answer": {
@@ -3288,20 +3288,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u7-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。连续三天观察同一棵树，怎样记录更可比？",
-      "prompt": "连续三天观察同一棵树，怎样记录更可比？",
+      "contextText": "你要连续三天观察日晷影子的长度，比较每天的变化。",
+      "prompt": "怎样记录才更具有可比性？",
       "choices": [
         {
           "id": "a",
-          "label": "每天固定时间和位置"
+          "label": "每天尽量在相同时间、相同位置观察"
         },
         {
           "id": "b",
-          "label": "每天换时间地点"
+          "label": "每天随意更换时间和地点"
         },
         {
           "id": "c",
-          "label": "只写最后一天"
+          "label": "只记录第三天的结果"
         }
       ],
       "answer": {
@@ -3320,20 +3320,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u7-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。“清泉石上流”中哪个词最明显表现动态？",
-      "prompt": "“清泉石上流”中哪个词最明显表现动态？",
+      "contextText": "原创句子写道：“落叶追着溪水，绕过石桥向下游漂去。”",
+      "prompt": "哪几个词最明显地表现了动态？",
       "choices": [
         {
           "id": "a",
-          "label": "清泉"
+          "label": "落叶"
         },
         {
           "id": "b",
-          "label": "石上"
+          "label": "石桥"
         },
         {
           "id": "c",
-          "label": "流"
+          "label": "追着、绕过、漂去"
         }
       ],
       "answer": {
@@ -3352,20 +3352,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u7-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
-      "prompt": "先写安静池塘，再写鸟儿掠过水面，动静描写有什么作用？",
+      "contextText": "片段写道：“石狮静立桥头，河面小船缓缓驶过，水纹向两岸散开。”",
+      "prompt": "静态与动态描写结合有什么作用？",
       "choices": [
         {
           "id": "a",
-          "label": "静态交代环境，动态带来变化和生机"
+          "label": "静态交代环境，动态描写带来变化和生机"
         },
         {
           "id": "b",
-          "label": "两者无关"
+          "label": "静态和动态描写彼此没有关系"
         },
         {
           "id": "c",
-          "label": "只保留动态"
+          "label": "应该删去所有静态描写"
         }
       ],
       "answer": {
@@ -3384,26 +3384,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u7-kp04",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
-      "prompt": "写同一棵树从发芽到枝叶茂盛，哪种方法更清楚？",
+      "contextText": "你要描写一棵树从种下、发芽、长出枝叶到开花结果的过程。",
+      "prompt": "怎样组织材料最清楚？",
       "choices": [
         {
           "id": "a",
-          "label": "只说树很漂亮"
+          "label": "按成长时间顺序，选择每个阶段有代表性的细节"
         },
         {
           "id": "b",
-          "label": "按时间记录芽、叶和树冠变化"
+          "label": "把所有细节随机排列"
         },
         {
           "id": "c",
-          "label": "只写夏天"
+          "label": "只写这棵树很高"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "抓住不同时间点的可观察特征。",
@@ -3416,8 +3416,8 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u7-kp04",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。描写河边从清晨到日出，哪组细节体现变化？",
-      "prompt": "描写河边从清晨到日出，哪组细节体现变化？",
+      "contextText": "河边日出时，天空由灰蓝变成金色，船影逐渐清晰，鸟鸣也越来越多。",
+      "prompt": "哪组细节最能呈现时间推移带来的变化？",
       "choices": [
         {
           "id": "a",
@@ -3425,11 +3425,11 @@
         },
         {
           "id": "b",
-          "label": "天色变亮、水面反光清晰、鸟声增多"
+          "label": "颜色、光线、船影和声音随着时间发生变化"
         },
         {
           "id": "c",
-          "label": "只写河流名字"
+          "label": "只写河流的名称"
         }
       ],
       "answer": {
@@ -3448,20 +3448,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u8-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读科普文章遇到不懂的词，怎样做？",
-      "prompt": "读科普文章遇到不懂的词，怎样做？",
+      "contextText": "科普短文写道：“潮汐是海水周期性涨落的现象，月球引力会影响潮汐。”",
+      "prompt": "遇到“潮汐”这个词，怎样理解更可靠？",
       "choices": [
         {
           "id": "a",
-          "label": "跳过所有难词"
+          "label": "跳过这个词，不再理解"
         },
         {
           "id": "b",
-          "label": "联系上下文，再查词典并记录理解"
+          "label": "结合上下文，再查词典核对词义"
         },
         {
           "id": "c",
-          "label": "放弃整篇文章"
+          "label": "只看插图猜意思"
         }
       ],
       "answer": {
@@ -3480,20 +3480,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u8-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。新书观点和你原来的想法不同，怎样阅读更深入？",
-      "prompt": "新书观点和你原来的想法不同，怎样阅读更深入？",
+      "contextText": "一本新书认为城市鸟类会调整觅食时间，而你原来认为鸟只在清晨活动。",
+      "prompt": "怎样阅读，才能更深入地理解这个不同观点？",
       "choices": [
         {
           "id": "a",
-          "label": "只接受原来的想法"
+          "label": "拒绝阅读与自己想法不同的内容"
         },
         {
           "id": "b",
-          "label": "找作者理由和证据，再比较自己的经验"
+          "label": "寻找作者的理由和证据，再比较自己的观察经验"
         },
         {
           "id": "c",
-          "label": "只看封面"
+          "label": "只看封面和目录"
         }
       ],
       "answer": {
@@ -3512,26 +3512,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u8-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。作者从兴趣阅读发展到主动查资料，哪项概括准确？",
-      "prompt": "作者从兴趣阅读发展到主动查资料，哪项概括准确？",
+      "contextText": "读者小宁先读昆虫故事，随后观察蚂蚁路线，查阅图鉴验证，并记录自己的发现。",
+      "prompt": "哪项概括最准确？",
       "choices": [
         {
           "id": "a",
-          "label": "作者一直没有变化"
+          "label": "阅读从兴趣逐渐发展为主动观察和探究"
         },
         {
           "id": "b",
-          "label": "阅读从兴趣逐渐发展为主动探究"
+          "label": "小宁一直只读故事，没有行动"
         },
         {
           "id": "c",
-          "label": "作者只喜欢封面"
+          "label": "小宁的阅读习惯没有发生变化"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "关注经历前后的变化。",
@@ -3544,20 +3544,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u8-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。采访同学阅读经历，怎样整理记录？",
-      "prompt": "采访同学阅读经历，怎样整理记录？",
+      "contextText": "你采访了三位同学的阅读习惯，记录中既有“睡前阅读”，也有“喜欢科普书”和“周末读漫画”等信息。",
+      "prompt": "怎样整理访谈记录更清楚？",
       "choices": [
         {
           "id": "a",
-          "label": "按时间和主题分类并保留关键原话"
+          "label": "按主题或时间分类，并保留有代表性的原话"
         },
         {
           "id": "b",
-          "label": "打乱回答"
+          "label": "把所有回答打乱排列"
         },
         {
           "id": "c",
-          "label": "只保留喜欢的部分"
+          "label": "只保留自己最喜欢的一条"
         }
       ],
       "answer": {
@@ -3576,26 +3576,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u8-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。计划一周读完一本书，哪种计划可执行？",
-      "prompt": "计划一周读完一本书，哪种计划可执行？",
+      "contextText": "一本书共120页，你计划一周读完，并希望最后一天回顾重点。",
+      "prompt": "哪种计划更可执行？",
       "choices": [
         {
           "id": "a",
-          "label": "每天随意读"
+          "label": "前六天每天读20页，第七天整理笔记并回顾"
         },
         {
           "id": "b",
-          "label": "按章节分配每天阅读量并留回顾时间"
+          "label": "第一天必须读完整本书"
         },
         {
           "id": "c",
-          "label": "第一天读完整本"
+          "label": "每天随意翻几页，不记录进度"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把大目标拆成小任务。",
@@ -3608,20 +3608,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u8-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。一本书较难，连续几页看不懂，怎样处理？",
-      "prompt": "一本书较难，连续几页看不懂，怎样处理？",
+      "contextText": "你连续读到三页陌生术语，开始看不懂作者的解释。",
+      "prompt": "怎样处理更有助于继续阅读？",
       "choices": [
         {
           "id": "a",
-          "label": "放弃所有阅读"
+          "label": "立刻放弃整本书"
         },
         {
           "id": "b",
-          "label": "标记疑问、查资料，换较易段落后再回来"
+          "label": "标记疑问、查阅资料，并在读完相关章节后回看"
         },
         {
           "id": "c",
-          "label": "只翻页"
+          "label": "只管翻页，不处理疑问"
         }
       ],
       "answer": {
@@ -3640,20 +3640,20 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u8-kp04",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。读书会推荐一本书，哪种顺序清楚？",
-      "prompt": "读书会推荐一本书，哪种顺序清楚？",
+      "contextText": "你要给四年级新同学推荐一本《昆虫观察日记》。",
+      "prompt": "怎样介绍，能让对方清楚判断这本书是否适合自己？",
       "choices": [
         {
           "id": "a",
-          "label": "书名、主要内容、适合读者、推荐理由"
+          "label": "介绍书名、主要内容、适合读者和推荐理由"
         },
         {
           "id": "b",
-          "label": "只报书名"
+          "label": "只报出书名"
         },
         {
           "id": "c",
-          "label": "只说结论"
+          "label": "只说“这本书很好”"
         }
       ],
       "answer": {
@@ -3672,20 +3672,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u8-kp04",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。向喜欢科学的同学推荐自然观察书，重点介绍什么？",
-      "prompt": "向喜欢科学的同学推荐自然观察书，重点介绍什么？",
+      "contextText": "一位同学喜欢自然科学，你准备推荐一本自然观察书。",
+      "prompt": "重点介绍什么最能帮助对方判断是否感兴趣？",
       "choices": [
         {
           "id": "a",
-          "label": "书中的观察实验和自然现象"
+          "label": "书中的观察实验、自然现象和记录方法"
         },
         {
           "id": "b",
-          "label": "作者衣服"
+          "label": "作者平时穿什么衣服"
         },
         {
           "id": "c",
-          "label": "无关电影"
+          "label": "与书无关的电影情节"
         }
       ],
       "answer": {
@@ -3704,20 +3704,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-u1-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。从上面看石柱呈两行三列排列，俯视图最能表示什么？",
-      "prompt": "从上面看石柱呈两行三列排列，俯视图最能表示什么？",
+      "contextText": "建筑模型底面有6根柱子，按两行三列排列。观察者站在正上方记录模型。",
+      "prompt": "俯视图最主要表示什么？",
       "choices": [
         {
           "id": "a",
-          "label": "石柱高度"
+          "label": "柱子的高度"
         },
         {
           "id": "b",
-          "label": "石柱在地面上的位置和排列"
+          "label": "柱子在底面上的位置和排列"
         },
         {
           "id": "c",
-          "label": "石柱颜色"
+          "label": "柱子的材料颜色"
         }
       ],
       "answer": {
@@ -3736,20 +3736,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-u1-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。从左面观察建筑，怎样理解左视图？",
-      "prompt": "从左面观察建筑，怎样理解左视图？",
+      "contextText": "一排塔楼高低不同，测绘员从建筑左侧观察并绘制视图。",
+      "prompt": "左视图主要表达什么信息？",
       "choices": [
         {
           "id": "a",
-          "label": "从左侧看到的前后与高度关系"
+          "label": "从左侧看到的前后排列和高度关系"
         },
         {
           "id": "b",
-          "label": "建筑用途"
+          "label": "建筑内部的用途"
         },
         {
           "id": "c",
-          "label": "历史年代"
+          "label": "建筑建造的历史年代"
         }
       ],
       "answer": {
@@ -3768,20 +3768,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-u1-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
-      "prompt": "正视图显示左列两层、右列一层；俯视图显示两列都有方块。哪种模型符合？",
+      "contextText": "模型的正视图显示左列3层、右列1层；俯视图显示左右两列底面都有方块。",
+      "prompt": "哪种模型符合这两个视图？",
       "choices": [
         {
           "id": "a",
-          "label": "左列两层、右列一层"
+          "label": "左列3层、右列1层"
         },
         {
           "id": "b",
-          "label": "左列一层、右列两层"
+          "label": "左列1层、右列3层"
         },
         {
           "id": "c",
-          "label": "只有一列"
+          "label": "只有左列有方块"
         }
       ],
       "answer": {
@@ -3800,20 +3800,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-u1-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。只有正视图和俯视图，怎样搭建模型更稳妥？",
-      "prompt": "只有正视图和俯视图，怎样搭建模型更稳妥？",
+      "contextText": "你只有一个立体组合的正视图和俯视图，需要尽可能准确地搭建模型。",
+      "prompt": "哪种步骤更稳妥？",
       "choices": [
         {
           "id": "a",
-          "label": "先按俯视图定底层，再按正视图补高度并用左视图核对"
+          "label": "先按俯视图确定底层位置，再按正视图补高度，最后用侧视图核对"
         },
         {
           "id": "b",
-          "label": "只按正视图搭"
+          "label": "只按正视图搭建，不看其他信息"
         },
         {
           "id": "c",
-          "label": "随意增加方块"
+          "label": "随意增加方块直到看起来相似"
         }
       ],
       "answer": {
@@ -3832,26 +3832,26 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-u1-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
-      "prompt": "两个积木模型正视图和俯视图相同，但内部空隙不同，说明什么？",
+      "contextText": "两座积木模型的正视图和俯视图相同，但从左侧看到的形状不同。",
+      "prompt": "这说明什么？",
       "choices": [
         {
           "id": "a",
-          "label": "视图一定画错"
+          "label": "相同的部分视图不一定能唯一确定立体组合"
         },
         {
           "id": "b",
-          "label": "相同视图可能对应不止一种立体组合"
+          "label": "只要正视图相同，模型一定完全相同"
         },
         {
           "id": "c",
-          "label": "模型必须一样"
+          "label": "其中一个视图一定画错了"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "投影视图不一定唯一确定立体。",
@@ -3864,20 +3864,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-u1-kp03",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。两种模型都符合三视图，怎样进一步区分？",
-      "prompt": "两种模型都符合三视图，怎样进一步区分？",
+      "contextText": "两种模型的正视图和俯视图一致，但你还需要区分它们的内部结构。",
+      "prompt": "增加哪类信息最有帮助？",
       "choices": [
         {
           "id": "a",
-          "label": "增加侧面、剖面或尺寸信息"
+          "label": "补充侧视图、尺寸或剖面信息"
         },
         {
           "id": "b",
-          "label": "只看颜色"
+          "label": "只比较模型颜色"
         },
         {
           "id": "c",
-          "label": "任意选一个说它唯一"
+          "label": "随意选一个并称它是唯一答案"
         }
       ],
       "answer": {
@@ -3896,20 +3896,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-u8-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。全班20人，12人喜欢读诗。12/20表示什么？",
-      "prompt": "全班20人，12人喜欢读诗。12/20表示什么？",
+      "contextText": "班级共有30名学生，其中18名选择步行上学。",
+      "prompt": "分数18/30在这个调查中表示什么？",
       "choices": [
         {
           "id": "a",
-          "label": "喜欢读诗人数占全班人数的比例"
+          "label": "选择步行的人数占全班人数的比例"
         },
         {
           "id": "b",
-          "label": "全班身高"
+          "label": "全班学生的平均身高"
         },
         {
           "id": "c",
-          "label": "图形周长"
+          "label": "步行路线的周长"
         }
       ],
       "answer": {
@@ -3928,8 +3928,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-u8-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。步道长120米，每天修20米，计划修6天。哪组知识可解决？",
-      "prompt": "步道长120米，每天修20米，计划修6天。哪组知识可解决？",
+      "contextText": "一条长120米的步道已经修完全长的2/5。",
+      "prompt": "已经修完多少米？",
       "choices": [
         {
           "id": "a",
@@ -3945,10 +3945,11 @@
         }
       ],
       "answer": {
-        "kind": "choice",
+        "kind": "number",
         "accepted": [
-          "a"
-        ]
+          48
+        ],
+        "tolerance": 0.01
       },
       "hint": "从总量、每天工作量和天数找关系。",
       "explanation": "120÷20=6，也可用20×6验算。",
@@ -3960,8 +3961,8 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-u8-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。组合地面包含长方形和三角形，求总面积用什么策略？",
-      "prompt": "组合地面包含长方形和三角形，求总面积用什么策略？",
+      "contextText": "一块组合花坛由长8米、宽5米的长方形和底6米、高4米的三角形组成，两部分不重叠。",
+      "prompt": "组合花坛的总面积是多少平方米？",
       "choices": [
         {
           "id": "a",
@@ -3977,10 +3978,11 @@
         }
       ],
       "answer": {
-        "kind": "choice",
+        "kind": "number",
         "accepted": [
-          "a"
-        ]
+          52
+        ],
+        "tolerance": 0.01
       },
       "hint": "选择与图形结构相匹配的方法。",
       "explanation": "分解基本图形，分别求面积再相加。",
@@ -3992,20 +3994,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-u8-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。用两种方法算出同一结果，怎样说明可靠？",
-      "prompt": "用两种方法算出同一结果，怎样说明可靠？",
+      "contextText": "同一块组合地面，你先把它分成矩形和三角形分别计算，再用补成长方形的方法核对。",
+      "prompt": "怎样说明最后的面积结果可靠？",
       "choices": [
         {
           "id": "a",
-          "label": "只说我觉得对"
+          "label": "只说自己觉得正确"
         },
         {
           "id": "b",
-          "label": "展示步骤并用估算或逆运算检查"
+          "label": "展示两种方法的步骤，并检查两次结果是否一致"
         },
         {
           "id": "c",
-          "label": "比较谁写得快"
+          "label": "选择计算步骤最短的一种，不检查结果"
         }
       ],
       "answer": {
@@ -4024,7 +4026,7 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-practice-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。设计密铺图案最重要的条件是什么？",
+      "contextText": "工坊要用正方形瓷砖铺满一块地面，图案需要不断重复且不能留下缝隙。",
       "prompt": "设计密铺图案最重要的条件是什么？",
       "choices": [
         {
@@ -4033,11 +4035,11 @@
         },
         {
           "id": "b",
-          "label": "所有图形同色"
+          "label": "所有瓷砖必须使用同一种颜色"
         },
         {
           "id": "c",
-          "label": "必须都是长方形"
+          "label": "图案中只能出现长方形"
         }
       ],
       "answer": {
@@ -4056,20 +4058,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-practice-kp01",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。用正方形和等边三角形设计地面图案，怎样验证密铺？",
-      "prompt": "用正方形和等边三角形设计地面图案，怎样验证密铺？",
+      "contextText": "你准备把正方形和等边三角形组合成重复地面图案。",
+      "prompt": "怎样验证设计能否密铺？",
       "choices": [
         {
           "id": "a",
-          "label": "画重复单元并检查边和顶点能否无缝连接"
+          "label": "画出重复单元，检查边和顶点能否无缝连接"
         },
         {
           "id": "b",
-          "label": "只看是否漂亮"
+          "label": "只判断图案是否漂亮"
         },
         {
           "id": "c",
-          "label": "只数颜色"
+          "label": "只统计用了几种颜色"
         }
       ],
       "answer": {
@@ -4088,26 +4090,26 @@
       "subject": "math",
       "phase": "apply",
       "context": "echo-keeper-basic-ma5-practice-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。小路一侧有8个等长间隔，两端都种树，需要几棵？",
-      "prompt": "小路一侧有8个等长间隔，两端都种树，需要几棵？",
+      "contextText": "小路一侧有10个等长间隔，起点和终点都要种树，每个间隔之间种一棵树。",
+      "prompt": "一共需要种多少棵树？",
       "choices": [
         {
           "id": "a",
-          "label": "7棵"
+          "label": "10棵"
         },
         {
           "id": "b",
-          "label": "8棵"
+          "label": "11棵"
         },
         {
           "id": "c",
-          "label": "9棵"
+          "label": "12棵"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "间隔数加1。",
@@ -4120,20 +4122,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "echo-keeper-advanced-ma5-practice-kp02",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
-      "prompt": "桥栏杆两端都安装灯，中间有12个等距间隔，需要几盏灯？",
+      "contextText": "桥栏杆两端都安装灯，中间共有15个等距间隔，每个间隔的端点都安装灯。",
+      "prompt": "一共需要安装多少盏灯？",
       "choices": [
         {
           "id": "a",
-          "label": "11盏"
+          "label": "14盏"
         },
         {
           "id": "b",
-          "label": "12盏"
+          "label": "15盏"
         },
         {
           "id": "c",
-          "label": "13盏"
+          "label": "16盏"
         }
       ],
       "answer": {
@@ -4152,20 +4154,20 @@
       "subject": "english",
       "phase": "apply",
       "context": "echo-keeper-basic-en5-instruction-comprehension",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。救援队发来路线说明：“Go past the tall pine, then turn left at the stream.”",
-      "prompt": "救援队应该怎样走？",
+      "contextText": "The guide says: “Go past the old bridge, then turn right at the market.”",
+      "prompt": "Which route should the rescue team follow?",
       "choices": [
         {
           "id": "a",
-          "label": "经过高大的松树，再到溪边左转"
+          "label": "经过旧桥，然后在集市处右转"
         },
         {
           "id": "b",
-          "label": "先过溪，再向右转"
+          "label": "先在旧桥处左转，再回到集市"
         },
         {
           "id": "c",
-          "label": "停在松树前，不再前进"
+          "label": "停在旧桥前，不再前进"
         }
       ],
       "answer": {
@@ -4184,26 +4186,26 @@
       "subject": "english",
       "phase": "transfer",
       "context": "echo-keeper-advanced-en5-instruction-comprehension",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。管理员说：“Go straight and turn right.”",
-      "prompt": "接下来应该怎么走？",
+      "contextText": "The guide says: “Turn left at the fountain and go straight to the library.”",
+      "prompt": "What should the team do next?",
       "choices": [
         {
-          "id": "b",
-          "label": "左转再直走"
+          "id": "a",
+          "label": "在喷泉处右转，再回到起点"
         },
         {
-          "id": "a",
-          "label": "直走再右转"
+          "id": "b",
+          "label": "在喷泉处左转，然后直走到图书馆"
         },
         {
           "id": "c",
-          "label": "立即停下"
+          "label": "经过喷泉后立即停下"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
@@ -4216,13 +4218,13 @@
       "subject": "english",
       "phase": "apply",
       "context": "echo-keeper-basic-en5-sentence-building",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。救援队只收到简短讯息。你需要用一个完整英语句子告诉他们：商队在古树附近。",
-      "prompt": "请用英语写出“商队在古树旁”。",
+      "contextText": "The rescue team needs a clear location message. The caravan is beside the stone bridge.",
+      "prompt": "Write one complete English sentence to tell the rescue team where the caravan is.",
       "answer": {
         "kind": "text",
         "accepted": [
-          "The caravan is near the old tree.",
-          "The caravan is by the old tree."
+          "The caravan is beside the stone bridge.",
+          "The caravan is by the stone bridge."
         ]
       },
       "hint": "用 The caravan is near... 开头，再补上地点。",
@@ -4235,20 +4237,20 @@
       "subject": "english",
       "phase": "transfer",
       "context": "echo-keeper-advanced-en5-sentence-building",
-      "contextText": "回响守护者将一段新的遗迹记录投射到石碑上。你想要一个苹果。",
-      "prompt": "哪句话表达“我想要一个苹果”？",
+      "contextText": "You are ordering lunch at the expedition camp. You want a sandwich.",
+      "prompt": "Which sentence politely expresses what you would like?",
       "choices": [
         {
           "id": "a",
-          "label": "I'd like an apple."
+          "label": "I'd like a sandwich."
         },
         {
           "id": "b",
-          "label": "I like an apple yesterday."
+          "label": "I like a sandwich yesterday."
         },
         {
           "id": "c",
-          "label": "I am apple."
+          "label": "I am sandwich."
         }
       ],
       "answer": {
