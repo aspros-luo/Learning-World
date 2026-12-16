@@ -55,6 +55,7 @@ export interface CoverageIssue {
     | "UNKNOWN_KNOWLEDGE_POINT_REFERENCE"
     | "SUBJECT_MISMATCH"
     | "DUPLICATE_UNIT_ID"
+    | "DUPLICATE_QUEST_ID"
     | "DUPLICATE_KNOWLEDGE_POINT_ID"
     | "QUEST_WITHOUT_MASTERY_GATE"
     | "LANGUAGE_OBJECTIVE_WITHOUT_QUEST"
@@ -110,6 +111,7 @@ export function buildCurriculumCoverage(
   const unitLinks = new Set<string>();
   const pointLinks = new Set<string>();
   const objectiveLinks = new Set<string>();
+  const questIds = new Set<string>();
 
   for (const subject of curriculum.subjects) {
     const mode = subject.sourceMode ?? (subject.id === "english" ? "competency" : "textbook");
@@ -206,6 +208,15 @@ export function buildCurriculumCoverage(
   };
 
   for (const quest of quests) {
+    if (questIds.has(quest.id)) {
+      issues.push({
+        code: "DUPLICATE_QUEST_ID",
+        questId: quest.id,
+        message: `重复的主线任务 ID：${quest.id}`,
+      });
+    }
+    questIds.add(quest.id);
+
     const sourceObjectiveIds = [
       ...(quest.sourceKnowledgePointIds ?? []),
       ...(quest.sourceLanguageObjectiveIds ?? []),
