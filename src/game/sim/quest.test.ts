@@ -79,7 +79,7 @@ describe("second-semester NPC dialogue", () => {
   it("uses the campaign quest chain to direct the learner to the correct partner in Chapters 6–8", () => {
     const allPrior = ["ch1", "ch2", "ch3", "ch4", "ch5"].flatMap(id => getCampaignQuestsForChapter(id));
     for (const chapterId of ["ch6", "ch7", "ch8"]) {
-      const previous = [...allPrior, ...(["ch6", "ch7"].includes(chapterId) ? getCampaignQuestsForChapter("ch6") : []), ...(chapterId === "ch8" ? getCampaignQuestsForChapter("ch7") : [])];
+      const previous = [...allPrior, ...(chapterId === "ch7" || chapterId === "ch8" ? getCampaignQuestsForChapter("ch6") : []), ...(chapterId === "ch8" ? getCampaignQuestsForChapter("ch7") : [])];
       const priorChapterIds = chapterId === "ch6" ? ["ch1", "ch2", "ch3", "ch4", "ch5"] : chapterId === "ch7" ? ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6"] : ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"];
       let progress = {
         ...initialCampaignProgress,
