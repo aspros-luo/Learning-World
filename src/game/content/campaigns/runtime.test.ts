@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  activateChapter, completeFinalTrial, completeQuest, getCampaignChapterIds, getCampaignQuests, getCampaignQuestsForChapter,
+  activateChapter, completeFinalTrial, completeQuest, getAllCampaignQuests, getCampaignChapterIds, getCampaignQuests, getCampaignQuestsForChapter,
   getNextCampaignChapterId, getNextCampaignQuest, getQuestObjectiveIds, initialCampaignProgress, isChapterComplete,
   isChapterUnlocked, isQuestActivityComplete, isQuestAvailable, markCampaignBossDefeated,
   markCampaignBridgeCrossed, startQuest,
@@ -32,19 +32,26 @@ describe("campaign runtime", () => {
     expect(getNextCampaignChapterId("unknown")).toBeUndefined();
   });
 
+  it("exposes an explicit year-wide quest collection without changing the legacy Chapter 1 helper", () => {
+    expect(getCampaignQuestsForChapter("ch1")).toHaveLength(10);
+    expect(getCampaignQuests()).toHaveLength(10);
+    expect(getAllCampaignQuests()).toHaveLength(58);
+    expect(new Set(getAllCampaignQuests().map((quest) => quest.id)).size).toBe(58);
+  });
+
   it("defines one linear Chapter 1 story that teaches all three subjects without repeated NPC visits", () => {
-    expect(getCampaignQuests().map((quest) => quest.id)).toEqual([
+    expect(getCampaignQuestsForChapter("ch1").map((quest) => quest.id)).toEqual([
       "ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter",
       "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan",
       "ch1-chinese-reconstruction-report", "ch1-math-festival-audit",
     ]);
-    expect(getCampaignQuests().map((quest) => quest.subject)).toEqual([
+    expect(getCampaignQuestsForChapter("ch1").map((quest) => quest.subject)).toEqual([
       "math", "chinese", "english", "chinese", "english", "math", "chinese", "math", "chinese", "math",
     ]);
   });
 
   it("anchors Chapter 1 first-teaching and transfer exercises in the village recovery story", () => {
-    const objectiveIds = new Set(getCampaignQuests().flatMap(getQuestObjectiveIds));
+    const objectiveIds = new Set(getCampaignQuestsForChapter("ch1").flatMap(getQuestObjectiveIds));
     expect(objectiveIds.size).toBe(12);
     for (const objectiveId of objectiveIds) {
       const storyExercises = exercises.filter((exercise) =>
@@ -77,9 +84,9 @@ describe("campaign runtime", () => {
   });
 
   it("teaches all twelve selected Chapter 1 objectives in mainline activities", () => {
-    const activityIds = getCampaignQuests().flatMap(getQuestObjectiveIds);
-    expect(getCampaignQuests()).toHaveLength(10);
-    expect(getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.includes("transfer"))).toHaveLength(3);
+    const activityIds = getCampaignQuestsForChapter("ch1").flatMap(getQuestObjectiveIds);
+    expect(getCampaignQuestsForChapter("ch1")).toHaveLength(10);
+    expect(getCampaignQuestsForChapter("ch1").filter((quest) => quest.requiredActivityPhases?.includes("transfer"))).toHaveLength(3);
     expect(new Set(activityIds).size).toBe(12);
     const available = new Set(exercises.map((exercise) => exercise.objectiveId));
     for (const id of activityIds) expect(available.has(id), id).toBe(true);
@@ -99,11 +106,11 @@ describe("campaign runtime", () => {
   });
 
   it("uses transfer-only mainline lessons to apply previously taught knowledge in new story situations", () => {
-    const transferQuests = getCampaignQuests().filter((quest) => quest.requiredActivityPhases?.length === 1 && quest.requiredActivityPhases[0] === "transfer");
+    const transferQuests = getCampaignQuestsForChapter("ch1").filter((quest) => quest.requiredActivityPhases?.length === 1 && quest.requiredActivityPhases[0] === "transfer");
     expect(transferQuests.map((quest) => quest.id)).toEqual([
       "ch1-english-caravan-reply", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit",
     ]);
-    const orderedQuests = getCampaignQuests();
+    const orderedQuests = getCampaignQuestsForChapter("ch1");
     for (const quest of transferQuests) {
       const questIndex = orderedQuests.findIndex((item) => item.id === quest.id);
       const previouslyTaught = new Set(orderedQuests.slice(0, questIndex).flatMap(getQuestObjectiveIds));
@@ -113,7 +120,7 @@ describe("campaign runtime", () => {
   });
 
   it("provides four learning phases and four contexts for every Chapter 1 objective", () => {
-    for (const quest of getCampaignQuests()) {
+    for (const quest of getCampaignQuestsForChapter("ch1")) {
       const sourceIds = [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
       expect(quest.activityObjectiveIds?.every((id) => sourceIds.includes(id))).toBe(true);
       for (const objectiveId of sourceIds) {
@@ -179,7 +186,7 @@ describe("campaign runtime", () => {
   });
 
   it("requires the declared transfer phase for a transfer lesson", () => {
-    const quest = getCampaignQuests().find((item) => item.id === "ch1-english-caravan-reply")!;
+    const quest = getCampaignQuestsForChapter("ch1").find((item) => item.id === "ch1-english-caravan-reply")!;
     const understandAndApply = (objectiveId: string): ObjectiveProgress => ({
       ...ready(objectiveId), subject: "english", successfulPhases: ["understand", "apply"],
     });
@@ -195,7 +202,7 @@ describe("campaign runtime", () => {
   it("unlocks the village story in order after the bridge is crossed without clue detours", () => {
     expect(isQuestAvailable(initialCampaignProgress, "ch1-math-number-tools")).toBe(false);
     let progress = markCampaignBridgeCrossed(initialCampaignProgress);
-    const quests = getCampaignQuests();
+    const quests = getCampaignQuestsForChapter("ch1");
     for (const [index, quest] of quests.entries()) {
       expect(isQuestAvailable(progress, quest.id)).toBe(true);
       expect(quests.filter((item) => item.id !== quest.id && !progress.completedQuestIds.includes(item.id))
@@ -211,7 +218,7 @@ describe("campaign runtime", () => {
   });
 
   it("requires every declared lesson phase for every activity objective, not long-term mastery", () => {
-    const quest = getCampaignQuests().find((item) => item.id === "ch1-math-number-tools")!;
+    const quest = getCampaignQuestsForChapter("ch1").find((item) => item.id === "ch1-math-number-tools")!;
     const ids = getQuestObjectiveIds(quest);
     const understandOnly = (objectiveId: string): ObjectiveProgress => ({ ...ready(objectiveId), successfulPhases: ["understand"] });
     const applyOnly = (objectiveId: string): ObjectiveProgress => ({ ...ready(objectiveId), successfulPhases: ["apply"] });
@@ -277,7 +284,7 @@ describe("campaign runtime", () => {
   });
 
   it("preserves legacy fifth-chapter final-trial saves while moving the new final trial to Chapter 8", () => {
-    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: getCampaignQuests().map((quest) => quest.id) };
+    const progress = { ...initialCampaignProgress, activeChapterId: "ch8", completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id) };
     expect(isChapterComplete({ ...progress, activeChapterId: "ch5", finalTrialCompleted: true }, "ch5")).toBe(true);
     expect(isChapterComplete(progress, "ch8")).toBe(false);
     expect(isChapterComplete(completeFinalTrial(progress), "ch8")).toBe(true);
