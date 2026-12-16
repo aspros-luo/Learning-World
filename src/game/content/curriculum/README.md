@@ -42,4 +42,4 @@
 - 第五章现为中继站过渡章节；第八章才是全年最终章节。旧存档中第五章的 finalTrialCompleted 标志继续视为旧版章节完成标志，不阻断第八章最终完成。
 - 第六至第八章的场景、NPC交互、任务指引、章节Boss位置和章节切换已接入。
 - 教材版本验证仍为 partial；不得把第三方电子课本目录等同出版社正式版本。
-- 本地测试尚未运行；开发者需运行 `npm run curriculum:check`、`npm test`、`npm run typecheck` 和 `npm run build` 后再确认是否通过。
+- 本地测试尚未运行；开发者需运行 `npm run curriculum:check`、`npm test` 和 `npm run build` 后再确认是否通过；若本地配置了独立 TypeScript 检查脚本，再额外执行该脚本。
