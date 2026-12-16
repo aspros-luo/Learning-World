@@ -62,6 +62,28 @@ const savedDefaults = (): Saved => ({
   wrongAttempts: 0,
 });
 
+export function migrateGameSave(persistedState: unknown, version: number): Saved {
+  const saved = (persistedState ?? {}) as Partial<Saved>;
+  const profileState = useProfiles.getState();
+  const activeProfile = profileState.profiles.find((profile) => profile.id === profileState.activeProfileId);
+  const hasLegacyTutorialState = !!persistedState && typeof persistedState === "object"
+    && ["stage", "xp", "coins", "rewardClaimed", "crossedBridge", "wrongAttempts"]
+      .some((key) => key in (persistedState as Record<string, unknown>));
+  if (version < 3 && hasLegacyTutorialState && activeProfile && !activeProfile.tutorialProgress) {
+    const fallback = getProfileWorldProgress(activeProfile);
+    profileState.setTutorialProgress({
+      ...initialLearnerTutorialProgress,
+      stage: activeProfile.campaignProgress.crossedBridge ? "solved" : saved.stage ?? fallback.stage,
+      crossedBridge: !!saved.crossedBridge || activeProfile.campaignProgress.crossedBridge,
+      wrongAttempts: saved.wrongAttempts ?? fallback.wrongAttempts,
+    });
+  }
+  return {
+    ...savedDefaults(),
+    ...saved,
+  };
+}
+
 export const useGame = create<GameState>()(
   persist(
     (set, get) => ({
@@ -273,27 +295,7 @@ export const useGame = create<GameState>()(
     {
       name: SAVE_KEY,
       version: 3,
-      migrate: (persistedState, version) => {
-        const saved = (persistedState ?? {}) as Partial<Saved>;
-        const profileState = useProfiles.getState();
-        const activeProfile = profileState.profiles.find((profile) => profile.id === profileState.activeProfileId);
-        const hasLegacyTutorialState = !!persistedState && typeof persistedState === "object"
-          && ["stage", "xp", "coins", "rewardClaimed", "crossedBridge", "wrongAttempts"]
-            .some((key) => key in (persistedState as Record<string, unknown>));
-        if (version < 3 && hasLegacyTutorialState && activeProfile && !activeProfile.tutorialProgress) {
-          const fallback = getProfileWorldProgress(activeProfile);
-          profileState.setTutorialProgress({
-            ...initialLearnerTutorialProgress,
-            stage: activeProfile.campaignProgress.crossedBridge ? "solved" : saved.stage ?? fallback.stage,
-            crossedBridge: !!saved.crossedBridge || activeProfile.campaignProgress.crossedBridge,
-            wrongAttempts: saved.wrongAttempts ?? fallback.wrongAttempts,
-          });
-        }
-        return {
-          ...savedDefaults(),
-          ...saved,
-        };
-      },
+      migrate: migrateGameSave,
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
         crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,
