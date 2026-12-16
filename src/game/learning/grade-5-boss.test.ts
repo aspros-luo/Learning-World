@@ -35,11 +35,12 @@ describe("Chapter 1 Boss assessment content", () => {
         .filter((unit) => unit.volume === "second")
         .flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
     );
-    const lessonRubrics = new Map(
-      starterPack.exercises
-        .filter((exercise) => objectiveIds.has(exercise.objectiveId) && exercise.responseRubric)
-        .map((exercise) => [exercise.objectiveId, exercise.responseRubric]),
-    );
+    const lessonRubrics = new Map<string, NonNullable<Exercise["responseRubric"]>>();
+    for (const exercise of starterPack.exercises as Exercise[]) {
+      if (objectiveIds.has(exercise.objectiveId) && exercise.responseRubric) {
+        lessonRubrics.set(exercise.objectiveId, exercise.responseRubric);
+      }
+    }
     const responses = exercises.filter((exercise) =>
       objectiveIds.has(exercise.objectiveId)
       && exercise.answer.kind === "text"
