@@ -1,0 +1,141 @@
+import { useFrame } from "@react-three/fiber";
+import { Html } from "@react-three/drei";
+import { useRef } from "react";
+import * as THREE from "three";
+import { useGame } from "../store";
+import { useProfiles } from "../learning/profiles";
+import { getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
+import { SECOND_SEMESTER_BOSS_ARENAS, SECOND_SEMESTER_NPCS } from "../sim/world";
+import type { NpcId } from "../sim/quest";
+
+const NPC_LABELS: Partial<Record<NpcId, string>> = {
+  "heritage-poet": "诗文讲习师",
+  "forest-archivist": "古典档案员",
+  "heritage-surveyor": "石阵测绘员",
+  "forest-naturalist": "数字规律研究员",
+  "city-scribe": "汉字研究员",
+  "city-engineer": "工坊工程师",
+  merchant: "资源调度员",
+  "forest-scout": "远征策略向导",
+  "heritage-guide": "文化遗产讲解员",
+  "city-ambassador": "语言交流使者",
+  "trial-engineer": "信号分析师",
+  "trial-envoy": "中枢联络员",
+};
+
+const CHAPTER_STYLE = {
+  ch6: { ground: "#5a5875", path: "#b8a9cf", accent: "#9a87c8", title: "记忆之门 · 旧档案谷" },
+  ch7: { ground: "#586c62", path: "#c5b58b", accent: "#d1a65d", title: "文字与立体 · 地下工坊" },
+  ch8: { ground: "#263c62", path: "#839fc4", accent: "#69c8e8", title: "远征终章 · 星辰中枢" },
+} as const;
+
+function SecondSemesterNpc({ id, position, available }: {
+  id: NpcId; position: { x: number; z: number; rot: number }; available: boolean;
+}) {
+  const nearby = useGame((state) => state.nearby === id);
+  const marker = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (marker.current) marker.current.position.y = 2.55 + Math.sin(clock.elapsedTime * 3) * 0.14;
+  });
+  const color = id.startsWith("heritage-") ? "#9275a8" : id.startsWith("city-") ? "#6c9c91" : id.startsWith("forest-") ? "#6e9a62" : "#c28d54";
+  return (
+    <group position={[position.x, 0, position.z]} rotation-y={position.rot}>
+      <mesh position={[0, 0.65, 0]} castShadow>
+        <cylinderGeometry args={[0.34, 0.49, 1.3, 8]} />
+        <meshStandardMaterial color={color} flatShading />
+      </mesh>
+      <mesh position={[0, 1.55, 0]} castShadow>
+        <sphereGeometry args={[0.37, 12, 10]} />
+        <meshStandardMaterial color="#f2c9a6" flatShading />
+      </mesh>
+      <mesh position={[0, 1.9, -0.04]}>
+        <sphereGeometry args={[0.39, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#493b57" />
+      </mesh>
+      {available && <group ref={marker} position={[0, 2.55, 0]}>
+        <mesh><octahedronGeometry args={[0.2, 0]} /><meshStandardMaterial color="#ffdc63" emissive="#ffb300" emissiveIntensity={1.3} /></mesh>
+      </group>}
+      <Html position={[0, available ? 3.25 : 2.55, 0]} center distanceFactor={12} zIndexRange={[5, 0]}>
+        <div className={`world-label ${nearby ? "world-label-near" : ""}`}>{NPC_LABELS[id] ?? "远征伙伴"}</div>
+      </Html>
+    </group>
+  );
+}
+
+function Landmark({ chapterId }: { chapterId: keyof typeof CHAPTER_STYLE }) {
+  const style = CHAPTER_STYLE[chapterId];
+  const boss = SECOND_SEMESTER_BOSS_ARENAS[chapterId];
+  return (
+    <group>
+      <mesh position={[0, 0.1, 0]} rotation-x={-Math.PI / 2}>
+        <circleGeometry args={[8, 48]} />
+        <meshStandardMaterial color={style.path} roughness={1} />
+      </mesh>
+      {[-17, -8, 1, 10].map((x, i) => (
+        <group key={x} position={[x, 0, i % 2 ? 12 : -14]}>
+          <mesh position={[0, 2.1, 0]} castShadow>
+            <cylinderGeometry args={[0.55, 0.82, 4.2, 7]} />
+            <meshStandardMaterial color={chapterId === "ch7" ? "#8a846d" : "#626d8d"} flatShading />
+          </mesh>
+          <mesh position={[0, 4.45, 0]}>
+            <octahedronGeometry args={[0.72, 0]} />
+            <meshStandardMaterial color={style.accent} emissive={style.accent} emissiveIntensity={0.45} />
+          </mesh>
+        </group>
+      ))}
+      <group position={[boss.x, 0, boss.z]}>
+        <mesh position={[0, 0.08, 0]} rotation-x={-Math.PI / 2}>
+          <ringGeometry args={[2.3, 3.2, 48]} />
+          <meshBasicMaterial color={style.accent} transparent opacity={0.65} side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, 1.2, 0]} castShadow>
+          <cylinderGeometry args={[1.2, 1.7, 2.4, 8]} />
+          <meshStandardMaterial color="#4b5271" metalness={0.25} roughness={0.6} flatShading />
+        </mesh>
+        <mesh position={[0, 2.8, 0]}>
+          <octahedronGeometry args={[0.8, 0]} />
+          <meshStandardMaterial color={style.accent} emissive={style.accent} emissiveIntensity={0.8} />
+        </mesh>
+        <Html position={[0, 4, 0]} center distanceFactor={13}>
+          <div className="world-label world-label-landmark">✦ 本章守护者试炼场 ✦</div>
+        </Html>
+      </group>
+    </group>
+  );
+}
+
+export function SecondSemesterWorld({ chapterId }: { chapterId: "ch6" | "ch7" | "ch8" }) {
+  const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
+  const progress = profile?.campaignProgress ?? initialCampaignProgress;
+  const nextQuest = getNextCampaignQuest(progress);
+  const positions = SECOND_SEMESTER_NPCS[chapterId];
+  const style = CHAPTER_STYLE[chapterId];
+  return (
+    <group>
+      <mesh rotation-x={-Math.PI / 2} receiveShadow>
+        <planeGeometry args={[64, 64]} />
+        <meshStandardMaterial color={style.ground} roughness={1} />
+      </mesh>
+      <mesh position={[0, 0.025, 0]} rotation-x={-Math.PI / 2}>
+        <planeGeometry args={[48, 2.8]} />
+        <meshStandardMaterial color={style.path} roughness={1} />
+      </mesh>
+      <mesh position={[0, 0.03, -5]} rotation={[-Math.PI / 2, 0, 0.42]}>
+        <planeGeometry args={[2.5, 24]} />
+        <meshStandardMaterial color={style.path} roughness={1} />
+      </mesh>
+      <Landmark chapterId={chapterId} />
+      {Object.entries(positions).map(([id, position]) => (
+        <SecondSemesterNpc
+          key={id}
+          id={id as NpcId}
+          position={position}
+          available={!progress.activeQuestId && nextQuest?.npcId === id}
+        />
+      ))}
+      <Html position={[0, 5.2, -25]} center distanceFactor={18}>
+        <div className="world-label world-label-landmark">{style.title}</div>
+      </Html>
+    </group>
+  );
+}
