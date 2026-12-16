@@ -55,7 +55,7 @@ Local Adapter              School Sync Adapter
 
 ## Campaign Runtime 与学习活动边界
 
-- Campaign Runtime 消费版本化 JSON 内容，负责章节、任务可用性和剧情任务完成规则；每个学习者档案独立保存过桥里程碑、当前活动任务、已完成任务、章节线索和 `bossClearedChapterIds`。不同孩子互不共享剧情进度。旧存档中的 `lighthouseBriefed` 仅作为迁移兼容字段，不再参与新流程。Runtime 不负责评价知识是否掌握。
+- Campaign Runtime 消费版本化 JSON 内容，负责章节、任务可用性和剧情任务完成规则；每个学习者档案独立保存修桥教程阶段、过桥里程碑、错误次数、当前活动任务、已完成任务、章节线索和 `bossClearedChapterIds`。不同孩子互不共享剧情进度；XP/金币与奖励领取仍按设备共享。旧存档中的 `lighthouseBriefed` 仅作为迁移兼容字段，不再参与新流程。Runtime 不负责评价知识是否掌握。
 - 学习活动目标通过 `activityObjectiveIds` 明确声明，与 `sourceKnowledgePointIds` / `sourceLanguageObjectiveIds` 的课程覆盖映射分开。前者描述当前可玩的活动范围，后者描述课程归属，不能混为一谈。
 - 剧情任务完成要求关联目标完成该任务声明的全部学习阶段：普通课程要求理解与情境应用，迁移课还要求独立迁移证据；学习掌握仍由学习引擎依据四阶段、不同情境和延迟复习独立确认。委托完成动作在学习者档案边界再次核验所有 `activityObjectiveIds` 对应的必需阶段证据，不能只依赖 Learning Studio 的 UI 条件。
 - 已掌握目标仍按间隔计划进入后续复习；首次复习在完成迁移后安排，只有成功完成到期复习才延长间隔。普通理解/应用/迁移练习不会改写已排定的复习时间或撤销掌握，只有到期复习失败才撤销掌握并将复习间隔重置为一天。未到期或尚未建立复习计划的目标不能提前完成“延迟复习”。
