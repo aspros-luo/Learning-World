@@ -182,10 +182,10 @@ const finalObjectiveIds = [...new Set(campaign.chapters.flatMap((chapter) =>
 ))];
 
 describe("Grade 5 final guardian assessment content", () => {
-  it("provides a dedicated final assessment entry for all 74 yearly objectives", () => {
-    expect(finalObjectiveIds).toHaveLength(74);
+  it("provides a dedicated final assessment entry for all 150 yearly objectives", () => {
+    expect(finalObjectiveIds).toHaveLength(150);
     const items = exercises.filter((exercise) => exercise.id.startsWith("grade5-final-boss-"));
-    expect(items).toHaveLength(148);
+    expect(items).toHaveLength(300);
     for (const objectiveId of finalObjectiveIds) {
       const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
       expect(variants).toHaveLength(2);
@@ -201,7 +201,7 @@ describe("Grade 5 final guardian assessment content", () => {
     for (const bossId of ["grade5-final-guardian", "grade5-final-guardian-advanced"]) {
       const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
       const objectiveIds = getBossObjectiveIds(bossId);
-      expect(objectiveIds).toHaveLength(74);
+      expect(objectiveIds).toHaveLength(150);
       const pool = resolveBossAssessmentPool(boss, objectiveIds, starterPack.exercises as Exercise[], exercises);
       expect(pool.usesDedicatedPool).toBe(true);
       expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
@@ -211,6 +211,34 @@ describe("Grade 5 final guardian assessment content", () => {
           && exercise.assessmentDifficulty === boss.difficulty
           && exercise.phase === boss.requiredPhase,
         )).toBe(true);
+      }
+    }
+  });
+});
+
+describe("Second-semester chapter Boss assessments", () => {
+  it("provides basic and advanced assessment variants for every new chapter objective", () => {
+    for (const chapterId of ["ch6", "ch7", "ch8"]) {
+      const chapterObjectives = [...new Set(campaign.chapters.find((chapter) => chapter.id === chapterId)!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+      const items = exercises.filter((exercise) => exercise.id.startsWith(`${chapterId}-boss-`));
+      expect(items).toHaveLength(chapterObjectives.length * 2);
+      for (const objectiveId of chapterObjectives) {
+        const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
+        expect(variants).toHaveLength(2);
+        expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+        expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
+        expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
+        expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+        expect(variants.every((exercise) => exercise.contextText && exercise.prompt && exercise.hint && exercise.explanation)).toBe(true);
+      }
+      for (const bossId of [chapterId === "ch6" ? "ch6-archive-sentinel" : chapterId === "ch7" ? "ch7-workshop-core" : "ch8-star-network",
+        chapterId === "ch6" ? "ch6-archive-sentinel-advanced" : chapterId === "ch7" ? "ch7-workshop-core-advanced" : "ch8-star-network-advanced"]) {
+        const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+        const ids = getBossObjectiveIds(bossId);
+        expect(ids).toHaveLength(chapterObjectives.length);
+        const pool = resolveBossAssessmentPool(boss, ids, starterPack.exercises as Exercise[], exercises);
+        expect(pool.usesDedicatedPool).toBe(true);
+        expect(pool.exercises).toHaveLength(chapterObjectives.length);
       }
     }
   });
