@@ -136,6 +136,7 @@ describe("Grade 5 starter-pack integrity", () => {
       if (exercise.answer.kind !== "choice") continue;
       const choices = exercise.choices ?? [];
       expect(choices, exercise.id).toHaveLength(3);
+      expect(choices.map((choice) => choice.id), exercise.id).toEqual(["a", "b", "c"]);
       expect(new Set(choices.map((choice) => choice.id)).size, exercise.id).toBe(3);
       expect(new Set(choices.map((choice) => choice.label)).size, exercise.id).toBe(3);
       const key = `${exercise.subject}:${exercise.phase}`;
