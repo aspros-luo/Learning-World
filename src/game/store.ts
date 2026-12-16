@@ -1,11 +1,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
-  checkAnswer, completeChallenge, initialProgress,
+  checkAnswer, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, CITY_SPAWN, FOREST_SPAWN, HERITAGE_SPAWN, TRIAL_SPAWN, SPAWN, SECOND_SEMESTER_SPAWNS } from "./sim/world";
-import { useProfiles } from "./learning/profiles";
+import { getProfileWorldProgress, initialLearnerTutorialProgress, useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isFirstChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 import { isWithinChapterBossArenaReach } from "./sim/navigation";
 
@@ -222,9 +222,13 @@ export const useGame = create<GameState>()(
           } as const;
           s.collectCampaignClue(clueByAction[a]);
           set({ dialog: null });
-        } else if (a === "accept" && s.stage === "none") set({ stage: "accepted", dialog: null });
-else if (a === "startMath") {
-          set({ stage: s.stage === "accepted" ? "clue" : s.stage, dialog: null, mathOpen: true, feedback: null });
+        } else if (a === "accept" && s.stage === "none") {
+          useProfiles.getState().setTutorialStage("accepted");
+          set({ stage: "accepted", dialog: null });
+        } else if (a === "startMath") {
+          const stage = s.stage === "accepted" ? "clue" : s.stage;
+          useProfiles.getState().setTutorialStage(stage);
+          set({ stage, dialog: null, mathOpen: true, feedback: null });
         } else set({ dialog: null });
       },
       submitAnswer: (raw) => {
@@ -232,10 +236,13 @@ else if (a === "startMath") {
         if (s.stage !== "clue") return;
         const res = checkAnswer(raw, s.wrongAttempts);
         if (res.correct) {
-          set({ ...completeChallenge(s), feedback: res, mathOpen: false, celebrate: true });
+          const tutorialProgress = useProfiles.getState().completeTutorialChallenge();
+          set({ ...tutorialProgress, feedback: res, mathOpen: false, celebrate: true });
         } else {
           const counts = /^\d/.test(raw.trim());
-          set({ feedback: res, wrongAttempts: counts ? s.wrongAttempts + 1 : s.wrongAttempts });
+          const wrongAttempts = counts ? s.wrongAttempts + 1 : s.wrongAttempts;
+          useProfiles.getState().setTutorialWrongAttempts(wrongAttempts);
+          set({ feedback: res, wrongAttempts });
         }
       },
       closeMath: () => set({ mathOpen: false, feedback: null }),
@@ -265,9 +272,26 @@ else if (a === "startMath") {
     }),
     {
       name: SAVE_KEY,
-      version: 2,
-      migrate: (persistedState, _version) => {
+      version: 3,
+      migrate: (persistedState, version) => {
         const saved = (persistedState ?? {}) as Partial<Saved>;
+        const profileState = useProfiles.getState();
+        const activeProfile = profileState.profiles.find((profile) => profile.id === profileState.activeProfileId);
+        const hasLegacyTutorialState = !!persistedState && typeof persistedState === "object"
+          && ["stage", "xp", "coins", "rewardClaimed", "crossedBridge", "wrongAttempts"]
+            .some((key) => key in (persistedState as Record<string, unknown>));
+        if (version < 3 && hasLegacyTutorialState && activeProfile && !activeProfile.tutorialProgress) {
+          const fallback = getProfileWorldProgress(activeProfile);
+          profileState.setTutorialProgress({
+            ...initialLearnerTutorialProgress,
+            stage: activeProfile.campaignProgress.crossedBridge ? "solved" : saved.stage ?? fallback.stage,
+            xp: saved.xp ?? fallback.xp,
+            coins: saved.coins ?? fallback.coins,
+            rewardClaimed: !!saved.rewardClaimed || activeProfile.campaignProgress.crossedBridge,
+            crossedBridge: !!saved.crossedBridge || activeProfile.campaignProgress.crossedBridge,
+            wrongAttempts: saved.wrongAttempts ?? fallback.wrongAttempts,
+          });
+        }
         return {
           ...savedDefaults(),
           ...saved,
