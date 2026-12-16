@@ -17,6 +17,8 @@ describe("Boss prompt and response alignment", () => {
       expect(exercise.prompt, exercise.id).toBe(exercise.prompt.trim());
       expect(exercise.prompt, exercise.id).not.toContain("。。");
       expect(exercise.prompt, exercise.id).not.toContain("？。");
+      expect(exercise.prompt, exercise.id).not.toContain("！。");
+      expect(exercise.prompt, exercise.id).not.toContain("，，");
       expect(exercise.prompt, exercise.id).not.toContain("请写出关键步骤，并用估算、代入或逆向检查验证结果");
       expect(exercise.prompt, exercise.id).not.toContain("请引用至少两处材料信息");
       if (exercise.answer.kind === "text" && !(exercise.answer.accepted?.length)) {
