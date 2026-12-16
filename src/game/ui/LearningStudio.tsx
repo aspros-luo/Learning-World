@@ -301,7 +301,6 @@ export function LearningStudio() {
   const [showHint, setShowHint] = useState(false);
   const [knowledgeCardOpen, setKnowledgeCardOpen] = useState(false);
   const [selectedHandbookObjectiveId, setSelectedHandbookObjectiveId] = useState<string | null>(null);
-  const [newName, setNewName] = useState("");
   const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
 
   const learningRequested = useGame((s) => s.learningOpen);
@@ -319,8 +318,6 @@ export function LearningStudio() {
 
   const profiles = useProfiles((s) => s.profiles);
   const activeId = useProfiles((s) => s.activeProfileId);
-  const select = useProfiles((s) => s.selectProfile);
-  const add = useProfiles((s) => s.addProfile);
   const submit = useProfiles((s) => s.submit);
   const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
   const recordIncorrectBattleAnswer = useProfiles((s) => s.recordIncorrectBattleAnswer);
@@ -635,21 +632,7 @@ export function LearningStudio() {
                 <p className="mt-2 text-sm font-semibold">本章主线课程已经完成。选择基础或进阶 Boss，完成最后一节课即可进入下一章。</p>
               )}
             </section>
-            <div className="learning-profile mt-3 flex flex-wrap items-center gap-2">
-              <label htmlFor="learner-profile">学习者</label>
-              <select id="learner-profile" value={activeId} onChange={(event) => select(event.target.value)}>
-                {profiles.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-              </select>
-              <form className="flex gap-1" onSubmit={(event) => {
-                event.preventDefault();
-                add(newName);
-                setNewName("");
-              }}>
-                <input aria-label="新学习者名称" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder="添加学习者" maxLength={16} />
-                <button className="btn-secondary" type="submit" disabled={!newName.trim()}>添加</button>
-              </form>
-              <span className="ml-auto text-sm">已掌握目标：{masteredCount}</span>
-            </div>
+            <p className="mt-3 text-sm">已掌握目标：{masteredCount}</p>
 
             {!completedQuestTitle && <nav className="flex gap-2">
               {(["chinese", "math", "english"] as Subject[]).map((item) => (
