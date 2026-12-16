@@ -163,7 +163,11 @@ describe("chapter Boss assessment", () => {
     for (const boss of finalBosses) {
       expect([...boss.requiredQuestIds].sort()).toEqual(finalQuests);
       expect([...(boss.assessmentChapterIds ?? [])].sort()).toEqual(["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]);
+      expect(boss.requiredSubjects).toEqual(["chinese", "math", "english"]);
+      expect(boss.assessmentPoolId).toBe("grade5-final-boss");
     }
+    expect(finalBosses.find((boss) => boss.difficulty === "basic")?.minimumUniqueObjectives).toBe(75);
+    expect(finalBosses.find((boss) => boss.difficulty === "advanced")?.minimumUniqueObjectives).toBe(120);
     const oneQuestMissing = finalQuests.slice(1);
     expect(getAvailableBosses(initialBattleProgress, oneQuestMissing)).toEqual([]);
     expect(startBoss(initialBattleProgress, "grade5-final-guardian-advanced", oneQuestMissing)).toEqual(initialBattleProgress);
