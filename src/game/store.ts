@@ -116,9 +116,9 @@ export const useGame = create<GameState>()(
         }));
       },
       advanceToNextChapter: () => {
-        const profile = useProfiles.getState().profiles.find((item) => item.id === useProfiles.getState().activeProfileId);
-        if (!profile || profile.campaignProgress.activeQuestId
-          || !isChapterComplete(profile.campaignProgress, profile.campaignProgress.activeChapterId)) return;
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (!profile) return;
         const nextChapterId = getNextCampaignChapterId(profile.campaignProgress.activeChapterId);
         if (nextChapterId) get().enterChapterExpedition(nextChapterId);
       },
