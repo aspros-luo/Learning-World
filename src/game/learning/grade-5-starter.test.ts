@@ -133,6 +133,36 @@ describe("second-semester lesson quality", () => {
     }
   });
 
+  it("keeps rotation explanations aligned with each point's actual movement", () => {
+    const explanation = (objectiveId: string, phase: LearningPhase) =>
+      exercises.find((exercise) => exercise.objectiveId === objectiveId && exercise.phase === phase)!.explanation;
+    expect(explanation("ma5-u13-kp02", "understand")).toContain("右1、下2");
+    expect(explanation("ma5-u13-kp02", "apply")).toContain("右2、上3");
+    expect(explanation("ma5-u13-kp02", "transfer")).toContain("右4、上1");
+    expect(explanation("ma5-u13-kp02", "review")).toContain("右2、上3");
+  });
+
+  it("explains each comparison and trend using the exact data shown to the learner", () => {
+    const explanation = (objectiveId: string, phase: LearningPhase) =>
+      exercises.find((exercise) => exercise.objectiveId === objectiveId && exercise.phase === phase)!.explanation;
+    expect(explanation("ma5-u15-kp03", "understand")).toContain("9-3=6");
+    expect(explanation("ma5-u15-kp03", "apply")).toContain("8-2=6");
+    expect(explanation("ma5-u15-kp03", "transfer")).toContain("13-7=6");
+    expect(explanation("ma5-u15-kp03", "review")).toContain("28-20=8");
+    expect(explanation("ma5-u15-kp04", "understand")).toContain("增加3、2、1");
+    expect(explanation("ma5-u15-kp04", "apply")).toContain("先下降");
+    expect(explanation("ma5-u15-kp04", "transfer")).toContain("没有增长");
+    expect(explanation("ma5-u15-kp04", "review")).toContain("整体持续下降");
+  });
+
+  it("uses the lighter group when the known defective item is lighter", () => {
+    for (const phase of ["apply", "review"] as const) {
+      const item = exercises.find((exercise) => exercise.objectiveId === "ma5-u16-kp02" && exercise.phase === phase)!;
+      expect(item.explanation).toContain("较轻的一组");
+      expect(item.explanation).not.toContain("较重组");
+    }
+  });
+
   it("uses concrete numerical data or spatial models for every second-semester Math objective", () => {
     const ids = lowerUnits.filter(item => item.subject === "math").flatMap(item => item.unit.knowledgePoints.map(point => point.id));
     expect(ids).toHaveLength(42);
