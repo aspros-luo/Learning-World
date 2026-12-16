@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_COLOSSUS_ARENA, CITY_NPCS, CITY_OBSTACLES, CITY_RELAY, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove } from "./world";
+import { CARAVAN_ARRIVAL, CITY_BLUEPRINT_BOARD, CITY_BUILDINGS, CITY_COLOSSUS_ARENA, CITY_NPCS, CITY_OBSTACLES, CITY_RELAY, CITY_SPAWN, HERITAGE_INSCRIPTION, HERITAGE_NPCS, HERITAGE_OBSTACLES, HERITAGE_SPAWN, HERITAGE_STRUCTURES, TRIAL_NPCS, TRIAL_OBSTACLES, TRIAL_SPAWN, FOREST_GUARDIAN, FOREST_NPCS, FOREST_OBSTACLES, FOREST_PATTERN_STONE, FOREST_ROCKS, FOREST_SPAWN, FOREST_TREES, INTERACT_RANGE, INTERACTABLES, MARKET_STALLS, NPCS, OBSTACLES, PLAYER_RADIUS, RECORDS_STATION, SPAWN, STORM_ALTAR, STORM_ALTAR_APPROACH, STORM_ALTAR_ROUTE, WORKSHOP, getVillageObstacles, resolveMove, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS, getSecondSemesterObstacles } from "./world";
 
 describe("Morninglight Village interactables", () => {
   it("keeps only story NPCs as village interaction targets", () => {
@@ -407,6 +407,23 @@ describe("Wisdom City interactables", () => {
     expect(CITY_OBSTACLES).toContainEqual({ x: CITY_BLUEPRINT_BOARD.x, z: CITY_BLUEPRINT_BOARD.z, r: 1.5 });
     for (const npc of Object.values(CITY_NPCS)) {
       expect(CITY_OBSTACLES).toContainEqual({ x: npc.x, z: npc.z, r: 0.7 });
+    }
+  });
+});
+
+describe("second-semester world layouts", () => {
+  it("keeps every chapter NPC and guardian inside the playable map with collision protection", () => {
+    for (const chapterId of ["ch6", "ch7", "ch8"] as const) {
+      const obstacles = getSecondSemesterObstacles(chapterId);
+      for (const npc of Object.values(SECOND_SEMESTER_NPCS[chapterId])) {
+        expect(Math.abs(npc.x)).toBeLessThan(30);
+        expect(Math.abs(npc.z)).toBeLessThan(30);
+        expect(obstacles).toContainEqual({ x: npc.x, z: npc.z, r: 0.72 });
+      }
+      const arena = SECOND_SEMESTER_BOSS_ARENAS[chapterId];
+      expect(Math.abs(arena.x)).toBeLessThan(30);
+      expect(Math.abs(arena.z)).toBeLessThan(30);
+      expect(obstacles).toContainEqual({ x: arena.x, z: arena.z, r: arena.r });
     }
   });
 });
