@@ -3064,26 +3064,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u4-kp04",
-      "contextText": "学校准备介绍旧水塔：现场照片显示有三层平台，市志记载了修建年代；网络留言声称地下有密道，但没有出处。",
-      "prompt": "哪组材料适合作为介绍水塔的主要依据？",
+      "contextText": "纪念墙展览收集了守边将士家书、当地历史档案和一位志愿者长期维护纪念地的记录。",
+      "prompt": "哪种介绍最能用具体材料表达对家园的珍惜与责任？",
       "choices": [
         {
           "id": "a",
-          "label": "现场观察记录和市志，并注明来源"
+          "label": "只写“我很爱家乡”，不提供事例"
         },
         {
           "id": "b",
-          "label": "没有来源的网络传言"
+          "label": "引用家书中的牵挂、档案中的历史和志愿者的实际行动"
         },
         {
           "id": "c",
-          "label": "为了故事精彩而编造的情节"
+          "label": "编造一段英雄故事"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "选择可查证材料。",
@@ -3096,20 +3096,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u4-kp04",
-      "contextText": "古城墙出现裂缝，有游客建议立即拆除整段城墙。你要写一条保护建议。",
-      "prompt": "哪种表达更有建设性？",
+      "contextText": "社区发现纪念碑周围杂草丛生，说明牌也已模糊。居民希望提出保护方案。",
+      "prompt": "哪种建议最能体现对公共历史记忆的责任？",
       "choices": [
         {
           "id": "a",
-          "label": "责骂所有游客，不提出具体办法"
+          "label": "责怪游客，却不提出行动"
         },
         {
           "id": "b",
-          "label": "说明裂缝位置，建议专业评估并设置临时保护措施"
+          "label": "组织清理、联系管理部门修复说明牌，并定期记录维护情况"
         },
         {
           "id": "c",
-          "label": "传播未经核实的危险消息"
+          "label": "把纪念碑围起来，不再允许任何人了解"
         }
       ],
       "answer": {
@@ -3448,26 +3448,26 @@
       "subject": "chinese",
       "phase": "apply",
       "context": "echo-keeper-basic-zh5-u8-kp01",
-      "contextText": "科普短文写道：“潮汐是海水周期性涨落的现象，月球引力会影响潮汐。”",
-      "prompt": "遇到“潮汐”这个词，怎样理解更可靠？",
+      "contextText": "古人读书札记写道：“读书有三到，谓心到、眼到、口到。”",
+      "prompt": "这里的“三到”分别强调什么？",
       "choices": [
         {
           "id": "a",
-          "label": "跳过这个词，不再理解"
+          "label": "专心思考、认真看文字、出声诵读"
         },
         {
           "id": "b",
-          "label": "结合上下文，再查词典核对词义"
+          "label": "只背诵，不理解内容"
         },
         {
           "id": "c",
-          "label": "只看插图猜意思"
+          "label": "读得越快越好"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把上下文推测和工具查证结合。",
@@ -3480,20 +3480,20 @@
       "subject": "chinese",
       "phase": "transfer",
       "context": "echo-keeper-advanced-zh5-u8-kp01",
-      "contextText": "一本新书认为城市鸟类会调整觅食时间，而你原来认为鸟只在清晨活动。",
-      "prompt": "怎样阅读，才能更深入地理解这个不同观点？",
+      "contextText": "你读一段古文时先专心理解，再指读关键词，最后朗读并写下自己的疑问。",
+      "prompt": "这套做法怎样把古人的读书方法用到自己的学习中？",
       "choices": [
         {
           "id": "a",
-          "label": "拒绝阅读与自己想法不同的内容"
+          "label": "只是机械抄写，没有主动思考"
         },
         {
           "id": "b",
-          "label": "寻找作者的理由和证据，再比较自己的观察经验"
+          "label": "把心到、眼到、口到转化为学习行动，并主动检查疑问"
         },
         {
           "id": "c",
-          "label": "只看封面和目录"
+          "label": "只追求朗读速度"
         }
       ],
       "answer": {
