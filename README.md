@@ -46,13 +46,13 @@
 
 ## 本地开发
 
-要求 Node.js 22.12+。
+要求 Node.js 22.12+。当前仓库尚未提交 `package-lock.json`，首次安装使用 `npm install`；正式发布前应生成并提交锁文件，以固定依赖解析结果。
 
 ```bash
 git clone https://github.com/aspros-luo/Learning-World.git
 cd Learning-World
 git switch feature/learning-world-foundation
-npm ci
+npm install
 npm run dev
 ```
 
