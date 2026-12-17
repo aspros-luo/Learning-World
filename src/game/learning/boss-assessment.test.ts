@@ -92,6 +92,17 @@ describe("Boss assessment selection", () => {
     expect(advanced?.phase).toBe("transfer");
   });
 
+  it("rotates archive and workshop assessment variants on retries", () => {
+    for (const chapterId of ["ch6", "ch7"]) {
+      const boss = BOSS_CATALOG.find((item) => item.chapterId === chapterId && item.difficulty === "basic")!;
+      const objectiveIds = [...new Set(campaign.chapters.find((item) => item.id === chapterId)!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+      const first = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 0);
+      const retry = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 1);
+      expect(first?.id).toContain("-basic-");
+      expect(retry?.id).toBe(first?.id + "-variant-2");
+    }
+  });
+
   it("rotates signal sentinel assessment variants on a retry", () => {
     const boss = BOSS_CATALOG.find((item) => item.chapterId === "ch5" && item.difficulty === "basic")!;
     const objectiveIds = [...new Set(campaign.chapters.find((item) => item.id === "ch5")!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
@@ -132,7 +143,7 @@ describe("Second-semester Boss assessment selection", () => {
       const boss = BOSS_CATALOG.find(item => item.chapterId === chapterId && item.difficulty === "basic" && item.tier === "chapter")!;
       const pool = resolveBossAssessmentPool(boss, ids, courseExercises, assessmentExercises);
       expect(pool.usesDedicatedPool).toBe(true);
-      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length * (chapterId === "ch5" ? 2 : 1));
+      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length * (chapterId === "ch5" || chapterId === "ch6" || chapterId === "ch7" ? 2 : 1));
     }
     const finalBoss = BOSS_CATALOG.find(item => item.id === "grade5-final-guardian")!;
     expect(finalBoss.chapterId).toBe("ch8");
