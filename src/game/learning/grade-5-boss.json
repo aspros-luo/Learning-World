@@ -10340,7 +10340,8 @@
       "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
       "explanation": "偏旁可能提示意义类别，声旁可能提示读音，但都需要语境核实。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp01"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp01",
@@ -10380,7 +10381,8 @@
       "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
       "explanation": "偏旁可能提示意义类别，声旁可能提示读音，但都需要语境核实。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp01"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp02",
@@ -10420,7 +10422,8 @@
       "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
       "explanation": "字体演变与记录工具、书写材料、社会使用和规范化有关。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp02"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp02",
@@ -10460,7 +10463,8 @@
       "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
       "explanation": "字体演变与记录工具、书写材料、社会使用和规范化有关。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp02"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp03",
@@ -10500,7 +10504,8 @@
       "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
       "explanation": "研究要从问题出发，筛选资料并交叉核实，不能把搜索结果数量当成可信度。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp03"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp03",
@@ -10540,7 +10545,8 @@
       "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
       "explanation": "研究要从问题出发，筛选资料并交叉核实，不能把搜索结果数量当成可信度。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp03"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp04",
@@ -10580,7 +10586,8 @@
       "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
       "explanation": "合作成果需要分工清楚、证据可查、结构清晰，并根据听众调整表达。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp04"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp04",
@@ -10620,7 +10627,8 @@
       "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
       "explanation": "合作成果需要分工清楚、证据可查、结构清晰，并根据听众调整表达。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp04"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp01",
@@ -10653,7 +10661,8 @@
       "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
       "explanation": "长方体和正方体都有6个面、12条棱和8个顶点。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp01"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp01",
@@ -10686,7 +10695,8 @@
       "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
       "explanation": "正方体有12条棱；每条棱连接两个相邻顶点。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp01"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp02",
@@ -10705,7 +10715,8 @@
       "hint": "表面积=2×(长×宽+长×高+宽×高)。",
       "explanation": "2×(5×2+5×3+2×3)=62平方厘米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp02"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp02",
@@ -10724,7 +10735,8 @@
       "hint": "表面积=2×(长×宽+长×高+宽×高)。",
       "explanation": "2×(6×2+6×1+2×1)=40平方厘米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp02"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp03",
@@ -10743,7 +10755,8 @@
       "hint": "每层有长×宽个小正方体，再乘层数。",
       "explanation": "4×2×2=16个。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp03"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp03",
@@ -10762,7 +10775,8 @@
       "hint": "每层有长×宽个小正方体，再乘层数。",
       "explanation": "3×3×2=18个。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp03"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp04",
@@ -10781,7 +10795,8 @@
       "hint": "长方体体积=长×宽×高。",
       "explanation": "5×2×3=30立方分米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp04"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp04",
@@ -10800,7 +10815,8 @@
       "hint": "长方体体积=长×宽×高。",
       "explanation": "6×2×2=24立方分米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp04"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp05",
@@ -10819,7 +10835,8 @@
       "hint": "1立方分米=1000立方厘米。",
       "explanation": "3×1000=3000立方厘米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp05"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp05",
@@ -10838,7 +10855,8 @@
       "hint": "1立方分米=1000立方厘米。",
       "explanation": "1.5×1000=1500立方厘米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp05"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp06",
@@ -10871,7 +10889,8 @@
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
       "explanation": "容积强调容器内部空间，1升=1立方分米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp06"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp06",
@@ -10904,7 +10923,8 @@
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
       "explanation": "1升=1立方分米，因此1.5升=1.5立方分米。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp06"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp07",
@@ -10923,7 +10943,8 @@
       "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
       "explanation": "245-180=65毫升，也就是65立方厘米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp07"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp07",
@@ -10942,7 +10963,8 @@
       "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
       "explanation": "310-250=60毫升，也就是60立方厘米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp07"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp08",
@@ -10961,7 +10983,8 @@
       "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
       "explanation": "3×3×3=27个。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp08"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp08",
@@ -10980,7 +11003,8 @@
       "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
       "explanation": "4×4×4=64个。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp08"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp01",
@@ -10999,7 +11023,8 @@
       "hint": "先把总数平均分成分母那么多份，再取分子份。",
       "explanation": "18÷3×2=12枚。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp01"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp01",
@@ -11018,7 +11043,8 @@
       "hint": "先把总数平均分成分母那么多份，再取分子份。",
       "explanation": "28÷4×3=21枚。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp01"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp02",
@@ -11051,7 +11077,8 @@
       "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
       "explanation": "7÷9=7/9。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp02"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp02",
@@ -11084,7 +11111,8 @@
       "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
       "explanation": "9÷12=9/12。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp02"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp03",
@@ -11117,7 +11145,8 @@
       "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
       "explanation": "3/5是真分数并且小于1。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp03"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp03",
@@ -11150,7 +11179,8 @@
       "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
       "explanation": "5/8是真分数并且小于1。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp03"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp04",
@@ -11169,7 +11199,8 @@
       "hint": "分母扩大几倍，分子也要扩大相同倍数。",
       "explanation": "18÷3=6，2×6=12。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp04"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp04",
@@ -11188,7 +11219,8 @@
       "hint": "分母扩大几倍，分子也要扩大相同倍数。",
       "explanation": "35÷7=5，4×5=20。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp04"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp05",
@@ -11207,7 +11239,8 @@
       "hint": "列出两个数的因数，找出共同因数中最大的一个。",
       "explanation": "20和30的最大公因数是10。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp05"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp05",
@@ -11226,7 +11259,8 @@
       "hint": "列出两个数的因数，找出共同因数中最大的一个。",
       "explanation": "16和24的最大公因数是8。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp05"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp06",
@@ -11259,7 +11293,8 @@
       "hint": "找分子和分母的最大公因数，再同时除以它。",
       "explanation": "15/25约分后是3/5。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp06"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp06",
@@ -11292,7 +11327,8 @@
       "hint": "找分子和分母的最大公因数，再同时除以它。",
       "explanation": "21/28约分后是3/4。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp06"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp07",
@@ -11311,7 +11347,8 @@
       "hint": "列出倍数，找出两个数共同的最小正倍数。",
       "explanation": "9和12的最小公倍数是36。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp07"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp07",
@@ -11330,7 +11367,8 @@
       "hint": "列出倍数，找出两个数共同的最小正倍数。",
       "explanation": "10和15的最小公倍数是30。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp07"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp08",
@@ -11363,7 +11401,8 @@
       "hint": "先通分成同分母分数，再比较分子。",
       "explanation": "通分后较大的分数是3/4。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp08"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp08",
@@ -11396,7 +11435,8 @@
       "hint": "先通分成同分母分数，再比较分子。",
       "explanation": "通分后较大的分数是2/3。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp08"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp09",
@@ -11429,7 +11469,8 @@
       "hint": "先写成分母为10、100或1000的分数，再约分。",
       "explanation": "0.4化成最简分数是2/5。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp09"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp09",
@@ -11462,7 +11503,8 @@
       "hint": "先写成分母为10、100或1000的分数，再约分。",
       "explanation": "0.625化成最简分数是5/8。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch7-boss"
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp09"
     },
     {
       "id": "grade5-final-boss-basic-zh5-u9-kp01",
@@ -23130,6 +23172,1222 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-advanced-ma5-u10-kp05"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp01-v2",
+      "objectiveId": "zh5-u11-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-zh5-u11-kp01",
+      "contextText": "研究卡片列出“清、晴、情、请”四个字，它们都含有声旁“青”，偏旁分别提示不同意义类别。",
+      "prompt": "说明这组形声字的声旁和偏旁分别提供什么线索，并按意义类别整理这四个字。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出汉字的部件、读音或意义线索"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明音、形、义之间的联系"
+          },
+          {
+            "id": "structure",
+            "label": "用具体汉字例子比较或归纳"
+          },
+          {
+            "id": "independence",
+            "label": "区分可靠解释与有趣猜想"
+          }
+        ],
+        "exemplar": "指出“青”提示相近读音，氵、日、忄、讠分别提示水、天气、情感和言语等意义类别，并说明仍需结合词语核实。"
+      },
+      "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp01"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp01-v2",
+      "objectiveId": "zh5-u11-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-zh5-u11-kp01",
+      "contextText": "新字卡包含“铜、桐、筒、洞”，请比较它们共同的声旁线索和不同偏旁。",
+      "prompt": "分析这组字的形、音、义联系，并说明偏旁分类怎样帮助理解字义。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出汉字的部件、读音或意义线索"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明音、形、义之间的联系"
+          },
+          {
+            "id": "structure",
+            "label": "用具体汉字例子比较或归纳"
+          },
+          {
+            "id": "independence",
+            "label": "区分可靠解释与有趣猜想"
+          }
+        ],
+        "exemplar": "找出共同声旁“同”，再解释钅、木、竹、氵提示的意义类别，提醒读音线索并非绝对准确。"
+      },
+      "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp01"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp02-v2",
+      "objectiveId": "zh5-u11-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-zh5-u11-kp02",
+      "contextText": "展柜展示甲骨刻辞、青铜器铭文、小篆石刻、隶书简牍和楷书碑帖。",
+      "prompt": "按时间顺序介绍这五种字体，并说出一项能帮助辨认它们的书写特点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出不同字体在形态上的具体特点"
+          },
+          {
+            "id": "reasoning",
+            "label": "按时代或演变线索整理信息"
+          },
+          {
+            "id": "structure",
+            "label": "说明字体变化与书写、生活或文化的联系"
+          },
+          {
+            "id": "independence",
+            "label": "不把未经核实的说法当作事实"
+          }
+        ],
+        "exemplar": "依次说明甲骨文、金文、小篆、隶书、楷书，再用刻写形态、线条或结构特点说明辨认依据。"
+      },
+      "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp02"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp02-v2",
+      "objectiveId": "zh5-u11-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-zh5-u11-kp02",
+      "contextText": "有人认为汉字字体变化只是外形变美了，展馆需要补充更完整的说明。",
+      "prompt": "从书写材料、记录用途和字形规范等角度，解释汉字字体为什么会发生演变。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出不同字体在形态上的具体特点"
+          },
+          {
+            "id": "reasoning",
+            "label": "按时代或演变线索整理信息"
+          },
+          {
+            "id": "structure",
+            "label": "说明字体变化与书写、生活或文化的联系"
+          },
+          {
+            "id": "independence",
+            "label": "不把未经核实的说法当作事实"
+          }
+        ],
+        "exemplar": "说明字体变化与材料、书写工具、记录效率和规范化需求有关，并用不同时期字体作例子。"
+      },
+      "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp02"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp03-v2",
+      "objectiveId": "zh5-u11-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-zh5-u11-kp03",
+      "contextText": "你要研究古城墙的建造年代，搜索结果中有博物馆页面、个人博客和一段没有出处的短视频。",
+      "prompt": "选择可用资料，并说明如何核实作者、出处、发布时间和证据，再用另一来源交叉验证。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "研究问题明确，资料与问题相关"
+          },
+          {
+            "id": "reasoning",
+            "label": "核对作者、出处、时间和证据"
+          },
+          {
+            "id": "structure",
+            "label": "比较不同资料并说明取舍理由"
+          },
+          {
+            "id": "independence",
+            "label": "标明事实、观点和仍待查证的信息"
+          }
+        ],
+        "exemplar": "先明确研究问题，再优先查看博物馆或正式档案，核对作者机构、发布时间和原始证据，并与独立来源交叉验证。"
+      },
+      "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp03"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp03-v2",
+      "objectiveId": "zh5-u11-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-zh5-u11-kp03",
+      "contextText": "一篇热门文章声称某种古文字只有一种解释，却没有作者和参考资料。",
+      "prompt": "判断这篇文章能否作为可靠研究依据，并写出你会采取的核查步骤。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "研究问题明确，资料与问题相关"
+          },
+          {
+            "id": "reasoning",
+            "label": "核对作者、出处、时间和证据"
+          },
+          {
+            "id": "structure",
+            "label": "比较不同资料并说明取舍理由"
+          },
+          {
+            "id": "independence",
+            "label": "标明事实、观点和仍待查证的信息"
+          }
+        ],
+        "exemplar": "不能因转发量高就采信；应查作者资质、原始出处、发表时间、引用证据，并寻找独立专业资料核验。"
+      },
+      "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp03"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp04-v2",
+      "objectiveId": "zh5-u11-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-zh5-u11-kp04",
+      "contextText": "小组要向低年级同学介绍汉字演变，成员分别负责资料搜集、时间轴绘制和讲解。",
+      "prompt": "安排小组分工，写出成果展示的主要结构，并完成一段面向参观者的介绍。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "成果围绕共同主题且分工清楚"
+          },
+          {
+            "id": "reasoning",
+            "label": "内容有依据，重点突出"
+          },
+          {
+            "id": "structure",
+            "label": "介绍顺序合理，语言清楚"
+          },
+          {
+            "id": "independence",
+            "label": "能回应听众问题并尊重同伴贡献"
+          }
+        ],
+        "exemplar": "说明成员分工和交付物，按字体演变顺序组织展示，使用可查证的例字或图片，最后用听众能理解的语言讲解。"
+      },
+      "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-zh5-u11-kp04"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp04-v2",
+      "objectiveId": "zh5-u11-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-zh5-u11-kp04",
+      "contextText": "小组成员对某个字的来源有不同意见，需要在展示前形成有证据的共同结论。",
+      "prompt": "设计一种呈现证据、讨论分歧并形成结论的方法，再说明如何向参观者介绍结果。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "成果围绕共同主题且分工清楚"
+          },
+          {
+            "id": "reasoning",
+            "label": "内容有依据，重点突出"
+          },
+          {
+            "id": "structure",
+            "label": "介绍顺序合理，语言清楚"
+          },
+          {
+            "id": "independence",
+            "label": "能回应听众问题并尊重同伴贡献"
+          }
+        ],
+        "exemplar": "把不同观点和来源并列展示，逐项核对证据，记录仍不确定之处，再由成员共同形成审慎结论并面向听众说明。"
+      },
+      "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-zh5-u11-kp04"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp01-v2",
+      "objectiveId": "ma5-u11-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp01",
+      "contextText": "一个长方体模型有六个面，工匠需要统计所有棱和顶点。",
+      "prompt": "长方体有多少条棱和多少个顶点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8条棱、12个顶点"
+        },
+        {
+          "id": "b",
+          "label": "12条棱、8个顶点"
+        },
+        {
+          "id": "c",
+          "label": "6条棱、8个顶点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
+      "explanation": "长方体有6个面、12条棱和8个顶点。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp01"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp01-v2",
+      "objectiveId": "ma5-u11-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp01",
+      "contextText": "一个正方体框架的每个顶点都要安装连接件，每条棱都要装金属条。",
+      "prompt": "需要多少个顶点连接件和多少条金属条？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8个连接件、12条金属条"
+        },
+        {
+          "id": "b",
+          "label": "12个连接件、8条金属条"
+        },
+        {
+          "id": "c",
+          "label": "6个连接件、12条金属条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
+      "explanation": "正方体有8个顶点和12条棱，因此需要8个连接件和12条金属条。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp01"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp02-v2",
+      "objectiveId": "ma5-u11-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp02",
+      "contextText": "一个长方体储物盒长7厘米、宽3厘米、高2厘米，盒盖和盒底都要覆盖。",
+      "prompt": "这个长方体储物盒的表面积是多少平方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          82
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
+      "explanation": "2×(7×3+7×2+3×2)=2×(21+14+6)=82（平方厘米）。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp02"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp02-v2",
+      "objectiveId": "ma5-u11-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp02",
+      "contextText": "一个长方体展示箱长4分米、宽3分米、高2分米，需要计算六个面的总面积。",
+      "prompt": "展示箱的表面积是多少平方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          52
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
+      "explanation": "2×(4×3+4×2+3×2)=2×(12+8+6)=52（平方分米）。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp02"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp03-v2",
+      "objectiveId": "ma5-u11-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp03",
+      "contextText": "用棱长1厘米的小正方体摆成一个长5格、宽3格、高2格的长方体。",
+      "prompt": "一共需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每层有长×宽个小正方体，再乘层数。",
+      "explanation": "5×3×2=30（个），长方体包含30个单位小正方体。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp03"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp03-v2",
+      "objectiveId": "ma5-u11-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp03",
+      "contextText": "工坊用单位小方块搭建长4格、宽4格、高2格的长方体模型。",
+      "prompt": "搭建这个模型需要多少个小方块？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          32
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每层有长×宽个小正方体，再乘层数。",
+      "explanation": "4×4×2=32（个），所以需要32个小方块。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp03"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp04-v2",
+      "objectiveId": "ma5-u11-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp04",
+      "contextText": "一个长方体水箱内部长7分米、宽2分米、高3分米。",
+      "prompt": "水箱的容积是多少立方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          42
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "长方体体积=长×宽×高。",
+      "explanation": "7×2×3=42（立方分米），水箱容积是42立方分米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp04"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp04-v2",
+      "objectiveId": "ma5-u11-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp04",
+      "contextText": "一个长方体收纳箱内部长5分米、宽3分米、高2分米。",
+      "prompt": "收纳箱的容积是多少立方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "长方体体积=长×宽×高。",
+      "explanation": "5×3×2=30（立方分米），所以容积是30立方分米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp04"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp05-v2",
+      "objectiveId": "ma5-u11-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp05",
+      "contextText": "一个容器的容积是2.4立方分米，换算成立方厘米。",
+      "prompt": "2.4立方分米等于多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          2400
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "1立方分米=1000立方厘米。",
+      "explanation": "1立方分米=1000立方厘米，2.4×1000=2400（立方厘米）。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp05"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp05-v2",
+      "objectiveId": "ma5-u11-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp05",
+      "contextText": "一块材料的体积是0.75立方分米，需要用立方厘米表示。",
+      "prompt": "0.75立方分米等于多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          750
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "1立方分米=1000立方厘米。",
+      "explanation": "1立方分米=1000立方厘米，0.75×1000=750（立方厘米）。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp05"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp06-v2",
+      "objectiveId": "ma5-u11-kp06",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp06",
+      "contextText": "一个饮水桶可以装2.3升水，标签需要同时标出升和立方分米。",
+      "prompt": "2.3升相当于多少立方分米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.3立方分米"
+        },
+        {
+          "id": "b",
+          "label": "23立方分米"
+        },
+        {
+          "id": "c",
+          "label": "0.23立方分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
+      "explanation": "1升=1立方分米，所以2.3升=2.3立方分米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp06"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp06-v2",
+      "objectiveId": "ma5-u11-kp06",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp06",
+      "contextText": "实验瓶容量为850毫升，需要换算成升。",
+      "prompt": "850毫升等于多少升？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8.5升"
+        },
+        {
+          "id": "b",
+          "label": "85升"
+        },
+        {
+          "id": "c",
+          "label": "0.85升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
+      "explanation": "1000毫升=1升，850÷1000=0.85升。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp06"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp07-v2",
+      "objectiveId": "ma5-u11-kp07",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp07",
+      "contextText": "量筒原有水245毫升，放入完全浸没的石块后水面升到320毫升。",
+      "prompt": "石块的体积是多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          75
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
+      "explanation": "320−245=75（毫升），1毫升=1立方厘米，所以石块体积是75立方厘米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp07"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp07-v2",
+      "objectiveId": "ma5-u11-kp07",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp07",
+      "contextText": "量筒中原有水350毫升，放入完全浸没的金属块后水面升到410毫升。",
+      "prompt": "金属块的体积是多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          60
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
+      "explanation": "410−350=60（毫升），也就是60立方厘米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp07"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp08-v2",
+      "objectiveId": "ma5-u11-kp08",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u11-kp08",
+      "contextText": "用棱长1厘米的小正方体摆成棱长5厘米的大正方体。",
+      "prompt": "需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          125
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
+      "explanation": "5×5×5=125（个），所以需要125个小正方体。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u11-kp08"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp08-v2",
+      "objectiveId": "ma5-u11-kp08",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u11-kp08",
+      "contextText": "用棱长1厘米的小正方体摆成棱长6厘米的大正方体。",
+      "prompt": "需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          216
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
+      "explanation": "6×6×6=216（个），所以需要216个小正方体。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u11-kp08"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp01-v2",
+      "objectiveId": "ma5-u12-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp01",
+      "contextText": "把24枚代币看作单位“1”，其中3/8用于兑换纪念品。",
+      "prompt": "用于兑换纪念品的代币有多少枚？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          9
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先把总数平均分成分母那么多份，再取分子份。",
+      "explanation": "24÷8×3=9（枚），先求每一份，再取3份。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp01"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp01-v2",
+      "objectiveId": "ma5-u12-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp01",
+      "contextText": "把36张贴纸看作单位“1”，其中5/6送给了朋友。",
+      "prompt": "送给朋友的贴纸有多少张？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先把总数平均分成分母那么多份，再取分子份。",
+      "explanation": "36÷6×5=30（张），先求每一份，再取5份。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp01"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp02-v2",
+      "objectiveId": "ma5-u12-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp02",
+      "contextText": "11个相同大小的面包平均分给8个人，每人分得多少个？",
+      "prompt": "用分数表示每人分得的面包数量。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8/11个"
+        },
+        {
+          "id": "b",
+          "label": "19/8个"
+        },
+        {
+          "id": "c",
+          "label": "11/8个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
+      "explanation": "11÷8=11/8（个），总数量除以平均分的份数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp02"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp02-v2",
+      "objectiveId": "ma5-u12-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp02",
+      "contextText": "13升果汁平均装入10个相同的大瓶，每瓶装多少升？",
+      "prompt": "用分数表示每瓶果汁的容量。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "10/13升"
+        },
+        {
+          "id": "b",
+          "label": "13/10升"
+        },
+        {
+          "id": "c",
+          "label": "23/10升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
+      "explanation": "13÷10=13/10（升），总量平均分成10份，每份是13/10升。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp02"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp03-v2",
+      "objectiveId": "ma5-u12-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp03",
+      "contextText": "分数7/9的分子小于分母。",
+      "prompt": "7/9属于哪一类分数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "假分数，因为分子小于分母"
+        },
+        {
+          "id": "b",
+          "label": "真分数，因为分子小于分母"
+        },
+        {
+          "id": "c",
+          "label": "整数，因为分母是9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
+      "explanation": "7/9的分子小于分母，是真分数，真分数小于1。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp03"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp03-v2",
+      "objectiveId": "ma5-u12-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp03",
+      "contextText": "分数4/7表示把单位“1”平均分成7份，取其中4份。",
+      "prompt": "4/7是真分数还是假分数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "真分数，因为分子小于分母"
+        },
+        {
+          "id": "b",
+          "label": "假分数，因为分母大"
+        },
+        {
+          "id": "c",
+          "label": "整数，因为分子是4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
+      "explanation": "4小于7，因此4/7是真分数，真分数的值小于1。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp03"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp04-v2",
+      "objectiveId": "ma5-u12-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp04",
+      "contextText": "把3/5的分母扩大到25，根据分数基本性质，分子也要按相同倍数变化。",
+      "prompt": "分子应变成多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          15
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
+      "explanation": "25÷5=5，分母扩大5倍，分子也扩大5倍：3×5=15。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp04"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp04-v2",
+      "objectiveId": "ma5-u12-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp04",
+      "contextText": "把5/8的分母扩大到40，保持分数大小不变。",
+      "prompt": "新的分子应是多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          25
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
+      "explanation": "40÷8=5，分母扩大5倍，分子也扩大5倍：5×5=25。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp04"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp05-v2",
+      "objectiveId": "ma5-u12-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp05",
+      "contextText": "布料裁剪需要同时按36厘米和48厘米的长度分组。",
+      "prompt": "36和48的最大公因数是多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          12
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
+      "explanation": "36的因数中，能同时整除48的最大数是12，因此最大公因数是12。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp05"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp05-v2",
+      "objectiveId": "ma5-u12-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp05",
+      "contextText": "两种彩带分别长42厘米和56厘米，要剪成同样长且没有剩余的小段。",
+      "prompt": "每段最长可以是多少厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          14
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
+      "explanation": "42和56的最大公因数是14，因此每段最长14厘米且没有剩余。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp05"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp06-v2",
+      "objectiveId": "ma5-u12-kp06",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp06",
+      "contextText": "把18/30约分成最简分数。",
+      "prompt": "约分后的结果是哪一个？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3/5"
+        },
+        {
+          "id": "b",
+          "label": "6/10"
+        },
+        {
+          "id": "c",
+          "label": "9/15"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "找分子和分母的最大公因数，再同时除以它。",
+      "explanation": "18和30的最大公因数是6，18/30约分为3/5。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp06"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp06-v2",
+      "objectiveId": "ma5-u12-kp06",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp06",
+      "contextText": "把24/36约分成最简分数。",
+      "prompt": "约分后的结果是哪一个？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4/6"
+        },
+        {
+          "id": "b",
+          "label": "3/4"
+        },
+        {
+          "id": "c",
+          "label": "2/3"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "找分子和分母的最大公因数，再同时除以它。",
+      "explanation": "24和36的最大公因数是12，24/36约分为2/3。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp06"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp07-v2",
+      "objectiveId": "ma5-u12-kp07",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp07",
+      "contextText": "两种零件分别每8天和每12天进行一次检查。",
+      "prompt": "两种检查再次在同一天进行，至少需要多少天？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "列出倍数，找出两个数共同的最小正倍数。",
+      "explanation": "8和12的最小公倍数是24，所以至少24天后再次同日检查。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp07"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp07-v2",
+      "objectiveId": "ma5-u12-kp07",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp07",
+      "contextText": "两盏信号灯分别每14秒和每21秒闪亮一次，开始时同时闪亮。",
+      "prompt": "它们下一次同时闪亮至少要等多少秒？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          42
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "列出倍数，找出两个数共同的最小正倍数。",
+      "explanation": "14和21的最小公倍数是42，因此42秒后再次同时闪亮。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp07"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp08-v2",
+      "objectiveId": "ma5-u12-kp08",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp08",
+      "contextText": "比较5/6和7/9的大小。",
+      "prompt": "哪一个分数更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7/9"
+        },
+        {
+          "id": "b",
+          "label": "两个分数相等"
+        },
+        {
+          "id": "c",
+          "label": "5/6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先通分成同分母分数，再比较分子。",
+      "explanation": "通分为45/54和42/54，45/54大于42/54，所以5/6更大。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp08"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp08-v2",
+      "objectiveId": "ma5-u12-kp08",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp08",
+      "contextText": "比较3/4和4/5的大小。",
+      "prompt": "哪一个分数更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3/4"
+        },
+        {
+          "id": "b",
+          "label": "4/5"
+        },
+        {
+          "id": "c",
+          "label": "两个分数相等"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先通分成同分母分数，再比较分子。",
+      "explanation": "通分为15/20和16/20，16/20大于15/20，所以4/5更大。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp08"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp09-v2",
+      "objectiveId": "ma5-u12-kp09",
+      "subject": "math",
+      "phase": "apply",
+      "context": "workshop-core-basic-v2-ma5-u12-kp09",
+      "contextText": "把小数0.75化成最简分数。",
+      "prompt": "结果是哪一个？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "75/10"
+        },
+        {
+          "id": "b",
+          "label": "3/4"
+        },
+        {
+          "id": "c",
+          "label": "7/5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先写成分母为10、100或1000的分数，再约分。",
+      "explanation": "0.75=75/100，分子分母同时除以25，得到3/4。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-basic-ma5-u12-kp09"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp09-v2",
+      "objectiveId": "ma5-u12-kp09",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "workshop-core-advanced-v2-ma5-u12-kp09",
+      "contextText": "把小数0.875化成最简分数。",
+      "prompt": "结果是哪一个？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7/8"
+        },
+        {
+          "id": "b",
+          "label": "8/5"
+        },
+        {
+          "id": "c",
+          "label": "875/100"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先写成分母为10、100或1000的分数，再约分。",
+      "explanation": "0.875=875/1000，分子分母同时除以125，得到7/8。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss",
+      "templateId": "ch7-boss-advanced-ma5-u12-kp09"
     }
   ]
 }
