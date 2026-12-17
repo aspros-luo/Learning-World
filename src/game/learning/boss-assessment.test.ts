@@ -9,9 +9,11 @@ import type { Exercise } from "./types";
 const chapter1 = campaign.chapters.find((chapter) => chapter.id === "ch1")!;
 const chapter2 = campaign.chapters.find((chapter) => chapter.id === "ch2")!;
 const chapter3 = campaign.chapters.find((chapter) => chapter.id === "ch3")!;
+const chapter4 = campaign.chapters.find((chapter) => chapter.id === "ch4")!;
 const chapter1Objectives = [...new Set(chapter1.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 const chapter2Objectives = [...new Set(chapter2.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 const chapter3Objectives = [...new Set(chapter3.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+const chapter4Objectives = [...new Set(chapter4.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 const courseExercises = starterPack.exercises as unknown as Exercise[];
 const assessmentExercises = bossPack.exercises as unknown as Exercise[];
 const interleavedOrder = ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context"];
@@ -88,6 +90,14 @@ describe("Boss assessment selection", () => {
     const advanced = getNextBossAssessmentExercise({ ...config, difficulty: "advanced", requiredPhase: "transfer" }, chapter3Objectives, [], courseExercises, assessmentExercises);
     expect(advanced?.id).toBe("ch3-boss-advanced-zh5-u5-kp01");
     expect(advanced?.phase).toBe("transfer");
+  });
+
+  it("rotates heritage assessment variants after a failed chapter attempt", () => {
+    const boss = BOSS_CATALOG.find((item) => item.chapterId === "ch4" && item.difficulty === "basic")!;
+    const first = getNextBossAssessmentExercise(boss, chapter4Objectives, [], courseExercises, assessmentExercises, 0);
+    const retry = getNextBossAssessmentExercise(boss, chapter4Objectives, [], courseExercises, assessmentExercises, 1);
+    expect(first?.id).toBe("ch4-boss-basic-zh5-u4-kp01");
+    expect(retry?.id).toBe("ch4-boss-basic-zh5-u4-kp01-variant-2");
   });
 
   it("uses the dedicated forest guardian pool for every Chapter 2 objective", () => {
