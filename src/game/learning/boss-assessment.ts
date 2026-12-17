@@ -37,23 +37,27 @@ export function resolveBossAssessmentPool(
     return { exercises: courseExercises, usesDedicatedPool: false };
   }
 
-  // Add offline course contexts as alternate Boss variants. Their source template IDs
-  // preserve anti-repeat history from the learner's earlier lessons.
-  const reusablePhases: LearningPhase[] = boss.difficulty === "basic"
-    ? ["understand", "apply", "review"]
-    : ["transfer", "review"];
+  // Reuse only already-approved questions that match this Boss's exact phase and difficulty.
+  // The full-year final may also draw from earlier chapter Boss packs for cross-year variation.
+  const relatedAssessmentVariants = boss.chapterId === "ch8"
+    ? assessmentExercises.filter((exercise) =>
+      objectiveIds.includes(exercise.objectiveId)
+      && exercise.assessmentDifficulty === boss.difficulty
+      && exercise.phase === boss.requiredPhase
+      && !dedicatedCandidates.some((candidate) => candidate.id === exercise.id))
+    : [];
+
   const courseVariants = courseExercises
-    .filter((exercise) => objectiveIds.includes(exercise.objectiveId) && reusablePhases.includes(exercise.phase))
+    .filter((exercise) => objectiveIds.includes(exercise.objectiveId) && exercise.phase === boss.requiredPhase)
     .map((exercise) => ({
       ...exercise,
       id: `course-variant-${boss.assessmentPoolId ?? "boss"}-${boss.difficulty}-${exercise.id}`,
       templateId: exercise.templateId ?? exercise.id,
-      phase: boss.requiredPhase,
       assessmentDifficulty: boss.difficulty,
     }));
 
   return {
-    exercises: [...dedicatedCandidates, ...courseVariants],
+    exercises: [...dedicatedCandidates, ...relatedAssessmentVariants, ...courseVariants],
     usesDedicatedPool: true,
   };
 }
