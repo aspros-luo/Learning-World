@@ -17,8 +17,36 @@ afterEach(() => {
   });
   useGame.setState({
     stage: "none", xp: 0, coins: 0, rewardClaimed: false, wrongAttempts: 0, crossedBridge: false, started: false, dialog: null,
-    learningOpen: false, poetAcademyOpen: false, mathOpen: false,
+    learningOpen: false, worldActivityId: null, poetAcademyOpen: false, mathOpen: false,
     paused: false, help: false, celebrate: false, pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
+  });
+});
+
+describe("chapter one world interactions", () => {
+  it("routes an accepted mainline quest to its physical station instead of opening the lesson dialog", () => {
+    const profile = useProfiles.getState().profiles[0]!;
+    useProfiles.setState({
+      profiles: [{ ...profile, campaignProgress: { ...initialCampaignProgress, crossedBridge: true } }],
+      activeProfileId: profile.id,
+    });
+    useGame.setState({ started: true, dialog: null, learningOpen: false, worldActivityId: null });
+    useGame.getState().startCampaignQuest("ch1-math-number-tools");
+
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-math-number-tools");
+    expect(useGame.getState().learningOpen).toBe(false);
+
+    useGame.getState().setNearby("bridge-workbench");
+    useGame.getState().interact();
+    expect(useGame.getState()).toMatchObject({ worldActivityId: "bridge-workbench", dialog: null, learningOpen: false });
+
+    useGame.getState().closeTop();
+    expect(useGame.getState().worldActivityId).toBeNull();
+  });
+
+  it("clears the station panel before opening the formal learning studio", () => {
+    useGame.setState({ worldActivityId: "records-station", learningOpen: false });
+    useGame.getState().setLearningOpen(true);
+    expect(useGame.getState()).toMatchObject({ worldActivityId: null, learningOpen: true });
   });
 });
 
