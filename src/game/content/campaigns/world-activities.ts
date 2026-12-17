@@ -118,5 +118,5 @@ export function getWorldActivityForQuest(questId: string | null | undefined): Wo
 }
 
 export function isWorldActivityAvailable(stationId: WorldStationId, questId: string | null | undefined): boolean {
-  return !!questId && WORLD_ACTIVITY_QUESTS[stationId].includes(questId);
+  return !!questId && !!WORLD_ACTIVITY_QUESTS[stationId]?.includes(questId);
 }
