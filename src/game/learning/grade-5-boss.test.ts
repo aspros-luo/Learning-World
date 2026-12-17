@@ -111,8 +111,8 @@ describe("Chapter 1 Boss assessment content", () => {
   });
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
-    expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(530);
+    expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(554);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -137,7 +137,7 @@ describe("Chapter 1 Boss assessment content", () => {
   it("gives paired basic and advanced assessments distinct prompts and evidence contexts", () => {
     const pairs = new Map<string, Exercise[]>();
     for (const exercise of exercises) {
-      const key = `${exercise.id.replace(/-(basic|advanced)-/, "-variant-")}|${exercise.objectiveId}`;
+      const key = `${exercise.id.replace(/-variant-\\d+$/, "").replace(/-(basic|advanced)-/, "-variant-")}|${exercise.objectiveId}`;
       const group = pairs.get(key) ?? [];
       group.push(exercise);
       pairs.set(key, group);
@@ -157,11 +157,13 @@ describe("Chapter 1 Boss assessment content", () => {
   it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
     for (const objectiveId of objectives) {
       const variants = exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-") && exercise.objectiveId === objectiveId);
-      expect(variants).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"] satisfies AssessmentDifficulty[]);
+      expect(variants).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
+      expect(variants.every((exercise) => exercise.assessmentDifficulty === "basic" ? exercise.phase === "apply" : exercise.phase === "transfer")).toBe(true);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply" satisfies LearningPhase);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer" satisfies LearningPhase);
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
     }
   });
 
