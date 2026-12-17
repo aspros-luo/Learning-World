@@ -19066,7 +19066,7 @@
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-bridge-sign-v2",
       "contextText": "说明牌写着：新步行桥长42米，比旧桥长12米。",
-      "prompt": "这句话主要使用了哪两种说明方法？",
+      "prompt": "这块说明牌用了哪些说明方法？",
       "choices": [
         {
           "id": "a",
@@ -19354,7 +19354,7 @@
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-family-support-v2",
       "contextText": "一位家长常用语言鼓励孩子，另一位家长不常说鼓励的话，却会陪孩子练习并一起总结。",
-      "prompt": "哪项判断尊重了不同的亲情表达方式？",
+      "prompt": "两位家长的做法共同说明了什么？",
       "choices": [
         {
           "id": "a",
@@ -19482,7 +19482,7 @@
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-reading-plan-v2",
       "contextText": "孩子想参加社区阅读活动，家长担心路程安全，孩子提出同行伙伴、路线和联系计划。",
-      "prompt": "哪种回应最能体现倾听并有依据地表达？",
+      "prompt": "你会怎样回应家长的顾虑，既表达想法又共同商量？",
       "choices": [
         {
           "id": "a",
@@ -19533,7 +19533,7 @@
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-solar-array-v2",
       "contextText": "中继站安装一块平行四边形太阳能板，底边长9.6米，对应的高是3.5米。",
-      "prompt": "太阳能板的面积是多少平方米？",
+      "prompt": "求这块太阳能板覆盖的面积。",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -19609,7 +19609,7 @@
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-trapezoid-roof-v2",
       "contextText": "梯形采光面上底4.8米、下底9.2米、高5米。",
-      "prompt": "采光面的面积是多少平方米？",
+      "prompt": "计算梯形采光面的面积。",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -19628,7 +19628,7 @@
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-composite-plaza-v2",
       "contextText": "一块铺地区域由长8米、宽7米的长方形和底6米、高4米的三角形组成，两部分不重叠。",
-      "prompt": "铺地区域的总面积是多少平方米？",
+      "prompt": "两部分合在一起后，铺地面积是多少？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -19647,7 +19647,7 @@
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-composite-courtyard-v2",
       "contextText": "活动区是一个15米×8米的长方形，其中要挖去一个底8米、高4米的三角形花池。",
-      "prompt": "剩余可铺设地面的面积是多少平方米？",
+      "prompt": "扣除花池后，还剩多少面积可以铺设？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -19685,7 +19685,7 @@
       "assessmentDifficulty": "advanced",
       "context": "city-colossus-advanced-grid-garden-v2",
       "contextText": "不规则花园在方格图上占有32个完整单位方格，每格边长0.5米。",
-      "prompt": "花园面积是多少平方米？",
+      "prompt": "按方格图估算，这块花园占地多少平方米？",
       "answer": {
         "kind": "number",
         "accepted": [
