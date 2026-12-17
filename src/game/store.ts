@@ -8,7 +8,7 @@ import { BRIDGE_FAR_BANK_X, CAMPAIGN_SPAWNS, SPAWN } from "./sim/world";
 import { getProfileWorldProgress, initialLearnerTutorialProgress, useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 import { isWithinChapterBossArenaReach } from "./sim/navigation";
-import { isWorldActivityAvailable } from "./content/campaigns/world-activities";
+import { getWorldActivityForQuest, isWorldActivityAvailable } from "./content/campaigns/world-activities";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -159,8 +159,8 @@ export const useGame = create<GameState>()(
         if (!profile || profile.battleProgress.activeBossId || !isQuestAvailable(profile.campaignProgress, questId)) return;
         profileState.startCampaignQuest(questId);
         const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
-        const isChapterOneStationQuest = questId.startsWith("ch1-");
-        set({ learningOpen: !isChapterOneStationQuest && updated?.campaignProgress.activeQuestId === questId, worldActivityId: null });
+        const requiresWorldActivity = !!getWorldActivityForQuest(questId);
+        set({ learningOpen: !requiresWorldActivity && updated?.campaignProgress.activeQuestId === questId, worldActivityId: null });
       },
       completeCampaignQuest: (questId) => {
         useProfiles.getState().completeCampaignQuest(questId);
