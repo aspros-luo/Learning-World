@@ -4,11 +4,33 @@ import curriculum from "../content/curriculum/grade-5.json";
 import campaign from "../content/campaigns/grade-5-main.json";
 import type { Exercise, LearningPhase } from "./types";
 import { getMinimumResponseCharacters } from "./response-validation";
+import { validateQuestionBank } from "./question-bank";
 
 const exercises = pack.exercises as Exercise[];
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
 
 describe("Grade 5 starter-pack integrity", () => {
+  it("validates all packaged exercises and preserves alternative variants for reused objectives", () => {
+    expect(validateQuestionBank(exercises)).toEqual([]);
+    const reused: Array<{ objectiveId: string; phase: LearningPhase }> = [
+      ...[
+        "ma5-u2-kp01", "ma5-u2-kp05", "zh5-u1-kp01", "zh5-u1-kp03",
+        "en5-vocabulary-in-context", "en5-dialogue", "zh5-u1-kp05",
+        "ma5-u2-kp02", "ma5-u2-kp03", "zh5-u1-kp02", "zh5-u1-kp04", "ma5-u2-kp04",
+      ].map(objectiveId => ({ objectiveId, phase: "transfer" as const })),
+      ...["en5-instruction-comprehension", "en5-sentence-building", "zh5-u8-kp04"]
+        .flatMap(objectiveId => (["understand", "apply", "transfer"] as const)
+          .map(phase => ({ objectiveId, phase }))),
+    ];
+    for (const { objectiveId, phase } of reused) {
+      const variants = exercises.filter(item => item.objectiveId === objectiveId && item.phase === phase);
+      expect(variants, `${objectiveId}:${phase}`).toHaveLength(2);
+      expect(variants.every(item => !!item.templateId), `${objectiveId}:${phase}`).toBe(true);
+      expect(new Set(variants.map(item => item.context)).size).toBe(2);
+      expect(new Set(variants.map(item => item.prompt)).size).toBe(2);
+    }
+  });
+
   it("covers all 150 objectives with all four learning phases and meaningful context variation", () => {
     const delayedRecallObjectives = new Set(
       curriculum.subjects.find((subject) => subject.id === "chinese")!.units
