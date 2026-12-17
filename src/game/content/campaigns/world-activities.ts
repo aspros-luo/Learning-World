@@ -1,5 +1,5 @@
-import type { WorldStationId } from "../sim/quest";
-import { WORLD_STATIONS } from "../sim/world";
+import type { WorldStationId } from "../../sim/quest";
+import { WORLD_STATIONS } from "../../sim/world";
 
 export type WorldActivityMode = "sequence" | "budget";
 
