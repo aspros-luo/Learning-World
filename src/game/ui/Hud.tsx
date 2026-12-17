@@ -8,7 +8,7 @@ import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter,
 import { useProfiles } from "../learning/profiles";
 import { applyAudioSettings, playGameSfx, setAudioScene, unlockGameAudio } from "../audio/engine";
 import { useAudioSettings } from "../audio/settings";
-import { WORLD_ACTIVITY_DEFINITIONS } from "../content/campaigns/world-activities";
+import { WORLD_ACTIVITY_QUESTS } from "../content/campaigns/world-activities";
 import { WorldActivityPanel } from "./WorldActivityPanel";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
@@ -375,7 +375,7 @@ function InteractControl({ touch }: { touch: boolean }) {
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
   const isWorldClue = nearby === "forest-pattern-stone" || nearby === "city-blueprint-board" || nearby === "heritage-inscription";
-  const isWorldActivity = nearby in WORLD_ACTIVITY_DEFINITIONS;
+  const isWorldActivity = nearby in WORLD_ACTIVITY_QUESTS;
   return (
     <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
       {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isWorldActivity ? "开始现场互动" : isWorldClue ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
