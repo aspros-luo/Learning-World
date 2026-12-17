@@ -435,7 +435,7 @@ describe("second-semester world layouts", () => {
       const spawn = SECOND_SEMESTER_SPAWNS[chapterId];
       const start = { x: spawn.x, z: spawn.z };
       const key = (x: number, z: number) => `${Math.round(x / step)},${Math.round(z / step)}`;
-      const queue = [start];
+      const queue: Array<{ x: number; z: number }> = [start];
       const visited = new Map<string, { x: number; z: number }>([[key(start.x, start.z), start]]);
 
       for (let index = 0; index < queue.length; index++) {
