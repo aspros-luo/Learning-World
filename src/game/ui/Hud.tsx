@@ -160,11 +160,11 @@ function BattlePanel() {
   const playerPosition = useGame((state) => state.pos);
   const progress = profile?.battleProgress;
   const activeBoss = progress ? getBoss(progress.activeBossId) : undefined;
-  const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, profile.campaignProgress.activeChapterId);
-  const availableBosses = profile && progress
-    ? getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId)
-    : [];
   const activeChapterId = profile?.campaignProgress.activeChapterId ?? "ch1";
+  const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, activeChapterId);
+  const availableBosses = profile && progress
+    ? getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === activeChapterId)
+    : [];
   const atBossArena = !!profile && isWithinChapterBossArenaReach(playerPosition, activeChapterId);
   useEffect(() => {
     if (progress?.activeBossId || availableBosses.length > 0) setCollapsed(false);
@@ -176,88 +176,135 @@ function BattlePanel() {
   const coverageReady = !!activeBoss
     && progress.completedObjectiveIds.length >= activeBoss.minimumUniqueObjectives
     && activeBoss.requiredSubjects.every((subject) => progress.coveredSubjects.includes(subject));
-  const latestDefeated = [...progress.defeatedBossIds].reverse().find((id) => getBoss(id)?.chapterId === profile.campaignProgress.activeChapterId);
+  const latestDefeated = [...progress.defeatedBossIds].reverse().find((id) => getBoss(id)?.chapterId === activeChapterId);
   if (!activeBoss && availableBosses.length === 0 && !latestDefeated) return null;
 
+  const healthPercent = activeBoss ? Math.max(0, Math.min(100, progress.bossHealth / activeBoss.maxHealth * 100)) : 0;
+  const subjectLabel = (subject: string) => subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语";
+  const subjectIcon = (subject: string) => subject === "chinese" ? "📖" : subject === "math" ? "📐" : "🌐";
+
   return (
-    <section className="panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(310px,calc(100vw-24px))] overflow-y-auto" aria-label="章节训练挑战">
+    <section
+      className={activeBoss
+        ? "absolute bottom-3 left-1/2 z-20 w-[min(760px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-amber-300/50 bg-slate-950/95 text-white shadow-2xl backdrop-blur-md"
+        : "panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(340px,calc(100vw-24px))] overflow-y-auto"}
+      aria-label="章节训练挑战"
+      data-testid="boss-battle-panel"
+    >
       <button
-        className="flex min-h-10 w-full items-center justify-between gap-2 text-sm font-bold"
+        className={activeBoss
+          ? "flex min-h-11 w-full items-center justify-between gap-3 border-b border-white/10 px-4 py-2 text-left"
+          : "flex min-h-10 w-full items-center justify-between gap-2 text-sm font-bold"}
         aria-expanded={!collapsed}
         onClick={() => setCollapsed((value) => !value)}
       >
-        <span>{activeBoss ? "⚔️ " + activeBoss.title + " · " + progress.bossHealth + "/" + activeBoss.maxHealth : "⚔️ 本章最后一节课 · Boss（" + availableBosses.length + "）"}</span>
-        <span>{collapsed ? "展开" : "收起"}</span>
+        <span className="min-w-0 truncate font-bold">
+          {activeBoss
+            ? `⚔️ ${activeBoss.title} · ${progress.bossHealth}/${activeBoss.maxHealth}`
+            : `⚔️ 本章最后一节课 · Boss（${availableBosses.length}）`}
+        </span>
+        <span className="shrink-0 text-xs opacity-75">{collapsed ? "展开战斗" : "收起"}</span>
       </button>
       {!collapsed && (activeBoss ? (
-        <>
-          <div className="flex items-center justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold text-muted-foreground">⚔️ 正在挑战</p>
-              <h2 className="font-display text-lg text-primary">{activeBoss.title}</h2>
-              <p className="text-xs text-muted-foreground">{activeBoss.subtitle} · {activeBoss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
-              {activeBoss.scenarioTitle && <p className="mt-2 text-xs font-semibold text-foreground">{activeBoss.scenarioTitle}</p>}
-              {activeBoss.scenarioDescription && <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-muted-foreground">{activeBoss.scenarioDescription}</p>}
-              {activeBoss.requiredPhase === "transfer" && <p className="mt-1 text-xs text-secondary-foreground">进阶挑战：所有题目都要求把已学知识迁移到新情境中。</p>}
-              {battlePhase && <p className="text-xs font-semibold text-secondary-foreground">{battlePhase.title}</p>}
+        <div className="space-y-3 p-3 sm:p-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-amber-300">BOSS ENCOUNTER · {activeBoss.tier === "final" ? "全年终章" : "章节试炼"}</p>
+              <h2 className="mt-1 font-display text-xl font-black text-amber-100 sm:text-2xl">{activeBoss.title}</h2>
+              <p className="mt-1 text-xs text-slate-300">{activeBoss.subtitle} · {activeBoss.requiredPhase === "transfer" ? "独立迁移" : "情境应用"}</p>
+              {battlePhase && <p className="mt-1 text-xs font-semibold text-cyan-200">{battlePhase.title}</p>}
             </div>
-            <span className="chip">{activeBoss.tier === "final" ? "全年综合 Boss" : "章节 Boss"}</span>
+            <div className="rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2 text-right">
+              <p className="text-[10px] text-amber-200/80">战斗状态</p>
+              <p className="text-sm font-black text-amber-100">{coverageReady ? "可以终结" : "持续突破"}</p>
+            </div>
           </div>
-          <div className="mt-3 flex items-center justify-between text-sm">
-            <span>守护者生命值</span><strong>{progress.bossHealth}/{activeBoss.maxHealth}</strong>
+
+          {activeBoss.scenarioTitle && (
+            <div className="rounded-xl border border-white/10 bg-white/5 px-3 py-2">
+              <p className="text-xs font-bold text-cyan-200">{activeBoss.scenarioTitle}</p>
+              {activeBoss.scenarioDescription && <p className="mt-1 text-xs leading-relaxed text-slate-300">{activeBoss.scenarioDescription}</p>}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+            <div>
+              <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-rose-100">👹 守护者生命</span>
+                <strong className="tabular-nums text-rose-200">{progress.bossHealth} / {activeBoss.maxHealth}</strong>
+              </div>
+              <div className="h-3 overflow-hidden rounded-full border border-rose-100/20 bg-rose-950">
+                <div className="h-full rounded-full bg-gradient-to-r from-rose-700 via-red-500 to-orange-300 transition-[width] duration-500" style={{ width: `${healthPercent}%` }} />
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                <span className="rounded-full bg-amber-300/15 px-2 py-1 font-bold text-amber-200">⚡ {progress.combo} 连击</span>
+                <span className="rounded-full bg-cyan-300/15 px-2 py-1 text-cyan-100">能量 {progress.energy}/100</span>
+                <span className="rounded-full bg-violet-300/15 px-2 py-1 text-violet-100">🛡 护盾 {progress.shieldCharges}</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-black/20 p-2 text-center sm:min-w-[210px]">
+              <div><p className="text-[10px] text-slate-400">目标</p><p className="text-lg font-black tabular-nums">{progress.completedObjectiveIds.length}<span className="text-xs font-normal text-slate-400">/{activeBoss.minimumUniqueObjectives}</span></p></div>
+              <div><p className="text-[10px] text-slate-400">命中</p><p className="text-lg font-black tabular-nums">{progress.totalCorrectHits}</p></div>
+              <div><p className="text-[10px] text-slate-400">技能</p><p className="text-lg font-black tabular-nums">{progress.totalSkillsUsed}</p></div>
+            </div>
           </div>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-destructive transition-all" style={{ width: `${(progress.bossHealth / activeBoss.maxHealth) * 100}%` }} />
+
+          <div className="flex flex-wrap items-center gap-2">
+            {activeBoss.requiredSubjects.map((subject) => {
+              const covered = progress.coveredSubjects.includes(subject);
+              return <span key={subject} className={covered ? "rounded-full border border-emerald-300/40 bg-emerald-300/15 px-2 py-1 text-[11px] font-bold text-emerald-200" : "rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-slate-300"}>{subjectIcon(subject)} {subjectLabel(subject)} {covered ? "✓" : "待挑战"}</span>;
+            })}
+            {!coverageReady && <span className="text-[11px] text-amber-200">覆盖足够多的不同知识目标与学科后，才能完成最后一击。</span>}
           </div>
-          <div className="mt-2 flex items-center justify-between text-sm">
-            <strong className="text-primary">⚡ {progress.combo} 连击</strong>
-            <span>能量 {progress.energy}/100 · 护盾 {progress.shieldCharges}</span>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
+            <button className="btn-primary min-h-11 w-full" onClick={() => openLearning(true)}>继续学习挑战 · 进入下一题</button>
+            <button className="btn-secondary min-h-11 w-full sm:w-auto" onClick={() => { abandonBoss(); setCollapsed(false); }}>退出并重新选难度</button>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">已完成评估目标：{progress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</p>
-          <p className="text-xs text-muted-foreground">学科覆盖：{activeBoss.requiredSubjects.map((subject) => `${subject === "chinese" ? "语文" : subject === "math" ? "数学" : "英语"}${progress.coveredSubjects.includes(subject) ? " ✓" : " ·"}`).join("　")}</p>
-          {!coverageReady && <p className="text-xs font-semibold text-secondary-foreground">还需要覆盖更多不同知识目标和学科，才能完成最后一击。</p>}
-          <button className="btn-primary mt-3 w-full" onClick={() => openLearning(true)}>继续挑战学习</button>
-          <button className="btn-secondary mt-2 w-full" onClick={() => { abandonBoss(); setCollapsed(false); }}>退出挑战，重新选择难度</button>
-          <div className="mt-2 grid grid-cols-3 gap-1">
+
+          <div className="grid grid-cols-3 gap-2">
             {skills.map(([id, skill]) => (
               <button
                 key={id}
-                className="btn-secondary px-1 py-2 text-xs"
+                className="rounded-xl border border-cyan-200/20 bg-cyan-300/10 px-2 py-2 text-left transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-40"
                 disabled={progress.energy < skill.cost || (progress.bossHealth <= skill.damage && !coverageReady)}
                 onClick={() => useSkill(id)}
                 title={`${skill.title}：${skill.description}；消耗 ${skill.cost} 能量`}
               >
-                {skill.title}<br />{skill.cost} 能量
+                <span className="block text-xs font-black text-cyan-100">{skill.title}</span>
+                <span className="mt-1 block text-[10px] text-slate-300">{skill.cost} 能量 · {skill.description}</span>
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">答对学习挑战会造成伤害并积累能量；答错通常中断连击，知识护盾可以抵消一次。</p>
-          <p className="mt-2 text-xs font-semibold text-success">累计战斗奖励：⭐ {progress.earnedXp} XP · 🪙 {progress.earnedCoins} 金币</p>
-        </>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-slate-300">
+            <span>答对触发命中与能量；答错中断连击，护盾可抵消一次。</span>
+            <strong className="text-amber-200">🏆 ⭐ {progress.earnedXp} XP · 🪙 {progress.earnedCoins}</strong>
+          </div>
+        </div>
       ) : (
-        <>
-          <div className="flex items-center justify-between">
+        <div className="space-y-2 p-3">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="font-display text-lg text-primary">⚔️ 本章最后一节课：Boss</h2>
             <span className="text-xs text-muted-foreground">自由选择难度</span>
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">基础或进阶任选其一；击败后即可开启下一章。</p>
-          {availableBosses[0]?.scenarioTitle && <p className="mt-3 text-sm font-semibold text-foreground">{availableBosses[0].scenarioTitle}</p>}
-          {availableBosses[0]?.scenarioDescription && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availableBosses[0].scenarioDescription}</p>}
+          <p className="text-xs text-muted-foreground">基础或进阶任选其一；击败后即可开启下一章。</p>
+          {availableBosses[0]?.scenarioTitle && <p className="mt-2 text-sm font-semibold">{availableBosses[0].scenarioTitle}</p>}
+          {availableBosses[0]?.scenarioDescription && <p className="text-xs leading-relaxed text-muted-foreground">{availableBosses[0].scenarioDescription}</p>}
           {availableBosses.map((boss) => (
-            <div key={boss.id} className="mt-2 rounded-xl bg-muted p-3">
+            <div key={boss.id} className="rounded-xl bg-muted p-3">
               <div className="flex items-center justify-between gap-2">
                 <strong>{boss.title}</strong>
                 <span className="text-xs font-bold text-primary">{boss.difficulty === "advanced" ? "进阶难度" : boss.difficulty === "basic" ? "基础难度" : "遭遇战"}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle} · {boss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
-              <button className="btn-primary mt-2 w-full" disabled={!atBossArena} onClick={() => startBoss(boss.id)}>开始挑战</button>
+              <button className="btn-primary mt-2 min-h-11 w-full" disabled={!atBossArena} onClick={() => startBoss(boss.id)}>开始挑战</button>
               {!atBossArena && <p className="mt-2 text-xs text-muted-foreground">{BOSS_ARENA_GUIDANCE[activeChapterId] ?? "先走到本章守护者所在场地，再开始挑战。"}</p>}
             </div>
           ))}
           {latestDefeated && availableBosses.length === 0 && (
             <p className="mt-2 text-sm text-success">🏆 已击败 {getBoss(latestDefeated)?.title ?? "章节守护者"}！累计获得 ⭐ {progress.earnedXp} XP、🪙 {progress.earnedCoins} 金币。</p>
           )}
-        </>
+        </div>
       ))}
     </section>
   );
