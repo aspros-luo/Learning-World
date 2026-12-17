@@ -335,8 +335,8 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
   it("gives every heritage objective two independently authored variants at both difficulties", () => {
     for (const objectiveId of chapter4Objectives) {
       const group = exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-") && exercise.objectiveId === objectiveId);
-      expect(new Set(group.map((exercise) => exercise.prompt)).toHaveLength(4);
-      expect(new Set(group.map((exercise) => exercise.contextText)).toHaveLength(4);
+      expect(new Set(group.map((exercise) => exercise.prompt)).size).toBe(4);
+      expect(new Set(group.map((exercise) => exercise.contextText)).size).toBe(4);
       expect(group.every((exercise) => exercise.phase === (exercise.assessmentDifficulty === "basic" ? "apply" : "transfer"))).toBe(true);
     }
   });
