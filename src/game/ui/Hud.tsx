@@ -140,12 +140,13 @@ function TopBar() {
   const coins = useGame((s) => s.coins);
   const setHelp = useGame((s) => s.setHelp);
   const setPaused = useGame((s) => s.setPaused);
+  const bossBattleActive = useProfiles((state) => !!state.profiles.find((item) => item.id === state.activeProfileId)?.battleProgress.activeBossId);
   return (
     <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
       <div className="chip" aria-label="经验值">⭐ <span data-testid="xp">{xp}</span> XP</div>
       <div className="chip" aria-label="金币">🪙 <span data-testid="coins">{coins}</span></div>
       <button className="icon-btn" aria-label="操作说明" onClick={() => setHelp(true)}>?</button>
-      <button className="icon-btn" aria-label="暂停与设置" onClick={() => setPaused(true)}>Ⅱ</button>
+      <button className="icon-btn" aria-label={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} title={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} disabled={bossBattleActive} onClick={() => setPaused(true)}>Ⅱ</button>
     </div>
   );
 }
