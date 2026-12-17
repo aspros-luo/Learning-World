@@ -17917,7 +17917,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-zh5-u2-kp04-variant-2",
       "contextText": "修路时发现材料数量不够，工程师没有隐瞒，而是立即报告并重新安排施工顺序。",
-      "prompt": "最恰当的人物评价是什么？",
+      "prompt": "工程师主动报告材料短缺并调整施工安排，最能说明他具有什么品质？",
       "choices": [
         {
           "id": "a",
@@ -18148,7 +18148,7 @@
       "assessmentDifficulty": "basic",
       "context": "forest-warden-basic-zh5-u3-kp03-variant-2",
       "contextText": "传说中，一块石头会在暴雨来临前发出微光，提醒村民收起晾晒的粮食。",
-      "prompt": "这体现了民间故事的哪种特点？",
+      "prompt": "石头在暴雨前发光并提醒村民，这种写法运用了什么表现特点？",
       "choices": [
         {
           "id": "a",
@@ -18379,7 +18379,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-ma5-u4-kp02-variant-2",
       "contextText": "信号点从(6,5)平移到(2,8)。",
-      "prompt": "它发生了怎样的平移？",
+      "prompt": "比较起点和终点的坐标，信号点沿哪个方向移动了多少格？",
       "choices": [
         {
           "id": "a",
@@ -19039,7 +19039,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-en5-instruction-comprehension-variant-2",
       "contextText": "队长说：“Walk across the bridge, then stop behind the stone gate.”",
-      "prompt": "正确的行动顺序是什么？",
+      "prompt": "听到队长的英文指令后，队员应按什么先后顺序行动？",
       "choices": [
         {
           "id": "a",
