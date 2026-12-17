@@ -115,6 +115,7 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
       && (!activeBoss || activeBoss.requiredSubjects.includes(subject as Subject))))];
   return {
     activeBossId: normalizedActiveBoss?.id ?? null,
+    battleRunCount: finiteInt(saved.battleRunCount, 0),
     lastBossId,
     lastOutcome,
     playerHealth: lastOutcome === "defeat" ? 0 : normalizedActiveBoss ? Math.max(1, savedPlayerHealth) : savedPlayerHealth,
