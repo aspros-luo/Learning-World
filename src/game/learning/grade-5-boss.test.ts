@@ -39,7 +39,7 @@ describe("Math Boss answer and feedback alignment", () => {
       const explainedResults = [...explanation.matchAll(/=([0-9]+(?:\.[0-9]+)?)/g)].map((match) => Number(match[1]));
       const finalExplainedResult = explainedResults.at(-1);
       const mentionsAcceptedAnswer = accepted.some((value) => {
-        if (finalExplainedResult !== undefined && Math.abs(finalExplainedResult - value) < 0.000001) return true;
+        if (typeof value === "number" && finalExplainedResult !== undefined && Math.abs(finalExplainedResult - value) < 0.000001) return true;
         const token = String(value);
         let position = explanation.indexOf(token);
         while (position >= 0) {
