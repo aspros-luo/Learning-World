@@ -30,8 +30,8 @@ export function WorldActivityPanel() {
 
   if (!activity || !activityId || activity.stationId !== activityId) return null;
 
-  const totalCost = getWorldActivityTotalCost(activity!, selectedIds);
-  const isComplete = isWorldActivityComplete(activity!, selectedIds);
+  const totalCost = getWorldActivityTotalCost(activity, selectedIds);
+  const isComplete = isWorldActivityComplete(activity, selectedIds);
 
   const selectSequenceCard = (id: string) => {
     const expected = activity.solution?.[selectedIds.length];
