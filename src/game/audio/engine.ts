@@ -8,6 +8,7 @@ let musicGain: GainNode | null = null;
 let sfxGain: GainNode | null = null;
 let musicSource: AudioBufferSourceNode | null = null;
 let currentScene: AudioScene = "world";
+let playingScene: AudioScene | null = null;
 let unlocked = false;
 
 function ensureAudioGraph(): AudioContext {
@@ -72,24 +73,26 @@ function stopMusic(fadeSeconds = 0.12) {
   musicGain.gain.setTargetAtTime(0, now, Math.max(0.01, fadeSeconds / 3));
   const source = musicSource;
   musicSource = null;
+  playingScene = null;
   try { source.stop(now + fadeSeconds); } catch { /* already stopped */ }
 }
 
 function startMusic(scene: AudioScene) {
+  currentScene = scene;
   if (!context || !musicGain || !unlocked) return;
   const settings = useAudioSettings.getState();
   if (!settings.musicEnabled || settings.musicVolume <= 0) {
     stopMusic();
     return;
   }
-  if (musicSource && currentScene === scene) return;
+  if (musicSource && playingScene === scene) return;
   stopMusic(0.08);
-  currentScene = scene;
   const source = context.createBufferSource();
   source.buffer = synthesizeMusic(scene, context);
   source.loop = true;
   source.connect(musicGain);
   musicSource = source;
+  playingScene = scene;
   const now = context.currentTime;
   musicGain.gain.cancelScheduledValues(now);
   musicGain.gain.setValueAtTime(0, now);
@@ -127,8 +130,8 @@ export async function unlockGameAudio(): Promise<void> {
 }
 
 export function setAudioScene(scene: AudioScene): void {
-  currentScene = scene;
   if (unlocked) startMusic(scene);
+  else currentScene = scene;
 }
 
 export function applyAudioSettings(): void {
@@ -137,7 +140,7 @@ export function applyAudioSettings(): void {
   const now = context.currentTime;
   musicGain.gain.setTargetAtTime(settings.musicEnabled ? settings.musicVolume : 0, now, 0.04);
   sfxGain.gain.setTargetAtTime(settings.sfxEnabled ? settings.sfxVolume : 0, now, 0.025);
-  if (settings.musicEnabled && unlocked && !musicSource) startMusic(currentScene);
+  if (settings.musicEnabled && unlocked && (!musicSource || playingScene !== currentScene)) startMusic(currentScene);
   if (!settings.musicEnabled) stopMusic();
 }
 
