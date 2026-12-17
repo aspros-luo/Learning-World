@@ -984,7 +984,7 @@ export function LearningStudio() {
                   {battleFeedback && <p className="feedback mt-3" role="status">{battleFeedback}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
-                      {feedback === "correct" ? (activeBoss ? "命中！你对守护者造成了伤害，下一题会继续推进战斗。" : exercise.responseRubric ? "表达任务已提交。系统只检查文本长度和明显的重复填充；清单用于自我反思，不代表系统已经判断全文质量。可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? `请补充更具体的表达（至少 ${getMinimumResponseCharacters(exercise)} 个字符），再对照清单检查是否有细节、依据和清楚的组织。` : "这次还不正确，看看提示，再试一次。"}
+                      {feedback === "correct" ? (activeBoss ? "命中！你对守护者造成了伤害，下一题会继续推进战斗。" : exercise.responseRubric ? "表达任务已提交。系统只检查文本长度和明显的重复填充；清单用于自我反思，不代表系统已经判断全文质量。可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : activeBoss ? "本次出招未命中。查看解析，继续战斗。" : exercise.responseRubric ? `请补充更具体的表达（至少 ${getMinimumResponseCharacters(exercise)} 个字符），再对照清单检查是否有细节、依据和清楚的组织。` : "这次还不正确，看看提示，再试一次。"}
                       <p className="mt-1 text-sm">{exercise.explanation}</p>
                       {feedback === "correct" && activeQuest && isQuestActivityComplete(
                         activeQuest,
