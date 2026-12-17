@@ -8,7 +8,7 @@ import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter,
 import { useProfiles } from "../learning/profiles";
 import { applyAudioSettings, playGameSfx, setAudioScene, unlockGameAudio } from "../audio/engine";
 import { useAudioSettings } from "../audio/settings";
-import { WORLD_ACTIVITY_QUESTS } from "../content/campaigns/world-activities";
+import { getWorldActivityForQuest, WORLD_ACTIVITY_QUESTS, WORLD_STATION_LABELS } from "../content/campaigns/world-activities";
 import { WorldActivityPanel } from "./WorldActivityPanel";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
@@ -309,12 +309,13 @@ function QuestTracker() {
   const activeQuest = getCampaignQuest(campaignProgress.activeQuestId);
   const nextQuest = getNextCampaignQuest(campaignProgress);
   const chapterComplete = isChapterComplete(campaignProgress, campaignProgress.activeChapterId);
+  const activeQuestStation = getWorldActivityForQuest(activeQuest?.id);
   const waypoint = getQuestWaypoint({
     ...p,
     crossedBridge: campaignProgress.crossedBridge,
   }, campaignProgress);
   const campaignObjective = activeQuest
-    ? `完成本节主线课程：${activeQuest.title}`
+    ? activeQuestStation ? `前往${WORLD_STATION_LABELS[activeQuestStation]}完成现场互动：${activeQuest.title}` : `完成本节主线课程：${activeQuest.title}`
     : waypoint?.label
       ? waypoint.label
       : chapterComplete
