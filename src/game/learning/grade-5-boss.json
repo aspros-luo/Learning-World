@@ -19129,6 +19129,800 @@
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "主语She是第三人称单数，一般现在时动词用reads，two后接复数books。",
       "templateId": "ch2-boss-advanced-en5-sentence-building"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp01-v2",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u5-kp01-variant-2",
+      "contextText": "展馆介绍自动门：感应器发现有人靠近后，把信号传给控制器，控制器再让门打开。",
+      "prompt": "哪项最能说明自动门的工作原理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "门框是不锈钢做的"
+        },
+        {
+          "id": "b",
+          "label": "感应器检测到人后发出信号，控制器据此启动开门装置"
+        },
+        {
+          "id": "c",
+          "label": "自动门安装在大厅入口"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "感应、传递信号和执行开门构成工作过程，直接说明了自动门如何运行。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp01"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp01-v2",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u5-kp01-variant-2",
+      "contextText": "城市垃圾分类系统先由识别设备判断垃圾类别，再由分拣装置把垃圾送入对应回收箱。",
+      "prompt": "向参观者介绍系统时，最应突出哪组信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "设备外壳的颜色和高度"
+        },
+        {
+          "id": "b",
+          "label": "参观者最常站立的位置"
+        },
+        {
+          "id": "c",
+          "label": "识别类别、传递判断结果并完成分类的功能流程"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "识别、判断和分拣构成系统核心功能链，能解释设备怎样完成分类。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp01"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp02-v2",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u5-kp02-variant-2",
+      "contextText": "新建的步行桥长约36米，比旧桥长12米。",
+      "prompt": "这句话使用了哪两种说明方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "列数字和作比较"
+        },
+        {
+          "id": "b",
+          "label": "打比方和拟人"
+        },
+        {
+          "id": "c",
+          "label": "举例子和夸张"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "36米和12米是列数字；新旧桥长度对照是作比较。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp02"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp02-v2",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u5-kp02-variant-2",
+      "contextText": "介绍地下通道时，说明牌写道：“通道像一条安静的地下走廊，把广场两侧连接起来。”",
+      "prompt": "打比方在这里主要有什么作用？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "精确说明通道的实际长度"
+        },
+        {
+          "id": "b",
+          "label": "帮助读者形象理解通道的样子和连接作用"
+        },
+        {
+          "id": "c",
+          "label": "证明通道比地面道路更安全"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "把通道比作地下走廊，帮助读者形成形象认识；它不能代替具体测量数据。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp02"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp03-v2",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u5-kp03-variant-2",
+      "contextText": "检测记录显示：喷泉最高约有5米，水池直径约8米。",
+      "prompt": "哪种表达最准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "喷泉高得无法想象，水池是全城最大的"
+        },
+        {
+          "id": "b",
+          "label": "喷泉永远保持5米高，水池绝不会变化"
+        },
+        {
+          "id": "c",
+          "label": "喷泉最高约5米，水池直径约8米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "使用“约”表达测量估值，避免把数据说成绝对不变的事实。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp03"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp03-v2",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u5-kp03-variant-2",
+      "contextText": "检测报告指出：隔音窗能减少一部分室外噪声，实际效果还会受到安装方式和周围环境影响。",
+      "prompt": "哪项转述最忠实于报告？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "隔音窗可以降低部分噪声，效果与安装和环境有关"
+        },
+        {
+          "id": "b",
+          "label": "安装隔音窗后任何声音都听不到"
+        },
+        {
+          "id": "c",
+          "label": "隔音窗在所有环境中效果完全一样"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "报告说明的是减少部分噪声，并指出影响条件，不能夸大成完全隔音。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp03"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp04-v2",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u5-kp04-variant-2",
+      "contextText": "介绍一台净水设备：水先经过滤网，再通过净化材料，最后流入储水壶。",
+      "prompt": "怎样安排说明顺序最清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先介绍储水壶颜色，再介绍滤网"
+        },
+        {
+          "id": "b",
+          "label": "按过滤、净化、储存的工作顺序说明"
+        },
+        {
+          "id": "c",
+          "label": "只说设备能净水，不介绍过程"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "按水流经过设备的先后顺序介绍，能清楚呈现工作过程。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp04"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp04-v2",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u5-kp04-variant-2",
+      "contextText": "智能路口系统先检测车辆数量，再判断是否需要延长绿灯，最后调整信号灯时间。",
+      "prompt": "说明牌采用哪种顺序最合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "检测情况—分析判断—调整信号"
+        },
+        {
+          "id": "b",
+          "label": "先介绍信号灯外观，再随机介绍车辆"
+        },
+        {
+          "id": "c",
+          "label": "只介绍调整结果，省略检测和判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "检测、判断、执行依次发生，按这一流程说明最准确。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp04"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp01-v2",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u6-kp01-variant-2",
+      "contextText": "小区维修时，师傅把螺丝按大小分盒摆放，还在每盒外贴上标签，方便大家取用。",
+      "prompt": "这些细节最能表现师傅什么特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "做事有条理，考虑周到"
+        },
+        {
+          "id": "b",
+          "label": "不愿意帮助别人"
+        },
+        {
+          "id": "c",
+          "label": "只关心工具外观"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "按大小分类并贴标签，说明师傅做事有条理，也替使用者着想。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp01"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp01-v2",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u6-kp01-variant-2",
+      "contextText": "故事里，爷爷没有催促孙子练琴，而是每天把谱架摆好，听完练习后陪他找出最难的一小节。",
+      "prompt": "这些行动最能体现什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "爷爷不关心练琴结果"
+        },
+        {
+          "id": "b",
+          "label": "爷爷用耐心陪伴和具体帮助表达支持"
+        },
+        {
+          "id": "c",
+          "label": "爷爷希望孙子停止练习"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "准备谱架、倾听练习并帮助分析难点，体现了耐心陪伴和支持。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp01"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp02-v2",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u6-kp02-variant-2",
+      "contextText": "一位父亲常陪孩子散步聊天，另一位父亲会默默修好孩子的自行车。",
+      "prompt": "哪项理解最恰当？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只有聊天才是关心"
+        },
+        {
+          "id": "b",
+          "label": "修车只是劳动，与关爱无关"
+        },
+        {
+          "id": "c",
+          "label": "家人可以用不同的行动表达关心"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "陪伴聊天和修理自行车都可能是关心的表达方式。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp02"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp02-v2",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u6-kp02-variant-2",
+      "contextText": "一篇文章写母亲用语言鼓励孩子，另一篇写母亲陪孩子反复练习并记录进步。",
+      "prompt": "怎样比较两篇文章更合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "指出表达方式不同，并结合细节说明两者都在支持孩子"
+        },
+        {
+          "id": "b",
+          "label": "认为没有说鼓励的话就不关心孩子"
+        },
+        {
+          "id": "c",
+          "label": "只比较两篇文章的字数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "比较要依据具体细节，看到语言鼓励和行动陪伴都能表达支持。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp02"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp03-v2",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u6-kp03-variant-2",
+      "contextText": "甲文写哥哥为妹妹修好书包拉链；乙文写姐姐在妹妹比赛前陪她练习。",
+      "prompt": "哪条比较笔记抓住了两篇文章的重点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "甲文写书包颜色，乙文写比赛场地"
+        },
+        {
+          "id": "b",
+          "label": "甲文通过解决实际困难表达关心，乙文通过陪伴练习表达支持"
+        },
+        {
+          "id": "c",
+          "label": "甲文有对话，乙文没有对话"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "两条笔记比较了具体行动及其表达的关心方式，而不是无关的外在信息。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp03"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp03-v2",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u6-kp03-variant-2",
+      "contextText": "两位学生介绍家人如何支持自己：一位家人帮忙安排作息，另一位家人陪伴练习并给予鼓励。",
+      "prompt": "写比较总结时，怎样既不混淆经历又能概括共同点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写其中一位学生的经历"
+        },
+        {
+          "id": "b",
+          "label": "把两个人的故事拼成一个故事"
+        },
+        {
+          "id": "c",
+          "label": "先分别说明各自的具体帮助，再概括共同的支持与不同做法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "先分清人物经历，再归纳共同点和差异，结论才有依据。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp03"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp04-v2",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-zh5-u6-kp04-variant-2",
+      "contextText": "孩子想参加社区科学活动，家长担心回家太晚。",
+      "prompt": "哪种表达最有利于沟通？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "我想参加活动，我们可以一起确认结束时间和回家路线，这样既能学习也能保证安全"
+        },
+        {
+          "id": "b",
+          "label": "你不让我去就是不支持我"
+        },
+        {
+          "id": "c",
+          "label": "我一定要去，不需要讨论"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "表达愿望的同时回应家长担忧，并提出可商量的办法和理由。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp04"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp04-v2",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-zh5-u6-kp04-variant-2",
+      "contextText": "孩子希望周末独自骑车去图书馆，家长担心路线安全。",
+      "prompt": "哪种回应最能体现理解对方并提出有依据的方案？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "你们总是不相信我"
+        },
+        {
+          "id": "b",
+          "label": "我理解你担心路线安全。我可以先和你一起确认路线、约定到达后联系，再决定是否独自前往"
+        },
+        {
+          "id": "c",
+          "label": "我不想听你的意见"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "先理解担忧，再提出路线确认和联系约定，体现了有依据的协商。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp04"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp01-v2",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-ma5-u6-kp01-variant-2",
+      "contextText": "社区一块平行四边形遮阳棚的底是7.8米，对应的高是6米。",
+      "prompt": "遮阳棚的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          46.8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "7.8×6=46.8（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp01"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp01-v2",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-ma5-u6-kp01-variant-2",
+      "contextText": "一块平行四边形广告板的底边长9.6米，对应的高是2.5米。",
+      "prompt": "广告板面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "9.6×2.5=24（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp01"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp02-v2",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-ma5-u6-kp02-variant-2",
+      "contextText": "一面三角形彩旗底边长7.2分米，高5分米。",
+      "prompt": "彩旗面积是多少平方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          18
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "7.2×5÷2=18（平方分米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp02"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp02-v2",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-ma5-u6-kp02-variant-2",
+      "contextText": "一块三角形玻璃底边长15.6厘米，高3.2厘米。",
+      "prompt": "玻璃面积是多少平方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24.96
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "15.6×3.2÷2=24.96（平方厘米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp02"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp03-v2",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-ma5-u6-kp03-variant-2",
+      "contextText": "一块梯形草地上底4.5米、下底7.5米、高3米。",
+      "prompt": "草地面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          18
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "(4.5+7.5)×3÷2=18（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp03"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp03-v2",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-ma5-u6-kp03-variant-2",
+      "contextText": "一块梯形玻璃上底6.4分米、下底10.6分米、高5分米。",
+      "prompt": "玻璃面积是多少平方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          42.5
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "(6.4+10.6)×5÷2=42.5（平方分米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp03"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp04-v2",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-ma5-u6-kp04-variant-2",
+      "contextText": "一块铺装区由长12米、宽7米的长方形和一个底5米、高4米的三角形组成，两部分不重叠。",
+      "prompt": "铺装区总面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          94
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "12×7+5×4÷2=84+10=94（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp04"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp04-v2",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-ma5-u6-kp04-variant-2",
+      "contextText": "一个长16米、宽8米的长方形场地中，要留出一个底8米、高3米的三角形花池，其余部分铺地。",
+      "prompt": "可铺地面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          116
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "16×8−8×3÷2=128−12=116（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp04"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp05-v2",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-ma5-u6-kp05-variant-2",
+      "contextText": "一块不规则区域在方格图上占45个完整方格，每个方格边长0.2米。",
+      "prompt": "这块区域的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          1.8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "0.2×0.2×45=1.8（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp05"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp05-v2",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-ma5-u6-kp05-variant-2",
+      "contextText": "测绘图上一个区域占32个完整单位方格，每格边长0.5米。",
+      "prompt": "这个区域的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "0.5×0.5×32=8（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp05"
+    },
+    {
+      "id": "ch3-boss-basic-en5-reading-v2",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-en5-reading-variant-2",
+      "contextText": "Community Library\nThe library opens at 8:30 a.m. and closes at 5:00 p.m.\nThe story room starts at 10:00 a.m.\nMeet your teacher at the front desk at 9:45 a.m.",
+      "prompt": "Which plan follows the notice?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Meet at the front desk at 9:45, then go to the story room at 10:00."
+        },
+        {
+          "id": "b",
+          "label": "Meet at the story room at 5:00 p.m."
+        },
+        {
+          "id": "c",
+          "label": "Go to the library before it opens at 8:00 a.m."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "The notice says to meet at 9:45 a.m. and the story room starts at 10:00 a.m., so the first plan follows the schedule.",
+      "templateId": "ch3-boss-basic-en5-reading"
+    },
+    {
+      "id": "ch3-boss-advanced-en5-reading-v2",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-en5-reading-variant-2",
+      "contextText": "School Visit Plan\nMeet at the North Gate at 8:40 a.m.\nThe first bus leaves at 8:50 for the Art Center.\nThe Art Center closes at 11:00 a.m.\nThe music show begins at 1:30 p.m.\nThe garden is closed on Tuesday.",
+      "prompt": "Which plan uses all the information correctly?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Visit the garden on Tuesday and take the bus after the music show."
+        },
+        {
+          "id": "b",
+          "label": "Meet at the North Gate at 8:40, take the 8:50 bus, visit the Art Center before 11:00, then attend the 1:30 show."
+        },
+        {
+          "id": "c",
+          "label": "Arrive at the Art Center at noon and expect it to be open."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
+      "explanation": "The plan follows the meeting and bus times, visits the Art Center before closing, and attends the 1:30 p.m. show. The garden is closed on Tuesday.",
+      "templateId": "ch3-boss-advanced-en5-reading"
     }
   ]
 }
