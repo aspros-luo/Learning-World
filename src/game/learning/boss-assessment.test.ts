@@ -43,6 +43,16 @@ describe("Boss assessment selection", () => {
     expect(second?.id).toBe(alternate.id);
   });
 
+  it("rotates the real Chapter 1 pool across retries without changing the objective sequence", () => {
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch1-boss", assessmentObjectiveOrder: interleavedOrder };
+    const firstAttempt = getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, assessmentExercises, 0);
+    const secondAttempt = getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, assessmentExercises, 1);
+    expect(firstAttempt?.objectiveId).toBe("ma5-u2-kp01");
+    expect(secondAttempt?.objectiveId).toBe("ma5-u2-kp01");
+    expect(firstAttempt?.id).not.toBe(secondAttempt?.id);
+    expect(secondAttempt?.id).toContain("variant-2");
+  });
+
   it("advances through the declared interleaved objective order for each difficulty", () => {
     const basic = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: interleavedOrder };
     const advanced = { difficulty: "advanced" as const, requiredPhase: "transfer" as const, assessmentObjectiveOrder: interleavedOrder };
