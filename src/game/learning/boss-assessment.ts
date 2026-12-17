@@ -7,7 +7,7 @@ export interface BossAssessmentConfig {
   requiredPhase: LearningPhase;
   assessmentObjectiveOrder?: string[];
   assessmentPoolId?: string;
-  requiredSubjects?: Subject[];
+  requiredSubjects?: readonly Subject[];
 }
 
 export interface BossAssessmentPool {
