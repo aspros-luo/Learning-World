@@ -41,6 +41,8 @@ export interface BattleProgress {
   coveredSubjects: Subject[];
   totalCorrectHits: number;
   totalSkillsUsed: number;
+  /** Persisted encounter counter used to rotate authored assessment variants across retries. */
+  bossAttemptCount: number;
   earnedXp: number;
   earnedCoins: number;
 }
@@ -444,6 +446,7 @@ export const initialBattleProgress: BattleProgress = {
   coveredSubjects: [],
   totalCorrectHits: 0,
   totalSkillsUsed: 0,
+  bossAttemptCount: 0,
   earnedXp: 0,
   earnedCoins: 0,
 };
@@ -490,6 +493,7 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
   return {
     ...progress,
     activeBossId: boss.id,
+    bossAttemptCount: (progress.bossAttemptCount ?? 0) + 1,
     bossHealth: boss.maxHealth,
     combo: 0,
     energy: 0,
