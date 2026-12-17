@@ -9917,7 +9917,7 @@
         ]
       },
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
-      "explanation": "三个视图必须同时满足：第一列最高1层、第二列最高2层；第一行最高2层、第二行最高1层；俯视图还要求三个指定位置都有方块。只有第一种摆法符合全部条件。",
+      "explanation": "按题目给出的俯视图，第二行只有第二格占位；正视图要求第一列最高1层、第二列最高2层；左视图要求第一行最高2层、第二行最高1层。选项B的三格高度分别为1、2、1，三个视图都符合。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-advanced-ma5-u9-kp02"
@@ -10041,25 +10041,25 @@
       "choices": [
         {
           "id": "a",
-          "label": "只要各位数字和是5的倍数"
+          "label": "不能，因为个位是5，不是偶数"
         },
         {
           "id": "b",
-          "label": "末位必须是0"
+          "label": "能，因为个位是5"
         },
         {
           "id": "c",
-          "label": "末位是偶数就一定同时能被2和5整除"
+          "label": "能，因为各位数字和是9"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
-      "explanation": "同时被2和5整除的整数，个位必须是0。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "explanation": "315的个位是5，所以能被5整除，但不能被2整除，因此不能同时被2和5整除。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-basic-ma5-u10-kp02"
@@ -10075,25 +10075,25 @@
       "choices": [
         {
           "id": "a",
-          "label": "只要各位数字和是5的倍数"
+          "label": "不能，因为个位是2，不是0"
         },
         {
           "id": "b",
-          "label": "末位是偶数就一定同时能被2和5整除"
+          "label": "能，因为个位是偶数"
         },
         {
           "id": "c",
-          "label": "末位必须是0"
+          "label": "能，因为各位数字和是13"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "a"
         ]
       },
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
-      "explanation": "同时被2和5整除的整数，个位必须是0。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "explanation": "472的个位是2，所以能被2整除，但不能被5整除，因此不能同时被2和5整除。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-advanced-ma5-u10-kp02"
