@@ -562,7 +562,7 @@ function HelpPanel({ touch }: { touch: boolean }) {
           <li><kbd className="kbd">W A S D</kbd> 或方向键：走路</li>
           <li>按住鼠标拖动：转动视角；滚轮：拉近拉远</li>
           <li><kbd className="kbd">E</kbd>：和身边的村民说话</li>
-          <li><kbd className="kbd">Esc</kbd>：关闭窗口 / 暂停</li>
+          <li><kbd className="kbd">Esc</kbd>：关闭当前窗口；Boss 战斗期间不可暂停，请使用退出按钮</li>
           {touch && <li>触屏：左下摇杆走路，滑动屏幕转视角，点「对话」按钮聊天</li>}
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">头顶有 <b className="text-primary">！</b> 的村民有事找你哦。</p>
