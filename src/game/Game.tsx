@@ -71,6 +71,12 @@ export default function Game() {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
+      const activeProfile = useProfiles.getState().profiles.find((item) => item.id === useProfiles.getState().activeProfileId);
+      if (e.code === "Escape" && activeProfile?.battleProgress.activeBossId) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { if (e.code === "Escape") useGame.getState().closeTop(); return; }
       if (e.code.startsWith("Arrow")) e.preventDefault();
