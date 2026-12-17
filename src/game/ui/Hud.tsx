@@ -508,6 +508,10 @@ function PauseMenu() {
   const setPaused = useGame((s) => s.setPaused);
   const setHelp = useGame((s) => s.setHelp);
   const reset = useGame((s) => s.resetSave);
+  const musicVolume = useAudioSettings((state) => state.musicVolume);
+  const sfxVolume = useAudioSettings((state) => state.sfxVolume);
+  const setMusicVolume = useAudioSettings((state) => state.setMusicVolume);
+  const setSfxVolume = useAudioSettings((state) => state.setSfxVolume);
   const [confirm, setConfirm] = useState(false);
   useEffect(() => { if (!open) setConfirm(false); }, [open]);
   if (!open) return null;
@@ -518,6 +522,15 @@ function PauseMenu() {
         <p className="mt-1 text-sm text-muted-foreground">进度会自动保存在这台设备上</p>
         <div className="mt-5 flex flex-col gap-3">
           <LearnerProfilesPanel />
+          <section className="rounded-xl bg-muted/70 p-3 text-left">
+            <h3 className="font-bold">声音设置</h3>
+            <label className="mt-2 block text-sm" htmlFor="music-volume">背景音乐音量 · {Math.round(musicVolume * 100)}%</label>
+            <input id="music-volume" className="mt-1 w-full" type="range" min="0" max="1" step="0.05" value={musicVolume}
+              onChange={(event) => { setMusicVolume(Number(event.target.value)); applyAudioSettings(); }} />
+            <label className="mt-3 block text-sm" htmlFor="sfx-volume">游戏音效音量 · {Math.round(sfxVolume * 100)}%</label>
+            <input id="sfx-volume" className="mt-1 w-full" type="range" min="0" max="1" step="0.05" value={sfxVolume}
+              onChange={(event) => { setSfxVolume(Number(event.target.value)); applyAudioSettings(); }} />
+          </section>
           <button className="btn-primary" onClick={() => setPaused(false)}>继续游戏</button>
           <button className="btn-secondary" onClick={() => { setPaused(false); setHelp(true); }}>操作说明</button>
           {confirm ? (
