@@ -1,0 +1,60 @@
+import { describe, expect, it } from "vitest";
+import { createQuestionBankHistory, getQuestionTemplateId, rankQuestionVariants, selectQuestionVariant } from "./question-bank";
+import type { Exercise } from "./types";
+
+const question = (id: string, templateId?: string, difficulty: "basic" | "advanced" = "basic"): Exercise => ({
+  id, ...(templateId ? { templateId } : {}), objectiveId: "objective-1", subject: "math",
+  phase: "apply", assessmentDifficulty: difficulty, context: `context-${id}`,
+  prompt: `Question ${id}`, answer: { kind: "number", accepted: [1] },
+  hint: "Think.", explanation: "Because.",
+});
+
+describe("offline question bank selection", () => {
+  const bank = [
+    question("variant-a", "family-a"),
+    question("variant-b", "family-b"),
+    question("variant-c", "family-c"),
+    question("advanced-a", "advanced-family", "advanced"),
+  ];
+
+  it("selects only questions matching objective, phase and difficulty", () => {
+    expect(selectQuestionVariant(bank, {
+      objectiveId: "objective-1", phase: "apply", difficulty: "basic", seed: 1,
+    })?.assessmentDifficulty).toBe("basic");
+    expect(selectQuestionVariant(bank, { objectiveId: "missing", phase: "apply", seed: 1 })).toBeUndefined();
+  });
+
+  it("avoids recently seen question IDs and template families when alternatives exist", () => {
+    const selected = selectQuestionVariant(bank, {
+      objectiveId: "objective-1", phase: "apply", difficulty: "basic", seed: 1,
+      history: { recentExerciseIds: ["variant-a"], recentTemplateIds: ["family-b"] },
+    });
+    expect(selected?.id).toBe("variant-c");
+  });
+
+  it("does not relax objective constraints when every variant is recent", () => {
+    const selected = selectQuestionVariant(bank, {
+      objectiveId: "objective-1", phase: "apply", difficulty: "basic", seed: 1,
+      history: { recentExerciseIds: ["variant-a", "variant-b", "variant-c"] },
+    });
+    expect(["variant-a", "variant-b", "variant-c"]).toContain(selected?.id);
+    expect(selected?.id).not.toBe("advanced-a");
+  });
+
+  it("keeps selection reproducible for the same seed and varies ordering across seeds", () => {
+    expect(rankQuestionVariants(bank, "battle-42").map(item => item.id))
+      .toEqual(rankQuestionVariants(bank, "battle-42").map(item => item.id));
+    expect(rankQuestionVariants(bank, "battle-42").map(item => item.id))
+      .not.toEqual(rankQuestionVariants(bank, "battle-43").map(item => item.id));
+  });
+
+  it("tracks related variants as one family and stores recent attempts newest-first", () => {
+    expect(getQuestionTemplateId(question("variant-a", "family-a"))).toBe("family-a");
+    expect(getQuestionTemplateId(question("legacy-question"))).toBe("legacy-question");
+    expect(createQuestionBankHistory([
+      { exerciseId: "old" }, { exerciseId: "new", templateId: "family-new" },
+    ], 2)).toEqual({
+      recentExerciseIds: ["new", "old"], recentTemplateIds: ["family-new"],
+    });
+  });
+});
