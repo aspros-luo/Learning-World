@@ -45,10 +45,11 @@ The current recent-template window is 20 attempts. Exact question exposure is re
 ## Current rollout
 
 - Regular learning pack: 621 questions across 150 Grade 5 objectives.
-- Boss assessment pack: 554 questions.
+- Boss assessment pack: 598 questions.
 - Fifteen objectives are reused by more than one mainline quest. Twenty-one alternate questions now cover those repeated objective/phase combinations so the later quest can present a different context.
 - Chapter 1 Boss has 48 questions: two authored variants for each of its 12 objectives at both basic and advanced tiers.
-- Other Boss chapters still have one authored question per objective and difficulty. Expanding those pools is ongoing; anti-repeat selection cannot invent a missing variant.
+- Chapter 2 Boss now has 88 questions: two authored variants for each of its 22 objectives at both basic and advanced tiers. The second variant changes the task context and prompt, not merely option order.
+- Chapters 3–7 and the final Boss still have one authored question per objective and difficulty. Expanding those pools is ongoing; anti-repeat selection cannot invent a missing variant.
 
 ## Non-goals
 
