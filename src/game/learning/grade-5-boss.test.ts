@@ -7,7 +7,7 @@ import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
 import { resolveBossAssessmentPool } from "./boss-assessment";
 import { getMinimumResponseCharacters } from "./response-validation";
-import { validateQuestionBank } from "./question-bank";
+import { validateQuestionBank } from "./question-bank-validation";
 
 const exercises = bossPack.exercises as Exercise[];
 const chapter1 = campaign.chapters.find((item) => item.id === "ch1");
