@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { getCampaignQuestsForChapter } from "./runtime";
+import {
+  getWorldActivityForQuest,
+  isWorldActivityAvailable,
+  WORLD_ACTIVITY_DEFINITIONS,
+  WORLD_ACTIVITY_QUESTS,
+  WORLD_ACTIVITY_STATIONS,
+} from "./world-activities";
+import { INTERACTABLES } from "../../sim/world";
+
+describe("chapter one world activities", () => {
+  it("routes every chapter one mainline quest to exactly one physical station", () => {
+    const quests = getCampaignQuestsForChapter("ch1");
+    expect(quests).toHaveLength(10);
+    for (const quest of quests) {
+      const stationId = getWorldActivityForQuest(quest.id);
+      expect(stationId, quest.id).toBeTruthy();
+      expect(WORLD_ACTIVITY_QUESTS[stationId!]).toContain(quest.id);
+    }
+  });
+
+  it("uses the same world coordinates for navigation and player proximity", () => {
+    for (const stationId of Object.keys(WORLD_ACTIVITY_STATIONS) as Array<keyof typeof WORLD_ACTIVITY_STATIONS>) {
+      expect(INTERACTABLES[stationId].x).toBe(WORLD_ACTIVITY_STATIONS[stationId].x);
+      expect(INTERACTABLES[stationId].z).toBe(WORLD_ACTIVITY_STATIONS[stationId].z);
+    }
+  });
+
+  it("keeps every sequence solution complete and every budget activity internally consistent", () => {
+    for (const activity of Object.values(WORLD_ACTIVITY_DEFINITIONS)) {
+      const cardIds = activity.cards.map((card) => card.id);
+      expect(new Set(cardIds).size).toBe(cardIds.length);
+      if (activity.mode === "sequence") {
+        expect(activity.solution).toHaveLength(activity.cards.length);
+        expect(activity.solution?.every((id) => cardIds.includes(id))).toBe(true);
+      } else {
+        expect(activity.requiredCardIds?.every((id) => cardIds.includes(id))).toBe(true);
+        const requiredTotal = activity.cards
+          .filter((card) => activity.requiredCardIds?.includes(card.id))
+          .reduce((sum, card) => sum + (card.cost ?? 0), 0);
+        expect(requiredTotal).toBeLessThanOrEqual(activity.budget ?? 0);
+      }
+    }
+  });
+
+  it("does not expose a station for a different quest or an ordinary NPC", () => {
+    expect(isWorldActivityAvailable("bridge-workbench", "ch1-math-number-tools")).toBe(true);
+    expect(isWorldActivityAvailable("bridge-workbench", "ch1-chinese-observation")).toBe(false);
+    expect(isWorldActivityAvailable("bridge-workbench", "carpenter" as never)).toBe(false);
+  });
+});
