@@ -65,6 +65,19 @@ describe("offline question bank selection", () => {
     expect(distinctOrders.size).toBeGreaterThan(1);
   });
 
+  it("keeps lifetime exact-question exposure while bounding template recency", () => {
+    const attempts = Array.from({ length: 25 }, (_, index) => ({
+      exerciseId: `question-${index}`,
+      templateId: `family-${index}`,
+    }));
+    const history = createQuestionBankHistory(attempts, 20);
+    expect(history.recentExerciseIds).toHaveLength(25);
+    expect(history.recentExerciseIds).toContain("question-0");
+    expect(history.recentTemplateIds).toHaveLength(20);
+    expect(history.recentTemplateIds?.[0]).toBe("family-24");
+    expect(history.recentTemplateIds).not.toContain("family-0");
+  });
+
   it("validates content integrity and template-family boundaries before packaging", () => {
     const valid = [question("family-a-1", "family-a"), question("family-a-2", "family-a")];
     expect(validateQuestionBank(valid)).toEqual([]);
