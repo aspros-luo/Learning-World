@@ -186,13 +186,13 @@ describe("second-semester lesson quality", () => {
     for (const objectiveId of ids) {
       const items = exercises.filter(exercise => exercise.objectiveId === objectiveId);
       expect(items).toHaveLength(4);
-      expect(items.every(exercise => exercise.contextText.includes("【") && exercise.contextText.length > 35)).toBe(true);
+      expect(items.every(exercise => typeof exercise.contextText === "string" && exercise.contextText.includes("【") && exercise.contextText.length > 35)).toBe(true);
       expect(items.every(exercise => exercise.answer.kind === "text" && exercise.responseRubric?.criteria.some(item => item.id === "evidence"))).toBe(true);
       expect(new Set(items.filter(exercise => exercise.phase !== "review").map(exercise => exercise.contextText)).size, objectiveId).toBe(3);
       const review = items.find(exercise => exercise.phase === "review")!;
       expect(review.prompt).toContain("不看前面的范例");
       expect(review.prompt).toContain("举一个新例子");
-      expect(items.every(exercise => !exercise.contextText.includes("提供了一份新的学习材料"))).toBe(true);
+      expect(items.every(exercise => exercise.contextText !== undefined && !exercise.contextText.includes("提供了一份新的学习材料"))).toBe(true);
     }
   });
 
@@ -251,7 +251,7 @@ describe("second-semester lesson quality", () => {
     for (const objectiveId of ids) {
       const items = exercises.filter(exercise => exercise.objectiveId === objectiveId);
       expect(items).toHaveLength(4);
-      expect(items.every(exercise => exercise.contextText.includes("【") && exercise.prompt.length > 20)).toBe(true);
+      expect(items.every(exercise => typeof exercise.contextText === "string" && exercise.contextText.includes("【") && exercise.prompt.length > 20)).toBe(true);
       expect(items.every(exercise => exercise.answer.kind === "number" || (exercise.answer.kind === "choice" && exercise.choices?.length === 3))).toBe(true);
       expect(new Set(items.map(exercise => exercise.contextText)).size, objectiveId).toBe(4);
       expect(new Set(items.map(exercise => exercise.prompt.replace(/^(观察并理解|把方法用于新情境|独立迁移挑战|延迟复习：先回想方法，再完成)：/, ""))).size, objectiveId).toBe(4);
