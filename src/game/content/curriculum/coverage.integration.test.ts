@@ -4,7 +4,7 @@ import {describe,expect,it} from "vitest";
 import {buildCurriculumCoverage} from "./coverage";
 import type {Campaign,CurriculumMap} from "./coverage";
 const curriculum=JSON.parse(readFileSync(resolve(process.cwd(),"src/game/content/curriculum/grade-5.json"),"utf8")) as CurriculumMap;
-const campaign=JSON.parse(readFileSync(resolve(process.cwd(),"src/game/content/campaigns/grade-5-main.json"),"utf8")) as Campaign;
+const campaign=JSON.parse(readFileSync(resolve(process.cwd(),"src/game/content/campaigns/grade-5-main.json"),"utf8")) as Campaign & { chapters: Array<{ id: string; title: string; quests: Campaign["chapters"][number]["quests"] }> };
 describe("Grade 5 production curriculum coverage",()=>{
  it("maps every current Chinese and Math knowledge point and English competency objective to a mainline quest",()=>{
   const r=buildCurriculumCoverage(curriculum,campaign);
