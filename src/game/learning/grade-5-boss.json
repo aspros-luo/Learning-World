@@ -17726,15 +17726,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "先下雨，再涨水，最后改道"
+          "label": "先刮大风，再有树枝落下，最后封闭山路"
         },
         {
           "id": "b",
-          "label": "先涨水，再改道，最后下雨"
+          "label": "先封闭山路，再刮大风，最后树枝落下"
         },
         {
           "id": "c",
-          "label": "先改道，再下雨，最后溪水上涨"
+          "label": "先有树枝落下，再封闭山路，最后刮大风"
         }
       ],
       "answer": {
@@ -17758,15 +17758,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "修桥发生在撤离之前"
+          "label": "更换线路是树枝压断连接线的原因"
         },
         {
           "id": "b",
-          "label": "孩子们导致树桥断裂"
+          "label": "队员先清理树枝，所以连接线才被压断"
         },
         {
           "id": "c",
-          "label": "撤到高地是因为树桥被风吹断后存在危险"
+          "label": "连接线被树枝压断，导致信号灯熄灭，因而需要清理并更换线路"
         }
       ],
       "answer": {
@@ -17918,11 +17918,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "讲故事时天气有多热"
+          "label": "故事中森林的天气变化"
         },
         {
           "id": "b",
-          "label": "小鹿、山雀帮助寻找水源并安全回家这一关键情节"
+          "label": "小鸟和伙伴寻找散落的种子，并把种子送回苗圃的关键情节"
         },
         {
           "id": "c",
@@ -18238,15 +18238,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "向右4格、向上2格"
+          "label": "向左5格、向下3格"
         },
         {
           "id": "b",
-          "label": "向左4格、向下2格"
+          "label": "向右5格、向上3格"
         },
         {
           "id": "c",
-          "label": "向右2格、向上4格"
+          "label": "向左3格、向下5格"
         }
       ],
       "answer": {
@@ -18270,15 +18270,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "向右平移5格"
+          "label": "向上平移6格"
         },
         {
           "id": "b",
-          "label": "向左平移5格"
+          "label": "向下平移6格"
         },
         {
           "id": "c",
-          "label": "向上平移5格"
+          "label": "向右平移6格"
         }
       ],
       "answer": {
@@ -18329,7 +18329,7 @@
       "phase": "transfer",
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-arrow-turn-v2",
-      "contextText": "箭头从正左方向顺时针转到正上方。",
+      "contextText": "箭头从正下方顺时针转到正左方。",
       "prompt": "箭头旋转了多少度？",
       "choices": [
         {
@@ -18430,15 +18430,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "x+4"
+          "label": "x+5"
         },
         {
           "id": "b",
-          "label": "4x"
+          "label": "5x"
         },
         {
           "id": "c",
-          "label": "x÷4"
+          "label": "x÷5"
         }
       ],
       "answer": {
@@ -18462,15 +18462,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "6(a+3)"
+          "label": "7(b+4)"
         },
         {
           "id": "b",
-          "label": "6a+3"
+          "label": "7b+4"
         },
         {
           "id": "c",
-          "label": "a+6+3"
+          "label": "b+7+4"
         }
       ],
       "answer": {
@@ -18494,15 +18494,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "3+2n"
+          "label": "4+3n"
         },
         {
           "id": "b",
-          "label": "3n"
+          "label": "4n"
         },
         {
           "id": "c",
-          "label": "2n+1"
+          "label": "3n+1"
         }
       ],
       "answer": {
@@ -18526,15 +18526,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "5n+3"
+          "label": "6+2n"
         },
         {
           "id": "b",
-          "label": "3n+2"
+          "label": "6n"
         },
         {
           "id": "c",
-          "label": "5+3(n-1)"
+          "label": "2n+4"
         }
       ],
       "answer": {
@@ -18558,15 +18558,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "2x+5"
+          "label": "3x+8"
         },
         {
           "id": "b",
-          "label": "x÷2+5"
+          "label": "x+8"
         },
         {
           "id": "c",
-          "label": "2+x+5"
+          "label": "3(x+8)"
         }
       ],
       "answer": {
@@ -18590,15 +18590,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "4m+6"
+          "label": "5p+7"
         },
         {
           "id": "b",
-          "label": "4+m+6"
+          "label": "5+p+7"
         },
         {
           "id": "c",
-          "label": "4(m+6)"
+          "label": "5(p+7)"
         }
       ],
       "answer": {
@@ -18650,7 +18650,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-empty-color-v2",
       "contextText": "袋子里只有红色和白色石子，随机取一颗。",
-      "prompt": "取到绿色石子属于哪类事件？",
+      "prompt": "取到红色石子属于哪类事件？",
       "choices": [
         {
           "id": "a",
@@ -18713,7 +18713,7 @@
       "phase": "transfer",
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-spinner-v2",
-      "contextText": "转盘甲平均分成8格，其中5格为蓝色；转盘乙平均分成4格，其中3格为蓝色。",
+      "contextText": "转盘甲平均分成8格，其中5格为蓝色；转盘乙平均分成4格，其中2格为蓝色。",
       "prompt": "哪个转盘停在蓝色区域的可能性更大？",
       "choices": [
         {
@@ -18782,15 +18782,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "这次试验中红球出现次数比蓝球多，但不能保证下一次结果"
+          "label": "这次试验中星星卡出现22次，比月亮卡多，但下一次仍不确定"
         },
         {
           "id": "b",
-          "label": "红球永远比蓝球更容易出现"
+          "label": "星星卡以后每次都会出现"
         },
         {
           "id": "c",
-          "label": "下一次一定摸到红球"
+          "label": "下一次一定抽到月亮卡"
         }
       ],
       "answer": {
@@ -18878,15 +18878,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "两块红色石头，送到河边"
+          "label": "Put two red flags beside the small bridge."
         },
         {
           "id": "b",
-          "label": "三块蓝色石头，送到老树旁"
+          "label": "Put three blue stones behind the old tree."
         },
         {
           "id": "c",
-          "label": "三片绿色树叶，送到营地"
+          "label": "Take one green leaf to the river."
         }
       ],
       "answer": {
@@ -18910,15 +18910,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "停在松树前，不再前进"
+          "label": "Stop before the lake, then return to the camp."
         },
         {
           "id": "b",
-          "label": "经过高大的松树，再到溪边左转"
+          "label": "Walk around the lake, then stop behind the stone gate."
         },
         {
           "id": "c",
-          "label": "先过溪，再向右转"
+          "label": "Go through the stone gate, then turn back to the lake."
         }
       ],
       "answer": {
@@ -18942,15 +18942,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "Caravan near is tree old."
+          "label": "I has a map."
         },
         {
           "id": "b",
-          "label": "The caravan are old tree."
+          "label": "I have map one."
         },
         {
           "id": "c",
-          "label": "The caravan is near the old tree."
+          "label": "I have a map."
         }
       ],
       "answer": {
@@ -18974,15 +18974,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "We need two maps."
+          "label": "They needs some water."
         },
         {
           "id": "b",
-          "label": "We needs two map."
+          "label": "They need some water."
         },
         {
           "id": "c",
-          "label": "We two maps need is."
+          "label": "They some water need."
         }
       ],
       "answer": {
