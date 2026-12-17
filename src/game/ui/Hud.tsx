@@ -154,7 +154,7 @@ function TopBar() {
   const toggleMusic = () => { playGameSfx("click"); setMusicEnabled(!musicEnabled); void unlockGameAudio(); applyAudioSettings(); };
   const toggleSfx = () => { playGameSfx("click"); setSfxEnabled(!sfxEnabled); void unlockGameAudio(); applyAudioSettings(); };
   return (
-    <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+    <div className="absolute right-3 top-3 z-10 flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-end gap-2">
       <div className="chip" aria-label="经验值">⭐ <span data-testid="xp">{xp}</span> XP</div>
       <div className="chip" aria-label="金币">🪙 <span data-testid="coins">{coins}</span></div>
       <button className="icon-btn" aria-label={musicEnabled ? "关闭背景音乐" : "开启背景音乐"} title={musicEnabled ? "背景音乐：开" : "背景音乐：关"} aria-pressed={musicEnabled} onClick={toggleMusic}>♪</button>
