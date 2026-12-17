@@ -92,6 +92,15 @@ describe("Boss assessment selection", () => {
     expect(advanced?.phase).toBe("transfer");
   });
 
+  it("rotates signal sentinel assessment variants on a retry", () => {
+    const boss = BOSS_CATALOG.find((item) => item.chapterId === "ch5" && item.difficulty === "basic")!;
+    const objectiveIds = [...new Set(campaign.chapters.find((item) => item.id === "ch5")!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+    const first = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 0);
+    const retry = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 1);
+    expect(first?.id).toBe("ch5-boss-basic-zh5-u8-kp04");
+    expect(retry?.id).toBe("ch5-boss-basic-zh5-u8-kp04-variant-2");
+  });
+
   it("rotates heritage assessment variants after a failed chapter attempt", () => {
     const boss = BOSS_CATALOG.find((item) => item.chapterId === "ch4" && item.difficulty === "basic")!;
     const first = getNextBossAssessmentExercise(boss, chapter4Objectives, [], courseExercises, assessmentExercises, 0);
@@ -123,7 +132,7 @@ describe("Second-semester Boss assessment selection", () => {
       const boss = BOSS_CATALOG.find(item => item.chapterId === chapterId && item.difficulty === "basic" && item.tier === "chapter")!;
       const pool = resolveBossAssessmentPool(boss, ids, courseExercises, assessmentExercises);
       expect(pool.usesDedicatedPool).toBe(true);
-      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length);
+      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length * (chapterId === "ch5" ? 2 : 1));
     }
     const finalBoss = BOSS_CATALOG.find(item => item.id === "grade5-final-guardian")!;
     expect(finalBoss.chapterId).toBe("ch8");
