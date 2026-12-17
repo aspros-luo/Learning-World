@@ -35,6 +35,8 @@ export const PLAYER_MAX_HEALTH = 100;
 
 export interface BattleProgress {
   activeBossId: string | null;
+  /** Monotonic encounter number used to vary authored question selection between retries. */
+  battleRunCount: number;
   lastBossId: string | null;
   lastOutcome: BattleOutcome | null;
   playerHealth: number;
@@ -443,6 +445,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
 
 export const initialBattleProgress: BattleProgress = {
   activeBossId: null,
+  battleRunCount: 0,
   lastBossId: null,
   lastOutcome: null,
   playerHealth: PLAYER_MAX_HEALTH,
@@ -503,6 +506,7 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
   return {
     ...progress,
     activeBossId: boss.id,
+    battleRunCount: progress.battleRunCount + 1,
     lastBossId: null,
     lastOutcome: null,
     playerHealth: PLAYER_MAX_HEALTH,
