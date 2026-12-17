@@ -36,6 +36,22 @@ describe("Boss assessment selection", () => {
   });
 
 
+  it("chooses an alternate Chapter 1 variant after a previously seen attempt", () => {
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: interleavedOrder };
+    const first = getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, assessmentExercises, undefined, "retry-seed")!;
+    const second = getNextBossAssessmentExercise(
+      config,
+      chapter1Objectives,
+      [],
+      courseExercises,
+      assessmentExercises,
+      { recentExerciseIds: [first.id], recentTemplateIds: [first.templateId ?? first.id] },
+      "retry-seed",
+    );
+    expect(second?.objectiveId).toBe(first.objectiveId);
+    expect(second?.id).not.toBe(first.id);
+  });
+
   it("uses the dedicated city colossus pool and interleaves all three subjects", () => {
     const order = ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"];
     const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: order };
