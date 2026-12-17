@@ -330,6 +330,72 @@ describe("learner profile progress", () => {
       .toBe("ch1-math-number-tools");
   });
 
+  it("restores an interrupted Boss encounter without resetting its attempt or battle progress", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "apply");
+    const before = useProfiles.getState().profiles[0]!.battleProgress;
+    expect(before.bossAttemptCount).toBe(1);
+    expect(before.completedObjectiveIds).toContain("ma5-u2-kp01");
+
+    const restored = migrateProfileState({
+      profiles: useProfiles.getState().profiles,
+      activeProfileId: useProfiles.getState().activeProfileId,
+    });
+    const after = restored.profiles[0]!.battleProgress;
+    expect(after).toMatchObject({
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: before.bossHealth,
+      combo: before.combo,
+      energy: before.energy,
+      completedObjectiveIds: before.completedObjectiveIds,
+      coveredSubjects: before.coveredSubjects,
+      bossAttemptCount: 1,
+    });
+
+    useProfiles.setState({ profiles: restored.profiles, activeProfileId: restored.activeProfileId });
+    useProfiles.getState().abandonBoss();
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.bossAttemptCount).toBe(2);
+  });
+
+  it("keeps active Boss encounters independent while switching between learners", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "apply");
+    const firstId = useProfiles.getState().activeProfileId;
+    const firstBattle = useProfiles.getState().profiles.find((profile) => profile.id === firstId)!.battleProgress;
+
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => profile.id === secondId
+        ? { ...profile, campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS } }
+        : profile),
+    }));
+    useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
+    useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "transfer");
+    const secondBattle = useProfiles.getState().profiles.find((profile) => profile.id === secondId)!.battleProgress;
+
+    expect(firstBattle.activeBossId).toBe("ch1-bridge-guardian");
+    expect(secondBattle.activeBossId).toBe("ch1-storm-guardian-advanced");
+    expect(secondBattle.bossHealth).not.toBe(firstBattle.bossHealth);
+    useProfiles.getState().selectProfile(firstId);
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === firstId)?.battleProgress).toEqual(firstBattle);
+    useProfiles.getState().selectProfile(secondId);
+    expect(useProfiles.getState().profiles.find((profile) => profile.id === secondId)?.battleProgress).toEqual(secondBattle);
+  });
+
   it("rebuilds a safe tutorial state for legacy learners without a tutorial record", () => {
     expect(getProfileWorldProgress(undefined)).toEqual(initialLearnerTutorialProgress);
     expect(getProfileWorldProgress({
