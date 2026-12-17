@@ -52,17 +52,6 @@ export const FOREST_NPCS = {
   "forest-naturalist": { x: -3, z: -7, rot: 0 },
   "forest-scout": { x: 1.5, z: 5, rot: -Math.PI / 2 },
 } as const;
-export const INTERACTABLES = {
-  ...NPCS,
-  ...FOREST_NPCS,
-  "forest-pattern-stone": FOREST_PATTERN_STONE,
-  ...CITY_NPCS,
-  "city-blueprint-board": CITY_BLUEPRINT_BOARD,
-  ...HERITAGE_NPCS,
-  "heritage-inscription": HERITAGE_INSCRIPTION,
-  ...TRIAL_NPCS,
-} as const;
-
 export const HOUSES: House[] = [
   { x: -12, z: -9, rot: 0.5, roof: "#4f7fd6", wall: "#f3e6cf", s: 1.35, kind: "library" },
   { x: -3, z: -6.5, rot: 0, roof: "#e0614a", wall: "#f7ecd8", s: 1.1, kind: "chief" },
@@ -88,6 +77,26 @@ export const MARKET_STALLS = [
   { x: 19.2, z: 6.2, r: 1.15 },
   { x: 23.2, z: 6.2, r: 1.15 },
 ] as const;
+
+export const WORLD_STATIONS = {
+  "bridge-workbench": { x: WORKSHOP.x, z: WORKSHOP.z, rot: 0 },
+  "records-station": { x: RECORDS_STATION.x, z: RECORDS_STATION.z, rot: 0 },
+  "caravan-post": { x: CARAVAN_ARRIVAL.x, z: CARAVAN_ARRIVAL.z, rot: 0 },
+  "market-stall": { x: MARKET_STALLS[0].x, z: MARKET_STALLS[0].z, rot: 0 },
+  "festival-board": { x: MARKET_STALLS[1].x, z: MARKET_STALLS[1].z, rot: 0 },
+} as const;
+
+export const INTERACTABLES = {
+  ...NPCS,
+  ...FOREST_NPCS,
+  "forest-pattern-stone": FOREST_PATTERN_STONE,
+  ...CITY_NPCS,
+  "city-blueprint-board": CITY_BLUEPRINT_BOARD,
+  ...HERITAGE_NPCS,
+  "heritage-inscription": HERITAGE_INSCRIPTION,
+  ...TRIAL_NPCS,
+  ...WORLD_STATIONS,
+} as const;
 
 function rng(seed: number) {
   let a = seed;
