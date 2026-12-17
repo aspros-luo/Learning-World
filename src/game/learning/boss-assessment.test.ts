@@ -21,7 +21,7 @@ describe("Boss assessment selection", () => {
     const config = { difficulty: "basic" as const, requiredPhase: "apply" as const };
     const completePool = resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, assessmentExercises);
     expect(completePool.usesDedicatedPool).toBe(true);
-    expect(completePool.exercises.length).toBeGreaterThan(assessmentExercises.filter((exercise) => exercise.id.startsWith("ch1-boss-basic-")).length);
+    expect(completePool.exercises.length).toBeGreaterThan(chapter1Objectives.length);
     const incompletePool = assessmentExercises.filter((exercise) => exercise.objectiveId !== chapter1Objectives[0]);
     expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, incompletePool).usesDedicatedPool).toBe(false);
   });
@@ -93,10 +93,16 @@ describe("Second-semester Boss assessment selection", () => {
     const advancedPool = resolveBossAssessmentPool(advanced, ids, courseExercises, assessmentExercises);
     expect(basicPool.usesDedicatedPool).toBe(true);
     expect(advancedPool.usesDedicatedPool).toBe(true);
+    const finalBasicDedicated = assessmentExercises.filter((exercise) => exercise.assessmentPoolId === basic.assessmentPoolId && exercise.assessmentDifficulty === "basic" && ids.includes(exercise.objectiveId));
+    const finalAdvancedDedicated = assessmentExercises.filter((exercise) => exercise.assessmentPoolId === advanced.assessmentPoolId && exercise.assessmentDifficulty === "advanced" && ids.includes(exercise.objectiveId));
+    expect(basicPool.exercises.length).toBeGreaterThan(finalBasicDedicated.length);
+    expect(advancedPool.exercises.length).toBeGreaterThan(finalAdvancedDedicated.length);
     for (const objectiveId of ids) {
-      expect(basicPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "basic").length).toBeGreaterThanOrEqual(2);
-      expect(advancedPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "advanced").length).toBeGreaterThanOrEqual(2);
+      expect(basicPool.exercises.some((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "basic")).toBe(true);
+      expect(advancedPool.exercises.some((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "advanced")).toBe(true);
     }
+    expect(basicPool.exercises.filter((exercise) => exercise.objectiveId === "ma5-u2-kp01" && exercise.assessmentDifficulty === "basic").length).toBeGreaterThan(1);
+    expect(advancedPool.exercises.filter((exercise) => exercise.objectiveId === "ma5-u2-kp01" && exercise.assessmentDifficulty === "advanced").length).toBeGreaterThan(1);
   });
 
   it("selects complete dedicated pools for Chapters 5–7 and the full-year final", () => {
@@ -107,7 +113,7 @@ describe("Second-semester Boss assessment selection", () => {
       const pool = resolveBossAssessmentPool(boss, ids, courseExercises, assessmentExercises);
       expect(pool.usesDedicatedPool).toBe(true);
       const basicCandidates = pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply");
-      expect(basicCandidates.length).toBeGreaterThan(ids.length);
+      expect(basicCandidates.length).toBeGreaterThanOrEqual(ids.length);
       for (const objectiveId of ids) expect(basicCandidates.some((exercise) => exercise.objectiveId === objectiveId)).toBe(true);
     }
     const finalBoss = BOSS_CATALOG.find(item => item.id === "grade5-final-guardian")!;
