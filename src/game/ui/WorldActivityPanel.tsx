@@ -40,8 +40,7 @@ export function WorldActivityPanel() {
   const selectSequenceCard = (id: string) => {
     const expected = activity.solution?.[selectedIds.length];
     if (id !== expected) {
-      setSelectedIds([]);
-      setFeedback("顺序还不对，材料放回工作台，再试一次。");
+      setFeedback("这一步还不对。已经完成的步骤会保留，观察后再选择下一步。");
       playGameSfx("wrong");
       return;
     }
