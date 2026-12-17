@@ -71,7 +71,7 @@ describe("Boss assessment selection", () => {
     const pool = resolveBossAssessmentPool(config, chapter3Objectives, courseExercises, assessmentExercises);
     expect(chapter3Objectives).toHaveLength(14);
     expect(pool.usesDedicatedPool).toBe(true);
-    expect(pool.exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-basic-"))).toHaveLength(14);
+    expect(pool.exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-basic-"))).toHaveLength(28);
     const first = getNextBossAssessmentExercise(config, chapter3Objectives, [], courseExercises, assessmentExercises);
     expect(first?.id).toBe("ch3-boss-basic-zh5-u5-kp01");
     const second = getNextBossAssessmentExercise(config, chapter3Objectives, ["zh5-u5-kp01"], courseExercises, assessmentExercises);
