@@ -352,6 +352,7 @@ export function LearningStudio() {
   const battleActive = !!activeBossId;
   const activeBoss = getBoss(activeBossId);
   const lastBoss = getBoss(profile?.battleProgress.lastBossId);
+  const lastBattleOutcome = profile?.battleProgress.lastOutcome;
   const battleProgress = profile?.battleProgress;
   const battlePhase = battleProgress ? getBossPhase(battleProgress) : null;
   const battleCoverageReady = !!activeBoss && !!battleProgress
@@ -670,10 +671,10 @@ export function LearningStudio() {
               <button className="icon-btn" onClick={close} aria-label="关闭学习手册">✕</button>
             </header>
 
-            {!completedQuestTitle && !activeBossId && (profile?.battleProgress.lastOutcome === "defeat" || profile?.battleProgress.lastOutcome === "retreat") && lastBoss && (
-              <section className={profile.battleProgress.lastOutcome === "defeat" ? "mt-4 rounded-xl border-2 border-destructive bg-muted p-4" : "mt-4 rounded-xl border border-border bg-muted p-4"} role="status" aria-live="polite">
-                <p className="text-lg font-bold">{profile.battleProgress.lastOutcome === "defeat" ? `💥 ${lastBoss.title} 击败了你` : `已退出与 ${lastBoss.title} 的挑战`}</p>
-                <p className="mt-1 text-sm">{profile.battleProgress.lastOutcome === "defeat"
+            {!completedQuestTitle && !activeBossId && (lastBattleOutcome === "defeat" || lastBattleOutcome === "retreat") && lastBoss && (
+              <section className={lastBattleOutcome === "defeat" ? "mt-4 rounded-xl border-2 border-destructive bg-muted p-4" : "mt-4 rounded-xl border border-border bg-muted p-4"} role="status" aria-live="polite">
+                <p className="text-lg font-bold">{lastBattleOutcome === "defeat" ? `💥 ${lastBoss.title} 击败了你` : `已退出与 ${lastBoss.title} 的挑战`}</p>
+                <p className="mt-1 text-sm">{lastBattleOutcome === "defeat"
                   ? "本场挑战结束。已完成的学科练习和答题记录都会保留；重新开始时 Boss 生命和玩家生命都会恢复。"
                   : "本场挑战已结束，没有获得胜利奖励。已经完成的学习记录会保留；再次进入时会从头开始。"}
                 </p>
