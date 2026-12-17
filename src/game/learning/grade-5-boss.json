@@ -19759,6 +19759,1375 @@
       },
       "hint": "Check all four constraints: where and when to meet, which bus to take, when the museum closes, and when the show begins.",
       "explanation": "The correct plan follows the stated meeting time, bus departure, museum closing time and afternoon show."
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp01-variant-2",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-poem-basic-homeland-v2",
+      "contextText": "石刻旁的注释说明：“烽火”指边境报警的烟火，“家书”是远行将士寄给亲人的信。诗句写道：“烽火连三月，家书抵万金。”",
+      "prompt": "结合关键词和注释，这两句最突出哪种情感？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "对亲人平安和家园安定的深切牵挂"
+        },
+        {
+          "id": "b",
+          "label": "对集市热闹景象的喜爱"
+        },
+        {
+          "id": "c",
+          "label": "对旅行路线的好奇"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "关注“烽火”和“家书”分别带来的处境与愿望。",
+      "explanation": "烽火暗示战事，家书珍贵，表达了对亲人和家园的牵挂。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp01-variant-2",
+      "objectiveId": "zh5-u4-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-poem-advanced-duty-v2",
+      "contextText": "拓片上的诗句写道：“寸心愿化千重盾，护得山河岁月安。”注释说明“寸心”指内心的愿望，“千重盾”是守护力量的比喻。",
+      "prompt": "诗人借“千重盾”表达了怎样的志向？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "希望远离所有公共事务"
+        },
+        {
+          "id": "b",
+          "label": "愿意承担守护家园、维护安宁的责任"
+        },
+        {
+          "id": "c",
+          "label": "只想描写盾牌的制作方法"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把比喻与“护得山河岁月安”联系起来。",
+      "explanation": "“千重盾”象征守护力量，表达了承担责任、保护家园的志向。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp02-variant-2",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-poem-basic-contrast-v2",
+      "contextText": "诗碑写道：“城头明月照归路，远处烽烟起暮云。”明月与烽烟出现在同一画面。",
+      "prompt": "诗句把明月和烽烟放在一起，主要形成什么效果？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说明天气晴朗"
+        },
+        {
+          "id": "b",
+          "label": "把宁静景色与边境警讯对照，衬托忧虑"
+        },
+        {
+          "id": "c",
+          "label": "按从早到晚的顺序介绍天气"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "想想明月的宁静与烽烟代表的紧张处境有什么不同。",
+      "explanation": "宁静的月色与紧张的烽烟形成对照，让读者感受到诗人的忧虑。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp02-variant-2",
+      "objectiveId": "zh5-u4-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-poem-advanced-sound-v2",
+      "contextText": "诗句写道：“松影无声铺石径，远钟忽破暮山寂。”前句描写安静的松影，后句写钟声打破寂静。",
+      "prompt": "后一句的声音描写怎样改变了整幅画面的氛围？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "让静景出现变化，突出声音带来的层次和情绪"
+        },
+        {
+          "id": "b",
+          "label": "证明山中没有任何景物"
+        },
+        {
+          "id": "c",
+          "label": "只补充了钟的具体重量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较钟声出现前后的画面感受。",
+      "explanation": "钟声打破寂静，使静态画面产生变化，也让情绪更鲜明。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp03-variant-2",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-history-basic-source-v2",
+      "contextText": "修复记录称观测台建于明代，但记录没有注明档案编号，也没有原始照片。",
+      "prompt": "怎样确认观测台的建造年代，才适合写入正式介绍？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "根据建筑看起来古老就确定年代"
+        },
+        {
+          "id": "b",
+          "label": "询问一位游客后直接采用他的猜测"
+        },
+        {
+          "id": "c",
+          "label": "查找可追溯的原始档案，并与其他可靠资料核对"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "可靠结论需要可追溯的证据来源。",
+      "explanation": "应查找原始档案并交叉核对，不能把没有出处的说法当作事实。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp03-variant-2",
+      "objectiveId": "zh5-u4-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-history-advanced-conflict-v2",
+      "contextText": "三份资料对古井修建年代说法不同：一份是后人回忆，一份是地方志摘录，另一份是有编号的施工账册。",
+      "prompt": "哪种整理方式最能说明你为何采信某个年代？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只选择文字最生动的一份资料"
+        },
+        {
+          "id": "b",
+          "label": "比较资料形成时间、来源和证据链，并注明判断依据"
+        },
+        {
+          "id": "c",
+          "label": "把三个年代取平均数作为结论"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "资料的来源、形成时间和证据性质都需要比较。",
+      "explanation": "追溯来源、比较证据强弱并说明依据，才能对冲突资料作出可靠判断。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp04-variant-2",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-history-basic-memory-v2",
+      "contextText": "村史展览有三件材料：祖辈留下的迁居家书、修复古井的账册、居民每年清理纪念地的记录。",
+      "prompt": "怎样介绍这些材料，能具体表现居民对家园的珍惜？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "结合家书、账册和维护记录，说明记忆如何转化为行动"
+        },
+        {
+          "id": "b",
+          "label": "只写“大家都很热爱家乡”"
+        },
+        {
+          "id": "c",
+          "label": "编写没有资料依据的英雄故事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用真实材料和具体行动支撑情感表达。",
+      "explanation": "家书、账册和维护记录提供了具体证据，能把情感与责任落到实际行动上。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp04-variant-2",
+      "objectiveId": "zh5-u4-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-history-advanced-preservation-v2",
+      "contextText": "暴雨后，遗迹说明牌倒伏，部分拓片受潮。志愿者提出保护方案，需要向管理部门说明理由。",
+      "prompt": "哪项方案最能体现保护历史资料的责任？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "把受损拓片丢弃，重新凭记忆制作"
+        },
+        {
+          "id": "b",
+          "label": "只拍一张照片，不再检查现场"
+        },
+        {
+          "id": "c",
+          "label": "先妥善隔离和登记受损材料，再联系专业人员修复并建立定期巡查记录"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "保护工作要兼顾现场安全、材料记录和后续维护。",
+      "explanation": "先登记和保护受损材料，再由专业人员修复并持续巡查，才能减少二次损坏。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u4-kp05-variant-2",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-future-basic-village-v2",
+      "contextText": "规划图显示，未来村庄会增加雨水收集池、夜间照明和无障碍坡道。",
+      "prompt": "哪句话最能让读者具体想象未来村庄的变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "未来村庄一定会成为世界第一"
+        },
+        {
+          "id": "b",
+          "label": "雨水会流入收集池供灌溉，夜间道路有灯，无障碍坡道方便通行"
+        },
+        {
+          "id": "c",
+          "label": "未来的生活无法描述"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择能看见、能想象的具体生活细节。",
+      "explanation": "用雨水利用、道路照明和无障碍通行等细节呈现变化，想象更具体合理。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u4-kp05-variant-2",
+      "objectiveId": "zh5-u4-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-future-advanced-network-v2",
+      "contextText": "研究记录显示，修复后的信号网络可以传递天气预警和农作物信息，但山谷仍可能因暴雨短暂断联。",
+      "prompt": "怎样描写网络修复后的未来，既有想象又符合已有资料？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "写成所有灾害都会消失，任何地方永不断联"
+        },
+        {
+          "id": "b",
+          "label": "只列出网络设备名称"
+        },
+        {
+          "id": "c",
+          "label": "描写预警帮助居民提前准备，同时保留暴雨时可能中断、需要备用联络方式的情节"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "让想象建立在资料支持上，也考虑现实限制。",
+      "explanation": "既呈现信息网络带来的便利，也保留极端天气下的限制，想象才合理可信。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp01-variant-2",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-season-basic-poem-v2",
+      "contextText": "星图诗句写道：“霜叶映斜阳，溪桥落雁影。”",
+      "prompt": "哪幅画面最符合诗句中的景物和光线？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "正午烈日下，海面没有波纹"
+        },
+        {
+          "id": "b",
+          "label": "雪夜里，街灯照着空无一人的广场"
+        },
+        {
+          "id": "c",
+          "label": "夕阳斜照红叶，溪桥旁掠过雁影"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "抓住“霜叶”“斜阳”“溪桥”“雁影”几个关键词。",
+      "explanation": "斜阳照着霜叶，溪桥旁有雁影，画面与诗句中的景物和光线一致。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp01-variant-2",
+      "objectiveId": "zh5-u7-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-season-advanced-poem-v2",
+      "contextText": "另一首诗写道：“远帆收暮色，渔火点寒江。”",
+      "prompt": "想象这两句诗的画面时，哪组关系最值得关注？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "远帆渐隐、暮色降临、江面渔火亮起的空间与时间变化"
+        },
+        {
+          "id": "b",
+          "label": "诗人的身高和年龄"
+        },
+        {
+          "id": "c",
+          "label": "每个字的笔画数量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把远近、明暗和时间变化联系起来。",
+      "explanation": "远帆、暮色和渔火共同构成由远及近、由暗到明的画面变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp02-variant-2",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-season-basic-route-v2",
+      "contextText": "测绘队要介绍从遗迹入口到石碑、观测台，最后到庭院的路线。",
+      "prompt": "按什么顺序介绍，听众最容易跟随路线？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先讲庭院，再讲入口，最后讲观测台"
+        },
+        {
+          "id": "b",
+          "label": "按照实际行走顺序，从入口依次介绍石碑、观测台和庭院"
+        },
+        {
+          "id": "c",
+          "label": "把地点按名称笔画多少排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "按照人实际走过地点的先后顺序组织。",
+      "explanation": "按入口到庭院的实际路线介绍，空间顺序清楚，听众容易形成路线印象。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp02-variant-2",
+      "objectiveId": "zh5-u7-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-season-advanced-observation-v2",
+      "contextText": "你要观察一株植物从花苞到盛开再到凋谢的变化，并写成连续记录。",
+      "prompt": "怎样安排观察记录，才能准确呈现变化过程？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每次换一个观察角度和地点，不作说明"
+        },
+        {
+          "id": "b",
+          "label": "只记录最后一天的花朵"
+        },
+        {
+          "id": "c",
+          "label": "按时间连续记录，并尽量保持观察位置和记录项目一致"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "连续观察要尽量保持条件一致，才能比较变化。",
+      "explanation": "按时间记录并保持观察条件相对一致，才能看出花朵从花苞到盛开再到凋谢的变化。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp03-variant-2",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-season-basic-motion-v2",
+      "contextText": "观察笔记写道：“白云掠过山顶，溪水绕着石头流向田野。”",
+      "prompt": "哪些词语最直接表现了景物的动态？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "山顶、石头、田野"
+        },
+        {
+          "id": "b",
+          "label": "白云、溪水"
+        },
+        {
+          "id": "c",
+          "label": "掠过、绕着、流向"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "寻找表示动作或变化的词语。",
+      "explanation": "“掠过”“绕着”“流向”描写了景物运动的过程。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp03-variant-2",
+      "objectiveId": "zh5-u7-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-season-advanced-static-dynamic-v2",
+      "contextText": "观测台旁，古松静静立在石阶边，风吹过时松针摇动，地上的影子也随之移动。",
+      "prompt": "静态与动态描写结合，能带来什么表达效果？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "让环境特点更完整，既有稳定背景也有细微变化"
+        },
+        {
+          "id": "b",
+          "label": "使读者无法判断地点"
+        },
+        {
+          "id": "c",
+          "label": "说明静态描写没有任何作用"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分别找出不动的背景和发生变化的细节。",
+      "explanation": "古松和石阶交代环境，松针与影子的变化带来生机，二者结合让景物更鲜活。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u7-kp04-variant-2",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-season-basic-growth-v2",
+      "contextText": "你要记录一棵树从种子发芽、长出幼叶、形成树冠到结出果实的过程。",
+      "prompt": "怎样安排材料，才能让读者清楚看到树木的成长？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写最后结出的果实"
+        },
+        {
+          "id": "b",
+          "label": "按生长先后选取每个阶段有代表性的变化"
+        },
+        {
+          "id": "c",
+          "label": "把树的颜色、地点和高度随机排列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "成长过程本身具有时间先后。",
+      "explanation": "按生长顺序组织材料，并选取各阶段代表性细节，能清楚呈现变化。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u7-kp04-variant-2",
+      "objectiveId": "zh5-u7-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-season-advanced-light-v2",
+      "contextText": "记录员连续观察日落：先是山顶被照亮，接着谷地变暗，最后远处灯火逐渐出现。",
+      "prompt": "哪种写法最能呈现景物随时间推移的变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写山谷很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "只列出山、谷地和灯火三个名词"
+        },
+        {
+          "id": "c",
+          "label": "按先后写出山顶受光、谷地变暗、灯火出现的过程"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "留意光线变化的先后顺序。",
+      "explanation": "按时间先后描写光线和灯火的变化，能让读者感受到日落过程。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp01-variant-2",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-reading-basic-method-v2",
+      "contextText": "读书石刻写着：“读书须有疑，有疑方能进。”旁注解释：读书时主动提出问题，才能进一步理解。",
+      "prompt": "这句话强调了哪种读书态度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "遇到不懂的地方就跳过"
+        },
+        {
+          "id": "b",
+          "label": "只记住结论，不必思考"
+        },
+        {
+          "id": "c",
+          "label": "阅读时主动思考、提出疑问并寻找依据"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把“有疑”与主动理解联系起来。",
+      "explanation": "主动提出疑问并继续探究，能推动理解深入，而不是机械记忆。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp01-variant-2",
+      "objectiveId": "zh5-u8-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-reading-advanced-strategy-v2",
+      "contextText": "你阅读一篇介绍古代水利的文章，先通读了解结构，再标记不懂的术语，查资料后回到原文验证理解。",
+      "prompt": "这套阅读步骤体现了怎样的学习方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先整体把握，再带着问题查证并回到文本验证"
+        },
+        {
+          "id": "b",
+          "label": "只看标题，不读正文"
+        },
+        {
+          "id": "c",
+          "label": "遇到术语就随意猜测，不再核对"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "关注通读、提问、查证和回看之间的关系。",
+      "explanation": "先整体阅读，再针对疑问查证，最后回到文本验证，是主动而有步骤的阅读方法。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp02-variant-2",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-reading-basic-habit-v2",
+      "contextText": "小安先读了一本鸟类图鉴，后来开始在公园观察鸟的习性，并把观察结果与书中资料对照。",
+      "prompt": "小安的阅读经历发生了怎样的变化？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从阅读兴趣发展到主动观察和验证"
+        },
+        {
+          "id": "b",
+          "label": "从阅读变成完全不再学习"
+        },
+        {
+          "id": "c",
+          "label": "一直只看图片，没有进一步行动"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较阅读前后他做的事情。",
+      "explanation": "阅读激发了观察兴趣，他又通过实地观察和资料对照继续探究。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp02-variant-2",
+      "objectiveId": "zh5-u8-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-reading-advanced-interview-v2",
+      "contextText": "你采访了四位同学：有人按主题做读书卡，有人每天睡前阅读，有人边读边画路线图，也有人读后与伙伴讨论。",
+      "prompt": "怎样整理访谈，才能既看出共同点又保留不同习惯？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记录最常见的一种习惯"
+        },
+        {
+          "id": "b",
+          "label": "按主题归类，并选取有代表性的具体做法作为例子"
+        },
+        {
+          "id": "c",
+          "label": "把所有回答混成一段，不作区分"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "分类能帮助比较，具体例子能保留差异。",
+      "explanation": "按主题归类后用代表性例子呈现差异，既清楚又不丢失具体信息。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp03-variant-2",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-reading-basic-plan-v2",
+      "contextText": "一本资料册有96页，你计划用六天读完，最后一天还要整理重点。",
+      "prompt": "哪种安排最符合“按计划阅读并留出整理时间”的要求？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "六天每天读16页，第七天整理重点"
+        },
+        {
+          "id": "b",
+          "label": "第一天读完整本，之后不再回顾"
+        },
+        {
+          "id": "c",
+          "label": "每天随意翻阅，不记录进度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先安排阅读量，再为回顾留出时间。",
+      "explanation": "每天完成16页，六天读完96页，第七天整理重点，计划清楚可执行。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp03-variant-2",
+      "objectiveId": "zh5-u8-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-reading-advanced-obstacle-v2",
+      "contextText": "你读到一段关于古代星象的内容，连续出现几个陌生概念，已经影响理解后面的论述。",
+      "prompt": "怎样处理这些阅读障碍更有效？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "标记关键词，查阅可靠资料，再回到上下文检查理解"
+        },
+        {
+          "id": "b",
+          "label": "不管概念含义，直接背诵整段"
+        },
+        {
+          "id": "c",
+          "label": "立刻放弃整本书"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "结合上下文、关键词和可靠资料处理疑问。",
+      "explanation": "标记疑问、查证概念并回到上下文核对，可以逐步恢复对文章的理解。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-zh5-u8-kp04-variant-2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "echo-keeper-reading-basic-recommend-v2",
+      "contextText": "你要向喜欢动手实验的低年级同学推荐一本《身边的科学小实验》。",
+      "prompt": "推荐时补充哪些信息，能帮助对方判断这本书是否适合自己？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说封面很好看"
+        },
+        {
+          "id": "b",
+          "label": "介绍实验主题、适合年龄、阅读收获和推荐理由"
+        },
+        {
+          "id": "c",
+          "label": "只报出作者姓名"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "推荐要让对方知道书里有什么、适合谁、为什么值得读。",
+      "explanation": "介绍内容、适读对象和具体理由，能让对方判断书是否符合自己的兴趣。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-zh5-u8-kp04-variant-2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "echo-keeper-reading-advanced-recommend-v2",
+      "contextText": "图书角要向同学推荐一本自然观察书，书中包含观察记录表、季节变化图和简单实验。",
+      "prompt": "哪种推荐最有说服力？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这本书一定是世界上最好的书"
+        },
+        {
+          "id": "b",
+          "label": "只重复书名，不介绍内容"
+        },
+        {
+          "id": "c",
+          "label": "结合观察记录表、季节变化图和实验内容，说明它能帮助读者怎样开展观察"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "用书中的具体内容支撑推荐理由。",
+      "explanation": "引用书中具体栏目和学习用途，理由有依据，也能帮助读者判断是否感兴趣。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u1-kp01-variant-2",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-survey-basic-view-v2",
+      "contextText": "测绘员站在一组石柱正前方，图纸要记录从正面看到的柱子排列和高度。",
+      "prompt": "这张正视图最应该记录什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "石柱背面的刻字内容"
+        },
+        {
+          "id": "b",
+          "label": "从正面看到的左右排列和高度轮廓"
+        },
+        {
+          "id": "c",
+          "label": "石柱建造时使用的材料"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "视图记录的是从指定方向看到的形状和位置关系。",
+      "explanation": "正视图反映从正面看到的排列和高度轮廓，不表示材料或背面文字。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u1-kp01-variant-2",
+      "objectiveId": "ma5-u1-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-survey-advanced-side-v2",
+      "contextText": "一组台阶式石柜从右侧观察时，前后柜体的高度依次为1层、2层、2层。",
+      "prompt": "右视图最适合表达哪类信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从右侧看到的前后位置和高度变化"
+        },
+        {
+          "id": "b",
+          "label": "石柜内部存放的文物名称"
+        },
+        {
+          "id": "c",
+          "label": "石柜表面的颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "想象站到物体右侧，哪些轮廓会进入视线。",
+      "explanation": "右视图展示从右侧观察到的前后位置与高度轮廓。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u1-kp02-variant-2",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-survey-basic-model-v2",
+      "contextText": "俯视图显示底层有前后两排，每排左右各两块；正视图显示左列高2层、右列高1层。",
+      "prompt": "哪种搭建结果同时符合俯视图和正视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "底层为两排两列，左列叠到2层、右列保持1层"
+        },
+        {
+          "id": "b",
+          "label": "底层只有一排两列，左列叠到3层"
+        },
+        {
+          "id": "c",
+          "label": "底层为两排两列，但右列叠到2层、左列只有1层"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先看俯视图确定底层位置，再看正视图确定高度。",
+      "explanation": "两排两列符合俯视图，左列2层、右列1层符合正视图。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u1-kp02-variant-2",
+      "objectiveId": "ma5-u1-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-survey-advanced-rebuild-v2",
+      "contextText": "你要根据俯视图和正视图复原一座石台，俯视图有三列，正视图从左到右的最高层数是2、3、1。",
+      "prompt": "怎样搭建并检查模型最可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先按俯视图放好底层，再按正视图补高度，最后从侧面检查"
+        },
+        {
+          "id": "b",
+          "label": "只看正视图，忽略底层位置"
+        },
+        {
+          "id": "c",
+          "label": "随意叠放，直到外形看起来差不多"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "不同视图提供不同方向的信息，需要互相核对。",
+      "explanation": "先确定底面位置，再补充高度并用侧视图检查，能减少结构遗漏。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u1-kp03-variant-2",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-survey-basic-ambiguity-v2",
+      "contextText": "两座石塔的正视图和俯视图完全相同，但侧视图显示一座内部有空隙，另一座内部填满。",
+      "prompt": "这说明仅凭正视图和俯视图能否确定唯一模型？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "一定能，因为两个视图已经完全相同"
+        },
+        {
+          "id": "b",
+          "label": "不能，部分视图相同仍可能对应不同内部结构"
+        },
+        {
+          "id": "c",
+          "label": "不能，因为所有视图都没有用"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较两个模型在没有被现有视图展示的方向上的差异。",
+      "explanation": "两个方向的视图相同，不代表未展示的侧面或内部结构也相同。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u1-kp03-variant-2",
+      "objectiveId": "ma5-u1-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-survey-advanced-ambiguity-v2",
+      "contextText": "修复师要区分两种外观相同的石台，其中一种底部有暗槽，另一种底部平整。",
+      "prompt": "要确认哪座石台带有暗槽，还需要补充什么证据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只比较正面颜色"
+        },
+        {
+          "id": "b",
+          "label": "询问哪座看起来更古老"
+        },
+        {
+          "id": "c",
+          "label": "增加底视图、剖面图或直接测量底部结构"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "选择能直接展示或测量底部结构的信息。",
+      "explanation": "底视图、剖面图或实测数据可以提供现有视图没有展示的结构证据。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u8-kp01-variant-2",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-network-basic-fraction-v2",
+      "contextText": "修复队共有40人，其中16人负责测绘。",
+      "prompt": "分数16/40在这里表示什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "测绘队员占修复队总人数的比例"
+        },
+        {
+          "id": "b",
+          "label": "测绘路线的总长度"
+        },
+        {
+          "id": "c",
+          "label": "每个人每天完成的工作量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把部分人数与总人数联系起来。",
+      "explanation": "16/40表示测绘队员人数占修复队总人数的比例。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u8-kp01-variant-2",
+      "objectiveId": "ma5-u8-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-network-advanced-fraction-v2",
+      "contextText": "星图全长150厘米，已经完成标注的部分占全长的3/5。",
+      "prompt": "已经标注了多少厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          90
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "用总长度乘已经完成的分率。",
+      "explanation": "150×3/5=90（厘米）。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-u8-kp02-variant-2",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-network-basic-composite-v2",
+      "contextText": "一块展区由长12米、宽5米的长方形和底6米、高4米的三角形组成，两部分不重叠。",
+      "prompt": "展区的总面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          72
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "分别求长方形和三角形的面积，再相加。",
+      "explanation": "12×5+6×4÷2=60+12=72（平方米）。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-u8-kp02-variant-2",
+      "objectiveId": "ma5-u8-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-network-advanced-check-v2",
+      "contextText": "修复师用分割法算出石台面积为84平方米，用补形法也得到84平方米。",
+      "prompt": "怎样向团队说明这次计算结果比较可靠？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说两种方法看起来差不多"
+        },
+        {
+          "id": "b",
+          "label": "展示两种方法的计算步骤，检查数据和单位，并比较结果"
+        },
+        {
+          "id": "c",
+          "label": "删去其中一种方法，不保留过程"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "不仅要有相同结果，还要检查每种方法的依据和单位。",
+      "explanation": "展示独立方法、核对数据与单位并比较结果，能提供更充分的验证证据。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-practice-kp01-variant-2",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-garden-basic-tiling-v2",
+      "contextText": "花园铺地准备使用正六边形地砖，设计师要让图案向四周重复延伸。",
+      "prompt": "怎样判断这种铺法能否密铺？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "检查地砖边和顶点能否严密拼接，不留空隙也不重叠"
+        },
+        {
+          "id": "b",
+          "label": "只要地砖颜色相同就能密铺"
+        },
+        {
+          "id": "c",
+          "label": "地砖数量越多就一定能密铺"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "密铺关注的是平面能否无缝覆盖。",
+      "explanation": "密铺要求重复图形拼接后覆盖平面，不能留下空隙或发生重叠。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-practice-kp01-variant-2",
+      "objectiveId": "ma5-practice-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-garden-advanced-tiling-v2",
+      "contextText": "你设计了一个由正方形和等边三角形组成的重复图案，准备铺满六边形庭院。",
+      "prompt": "在正式铺设前，怎样验证图案可以连续密铺？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只挑选最漂亮的颜色"
+        },
+        {
+          "id": "b",
+          "label": "画出重复单元，检查每个顶点周围的角能否拼成一周且边缘无缝"
+        },
+        {
+          "id": "c",
+          "label": "只计算图案中有多少条线"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "关注顶点周围角度是否能拼满一周，以及边界能否衔接。",
+      "explanation": "检查顶点处角度和边缘拼接，才能验证重复图案是否无缝覆盖平面。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-ma5-practice-kp02-variant-2",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "echo-keeper-garden-basic-tree-v2",
+      "contextText": "一条直线路径长两端都要种树，共有14个相等间隔，每个间隔端点都种树。",
+      "prompt": "这条路径一共要种多少棵树？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "14棵"
+        },
+        {
+          "id": "b",
+          "label": "15棵"
+        },
+        {
+          "id": "c",
+          "label": "16棵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "一条直线两端都种树时，棵数比间隔数多1。",
+      "explanation": "14个间隔对应15个端点位置，所以需要15棵树。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-ma5-practice-kp02-variant-2",
+      "objectiveId": "ma5-practice-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "echo-keeper-garden-advanced-tree-v2",
+      "contextText": "环形花坛周围均匀设置了18个等距位置，每个位置都种一棵树，首尾相接形成封闭一圈。",
+      "prompt": "环形花坛需要种多少棵树？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "17棵"
+        },
+        {
+          "id": "b",
+          "label": "18棵"
+        },
+        {
+          "id": "c",
+          "label": "19棵"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "封闭一圈首尾相接，间隔数与位置数相等。",
+      "explanation": "环形排列中18个间隔围成一圈，对应18个种植位置，因此需要18棵树。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-en5-instruction-comprehension-variant-2",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "apply",
+      "context": "echo-keeper-guide-basic-route-v2",
+      "contextText": "The guide says: “Walk through the stone arch, then turn left at the fountain.”",
+      "prompt": "Which route should the visitors follow?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先穿过石拱门，再在喷泉处左转"
+        },
+        {
+          "id": "b",
+          "label": "先在喷泉处右转，再返回石拱门"
+        },
+        {
+          "id": "c",
+          "label": "停在石拱门前，不再前进"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "注意 through、then 和 turn left at 的先后关系。",
+      "explanation": "Walk through the stone arch 表示穿过石拱门，then turn left at the fountain 表示随后在喷泉处左转。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-en5-instruction-comprehension-variant-2",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "echo-keeper-guide-advanced-route-v2",
+      "contextText": "The guide says: “Go past the old tower, cross the small bridge, and stop beside the garden gate.”",
+      "prompt": "Where should the team stop?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "在旧塔旁边"
+        },
+        {
+          "id": "b",
+          "label": "在小桥中央"
+        },
+        {
+          "id": "c",
+          "label": "在花园门旁边"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "找出最后一个动作和 beside 后面的地点。",
+      "explanation": "The final instruction is stop beside the garden gate，意思是在花园门旁边停下。",
+      "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch4-boss-basic-en5-sentence-building-variant-2",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "apply",
+      "context": "echo-keeper-guide-basic-location-v2",
+      "contextText": "The research team needs a clear location message. The signal tower is behind the old library.",
+      "prompt": "Write one complete English sentence to tell the visitors where the signal tower is.",
+      "answer": {
+        "kind": "text",
+        "accepted": [
+          "The signal tower is behind the old library.",
+          "The signal tower is behind the library."
+        ]
+      },
+      "hint": "Use “The ... is behind the ...” to describe the location.",
+      "explanation": "The signal tower is behind the old library. 句子使用 is 表达位置，behind 表示“在……后面”。",
+      "assessmentDifficulty": "basic"
+    },
+    {
+      "id": "ch4-boss-advanced-en5-sentence-building-variant-2",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "echo-keeper-guide-advanced-request-v2",
+      "contextText": "You are helping a visitor at the ruins. The visitor asks for a map.",
+      "prompt": "Which sentence politely offers the map?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I map yesterday."
+        },
+        {
+          "id": "b",
+          "label": "You is map."
+        },
+        {
+          "id": "c",
+          "label": "Here is a map for you."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "选择语法完整、语气自然并符合当前情境的句子。",
+      "explanation": "Here is a map for you. 是自然、礼貌且完整的表达。",
+      "assessmentDifficulty": "advanced"
     }
   ]
 }
