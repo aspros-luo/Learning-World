@@ -38,6 +38,8 @@ export interface BattleProgress {
   lastBossId: string | null;
   lastOutcome: BattleOutcome | null;
   playerHealth: number;
+  battleQuestionId: string | null;
+  battleQuestionDeadlineAt: number | null;
   bossHealth: number;
   combo: number;
   energy: number;
@@ -444,6 +446,8 @@ export const initialBattleProgress: BattleProgress = {
   lastBossId: null,
   lastOutcome: null,
   playerHealth: PLAYER_MAX_HEALTH,
+  battleQuestionId: null,
+  battleQuestionDeadlineAt: null,
   bossHealth: 0,
   combo: 0,
   energy: 0,
@@ -502,6 +506,8 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
     lastBossId: null,
     lastOutcome: null,
     playerHealth: PLAYER_MAX_HEALTH,
+    battleQuestionId: null,
+    battleQuestionDeadlineAt: null,
     bossHealth: boss.maxHealth,
     combo: 0,
     energy: 0,
@@ -519,6 +525,8 @@ export function abandonBoss(progress: BattleProgress): BattleProgress {
     activeBossId: null,
     lastBossId: progress.activeBossId,
     lastOutcome: "retreat",
+    battleQuestionId: null,
+    battleQuestionDeadlineAt: null,
     bossHealth: 0,
     combo: 0,
     energy: 0,
@@ -546,12 +554,14 @@ export function getBossQuestionTimeLimit(
 /** Wrong answers and timeouts trigger a Boss counterattack; a knowledge shield absorbs one hit. */
 export function recordIncorrectBattleAnswer(progress: BattleProgress, damage = getBossCounterDamage(progress.activeBossId)): BattleProgress {
   if (!progress.activeBossId) return progress;
-  if (progress.shieldCharges > 0) return { ...progress, shieldCharges: progress.shieldCharges - 1 };
+  if (progress.shieldCharges > 0) return { ...progress, shieldCharges: progress.shieldCharges - 1, battleQuestionId: null, battleQuestionDeadlineAt: null };
   const playerHealth = Math.max(0, progress.playerHealth - Math.max(0, damage));
   const defeated = playerHealth === 0;
   return {
     ...progress,
     playerHealth,
+    battleQuestionId: null,
+    battleQuestionDeadlineAt: null,
     combo: 0,
     activeBossId: defeated ? null : progress.activeBossId,
     lastBossId: defeated ? progress.activeBossId : progress.lastBossId,
@@ -600,6 +610,8 @@ export function recordCorrectBattleAnswer(
   const next: BattleProgress = {
     ...progress,
     bossHealth,
+    battleQuestionId: null,
+    battleQuestionDeadlineAt: null,
     combo,
     energy,
     completedObjectiveIds,
@@ -648,6 +660,8 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
       ...progress,
       energy: progress.energy - skill.cost,
       bossHealth,
+      battleQuestionId: progress.activeBossId === null ? null : progress.battleQuestionId,
+      battleQuestionDeadlineAt: progress.activeBossId === null ? null : progress.battleQuestionDeadlineAt,
       totalSkillsUsed: progress.totalSkillsUsed + 1,
       earnedXp: progress.earnedXp + (defeated ? boss.rewardXp : 0),
       earnedCoins: progress.earnedCoins + (defeated ? boss.rewardCoins : 0),
