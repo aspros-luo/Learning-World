@@ -6,7 +6,7 @@ import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
-import { applyAudioSettings, setAudioScene, unlockGameAudio } from "../audio/engine";
+import { applyAudioSettings, playGameSfx, setAudioScene, unlockGameAudio } from "../audio/engine";
 import { useAudioSettings } from "../audio/settings";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
@@ -133,7 +133,7 @@ function StartScreen() {
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
           <li>平板：左下角摇杆走路，滑动屏幕转视角，点「对话」按钮</li>
         </ul>
-        <button className="btn-primary mt-6 text-2xl" onClick={() => { void unlockGameAudio(); start(); }}>
+        <button className="btn-primary mt-6 text-2xl" onClick={() => { void unlockGameAudio().then(() => playGameSfx("click")); start(); }}>
           {stage === "none" ? "进入奇幻大陆" : "进入奇幻大陆（继续冒险）"}
         </button>
       </div>
@@ -151,8 +151,8 @@ function TopBar() {
   const sfxEnabled = useAudioSettings((state) => state.sfxEnabled);
   const setMusicEnabled = useAudioSettings((state) => state.setMusicEnabled);
   const setSfxEnabled = useAudioSettings((state) => state.setSfxEnabled);
-  const toggleMusic = () => { setMusicEnabled(!musicEnabled); void unlockGameAudio(); applyAudioSettings(); };
-  const toggleSfx = () => { setSfxEnabled(!sfxEnabled); void unlockGameAudio(); applyAudioSettings(); };
+  const toggleMusic = () => { playGameSfx("click"); setMusicEnabled(!musicEnabled); void unlockGameAudio(); applyAudioSettings(); };
+  const toggleSfx = () => { playGameSfx("click"); setSfxEnabled(!sfxEnabled); void unlockGameAudio(); applyAudioSettings(); };
   return (
     <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
       <div className="chip" aria-label="经验值">⭐ <span data-testid="xp">{xp}</span> XP</div>
