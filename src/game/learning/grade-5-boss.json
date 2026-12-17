@@ -31004,6 +31004,2717 @@
       "explanation": "0.875=875/1000=7/8。\n这道备用题检验同一知识目标在另一情境中的应用。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u12-kp01-variant-2",
+      "objectiveId": "zh5-u12-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u12-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n诗句“雁过寒江远，灯明小巷深；一封迟来信，半窗故园心。”背景：写信人离家多年，刚收到家乡来信。",
+      "prompt": "全年复试：结合诗句和背景卡，解释人物处境与情感，并指出至少两处依据。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确理解注释和关键诗句"
+          },
+          {
+            "id": "reasoning",
+            "label": "联系背景解释诗句中的情感"
+          },
+          {
+            "id": "structure",
+            "label": "用具体词句支持自己的理解"
+          },
+          {
+            "id": "independence",
+            "label": "区分诗句内容与个人联想"
+          }
+        ],
+        "exemplar": "先解释关键词句，再结合写作背景说明诗人为何这样表达，最后指出情感依据。"
+      },
+      "hint": "分清诗句直接写出的内容和背景资料补充的信息，不要把推测当事实。",
+      "explanation": "诗意理解要把词句证据与背景联系起来，同时区分文本信息和个人推断。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u12-kp01-variant-2",
+      "objectiveId": "zh5-u12-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u12-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n诗句“故园新柳绿，归客旧衣尘；相逢无多语，执手问家人。”背景：远行者多年后回乡，与亲人重逢。",
+      "prompt": "终极复试：区分诗句直接表达的内容和背景补充的信息，说明哪些情感判断有依据，哪些仍是推测。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确理解注释和关键诗句"
+          },
+          {
+            "id": "reasoning",
+            "label": "联系背景解释诗句中的情感"
+          },
+          {
+            "id": "structure",
+            "label": "用具体词句支持自己的理解"
+          },
+          {
+            "id": "independence",
+            "label": "区分诗句内容与个人联想"
+          }
+        ],
+        "exemplar": "先解释关键词句，再结合写作背景说明诗人为何这样表达，最后指出情感依据。"
+      },
+      "hint": "分清诗句直接写出的内容和背景资料补充的信息，不要把推测当事实。",
+      "explanation": "诗意理解要把词句证据与背景联系起来，同时区分文本信息和个人推断。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u12-kp02-variant-2",
+      "objectiveId": "zh5-u12-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u12-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n救援记录：桥头积水上涨，年轻队员把救生绳交给孩子，自己返回检查最后一户人家。",
+      "prompt": "全年复试：选取最能体现人物品质的行动，结合当时处境和行动结果说明理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选取能代表人物的关键事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出动作或语言中的具体证据"
+          },
+          {
+            "id": "structure",
+            "label": "解释证据如何体现人物品质"
+          },
+          {
+            "id": "independence",
+            "label": "不脱离情境作空泛评价"
+          }
+        ],
+        "exemplar": "先讲清人物在关键时刻做了什么，再分析这一选择体现的品质及其原因。"
+      },
+      "hint": "用‘行为—处境—品质’来组织答案，避免只用形容词。",
+      "explanation": "人物精神要从关键事件中概括，结合当时处境解释行为的意义。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u12-kp02-variant-2",
+      "objectiveId": "zh5-u12-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u12-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n记录只写“他很勇敢”，没有具体行动。你需要追问哪些事实，才能判断这个评价是否有依据？",
+      "prompt": "终极复试：列出判断人物品质所需的关键证据，并说明缺少这些证据时不能轻易下什么结论。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选取能代表人物的关键事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出动作或语言中的具体证据"
+          },
+          {
+            "id": "structure",
+            "label": "解释证据如何体现人物品质"
+          },
+          {
+            "id": "independence",
+            "label": "不脱离情境作空泛评价"
+          }
+        ],
+        "exemplar": "先讲清人物在关键时刻做了什么，再分析这一选择体现的品质及其原因。"
+      },
+      "hint": "用‘行为—处境—品质’来组织答案，避免只用形容词。",
+      "explanation": "人物精神要从关键事件中概括，结合当时处境解释行为的意义。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u12-kp03-variant-2",
+      "objectiveId": "zh5-u12-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u12-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n材料甲：远行者在异乡惦记家乡；材料乙：留守家人等待亲人归来。",
+      "prompt": "全年复试：比较两则材料的共同主题与不同情感重点，引用具体内容说明。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确指出两篇材料的关键内容"
+          },
+          {
+            "id": "reasoning",
+            "label": "联系时代背景理解表达对象和情感"
+          },
+          {
+            "id": "structure",
+            "label": "比较相同点与不同点并说明依据"
+          },
+          {
+            "id": "independence",
+            "label": "观点有证据，不简单贴标签"
+          }
+        ],
+        "exemplar": "分别概括两篇作品表达的情感，再联系背景比较它们关注的对象和表达方式。"
+      },
+      "hint": "先找共同主题，再比较说话者、处境和表达方式；不要把不同作品说成完全相同。",
+      "explanation": "家国情怀可以通过不同人物和时代处境表达，比较时要兼顾共性与差异。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u12-kp03-variant-2",
+      "objectiveId": "zh5-u12-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u12-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n一篇作品写守边者思念故乡，另一篇写灾后居民重建家园。",
+      "prompt": "终极复试：联系人物处境和时代背景，比较两篇作品如何表达家国情怀，避免把不同情感说成完全相同。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确指出两篇材料的关键内容"
+          },
+          {
+            "id": "reasoning",
+            "label": "联系时代背景理解表达对象和情感"
+          },
+          {
+            "id": "structure",
+            "label": "比较相同点与不同点并说明依据"
+          },
+          {
+            "id": "independence",
+            "label": "观点有证据，不简单贴标签"
+          }
+        ],
+        "exemplar": "分别概括两篇作品表达的情感，再联系背景比较它们关注的对象和表达方式。"
+      },
+      "hint": "先找共同主题，再比较说话者、处境和表达方式；不要把不同作品说成完全相同。",
+      "explanation": "家国情怀可以通过不同人物和时代处境表达，比较时要兼顾共性与差异。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u12-kp04-variant-2",
+      "objectiveId": "zh5-u12-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u12-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n故事提纲：队员误以为信号中断，焦急寻找，最后发现伙伴已安全返回。",
+      "prompt": "全年复试：围绕一个情绪转折点，用动作、语言或环境细节把事情关键部分写具体。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "围绕一个明确事件组织内容"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取动作、语言或环境等关键细节"
+          },
+          {
+            "id": "structure",
+            "label": "写出情绪变化及其原因"
+          },
+          {
+            "id": "independence",
+            "label": "重点突出，表达真实连贯"
+          }
+        ],
+        "exemplar": "先确定情绪变化发生在哪个时刻，再用动作、语言或环境细节把这个时刻写具体。"
+      },
+      "hint": "围绕中心选择材料；关键转折写具体，次要过程简略交代。",
+      "explanation": "写清情绪变化要用细节表现，详略安排应服务于事情重点。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u12-kp04-variant-2",
+      "objectiveId": "zh5-u12-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u12-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n写作材料：孩子在风雨中等待家人，先担心，听见熟悉脚步声后安心。",
+      "prompt": "终极复试：安排详略，写出人物从担心到安心的变化，并说明为什么保留这些细节。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "围绕一个明确事件组织内容"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取动作、语言或环境等关键细节"
+          },
+          {
+            "id": "structure",
+            "label": "写出情绪变化及其原因"
+          },
+          {
+            "id": "independence",
+            "label": "重点突出，表达真实连贯"
+          }
+        ],
+        "exemplar": "先确定情绪变化发生在哪个时刻，再用动作、语言或环境细节把这个时刻写具体。"
+      },
+      "hint": "围绕中心选择材料；关键转折写具体，次要过程简略交代。",
+      "explanation": "写清情绪变化要用细节表现，详略安排应服务于事情重点。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u13-kp01-variant-2",
+      "objectiveId": "zh5-u13-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u13-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n人物片段：她额头沾着雨水，双手把地图铺平，皱眉核对路线，随后轻声说“我再确认一次”。",
+      "prompt": "全年复试：分别指出外貌、动作、神态和语言描写，说明这些细节共同表现的人物特点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确区分外貌、动作、语言和神态"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出描写中的具体词句"
+          },
+          {
+            "id": "structure",
+            "label": "解释细节与人物特点的联系"
+          },
+          {
+            "id": "independence",
+            "label": "结合多种描写形成判断"
+          }
+        ],
+        "exemplar": "先标出不同类型的描写，再说明这些细节共同表现了人物怎样的特点。"
+      },
+      "hint": "不同描写角度提供不同信息，判断时要综合，不要只看外貌。",
+      "explanation": "外貌、动作、语言和神态描写各有作用，综合细节才能更准确地认识人物。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u13-kp01-variant-2",
+      "objectiveId": "zh5-u13-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u13-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n人物片段：他穿着旧雨衣，抿紧嘴唇，迅速扶起倒下的路牌，并说“先把路口标清楚”。",
+      "prompt": "终极复试：不依赖直接评价，结合多种描写推断人物特点，并逐条引用文本依据。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确区分外貌、动作、语言和神态"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出描写中的具体词句"
+          },
+          {
+            "id": "structure",
+            "label": "解释细节与人物特点的联系"
+          },
+          {
+            "id": "independence",
+            "label": "结合多种描写形成判断"
+          }
+        ],
+        "exemplar": "先标出不同类型的描写，再说明这些细节共同表现了人物怎样的特点。"
+      },
+      "hint": "不同描写角度提供不同信息，判断时要综合，不要只看外貌。",
+      "explanation": "外貌、动作、语言和神态描写各有作用，综合细节才能更准确地认识人物。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u13-kp02-variant-2",
+      "objectiveId": "zh5-u13-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u13-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n同学平时话不多，但团队迷路时主动整理线索并带大家找到出口。",
+      "prompt": "全年复试：说明这件事能体现人物什么特点，选出最有代表性的细节并解释原因。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选择能体现人物特点的典型事例"
+          },
+          {
+            "id": "reasoning",
+            "label": "用动作、语言或结果呈现关键细节"
+          },
+          {
+            "id": "structure",
+            "label": "解释事例为何能表现人物特点"
+          },
+          {
+            "id": "independence",
+            "label": "避免用空泛形容词代替事例"
+          }
+        ],
+        "exemplar": "先确定要表现的人物特点，再选择最有代表性的事情，用关键细节让特点自然显现。"
+      },
+      "hint": "事例要典型、具体，最好能体现人物在关键情境中的选择。",
+      "explanation": "典型事例不是越多越好；选择最能证明人物特点的材料，文章更集中。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u13-kp02-variant-2",
+      "objectiveId": "zh5-u13-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u13-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n两个事例都能说明同一人物特点：一次主动帮助新同学，一次在集体任务中承担困难工作。",
+      "prompt": "终极复试：篇幅有限时选择保留哪个事例？比较其代表性并说明取舍依据。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选择能体现人物特点的典型事例"
+          },
+          {
+            "id": "reasoning",
+            "label": "用动作、语言或结果呈现关键细节"
+          },
+          {
+            "id": "structure",
+            "label": "解释事例为何能表现人物特点"
+          },
+          {
+            "id": "independence",
+            "label": "避免用空泛形容词代替事例"
+          }
+        ],
+        "exemplar": "先确定要表现的人物特点，再选择最有代表性的事情，用关键细节让特点自然显现。"
+      },
+      "hint": "事例要典型、具体，最好能体现人物在关键情境中的选择。",
+      "explanation": "典型事例不是越多越好；选择最能证明人物特点的材料，文章更集中。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u13-kp03-variant-2",
+      "objectiveId": "zh5-u13-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u13-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n短文写“队长很负责”，随后描写他逐一检查绳结；队友说“有他在，我们很放心”。",
+      "prompt": "全年复试：指出直接描写和他人反应分别提供了什么信息，解释它们怎样塑造人物。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "区分直接写人物与通过他人或环境表现人物"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出两种描写的具体证据"
+          },
+          {
+            "id": "structure",
+            "label": "比较它们对人物形象的不同作用"
+          },
+          {
+            "id": "independence",
+            "label": "说明判断依据，表达清楚"
+          }
+        ],
+        "exemplar": "先找出直接描写人物的句子，再找出他人反应或环境烘托，比较两者带来的不同感受。"
+      },
+      "hint": "正面描写直接呈现人物，侧面描写借他人反应或环境衬托人物。",
+      "explanation": "两种描写可以互相补充，选择哪一种取决于表达重点。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u13-kp03-variant-2",
+      "objectiveId": "zh5-u13-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u13-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n材料只写队员默默修好设备，旁边伙伴主动把工具递给他。",
+      "prompt": "终极复试：比较正面描写和侧面描写各自的作用，说明若只保留一种会失去什么信息。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "区分直接写人物与通过他人或环境表现人物"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出两种描写的具体证据"
+          },
+          {
+            "id": "structure",
+            "label": "比较它们对人物形象的不同作用"
+          },
+          {
+            "id": "independence",
+            "label": "说明判断依据，表达清楚"
+          }
+        ],
+        "exemplar": "先找出直接描写人物的句子，再找出他人反应或环境烘托，比较两者带来的不同感受。"
+      },
+      "hint": "正面描写直接呈现人物，侧面描写借他人反应或环境衬托人物。",
+      "explanation": "两种描写可以互相补充，选择哪一种取决于表达重点。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u13-kp04-variant-2",
+      "objectiveId": "zh5-u13-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u13-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n介绍一位善于倾听的伙伴。经历包括认真听建议、帮忙搬书、一起看电影。",
+      "prompt": "全年复试：围绕“善于倾听”安排开头、重点事件和结尾，并说明哪件事详写。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "中心人物特点明确"
+          },
+          {
+            "id": "reasoning",
+            "label": "选材能支持中心特点"
+          },
+          {
+            "id": "structure",
+            "label": "详略安排突出最有表现力的部分"
+          },
+          {
+            "id": "independence",
+            "label": "段落衔接自然，表达有层次"
+          }
+        ],
+        "exemplar": "先确定中心特点，再挑选两三件有代表性的事，重点写最能说明特点的一件。"
+      },
+      "hint": "先确定人物最突出的特点，再选材料；开头引入人物，主体写典型事例，结尾自然收束。",
+      "explanation": "写人习作要围绕一个中心特点组织材料，避免把所有经历平均铺开。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u13-kp04-variant-2",
+      "objectiveId": "zh5-u13-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u13-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n介绍一位遇到困难仍坚持练习的同学。你有三段经历，但篇幅有限。",
+      "prompt": "终极复试：围绕“坚持”重新安排材料顺序与详略，说明怎样避免把所有经历平均铺开。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "中心人物特点明确"
+          },
+          {
+            "id": "reasoning",
+            "label": "选材能支持中心特点"
+          },
+          {
+            "id": "structure",
+            "label": "详略安排突出最有表现力的部分"
+          },
+          {
+            "id": "independence",
+            "label": "段落衔接自然，表达有层次"
+          }
+        ],
+        "exemplar": "先确定中心特点，再挑选两三件有代表性的事，重点写最能说明特点的一件。"
+      },
+      "hint": "先确定人物最突出的特点，再选材料；开头引入人物，主体写典型事例，结尾自然收束。",
+      "explanation": "写人习作要围绕一个中心特点组织材料，避免把所有经历平均铺开。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u14-kp01-variant-2",
+      "objectiveId": "zh5-u14-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u14-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n寓言：两只小鸟争抢一粒种子，谁也不肯松口，结果种子掉进河里。",
+      "prompt": "全年复试：结合故事冲突和结果解释寓意，并联系一个生活中的类似情境。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出故事中的矛盾或不合理之处"
+          },
+          {
+            "id": "reasoning",
+            "label": "用情节说明矛盾如何产生"
+          },
+          {
+            "id": "structure",
+            "label": "把寓意联系到真实生活情境"
+          },
+          {
+            "id": "independence",
+            "label": "不把寓意扩大成材料没有支持的结论"
+          }
+        ],
+        "exemplar": "先说清故事中谁与谁、什么想法发生冲突，再联系生活举例说明它提醒我们什么。"
+      },
+      "hint": "找出不能同时成立的说法或行为，再解释它带来的后果。",
+      "explanation": "寓言通过矛盾和结果提醒读者，解释寓意时要联系故事证据和生活经验。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u14-kp01-variant-2",
+      "objectiveId": "zh5-u14-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u14-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n寓言：狐狸只顾追逐远处的影子，丢下嘴边的食物。",
+      "prompt": "终极复试：分析故事中欲望、选择和结果的关系，说明它提醒人们避免什么行为。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出故事中的矛盾或不合理之处"
+          },
+          {
+            "id": "reasoning",
+            "label": "用情节说明矛盾如何产生"
+          },
+          {
+            "id": "structure",
+            "label": "把寓意联系到真实生活情境"
+          },
+          {
+            "id": "independence",
+            "label": "不把寓意扩大成材料没有支持的结论"
+          }
+        ],
+        "exemplar": "先说清故事中谁与谁、什么想法发生冲突，再联系生活举例说明它提醒我们什么。"
+      },
+      "hint": "找出不能同时成立的说法或行为，再解释它带来的后果。",
+      "explanation": "寓言通过矛盾和结果提醒读者，解释寓意时要联系故事证据和生活经验。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u14-kp02-variant-2",
+      "objectiveId": "zh5-u14-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u14-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n规则：每辆车最多载4箱物资，仓库有13箱。",
+      "prompt": "全年复试：说明需要多少辆车，并解释题目条件、策略和结果之间的关系。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "列出决策前已知的条件"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明策略如何回应这些条件"
+          },
+          {
+            "id": "structure",
+            "label": "比较策略可能带来的结果"
+          },
+          {
+            "id": "independence",
+            "label": "推理步骤清楚，结论有依据"
+          }
+        ],
+        "exemplar": "先列出不能改变的条件，再说明选择了什么策略，以及它如何影响后续结果。"
+      },
+      "hint": "先列条件，再比较方案，最后看结果；策略好坏取决于具体条件。",
+      "explanation": "策略推理要建立条件与结果的联系，不能脱离规则判断方案。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u14-kp02-variant-2",
+      "objectiveId": "zh5-u14-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u14-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n规则：每轮每名已收到消息的人可以通知1位新伙伴，必须保证每个人都收到。",
+      "prompt": "终极复试：设计传递方案，说明每轮人数如何变化，以及怎样核对方案满足规则。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "列出决策前已知的条件"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明策略如何回应这些条件"
+          },
+          {
+            "id": "structure",
+            "label": "比较策略可能带来的结果"
+          },
+          {
+            "id": "independence",
+            "label": "推理步骤清楚，结论有依据"
+          }
+        ],
+        "exemplar": "先列出不能改变的条件，再说明选择了什么策略，以及它如何影响后续结果。"
+      },
+      "hint": "先列条件，再比较方案，最后看结果；策略好坏取决于具体条件。",
+      "explanation": "策略推理要建立条件与结果的联系，不能脱离规则判断方案。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u14-kp03-variant-2",
+      "objectiveId": "zh5-u14-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u14-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n记录：管理员先锁门，再检查窗户，最后发现钥匙一直在桌上。",
+      "prompt": "全年复试：根据事件顺序和细节推断人物行为原因，引用线索并说明推断过程。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "找出与判断有关的情境线索"
+          },
+          {
+            "id": "reasoning",
+            "label": "区分已知事实和个人猜测"
+          },
+          {
+            "id": "structure",
+            "label": "说明线索怎样支持行为推断"
+          },
+          {
+            "id": "independence",
+            "label": "考虑其他可能并说明取舍"
+          }
+        ],
+        "exemplar": "先列出材料中能确认的线索，再提出推断，最后解释为什么这个推断比其他可能更合理。"
+      },
+      "hint": "先列出看得见的事实，再说明推断，最后指出哪些信息还不足。",
+      "explanation": "推断不是猜测；要让每条结论都有线索支持，并承认信息不足之处。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u14-kp03-variant-2",
+      "objectiveId": "zh5-u14-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u14-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n记录：巡夜人听见两次短促敲击，看到门边有新泥点，却没有看见来人。",
+      "prompt": "终极复试：区分可以确定的事实与猜测，指出还需要哪些信息才能判断人物行为。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "找出与判断有关的情境线索"
+          },
+          {
+            "id": "reasoning",
+            "label": "区分已知事实和个人猜测"
+          },
+          {
+            "id": "structure",
+            "label": "说明线索怎样支持行为推断"
+          },
+          {
+            "id": "independence",
+            "label": "考虑其他可能并说明取舍"
+          }
+        ],
+        "exemplar": "先列出材料中能确认的线索，再提出推断，最后解释为什么这个推断比其他可能更合理。"
+      },
+      "hint": "先列出看得见的事实，再说明推断，最后指出哪些信息还不足。",
+      "explanation": "推断不是猜测；要让每条结论都有线索支持，并承认信息不足之处。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u14-kp04-variant-2",
+      "objectiveId": "zh5-u14-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u14-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n探险提纲：队伍穿过浓雾、发现断桥、决定绕行、最终抵达营地。",
+      "prompt": "全年复试：按顺序写清环境、困难、选择和结果，突出环境如何影响人物选择。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "交代探险环境和目标"
+          },
+          {
+            "id": "reasoning",
+            "label": "把困难与人物选择联系起来"
+          },
+          {
+            "id": "structure",
+            "label": "写清选择造成的结果或变化"
+          },
+          {
+            "id": "independence",
+            "label": "情节连贯，细节服务于主题"
+          }
+        ],
+        "exemplar": "先交代地点和目标，再写遇到的困难、作出的选择及其后果，避免事件跳跃。"
+      },
+      "hint": "按时间或地点组织过程，重点写困难出现和解决的关键时刻。",
+      "explanation": "探险叙事需要清楚的过程和因果，环境描写要服务于困难与选择。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u14-kp04-variant-2",
+      "objectiveId": "zh5-u14-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u14-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n探险材料：夜间山路突然降温，队伍只剩一盏灯。",
+      "prompt": "终极复试：组织一段探险故事，让环境描写服务于困难、选择和结果之间的因果关系。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "交代探险环境和目标"
+          },
+          {
+            "id": "reasoning",
+            "label": "把困难与人物选择联系起来"
+          },
+          {
+            "id": "structure",
+            "label": "写清选择造成的结果或变化"
+          },
+          {
+            "id": "independence",
+            "label": "情节连贯，细节服务于主题"
+          }
+        ],
+        "exemplar": "先交代地点和目标，再写遇到的困难、作出的选择及其后果，避免事件跳跃。"
+      },
+      "hint": "按时间或地点组织过程，重点写困难出现和解决的关键时刻。",
+      "explanation": "探险叙事需要清楚的过程和因果，环境描写要服务于困难与选择。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u15-kp01-variant-2",
+      "objectiveId": "zh5-u15-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u15-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n观察顺序：从山脚看塔楼，先看到近处石阶，再看到中层平台，最后看到塔顶旗帜。",
+      "prompt": "全年复试：说明景物特点和观察顺序，按空间关系组织一段介绍。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选出最能表现景物特点的信息"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明观察顺序或视角变化"
+          },
+          {
+            "id": "structure",
+            "label": "把景物特点与具体细节联系起来"
+          },
+          {
+            "id": "independence",
+            "label": "表达有顺序，避免堆砌形容词"
+          }
+        ],
+        "exemplar": "先确定观察位置，再按空间或时间顺序写出景物变化，挑选最有代表性的细节。"
+      },
+      "hint": "留意时间词、方位词和移动路线，确定作者从哪里看到什么。",
+      "explanation": "抓特点与观察顺序结合，读者才能在脑海中形成清楚的空间画面。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u15-kp01-variant-2",
+      "objectiveId": "zh5-u15-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u15-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n观察顺序：沿河步行，先看到弯曲河岸，再看到桥下水纹，最后看到远处树林。",
+      "prompt": "终极复试：如果改成由远及近观察，应怎样调整衔接，才能让空间画面仍然清楚？",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选出最能表现景物特点的信息"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明观察顺序或视角变化"
+          },
+          {
+            "id": "structure",
+            "label": "把景物特点与具体细节联系起来"
+          },
+          {
+            "id": "independence",
+            "label": "表达有顺序，避免堆砌形容词"
+          }
+        ],
+        "exemplar": "先确定观察位置，再按空间或时间顺序写出景物变化，挑选最有代表性的细节。"
+      },
+      "hint": "留意时间词、方位词和移动路线，确定作者从哪里看到什么。",
+      "explanation": "抓特点与观察顺序结合，读者才能在脑海中形成清楚的空间画面。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u15-kp02-variant-2",
+      "objectiveId": "zh5-u15-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u15-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n同一棵树：枝叶静静伸展，风来时叶片翻动，雨后水珠沿叶尖落下。",
+      "prompt": "全年复试：分别找出静态和动态描写，说明它们各自突出什么特点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "区分静态描写与动态描写"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出两种描写的具体词句"
+          },
+          {
+            "id": "structure",
+            "label": "说明表达方式如何影响画面和感受"
+          },
+          {
+            "id": "independence",
+            "label": "比较有依据，不只说“更生动”"
+          }
+        ],
+        "exemplar": "先找静态画面，再找动作或变化，说明读者因此看到什么、感受到什么。"
+      },
+      "hint": "静态写形状、位置和状态；动态写变化、动作和过程。",
+      "explanation": "不同表达方式能突出不同特点，组合使用可让景物更生动。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u15-kp02-variant-2",
+      "objectiveId": "zh5-u15-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u15-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n同一条街：先写灯光和招牌，再写人群与车流的变化。",
+      "prompt": "终极复试：设计一处动态细节补充静态画面，并解释它如何让景物更生动。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "区分静态描写与动态描写"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出两种描写的具体词句"
+          },
+          {
+            "id": "structure",
+            "label": "说明表达方式如何影响画面和感受"
+          },
+          {
+            "id": "independence",
+            "label": "比较有依据，不只说“更生动”"
+          }
+        ],
+        "exemplar": "先找静态画面，再找动作或变化，说明读者因此看到什么、感受到什么。"
+      },
+      "hint": "静态写形状、位置和状态；动态写变化、动作和过程。",
+      "explanation": "不同表达方式能突出不同特点，组合使用可让景物更生动。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u15-kp03-variant-2",
+      "objectiveId": "zh5-u15-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u15-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n公告写明展览日期为周六，照片显示队伍很长，参观者留言“非常震撼”。",
+      "prompt": "全年复试：提取两条可核实信息和一条个人感受，并说明怎样核对来源。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确提取图表或文字中的信息"
+          },
+          {
+            "id": "reasoning",
+            "label": "区分可核实事实与作者感受"
+          },
+          {
+            "id": "structure",
+            "label": "说明信息之间的联系或差异"
+          },
+          {
+            "id": "independence",
+            "label": "不把推测写成事实"
+          }
+        ],
+        "exemplar": "先记录资料中可以核实的内容，再单独标出感受和推测，最后说明它们之间的区别。"
+      },
+      "hint": "事实需要可查证来源，感受表达个人体验；不要把形容词当成事实。",
+      "explanation": "图文资料既提供信息也表达感受，阅读时要区分两者并核对来源。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u15-kp03-variant-2",
+      "objectiveId": "zh5-u15-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u15-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n两份资料对同一地点的开放时间说法不同，其中一份来自官方公告，另一份来自游客留言。",
+      "prompt": "终极复试：判断应优先核对哪些来源信息，哪些结论暂时不能确定。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确提取图表或文字中的信息"
+          },
+          {
+            "id": "reasoning",
+            "label": "区分可核实事实与作者感受"
+          },
+          {
+            "id": "structure",
+            "label": "说明信息之间的联系或差异"
+          },
+          {
+            "id": "independence",
+            "label": "不把推测写成事实"
+          }
+        ],
+        "exemplar": "先记录资料中可以核实的内容，再单独标出感受和推测，最后说明它们之间的区别。"
+      },
+      "hint": "事实需要可查证来源，感受表达个人体验；不要把形容词当成事实。",
+      "explanation": "图文资料既提供信息也表达感受，阅读时要区分两者并核对来源。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u15-kp04-variant-2",
+      "objectiveId": "zh5-u15-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u15-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n介绍一座古桥。资料包括建造年代、桥梁结构、修缮记录和当地传说。",
+      "prompt": "全年复试：设计适合三分钟的讲解结构，说明核心事实和资料来源。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "资料与文化遗产主题相关且来源清楚"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取能说明价值的关键事实"
+          },
+          {
+            "id": "structure",
+            "label": "按主题、历史、特点和保护等层次组织"
+          },
+          {
+            "id": "independence",
+            "label": "讲解清楚，并区分事实与个人感受"
+          }
+        ],
+        "exemplar": "先介绍遗产是什么，再用可靠资料说明它的特点和价值，最后提出有依据的保护建议。"
+      },
+      "hint": "先交代遗产是什么，再讲特点、历史和保护；资料来源要清楚。",
+      "explanation": "文化遗产讲解需要准确资料、清晰结构和适合听众的语言。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u15-kp04-variant-2",
+      "objectiveId": "zh5-u15-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u15-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n向外地同学介绍一项传统手艺。资料包括制作步骤、传承人访谈和照片。",
+      "prompt": "终极复试：只有两分钟时，说明哪些资料必须保留、哪些可删去，以及如何区分史实和传说。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "资料与文化遗产主题相关且来源清楚"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取能说明价值的关键事实"
+          },
+          {
+            "id": "structure",
+            "label": "按主题、历史、特点和保护等层次组织"
+          },
+          {
+            "id": "independence",
+            "label": "讲解清楚，并区分事实与个人感受"
+          }
+        ],
+        "exemplar": "先介绍遗产是什么，再用可靠资料说明它的特点和价值，最后提出有依据的保护建议。"
+      },
+      "hint": "先交代遗产是什么，再讲特点、历史和保护；资料来源要清楚。",
+      "explanation": "文化遗产讲解需要准确资料、清晰结构和适合听众的语言。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u16-kp01-variant-2",
+      "objectiveId": "zh5-u16-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u16-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n文言短句：“山行数里，见泉出石间，众皆驻足。”",
+      "prompt": "全年复试：借助关键词义解释主要事件，再用现代汉语复述，不必逐字翻译。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "利用注释解释关键字词"
+          },
+          {
+            "id": "reasoning",
+            "label": "结合上下文理解句子意思"
+          },
+          {
+            "id": "structure",
+            "label": "按顺序复述主要人物和事件"
+          },
+          {
+            "id": "independence",
+            "label": "保留原意，用现代语言讲清楚"
+          }
+        ],
+        "exemplar": "先解释难懂的字词，再把句子连起来，最后按顺序复述人物做了什么。"
+      },
+      "hint": "先解释关键词，再按人物和动作重新组织句子。",
+      "explanation": "文言文复述重在理解主要人物和事件，不必逐字对应现代汉语。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u16-kp01-variant-2",
+      "objectiveId": "zh5-u16-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u16-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n文言短句：“少顷雨止，童子指云曰：此处可见虹。众往观之。”",
+      "prompt": "终极复试：结合上下文解释关键词，说明人物、时间和事件，并指出语境如何帮助判断词义。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "利用注释解释关键字词"
+          },
+          {
+            "id": "reasoning",
+            "label": "结合上下文理解句子意思"
+          },
+          {
+            "id": "structure",
+            "label": "按顺序复述主要人物和事件"
+          },
+          {
+            "id": "independence",
+            "label": "保留原意，用现代语言讲清楚"
+          }
+        ],
+        "exemplar": "先解释难懂的字词，再把句子连起来，最后按顺序复述人物做了什么。"
+      },
+      "hint": "先解释关键词，再按人物和动作重新组织句子。",
+      "explanation": "文言文复述重在理解主要人物和事件，不必逐字对应现代汉语。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u16-kp02-variant-2",
+      "objectiveId": "zh5-u16-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u16-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n对话：甲说“我今天跑得真快”，乙回答“风都差点追不上你了”。",
+      "prompt": "全年复试：解释幽默来自哪个词句或情境反差，以及它表达了什么。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出产生幽默效果的词句或表达方式"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明语境、双关或反差如何产生效果"
+          },
+          {
+            "id": "structure",
+            "label": "解释听众可能产生的理解或感受"
+          },
+          {
+            "id": "independence",
+            "label": "不只判断好笑，还能说明原因"
+          }
+        ],
+        "exemplar": "先找出关键字词或反差，再说明它有哪两层意思，最后解释为什么会让人觉得有趣。"
+      },
+      "hint": "找出词语的双重含义或出乎意料的回应，再解释听众为什么会觉得有趣。",
+      "explanation": "幽默来自语言巧思和情境反差，但表达必须尊重听众。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u16-kp02-variant-2",
+      "objectiveId": "zh5-u16-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u16-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n对话：同伴把迟到解释为“我和闹钟进行了漫长谈判”。",
+      "prompt": "终极复试：分析语言反差产生幽默的原因，并把它改写成适合正式场合的表达。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出产生幽默效果的词句或表达方式"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明语境、双关或反差如何产生效果"
+          },
+          {
+            "id": "structure",
+            "label": "解释听众可能产生的理解或感受"
+          },
+          {
+            "id": "independence",
+            "label": "不只判断好笑，还能说明原因"
+          }
+        ],
+        "exemplar": "先找出关键字词或反差，再说明它有哪两层意思，最后解释为什么会让人觉得有趣。"
+      },
+      "hint": "找出词语的双重含义或出乎意料的回应，再解释听众为什么会觉得有趣。",
+      "explanation": "幽默来自语言巧思和情境反差，但表达必须尊重听众。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u16-kp03-variant-2",
+      "objectiveId": "zh5-u16-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u16-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n观察记录：雨后叶片边缘挂着水珠，阳光下像一串小玻璃珠。",
+      "prompt": "全年复试：区分直接观察到的事实和帮助表达的联想，再写出一个有依据的比喻。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出观察到的具体特征"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明由特征引发的合理联想"
+          },
+          {
+            "id": "structure",
+            "label": "把观察与解释连接起来"
+          },
+          {
+            "id": "independence",
+            "label": "区分实际观察和想象补充"
+          }
+        ],
+        "exemplar": "先写下看到或听到的细节，再说明它让你想到什么，最后解释两者之间的联系。"
+      },
+      "hint": "先写看到的事实，再写联想；联想要与观察对象有联系。",
+      "explanation": "观察提供依据，联想帮助表达；两者分清才能做到生动又准确。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u16-kp03-variant-2",
+      "objectiveId": "zh5-u16-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u16-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n观察记录：风吹过麦田，麦穗一层层起伏，像绿色波浪。",
+      "prompt": "终极复试：检查比喻是否符合真实形状，修改不准确的联想，使表达生动又可靠。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出观察到的具体特征"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明由特征引发的合理联想"
+          },
+          {
+            "id": "structure",
+            "label": "把观察与解释连接起来"
+          },
+          {
+            "id": "independence",
+            "label": "区分实际观察和想象补充"
+          }
+        ],
+        "exemplar": "先写下看到或听到的细节，再说明它让你想到什么，最后解释两者之间的联系。"
+      },
+      "hint": "先写看到的事实，再写联想；联想要与观察对象有联系。",
+      "explanation": "观察提供依据，联想帮助表达；两者分清才能做到生动又准确。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u16-kp04-variant-2",
+      "objectiveId": "zh5-u16-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u16-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n漫画：一个人站在垃圾桶旁，手里拿着空瓶，却把瓶子放在地上。",
+      "prompt": "全年复试：根据人物动作和画面信息提出观点，并联系生活说明理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确描述漫画中的人物、动作或文字"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出漫画表达的主要观点或问题"
+          },
+          {
+            "id": "structure",
+            "label": "联系生活举例并说明理由"
+          },
+          {
+            "id": "independence",
+            "label": "观点明确，避免只复述画面"
+          }
+        ],
+        "exemplar": "先描述漫画中最关键的细节，再概括它想表达的问题，最后联系生活提出自己的看法。"
+      },
+      "hint": "先描述画面事实，再概括讽刺或提醒，最后联系生活提出观点。",
+      "explanation": "漫画观点要由画面信息支撑；联系生活时应给出具体理由或例子。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u16-kp04-variant-2",
+      "objectiveId": "zh5-u16-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u16-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n漫画：两人看见地面积水，一人绕开，另一人放置提醒牌。",
+      "prompt": "终极复试：区分画面明确呈现的事实与对人物动机的推测，再提出有依据的观点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确描述漫画中的人物、动作或文字"
+          },
+          {
+            "id": "reasoning",
+            "label": "指出漫画表达的主要观点或问题"
+          },
+          {
+            "id": "structure",
+            "label": "联系生活举例并说明理由"
+          },
+          {
+            "id": "independence",
+            "label": "观点明确，避免只复述画面"
+          }
+        ],
+        "exemplar": "先描述漫画中最关键的细节，再概括它想表达的问题，最后联系生活提出自己的看法。"
+      },
+      "hint": "先描述画面事实，再概括讽刺或提醒，最后联系生活提出观点。",
+      "explanation": "漫画观点要由画面信息支撑；联系生活时应给出具体理由或例子。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-zh5-u16-kp05-variant-2",
+      "objectiveId": "zh5-u16-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "year-guardian-basic-zh5-u16-kp05-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n听众是低年级同学，目的是提醒大家雨天慢行。",
+      "prompt": "全年复试：设计一段简短讲述，说明怎样安排信息顺序并选择适合听众的语气。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 40,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "明确听众是谁以及讲述目的"
+          },
+          {
+            "id": "reasoning",
+            "label": "信息完整，顺序便于听众理解"
+          },
+          {
+            "id": "structure",
+            "label": "用词、语气和细节适合听众"
+          },
+          {
+            "id": "independence",
+            "label": "能回应追问且不偏离主题"
+          }
+        ],
+        "exemplar": "先判断听众需要知道什么，再按清楚的顺序组织内容，并根据听众反应补充说明。"
+      },
+      "hint": "先判断听众知道什么，再按顺序讲清规则；避免太快、太多术语。",
+      "explanation": "有效表达要考虑听众、目的、内容顺序和语气，清楚得体比复杂词语更重要。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-zh5-u16-kp05-variant-2",
+      "objectiveId": "zh5-u16-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-zh5-u16-kp05-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n听众是第一次来村庄的客人，目的是介绍一条安全路线。",
+      "prompt": "终极复试：说明向同龄朋友和学校老师介绍同一路线时，称呼、语气和信息重点应怎样调整。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 55,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "明确听众是谁以及讲述目的"
+          },
+          {
+            "id": "reasoning",
+            "label": "信息完整，顺序便于听众理解"
+          },
+          {
+            "id": "structure",
+            "label": "用词、语气和细节适合听众"
+          },
+          {
+            "id": "independence",
+            "label": "能回应追问且不偏离主题"
+          }
+        ],
+        "exemplar": "先判断听众需要知道什么，再按清楚的顺序组织内容，并根据听众反应补充说明。"
+      },
+      "hint": "先判断听众知道什么，再按顺序讲清规则；避免太快、太多术语。",
+      "explanation": "有效表达要考虑听众、目的、内容顺序和语气，清楚得体比复杂词语更重要。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u13-kp01-variant-2",
+      "objectiveId": "ma5-u13-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u13-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n观察转盘：指针绕中心点O顺时针转过90°。下列描述哪项完整？",
+      "prompt": "全年复试·应用挑战：观察转盘：指针绕中心点O顺时针转过90°。下列描述哪项完整？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "绕O点顺时针转90°"
+        },
+        {
+          "id": "b",
+          "label": "绕O点逆时针转90°"
+        },
+        {
+          "id": "c",
+          "label": "绕边缘点顺时针转180°"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "旋转要同时说明固定点、方向和角度。",
+      "explanation": "完整描述旋转要说明中心点、方向和角度。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u13-kp01-variant-2",
+      "objectiveId": "ma5-u13-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u13-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n风车叶片绕轴心O逆时针转过270°。哪项描述与操作一致？",
+      "prompt": "终极复试·迁移挑战：风车叶片绕轴心O逆时针转过270°。哪项描述与操作一致？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "绕O点顺时针转270°"
+        },
+        {
+          "id": "b",
+          "label": "绕O点逆时针转270°"
+        },
+        {
+          "id": "c",
+          "label": "绕叶片尖端转90°"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "旋转要同时说明固定点、方向和角度。",
+      "explanation": "旋转描述必须同时明确固定点、方向和角度。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u13-kp02-variant-2",
+      "objectiveId": "ma5-u13-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u13-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n点A在旋转中心O右上方2格，绕O顺时针旋转90°后位于哪里？",
+      "prompt": "全年复试·应用挑战：点A在旋转中心O右上方2格，绕O顺时针旋转90°后位于哪里？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左上方2格"
+        },
+        {
+          "id": "b",
+          "label": "右下方2格"
+        },
+        {
+          "id": "c",
+          "label": "左下方2格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把点到中心的横向和纵向距离交换，再按顺时针方向确定位置。",
+      "explanation": "顺时针旋转90°，右上方向转到右下方向，距离保持不变。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u13-kp02-variant-2",
+      "objectiveId": "ma5-u13-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u13-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n点B在O左上方3格，绕O逆时针旋转90°后位于哪里？",
+      "prompt": "终极复试·迁移挑战：点B在O左上方3格，绕O逆时针旋转90°后位于哪里？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左下方3格"
+        },
+        {
+          "id": "b",
+          "label": "右上方3格"
+        },
+        {
+          "id": "c",
+          "label": "右下方3格"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把点到中心的横向和纵向距离交换，再按顺时针方向确定位置。",
+      "explanation": "逆时针旋转90°，左上方向转到左下方向，距离中心不变。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u13-kp03-variant-2",
+      "objectiveId": "ma5-u13-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u13-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n三角形绕固定点旋转120°后，哪项一定保持不变？",
+      "prompt": "全年复试·应用挑战：三角形绕固定点旋转120°后，哪项一定保持不变？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每个顶点在纸上的位置"
+        },
+        {
+          "id": "b",
+          "label": "三条边的长度和三个内角"
+        },
+        {
+          "id": "c",
+          "label": "图形朝向"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "旋转会改变方向和位置，但不会拉伸或压缩图形。",
+      "explanation": "旋转保持长度、角度、形状和大小。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u13-kp03-variant-2",
+      "objectiveId": "ma5-u13-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u13-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n正方形绕中心旋转45°后，哪项判断正确？",
+      "prompt": "终极复试·迁移挑战：正方形绕中心旋转45°后，哪项判断正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "面积和边长都不变"
+        },
+        {
+          "id": "b",
+          "label": "面积变大但边长不变"
+        },
+        {
+          "id": "c",
+          "label": "边长变短，面积不变"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "旋转会改变方向和位置，但不会拉伸或压缩图形。",
+      "explanation": "旋转只改变位置和朝向，不改变形状、大小和面积。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u13-kp04-variant-2",
+      "objectiveId": "ma5-u13-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u13-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n要设计四瓣对称花纹，每次绕中心旋转90°并重复放置，能形成什么图案？",
+      "prompt": "全年复试·应用挑战：要设计四瓣对称花纹，每次绕中心旋转90°并重复放置，能形成什么图案？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "四个方向均匀分布"
+        },
+        {
+          "id": "b",
+          "label": "只在一侧重复"
+        },
+        {
+          "id": "c",
+          "label": "每次图形大小改变"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "固定中心和一致的角度间隔能形成规律。",
+      "explanation": "绕同一中心按固定角度重复旋转，可以形成有规律的图案。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u13-kp04-variant-2",
+      "objectiveId": "ma5-u13-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u13-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n设计连续纹样，图形每次绕同一点旋转60°。完成一周需要几个等角位置？",
+      "prompt": "终极复试·迁移挑战：设计连续纹样，图形每次绕同一点旋转60°。完成一周需要几个等角位置？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "固定中心和一致的角度间隔能形成规律。",
+      "explanation": "一周360°，360÷60=6。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u14-kp01-variant-2",
+      "objectiveId": "ma5-u14-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u14-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n计算5/9+2/9，结果是多少？",
+      "prompt": "全年复试·应用挑战：计算5/9+2/9，结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7/9"
+        },
+        {
+          "id": "b",
+          "label": "7/18"
+        },
+        {
+          "id": "c",
+          "label": "3/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分母相同，分数单位相同，只把分子相加或相减，分母不变。",
+      "explanation": "同分母相加，分母不变，分子相加：5/9+2/9=7/9。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u14-kp01-variant-2",
+      "objectiveId": "ma5-u14-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u14-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n一段彩带用去4/11，又用去3/11，一共用去多少？",
+      "prompt": "终极复试·迁移挑战：一段彩带用去4/11，又用去3/11，一共用去多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7/22"
+        },
+        {
+          "id": "b",
+          "label": "7/11"
+        },
+        {
+          "id": "c",
+          "label": "1/11"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "分母相同，分数单位相同，只把分子相加或相减，分母不变。",
+      "explanation": "4/11+3/11=7/11。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u14-kp02-variant-2",
+      "objectiveId": "ma5-u14-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u14-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n计算2/3+1/6，结果是多少？",
+      "prompt": "全年复试·应用挑战：计算2/3+1/6，结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1/2"
+        },
+        {
+          "id": "b",
+          "label": "5/6"
+        },
+        {
+          "id": "c",
+          "label": "3/9"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先找分母的最小公倍数通分，再按同分母分数加减。",
+      "explanation": "2/3=4/6，4/6+1/6=5/6。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u14-kp02-variant-2",
+      "objectiveId": "ma5-u14-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u14-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n计算7/8-1/4，结果是多少？",
+      "prompt": "终极复试·迁移挑战：计算7/8-1/4，结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5/8"
+        },
+        {
+          "id": "b",
+          "label": "6/4"
+        },
+        {
+          "id": "c",
+          "label": "3/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先找分母的最小公倍数通分，再按同分母分数加减。",
+      "explanation": "1/4=2/8，7/8-2/8=5/8。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u14-kp03-variant-2",
+      "objectiveId": "ma5-u14-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u14-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n计算1/2+1/4-1/8，结果是多少？",
+      "prompt": "全年复试·应用挑战：计算1/2+1/4-1/8，结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5/8"
+        },
+        {
+          "id": "b",
+          "label": "3/8"
+        },
+        {
+          "id": "c",
+          "label": "7/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "同级运算按从左到右；有括号先算括号，必要时先通分。",
+      "explanation": "1/2+1/4-1/8=4/8+2/8-1/8=5/8。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u14-kp03-variant-2",
+      "objectiveId": "ma5-u14-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u14-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n计算1-(1/4+1/8)，结果是多少？",
+      "prompt": "终极复试·迁移挑战：计算1-(1/4+1/8)，结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3/8"
+        },
+        {
+          "id": "b",
+          "label": "5/8"
+        },
+        {
+          "id": "c",
+          "label": "7/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "同级运算按从左到右；有括号先算括号，必要时先通分。",
+      "explanation": "先算括号得3/8，再用1-3/8=5/8。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u14-kp04-variant-2",
+      "objectiveId": "ma5-u14-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u14-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n一桶果汁原有5/6升，倒出1/3升后还剩多少？",
+      "prompt": "全年复试·应用挑战：一桶果汁原有5/6升，倒出1/3升后还剩多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1/2升"
+        },
+        {
+          "id": "b",
+          "label": "2/3升"
+        },
+        {
+          "id": "c",
+          "label": "1/3升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "剩余量=原有量-用去量，先通分再相减。",
+      "explanation": "5/6-1/3=5/6-2/6=3/6=1/2升。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u14-kp04-variant-2",
+      "objectiveId": "ma5-u14-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u14-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n一卷绳子长7/8米，用去1/4米，还剩多少？",
+      "prompt": "终极复试·迁移挑战：一卷绳子长7/8米，用去1/4米，还剩多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3/8米"
+        },
+        {
+          "id": "b",
+          "label": "5/8米"
+        },
+        {
+          "id": "c",
+          "label": "6/8米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "剩余量=原有量-用去量，先通分再相减。",
+      "explanation": "7/8-1/4=7/8-2/8=5/8米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u14-kp05-variant-2",
+      "objectiveId": "ma5-u14-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u14-kp05-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n通知网络共32人（含最初知道消息的人），每轮每位已知者通知1位新伙伴，至少几轮？",
+      "prompt": "全年复试·应用挑战：通知网络共32人（含最初知道消息的人），每轮每位已知者通知1位新伙伴，至少几轮？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          5
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每一轮人数最多翻倍：1、2、4、8……，直到达到总人数。",
+      "explanation": "每轮最多翻倍，2的5次方为32，因此至少需要5轮。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u14-kp05-variant-2",
+      "objectiveId": "ma5-u14-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u14-kp05-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n一个小组共64人，传播规则相同，至少几轮能让所有人知道？",
+      "prompt": "终极复试·迁移挑战：一个小组共64人，传播规则相同，至少几轮能让所有人知道？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每一轮人数最多翻倍：1、2、4、8……，直到达到总人数。",
+      "explanation": "每轮人数最多翻倍，2的6次方为64。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u15-kp01-variant-2",
+      "objectiveId": "ma5-u15-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u15-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n折线图记录五天温度：12、15、14、18、16℃。最高温度是多少？",
+      "prompt": "全年复试·应用挑战：折线图记录五天温度：12、15、14、18、16℃。最高温度是多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          18
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "沿着折线找到最高的点，再读取纵轴刻度。",
+      "explanation": "比较五个数据，最大值是18℃。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u15-kp01-variant-2",
+      "objectiveId": "ma5-u15-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u15-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n设备五次读数为6、9、7、11、10。最高读数是多少？",
+      "prompt": "终极复试·迁移挑战：设备五次读数为6、9、7、11、10。最高读数是多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          11
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "沿着折线找到最高的点，再读取纵轴刻度。",
+      "explanation": "逐一比较五个读数，最大值是11。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u15-kp02-variant-2",
+      "objectiveId": "ma5-u15-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u15-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n降雨量记录为0、15、30、45、60毫米。纵轴每一大格表示多少毫米最合适？",
+      "prompt": "全年复试·应用挑战：降雨量记录为0、15、30、45、60毫米。纵轴每一大格表示多少毫米最合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "15毫米"
+        },
+        {
+          "id": "b",
+          "label": "每格逐渐改变"
+        },
+        {
+          "id": "c",
+          "label": "30毫米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "折线统计图的刻度要等距，数据间隔相同就使用相同的刻度单位。",
+      "explanation": "相邻数据相差15毫米，采用等距的15毫米刻度最清楚。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u15-kp02-variant-2",
+      "objectiveId": "ma5-u15-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u15-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n身高记录为100、110、120、130厘米，纵轴刻度怎样设置？",
+      "prompt": "终极复试·迁移挑战：身高记录为100、110、120、130厘米，纵轴刻度怎样设置？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每格10厘米且间距相同"
+        },
+        {
+          "id": "b",
+          "label": "刻度间距逐格改变"
+        },
+        {
+          "id": "c",
+          "label": "不标刻度"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "折线统计图的刻度要等距，数据间隔相同就使用相同的刻度单位。",
+      "explanation": "纵轴刻度必须等距且单位一致，才能准确呈现变化。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u15-kp03-variant-2",
+      "objectiveId": "ma5-u15-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u15-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n甲组客流从18人增至27人，乙组从12人增至18人，哪组增加更多？",
+      "prompt": "全年复试·应用挑战：甲组客流从18人增至27人，乙组从12人增至18人，哪组增加更多？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "甲组，增加9人"
+        },
+        {
+          "id": "b",
+          "label": "乙组，增加6人"
+        },
+        {
+          "id": "c",
+          "label": "两组相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分别用末值减初值，再比较变化量。",
+      "explanation": "甲组增加9人，乙组增加6人，因此甲组增加更多。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u15-kp03-variant-2",
+      "objectiveId": "ma5-u15-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u15-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n线路A从14升到20，线路B从8升到17，哪条线路变化幅度更大？",
+      "prompt": "终极复试·迁移挑战：线路A从14升到20，线路B从8升到17，哪条线路变化幅度更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "A，增加6"
+        },
+        {
+          "id": "b",
+          "label": "B，增加9"
+        },
+        {
+          "id": "c",
+          "label": "相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "分别用末值减初值，再比较变化量。",
+      "explanation": "A增加6，B增加9，因此B变化幅度更大。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u15-kp04-variant-2",
+      "objectiveId": "ma5-u15-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u15-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n水库四次水位为9、7、6、8米，哪项判断符合数据？",
+      "prompt": "全年复试·应用挑战：水库四次水位为9、7、6、8米，哪项判断符合数据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "持续上升"
+        },
+        {
+          "id": "b",
+          "label": "先下降，最后回升"
+        },
+        {
+          "id": "c",
+          "label": "始终不变"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较相邻数据的变化量，不只看最后一个数。",
+      "explanation": "水位从9降到7、再降到6，最后升到8，整体先降后升。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u15-kp04-variant-2",
+      "objectiveId": "ma5-u15-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u15-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n设备五次读数为2、4、7、7、10，哪项判断最准确？",
+      "prompt": "终极复试·迁移挑战：设备五次读数为2、4、7、7、10，哪项判断最准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每次增加相同数量"
+        },
+        {
+          "id": "b",
+          "label": "整体不下降，其中一次保持不变"
+        },
+        {
+          "id": "c",
+          "label": "持续下降"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较相邻数据的变化量，不只看最后一个数。",
+      "explanation": "读数整体上升，第三到第四次保持不变。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u16-kp01-variant-2",
+      "objectiveId": "ma5-u16-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u16-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n从外观相同的零件中找出一个次品，制定天平方案前哪项信息最重要？",
+      "prompt": "全年复试·应用挑战：从外观相同的零件中找出一个次品，制定天平方案前哪项信息最重要？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "次品数量以及轻重是否已知"
+        },
+        {
+          "id": "b",
+          "label": "零件颜色"
+        },
+        {
+          "id": "c",
+          "label": "包装顺序"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先确认次品数量、轻重是否已知，以及天平能提供哪些结果。",
+      "explanation": "次品数量和轻重是否已知决定称量结果如何解释。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u16-kp01-variant-2",
+      "objectiveId": "ma5-u16-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u16-kp01-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n检验硬币时只知道有一枚重量异常，未说明偏轻还是偏重，首先要明确什么？",
+      "prompt": "终极复试·迁移挑战：检验硬币时只知道有一枚重量异常，未说明偏轻还是偏重，首先要明确什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "硬币图案朝向"
+        },
+        {
+          "id": "b",
+          "label": "次品轻重是否已知及可用称量工具"
+        },
+        {
+          "id": "c",
+          "label": "排列顺序"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先确认次品数量、轻重是否已知，以及天平能提供哪些结果。",
+      "explanation": "轻重未知时，天平倾斜的含义不同，必须先确认条件和工具。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u16-kp02-variant-2",
+      "objectiveId": "ma5-u16-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u16-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n27个零件中有1个已知偏重的次品，第一次怎样分组最能缩小范围？",
+      "prompt": "全年复试·应用挑战：27个零件中有1个已知偏重的次品，第一次怎样分组最能缩小范围？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分成3组，每组9个，先称两组"
+        },
+        {
+          "id": "b",
+          "label": "分成26个和1个"
+        },
+        {
+          "id": "c",
+          "label": "逐个比较"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "天平有左重、右重、平衡三种结果，三等分能充分利用这三种可能。",
+      "explanation": "三等分后称其中两组，平衡时在第三组，不平衡时在较重组。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u16-kp02-variant-2",
+      "objectiveId": "ma5-u16-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u16-kp02-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n24枚电池中有1枚已知偏轻的次品，第一轮怎样安排？",
+      "prompt": "终极复试·迁移挑战：24枚电池中有1枚已知偏轻的次品，第一轮怎样安排？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分成3组，每组8枚，先称两组"
+        },
+        {
+          "id": "b",
+          "label": "分成两组，每组12枚"
+        },
+        {
+          "id": "c",
+          "label": "每次只称1枚"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "天平有左重、右重、平衡三种结果，三等分能充分利用这三种可能。",
+      "explanation": "三等分后称其中两组；不平衡时偏轻次品在较轻组，平衡时在第三组。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u16-kp03-variant-2",
+      "objectiveId": "ma5-u16-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u16-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n81枚晶片中恰有1枚偏轻，每次把候选范围三等分，最少需要几次称量？",
+      "prompt": "全年复试·应用挑战：81枚晶片中恰有1枚偏轻，每次把候选范围三等分，最少需要几次称量？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          4
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每次称量把候选范围缩小到原来的三分之一，直到只剩一枚。",
+      "explanation": "3的4次方等于81，连续三等分4次可缩小到1枚。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u16-kp03-variant-2",
+      "objectiveId": "ma5-u16-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u16-kp03-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n243个零件中恰有1个偏重，每次把候选范围三等分，最少需要几次称量？",
+      "prompt": "终极复试·迁移挑战：243个零件中恰有1个偏重，每次把候选范围三等分，最少需要几次称量？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          5
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "每次称量把候选范围缩小到原来的三分之一，直到只剩一枚。",
+      "explanation": "3的5次方等于243，因此最少需要5次。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-basic-ma5-u16-kp04-variant-2",
+      "objectiveId": "ma5-u16-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "year-guardian-basic-ma5-u16-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n方案甲每次把候选物品尽量分成三组，方案乙每次只拿一件比较。通常哪种更有效？",
+      "prompt": "全年复试·应用挑战：方案甲每次把候选物品尽量分成三组，方案乙每次只拿一件比较。通常哪种更有效？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "甲，天平三种结果都能缩小范围"
+        },
+        {
+          "id": "b",
+          "label": "乙，每次只看一件更简单"
+        },
+        {
+          "id": "c",
+          "label": "两种一定相同"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "三等分能让天平的三种结果都对应相近大小的候选范围。",
+      "explanation": "尽量三等分能利用平衡、左重、右重三种结果，缩小候选范围。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "grade5-final-boss"
+    },
+    {
+      "id": "grade5-final-boss-advanced-ma5-u16-kp04-variant-2",
+      "objectiveId": "ma5-u16-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "year-guardian-advanced-ma5-u16-kp04-variant-2",
+      "contextText": "【星辰知识守护者·全年复试】\n【第二组独立评估材料】\n检查81枚零件时，方案甲每轮三等分候选范围，方案乙每轮只排除1枚。哪项说明更合理？",
+      "prompt": "终极复试·迁移挑战：检查81枚零件时，方案甲每轮三等分候选范围，方案乙每轮只排除1枚。哪项说明更合理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "乙一定更快"
+        },
+        {
+          "id": "b",
+          "label": "甲通常更快，每轮保留约三分之一"
+        },
+        {
+          "id": "c",
+          "label": "都不需要称量结果"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "三等分能让天平的三种结果都对应相近大小的候选范围。",
+      "explanation": "三等分策略每轮把候选范围缩小到约三分之一，通常更有效。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "grade5-final-boss"
     }
   ]
 }
