@@ -17,11 +17,30 @@ const assessmentExercises = bossPack.exercises as unknown as Exercise[];
 const interleavedOrder = ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context"];
 
 describe("Boss assessment selection", () => {
-  it("uses the dedicated pool only when it covers the entire chapter scope", () => {
-    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const };
-    expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, assessmentExercises).usesDedicatedPool).toBe(true);
+  it("fails closed instead of replaying ordinary lesson questions when a Boss pool is incomplete", () => {
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch1-boss" };
+    const complete = resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, assessmentExercises);
+    expect(complete.usesDedicatedPool).toBe(true);
+    expect(complete.missingObjectiveIds).toEqual([]);
+    expect(complete.exercises.length).toBeGreaterThan(0);
+
     const incompletePool = assessmentExercises.filter((exercise) => exercise.objectiveId !== chapter1Objectives[0]);
-    expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, incompletePool).usesDedicatedPool).toBe(false);
+    const incomplete = resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, incompletePool);
+    expect(incomplete.usesDedicatedPool).toBe(true);
+    expect(incomplete.exercises).toEqual([]);
+    expect(incomplete.missingObjectiveIds).toContain(chapter1Objectives[0]);
+    expect(getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, incompletePool)).toBeUndefined();
+  });
+
+  it("rotates among independently authored variants for the same objective", () => {
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch1-boss", assessmentObjectiveOrder: interleavedOrder };
+    const original = assessmentExercises.find((exercise) => exercise.id === "ch1-boss-basic-ma5-u2-kp01")!;
+    const alternate = { ...original, id: "ch1-boss-basic-ma5-u2-kp01-variant-2", context: "storm-rescue-basic-supply-alt", contextText: "另一支救援队需要准备不同的物资。", prompt: "另一支救援队需要多少份补给？" };
+    const pool = [...assessmentExercises, alternate];
+    const first = getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, pool, 0);
+    const second = getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, pool, 1);
+    expect(first?.id).toBe(original.id);
+    expect(second?.id).toBe(alternate.id);
   });
 
   it("advances through the declared interleaved objective order for each difficulty", () => {
