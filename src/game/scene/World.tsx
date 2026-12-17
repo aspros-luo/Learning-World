@@ -735,7 +735,7 @@ function WorldStationMarker({ id, activeQuestId }: { id: WorldStationId; activeQ
       </mesh>
       <Html position={[0, 2.05, 0]} center distanceFactor={13}>
         <div className="pointer-events-none whitespace-nowrap rounded-full border border-amber-300/70 bg-slate-950/85 px-3 py-1 text-xs font-black text-amber-100 shadow-lg">
-          🧩 {definition.stationName} · E
+          🧩 {definition.stationName} · 互动点
         </div>
       </Html>
     </group>
