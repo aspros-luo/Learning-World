@@ -24,6 +24,15 @@ describe("chapter Boss assessment", () => {
     }
   });
 
+  it("increments a persisted attempt counter whenever a Boss encounter starts", () => {
+    const boss = BOSS_CATALOG.find((item) => item.id === "ch1-bridge-guardian")!;
+    const first = startBoss(initialBattleProgress, boss.id, CH1_QUESTS);
+    expect(first.bossAttemptCount).toBe(1);
+    const abandoned = abandonBoss(first);
+    const second = startBoss(abandoned, boss.id, CH1_QUESTS);
+    expect(second.bossAttemptCount).toBe(2);
+  });
+
   it("does not expose a Chapter 1 Boss until every mainline lesson is complete", () => {
     expect(getAvailableBosses(initialBattleProgress, CH1_QUESTS.slice(0, -1))).toEqual([]);
     expect(getAvailableBosses(initialBattleProgress, CH1_QUESTS).map((boss) => boss.id))
