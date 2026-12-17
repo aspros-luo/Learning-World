@@ -47,17 +47,10 @@ export function resolveBossAssessmentPool(
       && !dedicatedCandidates.some((candidate) => candidate.id === exercise.id))
     : [];
 
-  const courseVariants = courseExercises
-    .filter((exercise) => objectiveIds.includes(exercise.objectiveId) && exercise.phase === boss.requiredPhase)
-    .map((exercise) => ({
-      ...exercise,
-      id: `course-variant-${boss.assessmentPoolId ?? "boss"}-${boss.difficulty}-${exercise.id}`,
-      templateId: exercise.templateId ?? exercise.id,
-      assessmentDifficulty: boss.difficulty,
-    }));
+
 
   return {
-    exercises: [...dedicatedCandidates, ...relatedAssessmentVariants, ...courseVariants],
+    exercises: [...dedicatedCandidates, ...relatedAssessmentVariants],
     usesDedicatedPool: true,
   };
 }
