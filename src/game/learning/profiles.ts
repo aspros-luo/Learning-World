@@ -201,16 +201,18 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
           selfAssessmentAttempts: progress.selfAssessmentAttempts ?? 0,
         }])),
       };
+      const { tutorialProgress: savedTutorialProgress, ...profileWithoutTutorialProgress } = profile;
+      const tutorialProgress = savedTutorialProgress && typeof savedTutorialProgress === "object"
+        ? normalizeTutorialProgress(savedTutorialProgress, campaignProgress.crossedBridge)
+        : undefined;
       return {
-        ...profile,
+        ...profileWithoutTutorialProgress,
         name: uniqueName,
         createdAt: Number.isFinite(profile.createdAt) ? profile.createdAt : 0,
         record: normalizedRecord,
         campaignProgress: recoveredCampaignProgress,
         battleProgress,
-        tutorialProgress: profile.tutorialProgress && typeof profile.tutorialProgress === "object"
-          ? normalizeTutorialProgress(profile.tutorialProgress, campaignProgress.crossedBridge)
-          : undefined,
+        ...(tutorialProgress ? { tutorialProgress } : {}),
       };
     });
   const requestedActiveProfileId = saved.activeProfileId;
