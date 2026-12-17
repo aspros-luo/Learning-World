@@ -9086,7 +9086,8 @@
       "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
       "explanation": "注释帮助理解词义，关键词句帮助还原人物、动作和场景。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp01"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp01",
@@ -9126,7 +9127,8 @@
       "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
       "explanation": "注释帮助理解词义，关键词句帮助还原人物、动作和场景。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp01"
     },
     {
       "id": "ch6-boss-basic-zh5-u9-kp02",
@@ -9166,7 +9168,8 @@
       "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
       "explanation": "人物情感通常藏在具体行为里；把细节与情感联系起来，解释才有说服力。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp02"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp02",
@@ -9206,7 +9209,8 @@
       "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
       "explanation": "人物情感通常藏在具体行为里；把细节与情感联系起来，解释才有说服力。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp02"
     },
     {
       "id": "ch6-boss-basic-zh5-u9-kp03",
@@ -9246,7 +9250,8 @@
       "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
       "explanation": "成长经历写作要用具体事件承载感受，细节比空泛的‘我长大了’更能打动读者。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp03"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp03",
@@ -9286,7 +9291,8 @@
       "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
       "explanation": "成长经历写作要用具体事件承载感受，细节比空泛的‘我长大了’更能打动读者。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp03"
     },
     {
       "id": "ch6-boss-basic-zh5-u9-kp04",
@@ -9326,7 +9332,8 @@
       "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
       "explanation": "有效访谈包含主题、倾听、追问和整理。追问应建立在对方刚刚说出的信息上。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp04"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp04",
@@ -9366,7 +9373,8 @@
       "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
       "explanation": "有效访谈包含主题、倾听、追问和整理。追问应建立在对方刚刚说出的信息上。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp04"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp01",
@@ -9406,7 +9414,8 @@
       "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
       "explanation": "梳理名著要看人物关系、事件顺序和因果，不是只记住人物名字。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp01"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp01",
@@ -9446,7 +9455,8 @@
       "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
       "explanation": "梳理名著要看人物关系、事件顺序和因果，不是只记住人物名字。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp01"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp02",
@@ -9486,7 +9496,8 @@
       "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
       "explanation": "人物形象来自多个细节；把语言、动作和关键事件放在一起分析更准确。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp02"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp02",
@@ -9526,7 +9537,8 @@
       "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
       "explanation": "人物形象来自多个细节；把语言、动作和关键事件放在一起分析更准确。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp02"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp03",
@@ -9566,7 +9578,8 @@
       "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
       "explanation": "古典白话词义要结合语境理解；复述时保留主要人物、行动和结果，不必逐字翻译。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp03"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp03",
@@ -9606,7 +9619,8 @@
       "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
       "explanation": "古典白话词义要结合语境理解；复述时保留主要人物、行动和结果，不必逐字翻译。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp03"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp04",
@@ -9646,7 +9660,8 @@
       "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
       "explanation": "读后感需要观点和文本证据。情节要能证明观点，而不是简单复述全文。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp04"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp04",
@@ -9686,7 +9701,8 @@
       "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
       "explanation": "读后感需要观点和文本证据。情节要能证明观点，而不是简单复述全文。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp04"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp05",
@@ -9726,7 +9742,8 @@
       "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
       "explanation": "改编不是照搬原文，而是把叙述转成可听见的台词和可看见的动作。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp05"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp05",
@@ -9766,7 +9783,8 @@
       "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
       "explanation": "改编不是照搬原文，而是把叙述转成可听见的台词和可看见的动作。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp05"
     },
     {
       "id": "ch6-boss-basic-ma5-u9-kp01",
@@ -9799,7 +9817,8 @@
       "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
       "explanation": "观察组合体要把三个方向的信息合起来，任何一个视图都不能单独表示完整立体。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u9-kp01"
     },
     {
       "id": "ch6-boss-advanced-ma5-u9-kp01",
@@ -9832,7 +9851,8 @@
       "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
       "explanation": "正面和左面主要提供高度与侧向轮廓；上面视图能补充底面位置分布。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u9-kp01"
     },
     {
       "id": "ch6-boss-basic-ma5-u9-kp02",
@@ -9865,7 +9885,8 @@
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
       "explanation": "还原立体要同时满足占位和高度，不能只满足其中一个视图。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u9-kp02"
     },
     {
       "id": "ch6-boss-advanced-ma5-u9-kp02",
@@ -9898,7 +9919,8 @@
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
       "explanation": "三个视图必须同时满足：第一列最高1层、第二列最高2层；第一行最高2层、第二行最高1层；俯视图还要求三个指定位置都有方块。只有第一种摆法符合全部条件。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u9-kp02"
     },
     {
       "id": "ch6-boss-basic-ma5-u9-kp03",
@@ -9931,7 +9953,8 @@
       "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
       "explanation": "多个视图可能仍不足以唯一确定立体，需要补充占位或其他方向的信息。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u9-kp03"
     },
     {
       "id": "ch6-boss-advanced-ma5-u9-kp03",
@@ -9964,7 +9987,8 @@
       "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
       "explanation": "不同的立体可能具有相同的正面和左面投影；上面视图或逐格占位记录能提供额外信息。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u9-kp03"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp01",
@@ -9983,7 +10007,8 @@
       "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
       "explanation": "18的正因数去重后共有6个。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp01"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp01",
@@ -10002,7 +10027,8 @@
       "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
       "explanation": "20的正因数去重后共有6个。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp01"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp02",
@@ -10035,7 +10061,8 @@
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
       "explanation": "同时被2和5整除的整数，个位必须是0。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp02"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp02",
@@ -10068,7 +10095,8 @@
       "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
       "explanation": "同时被2和5整除的整数，个位必须是0。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp02"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp03",
@@ -10101,7 +10129,8 @@
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
       "explanation": "246的数位和为12，能被3整除，因此原数能被3整除。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp03"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp03",
@@ -10134,7 +10163,8 @@
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
       "explanation": "352的数位和为10，不能被3整除，因此原数不能被3整除。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp03"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp04",
@@ -10167,7 +10197,8 @@
       "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
       "explanation": "33还有其他因数，是合数。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp04"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp04",
@@ -10200,7 +10231,8 @@
       "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
       "explanation": "41只有1和它本身两个正因数，是质数。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp04"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp05",
@@ -10233,7 +10265,8 @@
       "hint": "用几个奇数和偶数举例，观察个位变化。",
       "explanation": "奇数加偶数仍是奇数。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp05"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp05",
@@ -10266,7 +10299,8 @@
       "hint": "用几个奇数和偶数举例，观察个位变化。",
       "explanation": "奇数可以写成2n+1。两个奇数相加为2(a+b+1)，所以和一定是偶数。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch6-boss"
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp05"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp01",
@@ -21840,6 +21874,1244 @@
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch5-boss",
       "templateId": "ch5-boss-basic-zh5-u8-kp04"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp01-v2",
+      "objectiveId": "zh5-u9-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u9-kp01",
+      "contextText": "冬日短诗写道：“冰面映着晴光，木枝轻点，叮咚声落进小巷。”",
+      "prompt": "结合诗句，解释“轻点”和“叮咚”带来的画面与声音，并说说你想象中的场景。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "找出注释或关键词句所提示的意思"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句怎样帮助你想象画面"
+          },
+          {
+            "id": "structure",
+            "label": "按观察顺序表达画面，内容连贯"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言表达，不只抄写诗句"
+          }
+        ],
+        "exemplar": "先解释“轻点”“叮咚”的意思，再写出人物动作、冰面和声音构成的画面，最后说明最有画面感的词。"
+      },
+      "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp01"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp01-v2",
+      "objectiveId": "zh5-u9-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u9-kp01",
+      "contextText": "一段童谣写道：“雪粒落在瓦上，孩子踏雪寻梅，笑声惊起檐下麻雀。”",
+      "prompt": "找出表现动作和声音的词语，说明它们怎样帮助你想象冬日场景。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "找出注释或关键词句所提示的意思"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句怎样帮助你想象画面"
+          },
+          {
+            "id": "structure",
+            "label": "按观察顺序表达画面，内容连贯"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言表达，不只抄写诗句"
+          }
+        ],
+        "exemplar": "找出“踏雪”“寻梅”“笑声”“惊起”等词，说明人物活动、环境和声音怎样连成画面。"
+      },
+      "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp01"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp02-v2",
+      "objectiveId": "zh5-u9-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u9-kp02",
+      "contextText": "回忆片段写一个孩子把小木船放进池塘，蹲在岸边追着水纹观察。",
+      "prompt": "从人物动作和周围场景中找出至少两处细节，解释它们怎样表现童年的好奇与快乐。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出具体的动作、语言或场景细节"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样表现人物心情或童年情趣"
+          },
+          {
+            "id": "structure",
+            "label": "把细节与情感联系起来，表达有条理"
+          },
+          {
+            "id": "independence",
+            "label": "结合材料表达自己的理解"
+          }
+        ],
+        "exemplar": "先指出蹲下观察、追随水纹等细节，再联系池塘场景解释人物的好奇和快乐。"
+      },
+      "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp02"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp02-v2",
+      "objectiveId": "zh5-u9-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u9-kp02",
+      "contextText": "一个孩子在雨后收集不同形状的落叶，还把最完整的一片夹进书里送给朋友。",
+      "prompt": "判断这段回忆表现了怎样的童年情趣，并用具体行为说明理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出具体的动作、语言或场景细节"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样表现人物心情或童年情趣"
+          },
+          {
+            "id": "structure",
+            "label": "把细节与情感联系起来，表达有条理"
+          },
+          {
+            "id": "independence",
+            "label": "结合材料表达自己的理解"
+          }
+        ],
+        "exemplar": "结合收集落叶、挑选和赠送等行为，说明人物的观察兴趣与分享心情。"
+      },
+      "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp02"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp03-v2",
+      "objectiveId": "zh5-u9-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u9-kp03",
+      "contextText": "你第一次独自整理书桌，起初把书本随手堆放，后来学会按用途分类并坚持整理。",
+      "prompt": "写一段自己的成长经历，交代起因、关键过程和心情变化，突出一个表现变化的细节。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选择一个真实、具体的成长事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "写出关键动作、对话或心情变化"
+          },
+          {
+            "id": "structure",
+            "label": "按起因、经过和变化组织内容"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的经历和语言表达真情实感"
+          }
+        ],
+        "exemplar": "先交代第一次独立整理的起因，再写从杂乱到分类整理的过程，最后写坚持后的感受。"
+      },
+      "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp03"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp03-v2",
+      "objectiveId": "zh5-u9-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u9-kp03",
+      "contextText": "你曾经害怕在大家面前发言，后来主动报名介绍小组作品。",
+      "prompt": "写出这次经历中让你发生变化的关键动作或一句话，并说明你现在的认识。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选择一个真实、具体的成长事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "写出关键动作、对话或心情变化"
+          },
+          {
+            "id": "structure",
+            "label": "按起因、经过和变化组织内容"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的经历和语言表达真情实感"
+          }
+        ],
+        "exemplar": "写清害怕发言的原因、决定上台的动作或话语，以及完成介绍后的心情和认识。"
+      },
+      "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp03"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp04-v2",
+      "objectiveId": "zh5-u9-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u9-kp04",
+      "contextText": "你要采访祖父母，了解他们小时候最常玩的户外游戏。",
+      "prompt": "设计三个由浅入深的访谈问题，并说明如何倾听、追问和整理回答。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "问题紧扣访谈主题且由浅入深"
+          },
+          {
+            "id": "reasoning",
+            "label": "追问能回应对方刚才提供的信息"
+          },
+          {
+            "id": "structure",
+            "label": "体现尊重、倾听并准确整理回答"
+          },
+          {
+            "id": "independence",
+            "label": "问题和整理内容清楚、完整"
+          }
+        ],
+        "exemplar": "先问游戏名称和时间，再追问规则或难忘细节，最后询问感受；记录时保留受访者原意。"
+      },
+      "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u9-kp04"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp04-v2",
+      "objectiveId": "zh5-u9-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u9-kp04",
+      "contextText": "采访对象提到小时候曾搬家，谈到离开老朋友时停顿了一会儿。",
+      "prompt": "你会怎样尊重对方感受并继续访谈？写出一个合适的追问，并说明如何整理这段回答。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "问题紧扣访谈主题且由浅入深"
+          },
+          {
+            "id": "reasoning",
+            "label": "追问能回应对方刚才提供的信息"
+          },
+          {
+            "id": "structure",
+            "label": "体现尊重、倾听并准确整理回答"
+          },
+          {
+            "id": "independence",
+            "label": "问题和整理内容清楚、完整"
+          }
+        ],
+        "exemplar": "先回应并尊重对方是否愿意继续，再用开放式问题邀请补充；整理时准确保留对方表达。"
+      },
+      "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u9-kp04"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp01-v2",
+      "objectiveId": "zh5-u10-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u10-kp01",
+      "contextText": "故事梗概：守林人发现小路被堵，先寻找工具，再请邻居帮忙，最后恢复了通行。",
+      "prompt": "按顺序整理人物和事件，并说明“发现道路堵塞”怎样引出后续行动和结果。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确指出主要人物与关键事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明事件之间的先后和因果联系"
+          },
+          {
+            "id": "structure",
+            "label": "用关系图或有序叙述呈现故事"
+          },
+          {
+            "id": "independence",
+            "label": "区分材料事实与自己的推测"
+          }
+        ],
+        "exemplar": "列出发现堵塞、寻找工具、邀请邻居、恢复通行等事件，再用因为—所以说明因果。"
+      },
+      "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp01"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp01-v2",
+      "objectiveId": "zh5-u10-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u10-kp01",
+      "contextText": "一段故事摘要被打乱：村民找到钥匙、仓库打开、有人发现地图、大家决定寻找旧井。",
+      "prompt": "判断哪些事件有先后依赖关系，并用因果关系解释故事怎样推进。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确指出主要人物与关键事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明事件之间的先后和因果联系"
+          },
+          {
+            "id": "structure",
+            "label": "用关系图或有序叙述呈现故事"
+          },
+          {
+            "id": "independence",
+            "label": "区分材料事实与自己的推测"
+          }
+        ],
+        "exemplar": "先判断找到钥匙与打开仓库的先后，再说明地图如何引出寻找旧井的决定。"
+      },
+      "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp01"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp02-v2",
+      "objectiveId": "zh5-u10-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u10-kp02",
+      "contextText": "故事中的小队长先听完每个人的意见，再把任务分成几组并主动承担最难的一项。",
+      "prompt": "从他的语言或动作中选取至少两处细节，分析这些细节体现了怎样的性格。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出人物有代表性的语言或动作"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样体现人物性格或选择"
+          },
+          {
+            "id": "structure",
+            "label": "结合关键事件形成完整判断"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言说明，不只贴标签"
+          }
+        ],
+        "exemplar": "引用听取意见、分配任务和主动承担困难等细节，联系具体处境说明人物特点。"
+      },
+      "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp02"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp02-v2",
+      "objectiveId": "zh5-u10-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u10-kp02",
+      "contextText": "一位角色面对误会没有立即争辩，而是找到相关记录，再向大家解释事情经过。",
+      "prompt": "结合人物行动和说话方式，判断他的性格特点，并说明证据如何支持你的判断。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出人物有代表性的语言或动作"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样体现人物性格或选择"
+          },
+          {
+            "id": "structure",
+            "label": "结合关键事件形成完整判断"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言说明，不只贴标签"
+          }
+        ],
+        "exemplar": "指出先查记录、再解释的行动，分析其冷静、负责或重视事实的特点。"
+      },
+      "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp02"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp03-v2",
+      "objectiveId": "zh5-u10-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u10-kp03",
+      "contextText": "古典故事写道：“店家将行囊收拾停当，天明便上路。”",
+      "prompt": "结合上下文解释“收拾停当”，再用三到四句话复述人物接下来做了什么。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "结合上下文或注释解释关键词句"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句在当前情节中的意思"
+          },
+          {
+            "id": "structure",
+            "label": "按事件顺序复述主要内容"
+          },
+          {
+            "id": "independence",
+            "label": "表达连贯，避免照搬原文"
+          }
+        ],
+        "exemplar": "说明“收拾停当”是整理妥当，再按人物、准备、出发和结果的顺序复述。"
+      },
+      "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp03"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp03-v2",
+      "objectiveId": "zh5-u10-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u10-kp03",
+      "contextText": "故事中写“众人闻言，面面相觑，半晌无语”，后文有人提出新的办法。",
+      "prompt": "结合人物反应推断“面面相觑”的意思，并连贯复述这一段事件。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "结合上下文或注释解释关键词句"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句在当前情节中的意思"
+          },
+          {
+            "id": "structure",
+            "label": "按事件顺序复述主要内容"
+          },
+          {
+            "id": "independence",
+            "label": "表达连贯，避免照搬原文"
+          }
+        ],
+        "exemplar": "根据众人互相看着、暂时不说话的反应解释词义，再按事件顺序复述后续行动。"
+      },
+      "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp03"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp04-v2",
+      "objectiveId": "zh5-u10-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u10-kp04",
+      "contextText": "读完故事后，你认为主人公在遇到困难时愿意承担责任，这一点值得学习。",
+      "prompt": "写一段读后感，明确表达观点，并用至少两个具体情节支持观点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "清楚表达自己的阅读观点或感受"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取具体情节作为支持理由"
+          },
+          {
+            "id": "structure",
+            "label": "解释情节与观点之间的联系"
+          },
+          {
+            "id": "independence",
+            "label": "表达有条理，尊重文本事实"
+          }
+        ],
+        "exemplar": "先提出主人公值得学习的品质，再选取两个相关情节，解释它们怎样证明观点。"
+      },
+      "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp04"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp04-v2",
+      "objectiveId": "zh5-u10-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u10-kp04",
+      "contextText": "有读者认为故事中的配角虽然胆小，却在关键时刻做出了勇敢选择。",
+      "prompt": "你是否赞同这一看法？写出自己的观点，并用文本中的具体情节说明理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "清楚表达自己的阅读观点或感受"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取具体情节作为支持理由"
+          },
+          {
+            "id": "structure",
+            "label": "解释情节与观点之间的联系"
+          },
+          {
+            "id": "independence",
+            "label": "表达有条理，尊重文本事实"
+          }
+        ],
+        "exemplar": "明确赞同或部分赞同，再引用关键时刻的语言和行动，说明它们如何支持判断。"
+      },
+      "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp04"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp05-v2",
+      "objectiveId": "zh5-u10-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-zh5-u10-kp05",
+      "contextText": "把一段两位伙伴寻找走失小狗的故事改编成短剧，结尾是他们在公园找到小狗。",
+      "prompt": "设计短剧片段，分配两个角色，写出简洁台词和至少两个舞台动作。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "保留原故事的关键人物和事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "台词符合人物身份与情境"
+          },
+          {
+            "id": "structure",
+            "label": "舞台动作能帮助观众理解情节"
+          },
+          {
+            "id": "independence",
+            "label": "分工明确，改编有创意且不歪曲原意"
+          }
+        ],
+        "exemplar": "交代场景和角色目标，用对话呈现寻找过程，并用动作提示表现发现小狗时的反应。"
+      },
+      "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-zh5-u10-kp05"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp05-v2",
+      "objectiveId": "zh5-u10-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-zh5-u10-kp05",
+      "contextText": "同一段误会故事要改编成轻松幽默的短剧，人物最后互相理解。",
+      "prompt": "通过台词、停顿和动作表现幽默效果，写出至少两句台词和两个舞台提示。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "保留原故事的关键人物和事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "台词符合人物身份与情境"
+          },
+          {
+            "id": "structure",
+            "label": "舞台动作能帮助观众理解情节"
+          },
+          {
+            "id": "independence",
+            "label": "分工明确，改编有创意且不歪曲原意"
+          }
+        ],
+        "exemplar": "用误解产生的对话制造轻松效果，再通过停顿、表情和动作表现人物理解后的变化。"
+      },
+      "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-zh5-u10-kp05"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u9-kp01-v2",
+      "objectiveId": "ma5-u9-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u9-kp01",
+      "contextText": "一个积木模型的正面视图显示三列高度为1、3、2，左视图显示前后两排最高分别为3层和2层。",
+      "prompt": "若要确认底层每个格子是否放有积木，还需要哪种视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "俯视图，显示底面每个位置的占位情况"
+        },
+        {
+          "id": "b",
+          "label": "只重复看正面视图"
+        },
+        {
+          "id": "c",
+          "label": "只看模型的颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
+      "explanation": "正面和左面提供高度与侧面轮廓，俯视图补充底面各位置是否占位的信息。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u9-kp01"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u9-kp01-v2",
+      "objectiveId": "ma5-u9-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u9-kp01",
+      "contextText": "雕塑由小方块搭成，已经有正面和右面照片，但无法确定底层的格子分布。",
+      "prompt": "补充哪种观察记录最能解决这个问题？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "再拍一张正面照片"
+        },
+        {
+          "id": "b",
+          "label": "记录方块的颜色数量"
+        },
+        {
+          "id": "c",
+          "label": "从上方拍摄的俯视图"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
+      "explanation": "俯视图直接显示底面各格子的占位，能补足正面和右面视图没有提供的信息。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u9-kp01"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u9-kp02-v2",
+      "objectiveId": "ma5-u9-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u9-kp02",
+      "contextText": "俯视图显示三格呈L形占位：左上、右上和左下；正视图显示左列最高2层、右列最高1层。",
+      "prompt": "哪种搭建方式同时符合占位和正视图高度？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "左上1层、右上2层、左下1层"
+        },
+        {
+          "id": "b",
+          "label": "左上1层、右上1层、左下2层"
+        },
+        {
+          "id": "c",
+          "label": "左上2层、右上1层、左下1层"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
+      "explanation": "俯视图确定三个占位格，正视图要求左列最高2层、右列最高1层，因此左上2层、右上1层、左下1层符合条件。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u9-kp02"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u9-kp02-v2",
+      "objectiveId": "ma5-u9-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u9-kp02",
+      "contextText": "俯视图显示前排两格、后排右侧一格有方块；正视图要求左列最高1层、右列最高2层。",
+      "prompt": "哪种摆法符合两张视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "前左2层、前右1层、后右1层"
+        },
+        {
+          "id": "b",
+          "label": "前左1层、前右2层、后右1层"
+        },
+        {
+          "id": "c",
+          "label": "前左1层、前右1层、后右2层"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
+      "explanation": "前排左格对应左列高度1层，前排右格和后排右格使右列最高2层，符合俯视图与正视图。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u9-kp02"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u9-kp03-v2",
+      "objectiveId": "ma5-u9-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u9-kp03",
+      "contextText": "两个不同的积木模型正面和右面轮廓相同，但底面占位可能不同。",
+      "prompt": "要判断两个模型是否相同，最有价值的补充信息是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "再次测量正面总高度"
+        },
+        {
+          "id": "b",
+          "label": "俯视图或逐格记录底面占位"
+        },
+        {
+          "id": "c",
+          "label": "只比较积木颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
+      "explanation": "相同的正面和右面轮廓不一定对应唯一模型，俯视图能显示底面占位差异。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u9-kp03"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u9-kp03-v2",
+      "objectiveId": "ma5-u9-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u9-kp03",
+      "contextText": "两座模型的正面和左面投影相同，工程师怀疑内部方块位置不同。",
+      "prompt": "哪项证据最有助于区分它们？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "从上方观察并记录每格占位"
+        },
+        {
+          "id": "b",
+          "label": "只记录总方块数量"
+        },
+        {
+          "id": "c",
+          "label": "重新绘制相同的正面视图"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
+      "explanation": "俯视图提供新的平面位置证据，能区分外侧投影相同但内部占位不同的模型。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u9-kp03"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp01-v2",
+      "objectiveId": "ma5-u10-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u10-kp01",
+      "contextText": "门锁需要输入一个数的正因数个数。这个数是24。",
+      "prompt": "24一共有多少个正因数？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
+      "explanation": "24的正因数有1、2、3、4、6、8、12、24，共8个。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp01"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp01-v2",
+      "objectiveId": "ma5-u10-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u10-kp01",
+      "contextText": "档案编号28需要统计它的全部正因数。",
+      "prompt": "28一共有多少个正因数？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
+      "explanation": "28的正因数有1、2、4、7、14、28，共6个。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp01"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp02-v2",
+      "objectiveId": "ma5-u10-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u10-kp02",
+      "contextText": "编号640要同时通过“能被2整除”和“能被5整除”两项检查。",
+      "prompt": "根据个位数字，哪项判断正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只能被2整除，因为个位是偶数"
+        },
+        {
+          "id": "b",
+          "label": "能同时被2和5整除，因为个位是0"
+        },
+        {
+          "id": "c",
+          "label": "只能被5整除，因为个位不是0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
+      "explanation": "个位是0的整数既能被2整除，也能被5整除。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp02"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp02-v2",
+      "objectiveId": "ma5-u10-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u10-kp02",
+      "contextText": "编号738需要同时满足被2和5整除。",
+      "prompt": "它是否满足条件？为什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不满足，个位是8，不是0"
+        },
+        {
+          "id": "b",
+          "label": "满足，因为个位是偶数"
+        },
+        {
+          "id": "c",
+          "label": "满足，因为各位数字和是18"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
+      "explanation": "同时被2和5整除的整数个位必须是0；738个位是8，因此不满足。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp02"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp03-v2",
+      "objectiveId": "ma5-u10-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u10-kp03",
+      "contextText": "数码锁编号417的各位数字之和为4+1+7=12。",
+      "prompt": "417能被3整除吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "能，因为各位数字之和12能被3整除"
+        },
+        {
+          "id": "b",
+          "label": "不能，因为个位是7"
+        },
+        {
+          "id": "c",
+          "label": "不能，因为百位是4"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
+      "explanation": "判断一个整数能否被3整除，可以看各位数字之和；12能被3整除，所以417能被3整除。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp03"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp03-v2",
+      "objectiveId": "ma5-u10-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u10-kp03",
+      "contextText": "编号524的各位数字之和为5+2+4=11。",
+      "prompt": "524能被3整除吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "能，因为个位是4"
+        },
+        {
+          "id": "b",
+          "label": "能，因为百位是5"
+        },
+        {
+          "id": "c",
+          "label": "不能，因为11不能被3整除"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
+      "explanation": "各位数字之和11不能被3整除，所以524不能被3整除。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp03"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp04-v2",
+      "objectiveId": "ma5-u10-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u10-kp04",
+      "contextText": "数字51除了1和51本身，还可以被3整除。",
+      "prompt": "51属于质数还是合数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "质数，因为它是奇数"
+        },
+        {
+          "id": "b",
+          "label": "质数，因为它大于50"
+        },
+        {
+          "id": "c",
+          "label": "合数，因为它还有3和17等其他因数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
+      "explanation": "51=3×17，除了1和51还有其他正因数，因此是合数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp04"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp04-v2",
+      "objectiveId": "ma5-u10-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u10-kp04",
+      "contextText": "数字53只能被1和53整除，没有其他正因数。",
+      "prompt": "53属于哪一类数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "合数，因为它是奇数"
+        },
+        {
+          "id": "b",
+          "label": "质数，因为它只有1和本身两个正因数"
+        },
+        {
+          "id": "c",
+          "label": "合数，因为它大于50"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
+      "explanation": "53只有1和53两个正因数，因此是质数。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp04"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp05-v2",
+      "objectiveId": "ma5-u10-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "archive-sentinel-basic-v2-ma5-u10-kp05",
+      "contextText": "研究员把两个奇数相加，例如9+13。",
+      "prompt": "两个奇数相加，结果一定是什么数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "奇数"
+        },
+        {
+          "id": "b",
+          "label": "偶数"
+        },
+        {
+          "id": "c",
+          "label": "无法确定"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用几个奇数和偶数举例，观察个位变化。",
+      "explanation": "奇数可写成2a+1和2b+1，相加得到2(a+b+1)，一定是偶数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-basic-ma5-u10-kp05"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp05-v2",
+      "objectiveId": "ma5-u10-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "archive-sentinel-advanced-v2-ma5-u10-kp05",
+      "contextText": "仓库记录把一个偶数和一个奇数相加，例如12+7。",
+      "prompt": "一个偶数加一个奇数，结果一定是什么数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "奇数"
+        },
+        {
+          "id": "b",
+          "label": "偶数"
+        },
+        {
+          "id": "c",
+          "label": "无法确定"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用几个奇数和偶数举例，观察个位变化。",
+      "explanation": "偶数是2a，奇数是2b+1，相加得到2(a+b)+1，一定是奇数。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss",
+      "templateId": "ch6-boss-advanced-ma5-u10-kp05"
     }
   ]
 }
