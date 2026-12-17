@@ -109,6 +109,7 @@ describe("learner profile progress", () => {
   });
 
   it("persists the active Boss question deadline in the learner profile", () => {
+    useProfiles.setState({ profiles: [{ ...baseProfile, campaignProgress: { ...initialCampaignProgress, completedQuestIds: CH1_QUEST_IDS } }], activeProfileId: baseProfile.id });
     useProfiles.getState().startBoss("ch1-bridge-guardian");
     const deadline = Date.now() + 12_000;
     useProfiles.getState().setBattleQuestionTimer("question-1", deadline);
