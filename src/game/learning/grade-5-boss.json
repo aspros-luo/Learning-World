@@ -18993,6 +18993,772 @@
       },
       "hint": "We 后用 need；two 后面的可数名词用复数。",
       "explanation": "They need some water. 中 They 搭配 need，some water 表示一些水。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp01-variant-2",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-smart-gate-v2",
+      "contextText": "城市智能闸门会读取通行卡；验证通过后，控制器才会打开闸门并记录通行时间。",
+      "prompt": "哪项信息最能说明闸门的关键工作原理？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "闸门外壳采用银色涂层"
+        },
+        {
+          "id": "b",
+          "label": "读取通行卡并验证通过后，控制器打开闸门并记录时间"
+        },
+        {
+          "id": "c",
+          "label": "闸门安装在广场北侧"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "优先选择能说明结构、功能和工作条件的信息。",
+      "explanation": "通行卡读取、身份验证和开闸记录构成闸门的关键工作过程。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp01-variant-2",
+      "objectiveId": "zh5-u5-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-water-filter-v2",
+      "contextText": "展馆介绍净水设备：原水进入过滤层去除杂质，再经过消毒，最后进入清水箱供使用。",
+      "prompt": "介绍设备特点时，最应该突出哪组信息？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "设备摆放在展厅的哪个角落"
+        },
+        {
+          "id": "b",
+          "label": "过滤、消毒、储存的完整处理流程"
+        },
+        {
+          "id": "c",
+          "label": "清水箱的外观颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "关键特征要能解释系统做什么，以及各部分怎样共同工作。",
+      "explanation": "过滤、消毒和储存构成净水设备的完整功能链。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp02-variant-2",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-bridge-sign-v2",
+      "contextText": "说明牌写着：新步行桥长42米，比旧桥长12米。",
+      "prompt": "这句话主要使用了哪两种说明方法？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "打比方和拟人"
+        },
+        {
+          "id": "b",
+          "label": "举例子和分类别"
+        },
+        {
+          "id": "c",
+          "label": "列数字和作比较"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "找出具体数字，再看是否把新塔和旧塔放在一起比较。",
+      "explanation": "42米是列数字，“比旧桥长12米”是作比较。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp02-variant-2",
+      "objectiveId": "zh5-u5-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-tunnel-v2",
+      "contextText": "介绍地下通道时，说明牌写道：“弯曲的通道像一条盘卧的长龙，连接着广场和车站。”",
+      "prompt": "这句话中打比方有什么作用？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "帮助读者想象通道弯曲延伸的形态和走向"
+        },
+        {
+          "id": "b",
+          "label": "准确说明通道的实际长度"
+        },
+        {
+          "id": "c",
+          "label": "证明通道比其他道路更安全"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比喻帮助读者形成形象认识，但不能代替准确数据。",
+      "explanation": "把通道比作盘卧的长龙，能帮助读者形成形象的空间想象。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp03-variant-2",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-garden-height-v2",
+      "contextText": "测量记录显示：花园入口的石柱高约3.8米，底座宽约0.9米。",
+      "prompt": "哪种说法最准确，没有夸大资料没有说明的内容？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "石柱高约3.8米，底座宽约0.9米"
+        },
+        {
+          "id": "b",
+          "label": "石柱是全城最高、最坚固的建筑"
+        },
+        {
+          "id": "c",
+          "label": "石柱以后绝不会发生变化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "测量结果带有估测性质时，保留“约”等限制词。",
+      "explanation": "“约”保留测量估计的准确程度，没有添加未经证实的判断。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp03-variant-2",
+      "objectiveId": "zh5-u5-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-solar-v2",
+      "contextText": "技术资料说明：新型玻璃可减少约15%的热量进入室内，实际效果会受朝向、天气和安装方式影响。",
+      "prompt": "哪项转述最忠实于资料？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这种玻璃能阻挡所有热量进入室内"
+        },
+        {
+          "id": "b",
+          "label": "安装后室内永远不需要空调"
+        },
+        {
+          "id": "c",
+          "label": "这种玻璃可减少部分热量进入，实际效果还受多种条件影响"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "准确说明既要讲清作用，也要保留条件和边界。",
+      "explanation": "资料说明的是减少部分热量，并明确指出效果受朝向、天气和安装方式影响。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u5-kp04-variant-2",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-wind-power-v2",
+      "contextText": "工程师介绍风力发电：风推动叶片转动，带动发电机工作，电能再输送到电网。",
+      "prompt": "哪种顺序最适合说明风力发电过程？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先说电网颜色，再跳到叶片，最后提发电机"
+        },
+        {
+          "id": "b",
+          "label": "按风推动叶片、发电机工作、电能输送的顺序介绍"
+        },
+        {
+          "id": "c",
+          "label": "只说风力发电很环保，不介绍过程"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "按照设备实际工作的先后顺序组织内容。",
+      "explanation": "按能量转化和传递的先后顺序说明，过程清楚连贯。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u5-kp04-variant-2",
+      "objectiveId": "zh5-u5-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-greenhouse-v2",
+      "contextText": "温室自动通风系统先测量室温，再与设定温度比较，超过设定值时启动风扇。",
+      "prompt": "说明系统工作过程时，哪种组织顺序最清楚？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先介绍风扇颜色，再随意提到传感器"
+        },
+        {
+          "id": "b",
+          "label": "测量温度—比较设定值—启动风扇"
+        },
+        {
+          "id": "c",
+          "label": "只列出设备名称，不说明先后关系"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住系统的因果链，按信息产生到行动执行的顺序组织。",
+      "explanation": "检测、判断、执行按实际工作流程排列，能清楚解释系统如何运行。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp01-variant-2",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-organized-builder-v2",
+      "contextText": "居民回忆：工程师把不同规格的零件分类装箱，贴上标签，还提前画好维修步骤图交给助手。",
+      "prompt": "哪项人物评价有具体行动作为依据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "工程师不愿意让别人参与工作"
+        },
+        {
+          "id": "b",
+          "label": "工程师做事有条理，也会帮助助手做好准备"
+        },
+        {
+          "id": "c",
+          "label": "工程师只关心零件外观"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "从人物做了什么、为什么做这些事来体会情感。",
+      "explanation": "分类、贴标签和绘制步骤图体现了工程师做事有条理并愿意协助他人。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp01-variant-2",
+      "objectiveId": "zh5-u6-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-family-care-v2",
+      "contextText": "社区故事中，叔叔没有直接说担心侄子，却每天检查自行车刹车，并在雨天准备好雨衣。",
+      "prompt": "这些细节最能体现什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "叔叔不愿意和侄子交流"
+        },
+        {
+          "id": "b",
+          "label": "叔叔忘记了天气变化"
+        },
+        {
+          "id": "c",
+          "label": "叔叔通过日常行动表达关心"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "情感有时藏在动作和物品安排中，不一定直接说出来。",
+      "explanation": "检查刹车和准备雨衣都是具体行动，表现了对侄子的关心。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp02-variant-2",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-family-letters-v2",
+      "contextText": "两封家信分别写父亲陪孩子做科学实验、母亲每天整理孩子的画作。",
+      "prompt": "怎样理解这两种亲情表达更恰当？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只有陪孩子做实验才算关爱"
+        },
+        {
+          "id": "b",
+          "label": "整理画作与关爱完全无关"
+        },
+        {
+          "id": "c",
+          "label": "不同家人会用不同方式表达关爱"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "不要只看表达形式，要联系行动背后的用意。",
+      "explanation": "陪伴探索和珍藏作品都是表达关爱的方式，不能只用一种形式判断亲情。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp02-variant-2",
+      "objectiveId": "zh5-u6-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-family-support-v2",
+      "contextText": "一位家长常用语言鼓励孩子，另一位家长不常说鼓励的话，却会陪孩子练习并一起总结。",
+      "prompt": "哪项判断尊重了不同的亲情表达方式？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两位家长的表达方式不同，但都可能支持孩子成长"
+        },
+        {
+          "id": "b",
+          "label": "只有经常说鼓励的话才是真正关心"
+        },
+        {
+          "id": "c",
+          "label": "陪伴练习说明家长不信任孩子"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "结合具体行动理解情感，不要用单一标准判断。",
+      "explanation": "语言鼓励和实际陪伴都可能表达支持，应该结合具体行动理解。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp03-variant-2",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-story-compare-v2",
+      "contextText": "甲文写爷爷修理旧收音机，乙文写姐姐帮弟弟整理书架。两篇都表达关爱，但细节不同。",
+      "prompt": "哪种比较笔记最有价值？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "甲文侧重动手修理，乙文侧重整理陪伴，两者都表现关爱"
+        },
+        {
+          "id": "b",
+          "label": "甲文有两段，乙文有三段"
+        },
+        {
+          "id": "c",
+          "label": "甲文标题比乙文标题长"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较文本时，关注表达方式和共同情感，而不只是外在形式。",
+      "explanation": "比较人物行动和表达方式，才能抓住两篇文章的共同点与差异。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp03-variant-2",
+      "objectiveId": "zh5-u6-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-support-compare-v2",
+      "contextText": "两位学生讲述家人支持兴趣学习的经历：一位得到家人鼓励，一位得到家人一起制定练习计划的帮助。",
+      "prompt": "怎样组织比较段落，才能既保留经历又得出结论？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只写自己最喜欢的一段"
+        },
+        {
+          "id": "b",
+          "label": "先分别概括各自细节，再比较共同点和差异"
+        },
+        {
+          "id": "c",
+          "label": "把两人的经历合并成一个故事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先分清材料属于谁，再归纳相同点和不同点。",
+      "explanation": "先呈现各自事实，再比较共同点和差异，结论才有依据。"
+    },
+    {
+      "id": "ch3-boss-basic-zh5-u6-kp04-variant-2",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-reading-choice-v2",
+      "contextText": "班级要决定是否开展周末阅读活动，孩子希望自己提出书单，家长担心时间安排。",
+      "prompt": "哪种表达既说明观点，也给出合理理由？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "家长应该替孩子决定，孩子不需要表达意见"
+        },
+        {
+          "id": "b",
+          "label": "我认为孩子可以先提出书单，再和家长一起安排时间，因为这样既尊重兴趣，也能照顾实际情况"
+        },
+        {
+          "id": "c",
+          "label": "孩子应该决定所有事情，家长不用参与"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先说清观点，再给出尊重孩子想法和考虑实际情况的理由。",
+      "explanation": "观点明确，并用尊重兴趣和安排时间的理由支撑，表达更完整。"
+    },
+    {
+      "id": "ch3-boss-advanced-zh5-u6-kp04-variant-2",
+      "objectiveId": "zh5-u6-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-reading-plan-v2",
+      "contextText": "孩子想参加社区阅读活动，家长担心路程安全，孩子提出同行伙伴、路线和联系计划。",
+      "prompt": "哪种回应最能体现倾听并有依据地表达？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "我不管，反正我要去"
+        },
+        {
+          "id": "b",
+          "label": "你们不懂，不用再说"
+        },
+        {
+          "id": "c",
+          "label": "我理解你担心安全。我想参加，可以确认路线、约定联系时间并邀请同伴同行，你觉得还要补充什么？"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先回应家长真正担心的问题，再提出具体计划并邀请继续讨论。",
+      "explanation": "回应先承认对方担忧，再提出具体依据和协商空间，体现了倾听与理性表达。"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp01-variant-2",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-roof-panel-v2",
+      "contextText": "一块平行四边形遮阳板底边长12.5米，对应的高是4.2米。",
+      "prompt": "遮阳板的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          52.5
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "平行四边形面积等于底乘对应的高。",
+      "explanation": "12.5×4.2=52.5（平方米）。"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp01-variant-2",
+      "objectiveId": "ma5-u6-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-solar-array-v2",
+      "contextText": "中继站安装一块平行四边形太阳能板，底边长9.6米，对应的高是3.5米。",
+      "prompt": "太阳能板的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          33.6
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "用底边长度乘对应的高。",
+      "explanation": "9.6×3.5=33.6（平方米）。"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp02-variant-2",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-triangle-lawn-v2",
+      "contextText": "公园三角形草坪的底边长10.4米，高5米。",
+      "prompt": "草坪的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          26
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "三角形面积等于底乘高再除以2。",
+      "explanation": "10.4×5÷2=26（平方米）。"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp02-variant-2",
+      "objectiveId": "ma5-u6-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-triangle-panel-v2",
+      "contextText": "一块三角形装饰板底边长14.4米，高3.5米。",
+      "prompt": "装饰板的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          25.2
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先计算底乘高，再除以2。",
+      "explanation": "14.4×3.5÷2=25.2（平方米）。"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp03-variant-2",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-trapezoid-garden-v2",
+      "contextText": "梯形花坛上底5米、下底11米、高3米。",
+      "prompt": "花坛的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "梯形面积等于上底加下底的和乘高再除以2。",
+      "explanation": "(5+11)×3÷2=24（平方米）。"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp03-variant-2",
+      "objectiveId": "ma5-u6-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-trapezoid-roof-v2",
+      "contextText": "梯形采光面上底4.8米、下底9.2米、高5米。",
+      "prompt": "采光面的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          35
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先把上底和下底相加，再乘高并除以2。",
+      "explanation": "(4.8+9.2)×5÷2=35（平方米）。"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp04-variant-2",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-composite-plaza-v2",
+      "contextText": "一块铺地区域由长8米、宽7米的长方形和底6米、高4米的三角形组成，两部分不重叠。",
+      "prompt": "铺地区域的总面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          68
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "分别计算长方形和三角形面积，再相加。",
+      "explanation": "8×7+6×4÷2=56+12=68（平方米）。"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp04-variant-2",
+      "objectiveId": "ma5-u6-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-composite-courtyard-v2",
+      "contextText": "活动区是一个15米×8米的长方形，其中要挖去一个底8米、高4米的三角形花池。",
+      "prompt": "剩余可铺设地面的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          104
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先求长方形面积，再减去三角形花池面积。",
+      "explanation": "15×8-8×4÷2=120-16=104（平方米）。"
+    },
+    {
+      "id": "ch3-boss-basic-ma5-u6-kp05-variant-2",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-grid-courtyard-v2",
+      "contextText": "一块方格图区域占有25个完整单位方格，每格边长0.6米。",
+      "prompt": "这块区域的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          9
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先求一个方格的面积，再乘方格数量。",
+      "explanation": "0.6×0.6×25=0.36×25=9（平方米）。"
+    },
+    {
+      "id": "ch3-boss-advanced-ma5-u6-kp05-variant-2",
+      "objectiveId": "ma5-u6-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-grid-garden-v2",
+      "contextText": "不规则花园在方格图上占有32个完整单位方格，每格边长0.5米。",
+      "prompt": "花园面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "单位方格面积是边长乘边长，再乘方格数。",
+      "explanation": "0.5×0.5×32=0.25×32=8（平方米）。"
+    },
+    {
+      "id": "ch3-boss-basic-en5-reading-variant-2",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "city-colossus-basic-visitor-plan-v2",
+      "contextText": "Visitor Plan\nThe Art Gallery opens at 10:00 a.m. and closes at 12:30 p.m.\nThe City Park opens at 1:00 p.m.\nMeet the guide at the South Gate at 9:45 a.m.",
+      "prompt": "Which plan matches the visitor information?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Meet at the City Park at 9:45 a.m."
+        },
+        {
+          "id": "b",
+          "label": "Visit the Art Gallery after it closes at 12:30 p.m."
+        },
+        {
+          "id": "c",
+          "label": "Meet at the South Gate at 9:45 a.m., then visit the Art Gallery."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "Check the meeting place and time first, then compare them with the museum's opening hours.",
+      "explanation": "The plan says to meet at the South Gate at 9:45 a.m.; the Art Gallery opens at 10:00 a.m."
+    },
+    {
+      "id": "ch3-boss-advanced-en5-reading-variant-2",
+      "objectiveId": "en5-reading",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "city-colossus-advanced-team-itinerary-v2",
+      "contextText": "Team Itinerary\nMeet at the North Gate at 8:40 a.m.\nBus 3 leaves at 8:55 for the History Museum, which closes at 11:45.\nThe Science Show starts at 1:20 p.m.\nThe riverside path is closed on Tuesday.",
+      "prompt": "Which plan correctly combines the meeting time, transport and activity schedule?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Meet at the riverside path on Tuesday, then take Bus 3 after the show."
+        },
+        {
+          "id": "b",
+          "label": "Meet at the North Gate at 8:40, take Bus 3 at 8:55, visit the museum before 11:45, then attend the 1:20 show."
+        },
+        {
+          "id": "c",
+          "label": "Arrive at the museum after 11:45 and expect it to remain open."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "Check all four constraints: where and when to meet, which bus to take, when the museum closes, and when the show begins.",
+      "explanation": "The correct plan follows the stated meeting time, bus departure, museum closing time and afternoon show."
     }
   ]
 }
