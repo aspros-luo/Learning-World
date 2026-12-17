@@ -7,6 +7,8 @@ import {
   WORLD_ACTIVITY_QUESTS,
   WORLD_ACTIVITY_STATIONS,
   getWorldActivityCardOrder,
+  getWorldActivityTotalCost,
+  isWorldActivityComplete,
 } from "./world-activities";
 import { INTERACTABLES } from "../../sim/world";
 
@@ -52,6 +54,19 @@ describe("chapter one world activities", () => {
         expect(requiredTotal).toBeLessThanOrEqual(activity.budget ?? 0);
       }
     }
+  });
+
+  it("checks sequence and budget interactions without granting mastery evidence", () => {
+    const sequence = WORLD_ACTIVITY_CONTENT_BY_QUEST["ch1-english-first-contact"]!;
+    expect(isWorldActivityComplete(sequence, sequence.solution!)).toBe(true);
+    expect(isWorldActivityComplete(sequence, sequence.solution!.slice(0, -1))).toBe(false);
+    expect(isWorldActivityComplete(sequence, [...sequence.solution!].reverse())).toBe(false);
+
+    const budget = WORLD_ACTIVITY_CONTENT_BY_QUEST["ch1-market-reconstruction"]!;
+    const required = budget.requiredCardIds!;
+    expect(getWorldActivityTotalCost(budget, required)).toBe(13);
+    expect(isWorldActivityComplete(budget, required)).toBe(true);
+    expect(isWorldActivityComplete(budget, [...required, "lanterns"])).toBe(false);
   });
 
   it("does not expose a station for a different quest or an ordinary NPC", () => {
