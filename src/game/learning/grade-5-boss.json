@@ -17694,15 +17694,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "先定位“古树”和“它”，再读完整句确认指代关系"
+          "label": "先定位“石门”和“它”，再读完整句确认指代关系"
         },
         {
           "id": "b",
-          "label": "只扫过所有页，不核对代词指向"
+          "label": "只看句子中的方向词，不判断指代对象"
         },
         {
           "id": "c",
-          "label": "只记住出现次数最多的词"
+          "label": "只记住句子最后一个词"
         }
       ],
       "answer": {
@@ -18892,11 +18892,11 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "把指令拆成数量、颜色、物品和地点。",
-      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。"
+      "explanation": "Put 是放置，two red flags 是两面红旗，beside the small bridge 是放在小桥旁边。"
     },
     {
       "id": "ch2-boss-advanced-en5-instruction-comprehension-variant-2",
@@ -18928,7 +18928,7 @@
         ]
       },
       "hint": "按 then 前后的顺序执行路线指令。",
-      "explanation": "先经过高松树，再在溪边左转，顺序和方向都要理解准确。"
+      "explanation": "先绕过湖，再停在石门后方。around the lake 和 behind the stone gate 分别说明路线和最终位置。"
     },
     {
       "id": "ch2-boss-basic-en5-sentence-building-variant-2",
@@ -18960,7 +18960,7 @@
         ]
       },
       "hint": "描述位置可用主语 + is + near + 地点。",
-      "explanation": "The caravan is near the old tree. 表示商队在古树附近。"
+      "explanation": "I have a map. 是正确表达，主语 I 搭配 have，单数可数名词 map 前要使用 a。"
     },
     {
       "id": "ch2-boss-advanced-en5-sentence-building-variant-2",
@@ -18988,11 +18988,11 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "We 后用 need；two 后面的可数名词用复数。",
-      "explanation": "We need two maps. 语序、主谓搭配和名词复数都正确。"
+      "explanation": "They need some water. 中 They 搭配 need，some water 表示一些水。"
     }
   ]
 }
