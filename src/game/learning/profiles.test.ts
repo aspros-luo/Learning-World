@@ -87,6 +87,9 @@ describe("learner profile progress", () => {
       completedObjectiveIds: ["ma5-u2-kp01"],
       coveredSubjects: ["math"],
       totalCorrectHits: 0,
+      playerHealth: 100,
+      lastBossId: null,
+      lastOutcome: null,
     });
 
     const defeated = normalizeBattleProgress({
@@ -94,6 +97,13 @@ describe("learner profile progress", () => {
       defeatedBossIds: ["ch1-bridge-guardian"],
     });
     expect(defeated.activeBossId).toBeNull();
+    const knockedOut = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian",
+      playerHealth: 0,
+    });
+    expect(knockedOut).toMatchObject({
+      activeBossId: null, lastBossId: "ch1-bridge-guardian", lastOutcome: "defeat", playerHealth: 0,
+    });
   });
 
   it("falls back to an existing learner when the saved active profile ID is stale", () => {
@@ -205,6 +215,19 @@ describe("learner profile progress", () => {
     expect(progress.successfulPhases).toContain("apply");
     expect(progress.verifiedPhases).not.toContain("apply");
     expect(progress.status).not.toBe("mastered");
+  });
+
+  it("records a timed-out response as an incorrect attempt without granting mastery", () => {
+    const exercise: Exercise = {
+      id: "timeout-question", objectiveId: "ma5-u2-kp01", subject: "math", phase: "apply",
+      context: "timeout-test", prompt: "Answer before time runs out.",
+      answer: { kind: "number", accepted: [42] }, hint: "Think.", explanation: "42.",
+    };
+    expect(useProfiles.getState().submit(exercise, "", undefined, true)).toBe(false);
+    const attempts = useProfiles.getState().profiles[0]!.record.attempts;
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0]).toMatchObject({ exerciseId: "timeout-question", answer: "", correct: false });
+    expect(useProfiles.getState().profiles[0]!.record.objectives["ma5-u2-kp01"]?.successfulPhases).toEqual([]);
   });
 
   it("does not skip the first mainline lesson after crossing the bridge", () => {
