@@ -17320,17 +17320,17 @@
         },
         {
           "id": "b",
-          "label": "先听双方说明困难，再比较任务的紧急程度，共同确定顺序和交接办法。"
+          "label": "由最年长的人直接决定，不需要说明理由。"
         },
         {
           "id": "c",
-          "label": "由最年长的人直接决定，不需要说明理由。"
+          "label": "先听双方说明困难，再比较任务的紧急程度，共同确定顺序和交接办法。"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "先倾听不同需要，再围绕共同目标比较理由并形成约定。",
@@ -17547,11 +17547,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "小心的，谨慎的"
+          "label": "饥饿的"
         },
         {
           "id": "b",
-          "label": "饥饿的"
+          "label": "小心的，谨慎的"
         },
         {
           "id": "c",
@@ -17561,7 +17561,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "Think about what you should do when the stones are wet.",
@@ -17617,17 +17617,17 @@
         },
         {
           "id": "b",
-          "label": "Of course. Follow the river path, then turn right at the old gate."
+          "label": "The gate is hungry."
         },
         {
           "id": "c",
-          "label": "The gate is hungry."
+          "label": "Of course. Follow the river path, then turn right at the old gate."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "Respond politely and repeat the route in clear steps.",
