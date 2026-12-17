@@ -47,10 +47,10 @@ The current recent-template window is 20 attempts. Exact question exposure is re
 ## Current rollout
 
 - Regular learning pack: 621 questions across 150 Grade 5 objectives.
-- Boss assessment pack: 718 questions.
+- Boss assessment pack: 760 questions.
 - Fifteen objectives are reused by more than one mainline quest. Twenty-one alternate questions now cover those repeated objective/phase combinations so the later quest can present a different context.
 - Chapter 1 Boss has 48 questions; Chapter 2 has 88; Chapter 3 has 56. These packs contain multiple authored contexts per objective and difficulty, not just reordered choices.
-- Chapters 4–7 have 88, 28, 68 and 42 dedicated Boss questions respectively. Chapter 6 now has two authored contexts for every objective at both basic and advanced difficulty levels; open-response variants retain task-specific rubrics. Chapter 5 now has two authored contexts for every objective at both basic and advanced difficulty levels. Chapter 4 now has two authored contexts for every objective at both basic and advanced difficulty levels. The full-year final pack has 300 dedicated questions: one authored question for each of 150 objectives at basic/apply and advanced/transfer levels.
+- Chapters 4–7 have 88, 28, 68 and 84 dedicated Boss questions respectively. Chapter 7 now has two authored contexts for every objective at both basic and advanced difficulty levels; open-response variants retain task-specific rubrics. Chapter 6 now has two authored contexts for every objective at both basic and advanced difficulty levels; open-response variants retain task-specific rubrics. Chapter 5 now has two authored contexts for every objective at both basic and advanced difficulty levels. Chapter 4 now has two authored contexts for every objective at both basic and advanced difficulty levels. The full-year final pack has 300 dedicated questions: one authored question for each of 150 objectives at basic/apply and advanced/transfer levels.
 - The final Boss runtime pool also includes matching questions from earlier chapter Boss packs when objective, phase and difficulty all match. Original IDs and template IDs are retained, so previously seen exposure remains visible to anti-repeat selection.
 - The final Boss samples at least 75 of 150 objectives in basic mode or 120 of 150 in advanced mode, with required subject coverage. Different learners and battle runs can receive different objective sets.
 - Runtime does not clone ordinary mainline questions into new IDs or count an exact repeat as a new authored variant.
