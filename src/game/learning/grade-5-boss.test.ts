@@ -195,6 +195,12 @@ describe("Chapter 1 Boss assessment content", () => {
   });
 
   it("covers Chinese, Math, and English in both Boss difficulties", () => {
+    for (const difficulty of ["basic", "advanced"] as const) {
+      const subjects = new Set(exercises.filter((exercise) => exercise.assessmentDifficulty === difficulty).map((exercise) => exercise.subject));
+      expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
+    }
+  });
+
   it("balances the visible correct-option position within each subject and phase", () => {
     const groups = new Map<string, number[]>();
     for (const exercise of exercises) {
@@ -213,12 +219,6 @@ describe("Chapter 1 Boss assessment content", () => {
     }
     for (const [key, counts] of groups) {
       expect(Math.max(...counts) - Math.min(...counts), key).toBeLessThanOrEqual(1);
-    }
-  });
-
-    for (const difficulty of ["basic", "advanced"] as const) {
-      const subjects = new Set(exercises.filter((exercise) => exercise.assessmentDifficulty === difficulty).map((exercise) => exercise.subject));
-      expect(subjects).toEqual(new Set(["chinese", "math", "english"]));
     }
   });
 });
