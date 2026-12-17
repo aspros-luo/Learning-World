@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { abandonBoss as abandonActiveBoss, getBoss, getBossObjectiveIds, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
+import { abandonBoss as abandonActiveBoss, getBoss, getBossObjectiveIds, initialBattleProgress, PLAYER_MAX_HEALTH, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import type { QuestStage } from "../sim/quest";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
@@ -96,7 +96,15 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const activeBoss = requestedBoss && !defeatedBossIds.includes(requestedBoss.id) ? requestedBoss : undefined;
   const finiteInt = (input: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
     Number.isFinite(input) ? Math.min(max, Math.max(0, Math.floor(input as number))) : fallback;
-  const objectiveScope = activeBoss ? new Set(getBossObjectiveIds(activeBoss.id)) : null;
+  const savedPlayerHealth = finiteInt(saved.playerHealth, PLAYER_MAX_HEALTH, PLAYER_MAX_HEALTH);
+  const playerDefeated = !!activeBoss && savedPlayerHealth === 0;
+  const normalizedActiveBoss = playerDefeated ? undefined : activeBoss;
+  const validOutcomes = ["victory", "defeat", "retreat"] as const;
+  const lastOutcome = playerDefeated ? "defeat" : validOutcomes.includes(saved.lastOutcome as (typeof validOutcomes)[number])
+    ? saved.lastOutcome! : null;
+  const lastBossId = playerDefeated ? activeBoss!.id
+    : lastOutcome && typeof saved.lastBossId === "string" && getBoss(saved.lastBossId) ? saved.lastBossId : null;
+  const objectiveScope = normalizedActiveBoss ? new Set(getBossObjectiveIds(normalizedActiveBoss.id)) : null;
   const completedObjectiveIds = [...new Set((Array.isArray(saved.completedObjectiveIds) ? saved.completedObjectiveIds : [])
     .filter((id): id is string => typeof id === "string" && id.trim().length > 0
       && (!objectiveScope || objectiveScope.has(id))))];
@@ -105,9 +113,12 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
     .filter((subject): subject is Subject => validSubjects.includes(subject as Subject)
       && (!activeBoss || activeBoss.requiredSubjects.includes(subject as Subject))))];
   return {
-    activeBossId: activeBoss?.id ?? null,
-    bossHealth: activeBoss
-      ? Math.max(1, Math.min(activeBoss.maxHealth, finiteInt(saved.bossHealth, activeBoss.maxHealth)))
+    activeBossId: normalizedActiveBoss?.id ?? null,
+    lastBossId,
+    lastOutcome,
+    playerHealth: lastOutcome === "defeat" ? 0 : normalizedActiveBoss ? Math.max(1, savedPlayerHealth) : savedPlayerHealth,
+    bossHealth: normalizedActiveBoss
+      ? Math.max(1, Math.min(normalizedActiveBoss.maxHealth, finiteInt(saved.bossHealth, normalizedActiveBoss.maxHealth)))
       : initialBattleProgress.bossHealth,
     combo: finiteInt(saved.combo, 0),
     energy: finiteInt(saved.energy, 0, 100),
