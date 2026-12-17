@@ -92,8 +92,8 @@ describe("offline question bank selection", () => {
     ], 2)).toEqual({
       recentExerciseIds: ["new", "old"], recentTemplateIds: ["family-new"],
     });
-    expect(createQuestionBankHistory([{ exerciseId: "ignored" }], 0)).toEqual({
-      recentExerciseIds: [], recentTemplateIds: [],
+    expect(createQuestionBankHistory([{ exerciseId: "ignored", templateId: "family-ignored" }], 0)).toEqual({
+      recentExerciseIds: ["ignored"], recentTemplateIds: [],
     });
   });
 });
