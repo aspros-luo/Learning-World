@@ -41,6 +41,7 @@ const curriculum: CurriculumMap = {
 
 const validCampaign: Campaign = {
   chapters: [{
+    id: "test-chapter",
     quests: [
       {
         id: "zh-q1",
@@ -125,6 +126,7 @@ describe("buildCurriculumCoverage", () => {
   it("rejects an activity objective that differs from the quest curriculum source", () => {
     const campaign: Campaign = {
       chapters: [{
+    id: "test-chapter",
         quests: [{
           ...validCampaign.chapters[0]!.quests[0]!,
           activityObjectiveIds: ["ma-k1"],
@@ -143,6 +145,7 @@ describe("buildCurriculumCoverage", () => {
   it("rejects unknown and duplicate activity objective references", () => {
     const campaign: Campaign = {
       chapters: [{
+    id: "test-chapter",
         quests: [{
           ...validCampaign.chapters[0]!.quests[0]!,
           activityObjectiveIds: ["zh-k1", "unknown", "zh-k1"],
@@ -174,6 +177,7 @@ describe("buildCurriculumCoverage", () => {
   it("rejects duplicate campaign quest IDs because progress is keyed by quest ID", () => {
     const duplicated: Campaign = {
       chapters: [{
+    id: "test-chapter",
         quests: [
           ...validCampaign.chapters[0]!.quests,
           { ...validCampaign.chapters[0]!.quests[0]!, id: "ma-q1" },
@@ -190,6 +194,7 @@ describe("buildCurriculumCoverage", () => {
   it("allows an integrated quest to cover objectives from more than one subject", () => {
     const integrated: Campaign = {
       chapters: [{
+    id: "test-chapter",
         quests: [{
           id: "integrated-q1",
           subject: "integrated",
