@@ -4,6 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint, isWithinChapterBossArenaReach, isWithinCityColossusReach } from "./navigation";
+import { getWorldActivityForQuest, WORLD_ACTIVITY_DEFINITIONS, WORLD_ACTIVITY_STATIONS } from "../content/campaigns/world-activities";
 import { CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_GUARDIAN, FOREST_NPCS, HERITAGE_ECHO_ARENA, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS } from "./world";
 
 describe("guided campaign navigation", () => {
@@ -22,7 +23,12 @@ describe("guided campaign navigation", () => {
     for (const quest of quests) {
       expect(getQuestWaypoint(solved, campaign)?.label).toContain(quest.title);
       campaign = startQuest(campaign, quest.id);
-      expect(getQuestWaypoint(solved, campaign)).toBeNull();
+      const stationId = getWorldActivityForQuest(quest.id)!;
+      const station = WORLD_ACTIVITY_STATIONS[stationId];
+      expect(getQuestWaypoint(solved, campaign)).toMatchObject({
+        x: station.x, z: station.z,
+        label: `前往${WORLD_ACTIVITY_DEFINITIONS[stationId].stationName}，完成现场互动`,
+      });
       campaign = completeQuest(campaign, quest.id);
     }
     expect(getQuestWaypoint(solved, campaign)).toMatchObject({ x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" });
@@ -40,9 +46,13 @@ describe("guided campaign navigation", () => {
       .toMatchObject({ x: STORM_ALTAR_APPROACH.x, z: STORM_ALTAR_APPROACH.z, label: "前往风暴核心，选择 Boss 难度" });
   });
 
-  it("hides the waypoint while a learning lesson is active", () => {
+  it("guides the learner to the physical station while a chapter one lesson is active", () => {
     const active = startQuest({ ...initialCampaignProgress, crossedBridge: true }, "ch1-math-number-tools");
-    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, active)).toBeNull();
+    expect(getQuestWaypoint({ ...initialProgress, stage: "solved" }, active)).toMatchObject({
+      x: WORLD_ACTIVITY_STATIONS["bridge-workbench"].x,
+      z: WORLD_ACTIVITY_STATIONS["bridge-workbench"].z,
+      label: "前往修桥工坊，完成现场互动",
+    });
   });
 
   it("routes Chapter 2 through its first archivist without requiring a Chapter 1 lighthouse", () => {
