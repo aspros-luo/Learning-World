@@ -90,6 +90,8 @@ describe("learner profile progress", () => {
       playerHealth: 100,
       lastBossId: null,
       lastOutcome: null,
+      battleQuestionId: null,
+      battleQuestionDeadlineAt: null,
     });
 
     const defeated = normalizeBattleProgress({
@@ -104,6 +106,19 @@ describe("learner profile progress", () => {
     expect(knockedOut).toMatchObject({
       activeBossId: null, lastBossId: "ch1-bridge-guardian", lastOutcome: "defeat", playerHealth: 0,
     });
+  });
+
+  it("persists the active Boss question deadline in the learner profile", () => {
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    const deadline = Date.now() + 12_000;
+    useProfiles.getState().setBattleQuestionTimer("question-1", deadline);
+    expect(useProfiles.getState().profiles[0]?.battleProgress).toMatchObject({
+      activeBossId: "ch1-bridge-guardian",
+      battleQuestionId: "question-1",
+      battleQuestionDeadlineAt: deadline,
+    });
+    const restored = normalizeBattleProgress(useProfiles.getState().profiles[0]?.battleProgress);
+    expect(restored.battleQuestionDeadlineAt).toBe(deadline);
   });
 
   it("falls back to an existing learner when the saved active profile ID is stale", () => {
