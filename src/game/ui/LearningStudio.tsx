@@ -389,7 +389,7 @@ export function LearningStudio() {
       const next = nextExercise(exercises.filter((item) => item.subject === subject && learningObjectiveIds.includes(item.objectiveId)), record, subject);
       if (next) setSelected(next.id);
     }
-  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|")]);
+  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|"), profile?.record.attempts.length]);
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
