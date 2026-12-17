@@ -160,6 +160,15 @@ describe("Second-semester Boss assessment selection", () => {
     expect(retry?.assessmentDifficulty).toBe("basic");
     expect(first?.id).not.toBe(retry?.id);
     expect(retry?.id).toContain("-variant-2");
+
+    const advancedBoss = BOSS_CATALOG.find((item) => item.id === "grade5-final-guardian-advanced")!;
+    const advancedFirst = getNextBossAssessmentExercise(advancedBoss, objectiveIds, [], courseExercises, assessmentExercises, 0);
+    const advancedRetry = getNextBossAssessmentExercise(advancedBoss, objectiveIds, [], courseExercises, assessmentExercises, 1);
+    expect(advancedFirst?.objectiveId).toBe(advancedRetry?.objectiveId);
+    expect(advancedFirst?.assessmentDifficulty).toBe("advanced");
+    expect(advancedRetry?.assessmentDifficulty).toBe("advanced");
+    expect(advancedFirst?.id).not.toBe(advancedRetry?.id);
+    expect(advancedRetry?.id).toContain("-variant-2");
   });
 
 });
