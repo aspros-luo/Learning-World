@@ -585,6 +585,8 @@ export function LearningStudio() {
     resolveBattleFailure, submit, clearDraft, setBattleQuestionTimer, setAnswer, setFeedback,
   ]);
 
+  useEffect(() => { timeoutHandledRef.current = null; }, [activeBossId]);
+
   const changeSubject = (nextSubject: Subject) => {
     if (activeBossId || (activeQuestSubject && nextSubject !== activeQuestSubject)) return;
     setSubject(nextSubject);
