@@ -18526,7 +18526,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch1-festival-stage-lights-v2",
-      "contextText": "舞台两侧各安装6盏灯，每盏灯之间需要1.4米连接线。",
+      "contextText": "舞台两侧各安装6盏灯，每盏灯都要连接一段1.4米的电线。",
       "prompt": "准备这些连接线一共需要多少米？",
       "answer": {
         "kind": "number",
@@ -18841,7 +18841,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "观察两部分中相同的因数。",
@@ -18854,11 +18854,11 @@
         },
         {
           "id": "b",
-          "label": "4×(2.8+1.2)"
+          "label": "4×2.8×1.2"
         },
         {
           "id": "c",
-          "label": "4×2.8×1.2"
+          "label": "4×(2.8+1.2)"
         }
       ]
     },
@@ -19023,17 +19023,17 @@
         },
         {
           "id": "b",
-          "label": "The children are waiting near the bus."
+          "label": "The children waiting are bus."
         },
         {
           "id": "c",
-          "label": "The children waiting are bus."
+          "label": "The children are waiting near the bus."
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "Build the sentence with a subject, verb and place phrase.",
@@ -19055,17 +19055,17 @@
         },
         {
           "id": "b",
-          "label": "说明手册的内容特点，并举出能解决实际问题的具体章节。"
+          "label": "只报出书的页数。"
         },
         {
           "id": "c",
-          "label": "只报出书的页数。"
+          "label": "说明手册的内容特点，并举出能解决实际问题的具体章节。"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "介绍内容特点，并用具体信息说明它能带来什么帮助。",
