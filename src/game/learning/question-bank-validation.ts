@@ -48,10 +48,6 @@ export function validateQuestionBank(bank: Exercise[]): QuestionBankIssue[] {
         || exercise.answer.accepted.some((answer) => !choiceIds.has(answer))) {
         addIssue(exercise, "invalid-choice-answer", "Every accepted choice must reference a visible choice.");
       }
-      if (exercise.choices === undefined) {
-        // Keep the missing-choice condition explicit even when the accepted answer is also invalid.
-        addIssue(exercise, "invalid-choice-content", "Choice questions must define visible choices.");
-      }
     } else if (exercise.answer.kind === "number") {
       if (exercise.answer.accepted.length === 0
         || exercise.answer.accepted.some((answer) => !Number.isFinite(answer))
