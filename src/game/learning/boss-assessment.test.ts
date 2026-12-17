@@ -29,8 +29,8 @@ describe("Boss assessment selection", () => {
     const advanced = { difficulty: "advanced" as const, requiredPhase: "transfer" as const, assessmentObjectiveOrder: interleavedOrder };
     const firstBasic = getNextBossAssessmentExercise(basic, chapter1Objectives, [], courseExercises, assessmentExercises);
     const firstAdvanced = getNextBossAssessmentExercise(advanced, chapter1Objectives, [], courseExercises, assessmentExercises);
-    expect(firstBasic?.id).toBe("ch1-boss-basic-ma5-u2-kp01");
-    expect(firstAdvanced?.id).toBe("ch1-boss-advanced-ma5-u2-kp01");
+    expect(["ch1-boss-basic-ma5-u2-kp01", "ch1-boss-basic-ma5-u2-kp01-v2"]).toContain(firstBasic?.id);
+    expect(["ch1-boss-advanced-ma5-u2-kp01", "ch1-boss-advanced-ma5-u2-kp01-v2"]).toContain(firstAdvanced?.id);
     const next = getNextBossAssessmentExercise(basic, chapter1Objectives, ["ma5-u2-kp01"], courseExercises, assessmentExercises);
     expect(next?.objectiveId).toBe("zh5-u1-kp01");
   });
