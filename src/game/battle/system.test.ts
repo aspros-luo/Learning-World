@@ -30,6 +30,17 @@ describe("chapter Boss assessment", () => {
       .toEqual(["ch1-bridge-guardian", "ch1-storm-guardian-advanced"]);
   });
 
+  it("increments the encounter seed only when a new Boss battle actually starts", () => {
+    const first = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
+    expect(first.battleRunCount).toBe(1);
+    expect(startBoss(first, "ch1-bridge-guardian", CH1_QUESTS).battleRunCount).toBe(1);
+
+    const retreated = abandonBoss(first);
+    const second = startBoss(retreated, "ch1-bridge-guardian", CH1_QUESTS);
+    expect(second.battleRunCount).toBe(2);
+    expect(second.battleRunCount).toBeGreaterThan(first.battleRunCount);
+  });
+
   it("offers freely selectable basic and advanced difficulties", () => {
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS))
       .toMatchObject({ activeBossId: "ch1-bridge-guardian", bossHealth: 110 });
