@@ -1,4 +1,5 @@
 import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
+import { selectQuestionVariant, type QuestionBankHistory } from "./question-bank";
 
 export interface BossAssessmentConfig {
   difficulty: AssessmentDifficulty;
@@ -44,15 +45,19 @@ export function getNextBossAssessmentExercise(
   completedObjectiveIds: string[],
   courseExercises: Exercise[],
   assessmentExercises: Exercise[],
+  history?: QuestionBankHistory,
+  seed: string | number = 0,
 ): Exercise | undefined {
   const pool = resolveBossAssessmentPool(boss, objectiveIds, courseExercises, assessmentExercises);
   const orderedObjectiveIds = (boss.assessmentObjectiveOrder ?? objectiveIds)
     .filter((objectiveId) => objectiveIds.includes(objectiveId));
   const nextObjectiveId = orderedObjectiveIds.find((objectiveId) => !completedObjectiveIds.includes(objectiveId));
   if (!nextObjectiveId) return undefined;
-  return pool.exercises.find((exercise) =>
-    exercise.objectiveId === nextObjectiveId
-    && (!pool.usesDedicatedPool || exercise.assessmentDifficulty === boss.difficulty)
-    && exercise.phase === boss.requiredPhase,
-  );
+  return selectQuestionVariant(pool.exercises, {
+    objectiveId: nextObjectiveId,
+    phase: boss.requiredPhase,
+    difficulty: pool.usesDedicatedPool ? boss.difficulty : undefined,
+    history,
+    seed,
+  });
 }
