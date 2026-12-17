@@ -187,7 +187,7 @@ function BattlePanel() {
   return (
     <section
       className={activeBoss
-        ? "absolute bottom-3 left-1/2 z-20 w-[min(760px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-amber-300/50 bg-slate-950/95 text-white shadow-2xl backdrop-blur-md"
+        ? "absolute bottom-3 left-1/2 z-20 max-h-[min(78vh,640px)] w-[min(760px,calc(100vw-24px))] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-amber-300/50 bg-slate-950/95 text-white shadow-2xl backdrop-blur-md"
         : "panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(340px,calc(100vw-24px))] overflow-y-auto"}
       aria-label="章节训练挑战"
       data-testid="boss-battle-panel"
