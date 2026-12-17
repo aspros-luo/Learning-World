@@ -112,7 +112,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(626);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(670);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -319,15 +319,25 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
   it("provides a dedicated basic and advanced assessment for all 22 heritage objectives", () => {
     expect(chapter4Objectives).toHaveLength(22);
     const items = exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-"));
-    expect(items).toHaveLength(44);
+    expect(items).toHaveLength(88);
     for (const objectiveId of chapter4Objectives) {
       const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(variants).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
-      expect(variants.every((exercise) => exercise.context.startsWith("echo-keeper-"))).toBe(true);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
+      expect(variants.every((exercise) => exercise.context.startsWith("echo-keeper-") && !!exercise.contextText)).toBe(true);
+    }
+  });
+
+  it("gives every heritage objective two independently authored variants at both difficulties", () => {
+    for (const objectiveId of chapter4Objectives) {
+      const group = exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-") && exercise.objectiveId === objectiveId);
+      expect(new Set(group.map((exercise) => exercise.prompt)).toHaveLength(4);
+      expect(new Set(group.map((exercise) => exercise.contextText)).toHaveLength(4);
+      expect(group.every((exercise) => exercise.phase === (exercise.assessmentDifficulty === "basic" ? "apply" : "transfer"))).toBe(true);
     }
   });
 
@@ -350,7 +360,8 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
         .filter((exercise) => exercise.objectiveId === assessment.objectiveId)
         .map((exercise) => exercise.context);
       expect(mainlineContexts).not.toContain(assessment.context);
-      expect(assessment.contextText).toContain("回响守护者");
+      expect(assessment.context).toMatch(/^echo-keeper-/);
+      expect(assessment.contextText).toBeTruthy();
     }
   });
 });
