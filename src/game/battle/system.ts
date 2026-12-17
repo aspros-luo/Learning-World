@@ -30,8 +30,14 @@ export interface BossDefinition {
   /** Chapter objective IDs are derived from the official campaign, not duplicated here. */
 }
 
+export type BattleOutcome = "victory" | "defeat" | "retreat";
+export const PLAYER_MAX_HEALTH = 100;
+
 export interface BattleProgress {
   activeBossId: string | null;
+  lastBossId: string | null;
+  lastOutcome: BattleOutcome | null;
+  playerHealth: number;
   bossHealth: number;
   combo: number;
   energy: number;
@@ -435,6 +441,9 @@ export const BOSS_CATALOG: BossDefinition[] = [
 
 export const initialBattleProgress: BattleProgress = {
   activeBossId: null,
+  lastBossId: null,
+  lastOutcome: null,
+  playerHealth: PLAYER_MAX_HEALTH,
   bossHealth: 0,
   combo: 0,
   energy: 0,
@@ -490,6 +499,9 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
   return {
     ...progress,
     activeBossId: boss.id,
+    lastBossId: null,
+    lastOutcome: null,
+    playerHealth: PLAYER_MAX_HEALTH,
     bossHealth: boss.maxHealth,
     combo: 0,
     energy: 0,
@@ -505,6 +517,8 @@ export function abandonBoss(progress: BattleProgress): BattleProgress {
   return {
     ...progress,
     activeBossId: null,
+    lastBossId: progress.activeBossId,
+    lastOutcome: "retreat",
     bossHealth: 0,
     combo: 0,
     energy: 0,
@@ -514,11 +528,35 @@ export function abandonBoss(progress: BattleProgress): BattleProgress {
   };
 }
 
-/** A wrong answer pauses the combo but never drains health, energy, or earned rewards. */
-export function recordIncorrectBattleAnswer(progress: BattleProgress): BattleProgress {
+export function getBossCounterDamage(bossId: string | null | undefined): number {
+  const boss = getBoss(bossId);
+  if (!boss) return 0;
+  if (boss.tier === "final") return boss.difficulty === "advanced" ? 18 : 12;
+  return boss.difficulty === "advanced" ? 15 : 10;
+}
+
+export function getBossQuestionTimeLimit(
+  difficulty: AssessmentDifficulty,
+  answerKind: "choice" | "number" | "text",
+): number {
+  const base = answerKind === "text" ? 90 : answerKind === "number" ? 30 : 20;
+  return difficulty === "advanced" ? Math.max(15, base - 5) : base;
+}
+
+/** Wrong answers and timeouts trigger a Boss counterattack; a knowledge shield absorbs one hit. */
+export function recordIncorrectBattleAnswer(progress: BattleProgress, damage = getBossCounterDamage(progress.activeBossId)): BattleProgress {
   if (!progress.activeBossId) return progress;
   if (progress.shieldCharges > 0) return { ...progress, shieldCharges: progress.shieldCharges - 1 };
-  return { ...progress, combo: 0 };
+  const playerHealth = Math.max(0, progress.playerHealth - Math.max(0, damage));
+  const defeated = playerHealth === 0;
+  return {
+    ...progress,
+    playerHealth,
+    combo: 0,
+    activeBossId: defeated ? null : progress.activeBossId,
+    lastBossId: defeated ? progress.activeBossId : progress.lastBossId,
+    lastOutcome: defeated ? "defeat" : progress.lastOutcome,
+  };
 }
 
 /** Correct learning evidence becomes a visible hit; speed is deliberately not rewarded. */
@@ -570,6 +608,8 @@ export function recordCorrectBattleAnswer(
     earnedXp: progress.earnedXp + (defeated ? boss.rewardXp : 0),
     earnedCoins: progress.earnedCoins + (defeated ? boss.rewardCoins : 0),
     activeBossId: defeated ? null : progress.activeBossId,
+    lastBossId: defeated ? boss.id : progress.lastBossId,
+    lastOutcome: defeated ? "victory" : progress.lastOutcome,
     defeatedBossIds: defeated && !progress.defeatedBossIds.includes(boss.id)
       ? [...progress.defeatedBossIds, boss.id]
       : progress.defeatedBossIds,
@@ -612,6 +652,8 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
       earnedXp: progress.earnedXp + (defeated ? boss.rewardXp : 0),
       earnedCoins: progress.earnedCoins + (defeated ? boss.rewardCoins : 0),
       activeBossId: defeated ? null : activeBossId,
+      lastBossId: defeated ? activeBossId : progress.lastBossId,
+      lastOutcome: defeated ? "victory" : progress.lastOutcome,
       defeatedBossIds: defeated && !progress.defeatedBossIds.includes(activeBossId)
         ? [...progress.defeatedBossIds, activeBossId]
         : progress.defeatedBossIds,
