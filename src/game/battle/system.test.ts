@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
 import {
-  BOSS_CATALOG, abandonBoss, getAvailableBosses, getBoss, getBossObjectiveIds, getBossPhase, initialBattleProgress, recordCorrectBattleAnswer,
+  BOSS_CATALOG, abandonBoss, getAvailableBosses, getBoss, getBossCounterDamage, getBossObjectiveIds, getBossPhase, getBossQuestionTimeLimit, initialBattleProgress, recordCorrectBattleAnswer,
   recordIncorrectBattleAnswer, startBoss, useBattleSkill,
 } from "./system";
 
@@ -53,7 +53,7 @@ describe("chapter Boss assessment", () => {
     let progress = startBoss(initialBattleProgress, "ch1-storm-guardian-advanced", CH1_QUESTS);
     progress = recordCorrectBattleAnswer(progress, "ma5-u2-kp01", "math", "transfer").progress;
     const abandoned = abandonBoss(progress);
-    expect(abandoned).toMatchObject({ activeBossId: null, bossHealth: 0, completedObjectiveIds: [], coveredSubjects: [] });
+    expect(abandoned).toMatchObject({ activeBossId: null, lastBossId: "ch1-storm-guardian-advanced", lastOutcome: "retreat", bossHealth: 0, completedObjectiveIds: [], coveredSubjects: [] });
     expect(abandoned.defeatedBossIds).toEqual([]);
     expect(abandoned.totalCorrectHits).toBe(progress.totalCorrectHits);
   });
@@ -149,10 +149,35 @@ describe("chapter Boss assessment", () => {
     expect(progress.defeatedBossIds).toContain("ch1-bridge-guardian");
   });
 
-  it("lets learners recover from mistakes without losing health or energy", () => {
+  it("makes wrong answers trigger a difficulty-scaled Boss counterattack", () => {
     const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
     const hit = recordCorrectBattleAnswer(started, "ma5-u2-kp01", "math", "apply").progress;
-    expect(recordIncorrectBattleAnswer(hit)).toMatchObject({ bossHealth: hit.bossHealth, energy: hit.energy, combo: 0 });
+    const attacked = recordIncorrectBattleAnswer(hit);
+    expect(getBossCounterDamage("ch1-bridge-guardian")).toBe(10);
+    expect(getBossCounterDamage("ch1-storm-guardian-advanced")).toBe(15);
+    expect(attacked).toMatchObject({
+      playerHealth: 90, bossHealth: hit.bossHealth, energy: hit.energy, combo: 0,
+      activeBossId: "ch1-bridge-guardian",
+    });
+  });
+
+  it("ends the battle when player health reaches zero without recording a Boss victory", () => {
+    let progress = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
+    for (let hit = 0; hit < 10; hit += 1) progress = recordIncorrectBattleAnswer(progress);
+    expect(progress).toMatchObject({
+      activeBossId: null, lastBossId: "ch1-bridge-guardian", lastOutcome: "defeat", playerHealth: 0,
+    });
+    expect(progress.defeatedBossIds).not.toContain("ch1-bridge-guardian");
+    expect(startBoss(progress, "ch1-bridge-guardian", CH1_QUESTS).activeBossId).toBe("ch1-bridge-guardian");
+  });
+
+  it("uses longer timers for open responses and slightly shorter timers for advanced battles", () => {
+    expect(getBossQuestionTimeLimit("basic", "choice")).toBe(20);
+    expect(getBossQuestionTimeLimit("basic", "number")).toBe(30);
+    expect(getBossQuestionTimeLimit("basic", "text")).toBe(90);
+    expect(getBossQuestionTimeLimit("advanced", "choice")).toBe(15);
+    expect(getBossQuestionTimeLimit("advanced", "number")).toBe(25);
+    expect(getBossQuestionTimeLimit("advanced", "text")).toBe(85);
   });
 
   it("lets the knowledge shield protect one mistake without losing a combo", () => {
