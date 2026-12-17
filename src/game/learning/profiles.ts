@@ -119,6 +119,9 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         coveredSubjects: Array.isArray(profile.battleProgress?.coveredSubjects) ? profile.battleProgress.coveredSubjects : [],
         defeatedBossIds: Array.isArray(profile.battleProgress?.defeatedBossIds) ? profile.battleProgress.defeatedBossIds : [],
         shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
+        bossAttemptCount: Number.isFinite(profile.battleProgress?.bossAttemptCount)
+          ? Math.max(0, Math.floor(profile.battleProgress!.bossAttemptCount))
+          : 0,
       };
       const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
       const chapterOrder = getCampaignChapterIds();
