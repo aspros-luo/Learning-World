@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BossBattleStage } from "./BossBattleStage";
+import { playGameSfx } from "../audio/engine";
 import "./boss-battle.css";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
@@ -531,10 +532,14 @@ export function LearningStudio() {
     recordIncorrectBattleAnswer();
     const after = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
     if (shieldWasActive) {
+      playGameSfx("shield");
       setBattleFeedback("🛡️ 知识护盾挡住了守护者的反击，连击保持！");
     } else if (after?.lastOutcome === "defeat") {
+      playGameSfx(reason === "timeout" ? "timeout" : "bossAttack");
+      playGameSfx("bossAttack");
       setBattleFeedback("💥 守护者反击成功！你的生命值归零，本场挑战结束。已获得的学习记录会保留，可以重新挑战。");
     } else {
+      playGameSfx(reason === "timeout" ? "timeout" : "bossAttack");
       const damage = Math.max(0, (before?.playerHealth ?? 0) - (after?.playerHealth ?? 0));
       setBattleFeedback(reason === "timeout"
         ? `⏱️ 时间到！守护者反击，生命值 -${damage}。换一道题继续战斗！`
@@ -605,6 +610,8 @@ export function LearningStudio() {
     setBattleFeedback(null);
     if (activeBossId) {
       if (correct) {
+        playGameSfx("correct");
+        if (activeBoss) playGameSfx("bossHit");
         setBattleAnimation("player-attack");
         setBattleAnimationKey((key) => key + 1);
         const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
@@ -624,7 +631,8 @@ export function LearningStudio() {
           setCompletedQuestTitle("击败守护者！战斗胜利");
         }
       } else {
-        resolveBattleFailure("wrong");
+        if (activeBoss) resolveBattleFailure("wrong");
+        else playGameSfx("wrong");
       }
     }
     if (!correct || !activeQuest || !profile) return;
@@ -849,6 +857,7 @@ export function LearningStudio() {
                             onClick={() => {
                               const result = useBattleSkill(id);
                               if (result.used) {
+                                playGameSfx(id === "knowledgeShield" ? "shield" : "bossHit");
                                 setBattleAnimation(id === "knowledgeShield" ? "shield-activate" : "player-attack");
                                 setBattleAnimationKey((key) => key + 1);
                                 setBattleFeedback(id === "knowledgeShield"
