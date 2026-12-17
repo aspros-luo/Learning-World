@@ -103,7 +103,7 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const validSubjects: Subject[] = ["chinese", "math", "english"];
   const coveredSubjects = [...new Set((Array.isArray(saved.coveredSubjects) ? saved.coveredSubjects : [])
     .filter((subject): subject is Subject => validSubjects.includes(subject as Subject)
-      && (!activeBoss || activeBoss.requiredSubjects.includes(subject as Subject)))];
+      && (!activeBoss || activeBoss.requiredSubjects.includes(subject as Subject))))];
   return {
     activeBossId: activeBoss?.id ?? null,
     bossHealth: activeBoss
