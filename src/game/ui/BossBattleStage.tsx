@@ -33,7 +33,7 @@ export function BossBattleStage(props: BossBattleStageProps) {
         <span>实时战斗 · 不可暂停</span>
       </div>
       <div className="boss-arcade-fighters">
-        <div className={`boss-arcade-fighter boss-arcade-player ${props.animation === "player-attack" ? "is-attacking" : ""}`} key={`player-${props.animationKey}`}>
+        <div className={`boss-arcade-fighter boss-arcade-player ${props.animation === "player-attack" ? "is-attacking" : props.animation === "shield-activate" ? "is-shielding" : ""}`} key={`player-${props.animationKey}`}>
           <svg viewBox="0 0 120 142" role="img" aria-label="玩家角色" className="boss-arcade-sprite">
             <ellipse cx="60" cy="132" rx="35" ry="7" fill="#071b35" opacity=".5" />
             <path d="M34 67 Q60 50 86 67 L92 111 Q60 126 28 111 Z" fill="#2479b8" stroke="#b9e7ff" strokeWidth="3" />
