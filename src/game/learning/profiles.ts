@@ -39,7 +39,7 @@ interface ProfileState {
   addProfile: (name: string) => void;
   activateCampaignChapter: (chapterId: string) => void;
   selectProfile: (id: string) => void;
-  submit: (exercise: Exercise, answer: string, questId?: string) => boolean;
+  submit: (exercise: Exercise, answer: string, questId?: string, timedOut?: boolean) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
   completeFinalTrial: () => void;
@@ -256,13 +256,13 @@ export const useProfiles = create<ProfileState>()(
       selectProfile: (id) => set((state) =>
         state.profiles.some((profile) => profile.id === id) ? { activeProfileId: id } : {},
       ),
-      submit: (exercise, answer, questId) => {
+      submit: (exercise, answer, questId, timedOut = false) => {
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
         if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
-        if (exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
+        if (!timedOut && exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
         if (questId && profile.campaignProgress.activeQuestId !== questId) return false;
-        const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined);
+        const attempt = createAttempt(exercise, answer, Date.now(), timedOut ? false : exercise.responseRubric ? true : undefined);
         set((current) => ({
           profiles: current.profiles.map((item) => {
             if (item.id !== profile.id) return item;
