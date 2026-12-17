@@ -18519,6 +18519,615 @@
       },
       "hint": "三等分能让天平的三种结果都对应相近大小的候选范围。",
       "explanation": "优化思想是让每次称量尽可能平均分组，从而最大程度缩小候选范围。"
+    },
+    {
+      "id": "ma5-decimal-multiply-transfer-quest2",
+      "objectiveId": "ma5-u2-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-stage-lights-v2",
+      "contextText": "舞台两侧各安装6盏灯，每盏灯之间需要1.4米连接线。",
+      "prompt": "准备这些连接线一共需要多少米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          16.8
+        ]
+      },
+      "hint": "把每盏灯之间的连接线长度乘以灯的数量。",
+      "explanation": "1.4×6=8.4米；两侧各6盏，共需要8.4×2=16.8米。",
+      "templateId": "ma5-decimal-multiply-transfer"
+    },
+    {
+      "id": "ch5-ma5-u2-kp05-transfer-quest2",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-water-supply-v2",
+      "contextText": "庆典饮水站每分钟能供应0.75升饮用水，连续开放8分钟。",
+      "prompt": "饮水站一共供应多少升饮用水？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ]
+      },
+      "hint": "用每分钟供应量乘以开放分钟数。",
+      "explanation": "0.75×8=6（升）。",
+      "templateId": "ch5-ma5-u2-kp05-transfer"
+    },
+    {
+      "id": "zh5-observation-transfer-quest2",
+      "objectiveId": "zh5-u1-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-festival-safety-sign-v2",
+      "contextText": "庆典入口有一块松动的指示牌，你要把情况告诉负责加固的队员。",
+      "prompt": "哪条记录最能帮助队员准确找到指示牌？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "东门内侧第二根木柱上的指示牌向左倾斜，底部两颗螺钉已经松动。"
+        },
+        {
+          "id": "b",
+          "label": "指示牌有些不太好。"
+        },
+        {
+          "id": "c",
+          "label": "入口附近有很多人，天气不错。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "写清具体位置、方向和能观察到的变化。",
+      "explanation": "记录包含入口位置、木柱编号、倾斜方向和螺钉状态，便于队员复查。",
+      "templateId": "zh5-observation-transfer"
+    },
+    {
+      "id": "ch5-zh5-u1-kp03-transfer-quest2",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-festival-banner-description-v2",
+      "contextText": "庆典广场挂起两面横幅：一面被风吹得平整舒展，另一面卷在绳结上。",
+      "prompt": "哪句话最能通过对比突出横幅迎风展开的状态？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "两面横幅都挂在广场上。"
+        },
+        {
+          "id": "b",
+          "label": "红色横幅迎风舒展，字迹清晰；另一面却卷成一团，难以看清。"
+        },
+        {
+          "id": "c",
+          "label": "横幅的颜色有很多种。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住两者在状态上的明显差异。",
+      "explanation": "“迎风舒展”与“卷成一团”形成鲜明对照，突出横幅展开后的状态。",
+      "templateId": "ch5-zh5-u1-kp03-transfer"
+    },
+    {
+      "id": "en5-vocabulary-in-context-transfer-quest2",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch1-festival-map-message-v2",
+      "contextText": "A message says: “Please bring the map to the gate.”",
+      "prompt": "What does “map” mean?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "地图"
+        },
+        {
+          "id": "b",
+          "label": "大门"
+        },
+        {
+          "id": "c",
+          "label": "礼物"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Look at what someone can bring to help people find a place.",
+      "explanation": "Map means 地图. It helps people find places.",
+      "templateId": "en5-vocabulary-in-context-transfer"
+    },
+    {
+      "id": "en5-dialogue-transfer-quest2",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch1-festival-thanks-v2",
+      "contextText": "A visitor says: “Thank you for showing me the way.”",
+      "prompt": "Choose the most natural reply.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I'm twelve years old."
+        },
+        {
+          "id": "b",
+          "label": "You're welcome."
+        },
+        {
+          "id": "c",
+          "label": "The road is blue."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "Reply politely when someone thanks you.",
+      "explanation": "“You're welcome.” is a natural and polite reply to “Thank you.”",
+      "templateId": "en5-dialogue-transfer"
+    },
+    {
+      "id": "ch5-zh5-u1-kp05-transfer-quest2",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-festival-shared-work-v2",
+      "contextText": "庆典结束后需要清理广场、归还桌椅并检查照明，几组志愿者对任务分配有不同意见。",
+      "prompt": "哪种安排最能体现协商、公平和可执行？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先听各组的时间和人数，再按任务难度分工，明确负责人和完成时间。"
+        },
+        {
+          "id": "b",
+          "label": "把最轻松的任务都留给同一组。"
+        },
+        {
+          "id": "c",
+          "label": "不讨论，大家各自挑喜欢的任务。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "公平安排要考虑人数、任务难度，并明确执行办法。",
+      "explanation": "先听取各组情况，再依据任务难度分工并明确负责人和时间，方案更公平也能落实。",
+      "templateId": "ch5-zh5-u1-kp05-transfer"
+    },
+    {
+      "id": "ch5-ma5-u2-kp02-transfer-quest2",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-platform-area-v2",
+      "contextText": "庆典摄影区要铺设一块长4.2米、宽2.5米的长方形地垫。",
+      "prompt": "地垫的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          10.5
+        ]
+      },
+      "hint": "长方形面积等于长乘宽。",
+      "explanation": "4.2×2.5=10.5（平方米）。",
+      "templateId": "ch5-ma5-u2-kp02-transfer"
+    },
+    {
+      "id": "ch5-ma5-u2-kp03-transfer-quest2",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-fruit-budget-v2",
+      "contextText": "庆典要购买7箱水果，每箱12.8元，剩余预算是100元。",
+      "prompt": "先估算再核算，100元够支付这批水果吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不够，因为12.8×7=108.6元。"
+        },
+        {
+          "id": "b",
+          "label": "够，先估算13×7=91元，再核对12.8×7=89.6元。"
+        },
+        {
+          "id": "c",
+          "label": "刚好需要100元。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先把12.8看成13估算，再计算准确总价。",
+      "explanation": "13×7=91元；准确计算12.8×7=89.6元，小于100元，所以预算够。",
+      "templateId": "ch5-ma5-u2-kp03-transfer"
+    },
+    {
+      "id": "ch5-zh5-u1-kp02-transfer-quest2",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-festival-old-medal-v2",
+      "contextText": "庆典展柜里有一枚旧奖章，它曾属于带领村民修复水渠的老队长。",
+      "prompt": "哪段介绍最能借奖章表达对互助精神的怀念？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "奖章是圆形的，边缘有细小花纹。"
+        },
+        {
+          "id": "b",
+          "label": "奖章放在透明盒子里。"
+        },
+        {
+          "id": "c",
+          "label": "奖章上的刻痕记录着共同修渠的日子，也让我们记住遇到困难时彼此伸出的援手。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把物品细节和共同经历、情感联系起来。",
+      "explanation": "从奖章的刻痕联想到共同修渠的经历，借物表达对互助精神的怀念。",
+      "templateId": "ch5-zh5-u1-kp02-transfer"
+    },
+    {
+      "id": "ch5-zh5-u1-kp04-transfer-quest2",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-festival-memory-wall-v2",
+      "contextText": "村庄要制作一面庆典记忆墙，主题是“大家一起让村庄恢复生机”。",
+      "prompt": "哪组材料最能围绕主题突出典型经历？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "记录村民分工修桥、照看邻居和重新开放集市的关键场景。"
+        },
+        {
+          "id": "b",
+          "label": "列出村里所有树木的名称。"
+        },
+        {
+          "id": "c",
+          "label": "介绍每个人最喜欢的食物。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选择能直接支撑主题的具体事件和细节。",
+      "explanation": "修桥、互助和重开集市都能体现共同努力，材料紧扣中心。",
+      "templateId": "ch5-zh5-u1-kp04-transfer"
+    },
+    {
+      "id": "ch5-ma5-u2-kp04-transfer-quest2",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-decoration-length-v2",
+      "contextText": "装饰队分两次领取彩带：第一批4组，每组2.8米；第二批4组，每组1.2米。",
+      "prompt": "哪种算式能利用乘法分配律简便计算彩带总长？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          null
+        ]
+      },
+      "hint": "观察两部分中相同的因数。",
+      "explanation": "4×2.8+4×1.2=4×(2.8+1.2)=16米。",
+      "templateId": "ch5-ma5-u2-kp04-transfer"
+    },
+    {
+      "id": "en5-instruction-comprehension-understand-quest2",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "understand",
+      "context": "ch4-guide-library-instruction-understand",
+      "contextText": "The guide says: “Put the red book under the table.”",
+      "prompt": "Where should the red book go?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "On the table"
+        },
+        {
+          "id": "b",
+          "label": "Under the table"
+        },
+        {
+          "id": "c",
+          "label": "Next to the door"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "Look for the position word “under”.",
+      "explanation": "Under means 在……下面, so the book goes under the table.",
+      "templateId": "en5-instruction-comprehension-understand"
+    },
+    {
+      "id": "en5-instruction-comprehension-apply-quest2",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "apply",
+      "context": "ch4-guide-museum-route-apply",
+      "contextText": "A visitor reads: “Walk past the library and turn right at the museum.”",
+      "prompt": "Which route should the visitor take?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Stop before the library."
+        },
+        {
+          "id": "b",
+          "label": "Turn left at the library."
+        },
+        {
+          "id": "c",
+          "label": "Go past the library, then turn right at the museum."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "Follow the two actions in the order given.",
+      "explanation": "First walk past the library, then turn right at the museum.",
+      "templateId": "en5-instruction-comprehension-apply"
+    },
+    {
+      "id": "en5-instruction-comprehension-transfer-quest2",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch4-guide-map-delivery-transfer",
+      "contextText": "The teacher says: “Take two maps to the blue tent.”",
+      "prompt": "What should you do?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Take two maps to the blue tent."
+        },
+        {
+          "id": "b",
+          "label": "Take one book to the red tent."
+        },
+        {
+          "id": "c",
+          "label": "Leave the maps at the gate."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Check the number, object and destination.",
+      "explanation": "The instruction asks for two maps and gives the blue tent as the destination.",
+      "templateId": "en5-instruction-comprehension-transfer"
+    },
+    {
+      "id": "en5-sentence-building-understand-quest2",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "understand",
+      "context": "ch4-guide-location-sentence-understand",
+      "contextText": "A visitor wants to say where the guide is standing.",
+      "prompt": "Which sentence means “导游在大门旁边”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "The guide is beside the gate."
+        },
+        {
+          "id": "b",
+          "label": "The guide beside is gate."
+        },
+        {
+          "id": "c",
+          "label": "The gate is guide beside."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Use the subject, verb and place phrase in a clear order.",
+      "explanation": "“The guide is beside the gate.” is a complete sentence with the correct word order.",
+      "templateId": "en5-sentence-building-understand"
+    },
+    {
+      "id": "en5-sentence-building-apply-quest2",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "apply",
+      "context": "ch4-guide-garden-sentence-apply",
+      "contextText": "A visitor needs to tell the group where the visitors are.",
+      "prompt": "Write one complete English sentence for “游客在花园里”。",
+      "answer": {
+        "kind": "text",
+        "accepted": [
+          "The visitors are in the garden."
+        ]
+      },
+      "hint": "Use “The visitors” as the subject and “are in” for the place.",
+      "explanation": "“The visitors are in the garden.” tells where the visitors are.",
+      "templateId": "en5-sentence-building-apply"
+    },
+    {
+      "id": "en5-sentence-building-transfer-quest2",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch4-guide-bus-stop-sentence-transfer",
+      "contextText": "You need to tell the driver that the children are waiting near the bus.",
+      "prompt": "Which sentence gives the information clearly?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Children bus near waiting."
+        },
+        {
+          "id": "b",
+          "label": "The children are waiting near the bus."
+        },
+        {
+          "id": "c",
+          "label": "The children waiting are bus."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "Build the sentence with a subject, verb and place phrase.",
+      "explanation": "“The children are waiting near the bus.” is a clear complete sentence.",
+      "templateId": "en5-sentence-building-transfer"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-understand-quest2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "understand",
+      "context": "ch5-expedition-report-purpose-understand",
+      "contextText": "探险队要向新加入的伙伴介绍一本野外观察手册。",
+      "prompt": "哪种介绍最能帮助伙伴判断这本手册是否适合自己？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说封面颜色鲜艳。"
+        },
+        {
+          "id": "b",
+          "label": "说明手册的内容特点，并举出能解决实际问题的具体章节。"
+        },
+        {
+          "id": "c",
+          "label": "只报出书的页数。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "介绍内容特点，并用具体信息说明它能带来什么帮助。",
+      "explanation": "内容特点和具体章节能帮助读者判断手册是否符合自己的需要。",
+      "templateId": "ch4-zh5-u8-kp04-understand"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-apply-quest2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch5-expedition-report-recommendation-apply",
+      "contextText": "【远行准备室】队伍要选择一本适合新手的自然观察读物，帮助大家学会记录发现。",
+      "prompt": "请向刚加入队伍的新伙伴推荐一本你读过的书，介绍它能帮助读者学到什么，并用一个具体内容说明推荐理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "从读者需要出发，介绍书的内容，再用具体例子支持推荐。",
+      "explanation": "好的推荐要说明适合谁、能学到什么，并给出真实具体的理由。",
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "书名和主要内容介绍准确"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明适合的读者或阅读需求"
+          },
+          {
+            "id": "structure",
+            "label": "用具体内容或阅读体验支持推荐理由"
+          },
+          {
+            "id": "independence",
+            "label": "表达清楚，能帮助别人作出选择"
+          }
+        ],
+        "exemplar": "我推荐《昆虫记》。它记录了昆虫的生活习性和有趣行为，适合喜欢观察自然的同学。我最喜欢作者细致观察蝉的部分，因为它让我发现熟悉的小动物也有很多值得研究的地方。"
+      },
+      "templateId": "ch4-zh5-u8-kp04-apply"
+    },
+    {
+      "id": "ch4-zh5-u8-kp04-transfer-quest2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch5-expedition-report-reader-fit-transfer",
+      "contextText": "一位喜欢动手实验的同学想读一本科学书，你要从两本书中选一本推荐。",
+      "prompt": "哪种推荐理由最能回应这位同学的兴趣？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这本书的封面颜色很鲜艳。"
+        },
+        {
+          "id": "b",
+          "label": "这本书页数最少。"
+        },
+        {
+          "id": "c",
+          "label": "这本书包含多个可操作的小实验，并解释了实验现象，适合喜欢动手探究的读者。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "结合读者兴趣和书的具体内容说明理由。",
+      "explanation": "具体实验内容与读者兴趣相匹配，能说明推荐理由，而不是只评价外观。",
+      "templateId": "ch4-zh5-u8-kp04-transfer"
     }
   ]
 }
