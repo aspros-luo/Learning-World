@@ -21128,6 +21128,468 @@
       "hint": "选择语法完整、语气自然并符合当前情境的句子。",
       "explanation": "Here is a map for you. 是自然、礼貌且完整的表达。",
       "assessmentDifficulty": "advanced"
+    },
+    {
+      "id": "ch5-boss-basic-zh5-u8-kp04-variant-2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "relay-guardian-basic-book-recommendation-v2",
+      "contextText": "信号站的儿童阅览角准备添置一本《天气观察手册》，读者主要是喜欢观察云朵和记录天气的同学。",
+      "prompt": "推荐这本书时，哪种介绍最能帮助同学判断是否适合自己？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说封面颜色很漂亮"
+        },
+        {
+          "id": "b",
+          "label": "介绍书中天气观察内容、适合的读者和推荐理由"
+        },
+        {
+          "id": "c",
+          "label": "只报出出版社名称"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "推荐要结合读者兴趣、书的内容和具体理由。",
+      "explanation": "介绍天气观察内容、适读对象和推荐理由，才能帮助同学判断是否符合自己的兴趣。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-zh5-u8-kp04-variant-2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-book-recommendation-v2",
+      "contextText": "远征队要给喜欢动手制作的同学推荐一本科技读物，书中包含材料清单、制作步骤和安全提醒。",
+      "prompt": "哪种推荐最能针对这位同学的兴趣并提供依据？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "重点介绍书中的制作项目、步骤示意和安全提示，并说明适合喜欢动手实践的读者"
+        },
+        {
+          "id": "b",
+          "label": "只说这本书很有名"
+        },
+        {
+          "id": "c",
+          "label": "介绍与科技无关的电影故事"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把读者兴趣与书中的具体内容对应起来。",
+      "explanation": "推荐理由引用制作项目、步骤和安全提醒，既贴合读者兴趣，也有具体内容作依据。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp01-variant-2",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "relay-guardian-basic-decimal-division-v2",
+      "contextText": "工坊有12.6米导线，平均分给6个维修小组，每组得到同样长的一段。",
+      "prompt": "每个小组分到多少米导线？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.1米"
+        },
+        {
+          "id": "b",
+          "label": "21米"
+        },
+        {
+          "id": "c",
+          "label": "0.21米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "计算12.6÷6，注意商的小数点位置。",
+      "explanation": "12.6÷6=2.1（米），六组各得到2.1米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp01-variant-2",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-decimal-division-v2",
+      "contextText": "一桶容量为8.4升的清洁液，平均装入4个相同容器。",
+      "prompt": "每个容器装多少升？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "21升"
+        },
+        {
+          "id": "b",
+          "label": "2.1升"
+        },
+        {
+          "id": "c",
+          "label": "0.21升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把8.4平均分成4份。",
+      "explanation": "8.4÷4=2.1（升），每个容器装2.1升。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp02-variant-2",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "relay-guardian-basic-decimal-measure-v2",
+      "contextText": "一条长5.4米的绳子，每段剪成0.9米，可以剪成若干段。",
+      "prompt": "这条绳子可以剪成多少段？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "0.6段"
+        },
+        {
+          "id": "b",
+          "label": "6段"
+        },
+        {
+          "id": "c",
+          "label": "60段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "求5.4里面有多少个0.9。",
+      "explanation": "5.4÷0.9=54÷9=6，可以剪成6段。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp02-variant-2",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-decimal-measure-v2",
+      "contextText": "一块长7.2平方米的墙面，每桶涂料可以覆盖1.2平方米。",
+      "prompt": "至少需要多少桶涂料才能覆盖整面墙？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5桶"
+        },
+        {
+          "id": "b",
+          "label": "6桶"
+        },
+        {
+          "id": "c",
+          "label": "8.64桶"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "计算7.2÷1.2，结果是整数。",
+      "explanation": "7.2÷1.2=72÷12=6，需要6桶涂料。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp03-variant-2",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "relay-guardian-basic-decimal-estimate-v2",
+      "contextText": "采购记录显示，4千克谷物共花费11元，平均每千克约多少元？结果保留一位小数。",
+      "prompt": "每千克谷物的平均价格约是多少元？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.6元"
+        },
+        {
+          "id": "b",
+          "label": "2.8元"
+        },
+        {
+          "id": "c",
+          "label": "4.0元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先算11÷4，再按一位小数取近似值。",
+      "explanation": "11÷4=2.75，保留一位小数约是2.8元。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp03-variant-2",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-decimal-estimate-v2",
+      "contextText": "一根长9.5米的金属杆平均分成8段，每段长度保留两位小数。",
+      "prompt": "每段金属杆约长多少米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.18米"
+        },
+        {
+          "id": "b",
+          "label": "1.19米"
+        },
+        {
+          "id": "c",
+          "label": "1.20米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "计算9.5÷8=1.1875，再保留两位小数。",
+      "explanation": "9.5÷8=1.1875，保留两位小数约为1.19米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp04-variant-2",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "relay-guardian-basic-recurring-decimal-v2",
+      "contextText": "计算器显示，5÷6=0.83333…，数字3不断重复出现。",
+      "prompt": "这个商属于哪一类小数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "整数"
+        },
+        {
+          "id": "b",
+          "label": "有限小数"
+        },
+        {
+          "id": "c",
+          "label": "循环小数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "观察小数部分是否有一个数字或数字组合不断重复。",
+      "explanation": "小数部分的数字3不断重复，因此0.83333…是循环小数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp04-variant-2",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-recurring-decimal-v2",
+      "contextText": "把7÷12写成小数，得到0.58333…，小数部分从某一位开始重复出现数字3。",
+      "prompt": "怎样描述这个小数最准确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "它是一个有限小数"
+        },
+        {
+          "id": "b",
+          "label": "它是一个循环小数，循环节是3"
+        },
+        {
+          "id": "c",
+          "label": "它是一个整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找出从哪一位开始重复，以及重复的数字。",
+      "explanation": "0.58333…从百分位之后开始重复数字3，是循环小数，循环节为3。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp05-variant-2",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "relay-guardian-basic-pattern-v2",
+      "contextText": "小组计算得到1÷9=0.111…、2÷9=0.222…、3÷9=0.333…。",
+      "prompt": "根据这三组结果，可以发现什么规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "被除数每增加1，循环数字也增加1"
+        },
+        {
+          "id": "b",
+          "label": "所有商都等于1"
+        },
+        {
+          "id": "c",
+          "label": "循环数字与被除数没有关系"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "比较被除数和循环节的变化。",
+      "explanation": "被除数从1增加到2、3，循环节也从1变成2、3，呈现对应变化。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp05-variant-2",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-pattern-v2",
+      "contextText": "计算2÷7、3÷7和4÷7，得到的循环小数分别具有不同的循环节。",
+      "prompt": "想比较这些商的循环规律，哪种记录方法最合适？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记录每个商的整数部分"
+        },
+        {
+          "id": "b",
+          "label": "记录完整循环节，并比较循环节长度和数字排列"
+        },
+        {
+          "id": "c",
+          "label": "只记计算器显示的第一位小数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "循环规律需要观察完整的重复部分，而不是只看一位。",
+      "explanation": "记录完整循环节，再比较长度和数字排列，才能发现不同除法结果之间的关系。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-basic-en5-expression-variant-2",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "apply",
+      "context": "relay-guardian-basic-english-future-v2",
+      "contextText": "A student tells the team about tomorrow's plan: visit the forest.",
+      "prompt": "Which sentence correctly tells the team about the plan for tomorrow?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I will visit the forest tomorrow."
+        },
+        {
+          "id": "b",
+          "label": "I visited the forest tomorrow."
+        },
+        {
+          "id": "c",
+          "label": "I am visit the forest."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Use will + 动词原形表达将来的计划。",
+      "explanation": "I will visit the forest tomorrow. 使用 will + visit 表达明天的计划。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch5-boss-advanced-en5-expression-variant-2",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "relay-guardian-advanced-english-reason-v2",
+      "contextText": "You are telling a new teammate why you enjoy the science room. You want to say it is interesting and useful.",
+      "prompt": "Which sentence gives a clear preference and a reason?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I science room yesterday."
+        },
+        {
+          "id": "b",
+          "label": "I like the science room because I can do experiments there."
+        },
+        {
+          "id": "c",
+          "label": "The science room are experiments."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先表达喜好，再用 because 引出原因。",
+      "explanation": "I like the science room because I can do experiments there. 先说喜欢，再说明原因。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss"
     }
   ]
 }
