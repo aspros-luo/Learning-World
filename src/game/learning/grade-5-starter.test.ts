@@ -192,7 +192,7 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("gives English learners task-specific hints instead of one generic hint", () => {
     const english = exercises.filter((exercise) => exercise.subject === "english");
-    expect(english).toHaveLength(30);
+    expect(english).toHaveLength(32);
     expect(english.every((exercise) => exercise.hint.trim().length > 0)).toBe(true);
     expect(english.some((exercise) =>
       exercise.hint === "先看懂情境，再找关键词和句子中的关系。"
