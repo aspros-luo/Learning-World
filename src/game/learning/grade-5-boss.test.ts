@@ -112,7 +112,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(760);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(1060);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -374,15 +374,17 @@ describe("Grade 5 final guardian assessment content", () => {
   it("provides a dedicated final assessment entry for all 150 yearly objectives", () => {
     expect(finalObjectiveIds).toHaveLength(150);
     const items = exercises.filter((exercise) => exercise.id.startsWith("grade5-final-boss-"));
-    expect(items).toHaveLength(300);
+    expect(items).toHaveLength(600);
     for (const objectiveId of finalObjectiveIds) {
       const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(variants).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
-      expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
-      expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
-      expect(new Set(variants.map((exercise) => exercise.prompt)).size).toBe(2);
+      expect(variants).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic").every((exercise) => exercise.phase === "apply")).toBe(true);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced").every((exercise) => exercise.phase === "transfer")).toBe(true);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
+      expect(new Set(variants.map((exercise) => exercise.prompt)).size).toBe(4);
+      expect(variants.every((exercise) => exercise.assessmentPoolId === "grade5-final-boss")).toBe(true);
       expect(variants.every((exercise) => exercise.contextText && exercise.prompt && exercise.hint && exercise.explanation)).toBe(true);
       expect(variants.every((exercise) => /^year-guardian-(basic|advanced)-/.test(exercise.context))).toBe(true);
     }
