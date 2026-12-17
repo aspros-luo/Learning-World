@@ -52,6 +52,7 @@ interface ProfileState {
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
   abandonBoss: () => void;
+  setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null) => void;
   recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase) => BattleFeedback | null;
   recordIncorrectBattleAnswer: () => void;
   useBattleSkill: (skillId: BattleSkillId) => { damage: number; used: boolean };
@@ -117,6 +118,8 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
     lastBossId,
     lastOutcome,
     playerHealth: lastOutcome === "defeat" ? 0 : normalizedActiveBoss ? Math.max(1, savedPlayerHealth) : savedPlayerHealth,
+    battleQuestionId: normalizedActiveBoss && typeof saved.battleQuestionId === "string" && saved.battleQuestionId.trim() ? saved.battleQuestionId : null,
+    battleQuestionDeadlineAt: normalizedActiveBoss && Number.isFinite(saved.battleQuestionDeadlineAt) ? Math.max(0, saved.battleQuestionDeadlineAt as number) : null,
     bossHealth: normalizedActiveBoss
       ? Math.max(1, Math.min(normalizedActiveBoss.maxHealth, finiteInt(saved.bossHealth, normalizedActiveBoss.maxHealth)))
       : initialBattleProgress.bossHealth,
@@ -358,6 +361,11 @@ export const useProfiles = create<ProfileState>()(
           ? profile.campaignProgress.activeQuestId || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
             ? profile
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
+          : profile),
+      })),
+      setBattleQuestionTimer: (questionId, deadlineAt) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId && profile.battleProgress.activeBossId
+          ? { ...profile, battleProgress: { ...profile.battleProgress, battleQuestionId: questionId, battleQuestionDeadlineAt: deadlineAt } }
           : profile),
       })),
       abandonBoss: () => set((state) => ({
