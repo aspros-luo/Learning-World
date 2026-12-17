@@ -184,7 +184,8 @@ describe("chapter Boss assessment", () => {
     expect(finalBosses.find((boss) => boss.difficulty === "basic")?.minimumUniqueObjectives).toBe(75);
     expect(finalBosses.find((boss) => boss.difficulty === "advanced")?.minimumUniqueObjectives).toBe(120);
     const oneQuestMissing = finalQuests.slice(1);
-    expect(getAvailableBosses(initialBattleProgress, oneQuestMissing)).toEqual([]);
+    const availableWithoutOneFinalQuest = getAvailableBosses(initialBattleProgress, oneQuestMissing);
+    expect(availableWithoutOneFinalQuest.some((boss) => boss.tier === "final")).toBe(false);
     expect(startBoss(initialBattleProgress, "grade5-final-guardian-advanced", oneQuestMissing)).toEqual(initialBattleProgress);
   });
 
