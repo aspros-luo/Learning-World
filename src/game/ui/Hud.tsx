@@ -150,6 +150,8 @@ function TopBar() {
   const setHelp = useGame((s) => s.setHelp);
   const setPaused = useGame((s) => s.setPaused);
   const bossBattleActive = useProfiles((state) => !!state.profiles.find((item) => item.id === state.activeProfileId)?.battleProgress.activeBossId);
+  const worldActivityOpen = useGame((state) => !!state.worldActivityId);
+  const pauseBlocked = bossBattleActive || worldActivityOpen;
   const musicEnabled = useAudioSettings((state) => state.musicEnabled);
   const sfxEnabled = useAudioSettings((state) => state.sfxEnabled);
   const setMusicEnabled = useAudioSettings((state) => state.setMusicEnabled);
@@ -163,7 +165,7 @@ function TopBar() {
       <button className="icon-btn" aria-label={musicEnabled ? "关闭背景音乐" : "开启背景音乐"} title={musicEnabled ? "背景音乐：开" : "背景音乐：关"} aria-pressed={musicEnabled} onClick={toggleMusic}>♪</button>
       <button className="icon-btn" aria-label={sfxEnabled ? "关闭音效" : "开启音效"} title={sfxEnabled ? "音效：开" : "音效：关"} aria-pressed={sfxEnabled} onClick={toggleSfx}>♫</button>
       <button className="icon-btn" aria-label="操作说明" onClick={() => setHelp(true)}>?</button>
-      <button className="icon-btn" aria-label={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} title={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} disabled={bossBattleActive} onClick={() => setPaused(true)}>Ⅱ</button>
+      <button className="icon-btn" aria-label={pauseBlocked ? (bossBattleActive ? "Boss 战斗中不能暂停" : "现场互动中不能暂停") : "暂停与设置"} title={pauseBlocked ? (bossBattleActive ? "Boss 战斗中不能暂停" : "现场互动中不能暂停") : "暂停与设置"} disabled={pauseBlocked} onClick={() => setPaused(true)}>Ⅱ</button>
     </div>
   );
 }
