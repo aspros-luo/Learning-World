@@ -511,6 +511,18 @@ describe("Chapter 7 Workshop Core numeric feedback alignment", () => {
 });
 
 describe("Chapter 6 Archive Sentinel answer alignment", () => {
+  it("balances correct answer positions in the alternate Chapter 6 and 7 choice questions", () => {
+    for (const chapterId of ["ch6", "ch7"]) {
+      const variants = exercises.filter(exercise =>
+        exercise.id.startsWith(`${chapterId}-boss-`) && exercise.id.endsWith("-v2") && exercise.answer.kind === "choice",
+      );
+      const counts = ["a", "b", "c"].map(choiceId =>
+        variants.filter(exercise => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choiceId)).length,
+      );
+      expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+    }
+  });
+
   it("keeps three-view reconstruction feedback aligned with the accepted model", () => {
     const exercise = exercises.find(item => item.id === "ch6-boss-advanced-ma5-u9-kp02")!;
     expect(exercise.answer).toMatchObject({ kind: "choice", accepted: ["b"] });
