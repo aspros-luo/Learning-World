@@ -94,7 +94,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("requires a real response and a complete task-specific reflection rubric for every Boss writing task", () => {
     const open = exercises.filter((exercise) => exercise.responseRubric);
-    expect(open).toHaveLength(114);
+    expect(open).toHaveLength(122);
     for (const exercise of open) {
       const rubric = exercise.responseRubric!;
       expect(exercise.answer.kind, exercise.id).toBe("text");
@@ -135,7 +135,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(718);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(760);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -473,9 +473,9 @@ describe("Second-semester chapter Boss assessments", () => {
         expect(variants).toHaveLength(expectedPerObjective);
         for (const difficulty of ["basic", "advanced"] as const) {
           const family = variants.filter(exercise => exercise.assessmentDifficulty === difficulty);
-          expect(family).toHaveLength(chapterId === "ch6" ? 2 : 1);
+          expect(family).toHaveLength(chapterId === "ch6" || chapterId === "ch7" ? 2 : 1);
           expect(new Set(family.map(exercise => exercise.context)).size).toBe(family.length);
-          if (chapterId === "ch6") {
+          if (chapterId === "ch6" || chapterId === "ch7") {
             expect(new Set(family.map(exercise => exercise.prompt)).size).toBe(2);
             expect(new Set(family.map(exercise => exercise.templateId ?? exercise.id)).size).toBe(1);
           }
