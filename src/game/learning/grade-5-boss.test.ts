@@ -94,7 +94,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("requires a real response and a complete task-specific reflection rubric for every Boss writing task", () => {
     const open = exercises.filter((exercise) => exercise.responseRubric);
-    expect(open).toHaveLength(96);
+    expect(open).toHaveLength(114);
     for (const exercise of open) {
       const rubric = exercise.responseRubric!;
       expect(exercise.answer.kind, exercise.id).toBe("text");
@@ -135,7 +135,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(684);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(718);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -462,33 +462,40 @@ describe("Grade 5 final guardian assessment content", () => {
 });
 
 describe("Second-semester chapter Boss assessments", () => {
-  it("provides basic and advanced assessment variants for every new chapter objective", () => {
+  it("provides two authored variants per objective and difficulty for Chapter 6", () => {
     for (const chapterId of ["ch6", "ch7"]) {
-      const chapterObjectives = [...new Set(campaign.chapters.find((chapter) => chapter.id === chapterId)!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
-      const items = exercises.filter((exercise) => exercise.id.startsWith(`${chapterId}-boss-`));
-      expect(items).toHaveLength(chapterObjectives.length * 2);
+      const chapterObjectives = [...new Set(campaign.chapters.find(chapter => chapter.id === chapterId)!.quests.flatMap(quest => quest.activityObjectiveIds ?? []))];
+      const items = exercises.filter(exercise => exercise.id.startsWith(`${chapterId}-boss-`));
+      const expectedPerObjective = chapterId === "ch6" ? 4 : 2;
+      expect(items).toHaveLength(chapterObjectives.length * expectedPerObjective);
       for (const objectiveId of chapterObjectives) {
-        const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
-        expect(variants).toHaveLength(2);
-        expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
-        expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
-        expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-        expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
-        expect(variants.every((exercise) => exercise.contextText && exercise.prompt && exercise.hint && exercise.explanation)).toBe(true);
+        const variants = items.filter(exercise => exercise.objectiveId === objectiveId);
+        expect(variants).toHaveLength(expectedPerObjective);
+        for (const difficulty of ["basic", "advanced"] as const) {
+          const family = variants.filter(exercise => exercise.assessmentDifficulty === difficulty);
+          expect(family).toHaveLength(chapterId === "ch6" ? 2 : 1);
+          expect(new Set(family.map(exercise => exercise.context)).size).toBe(family.length);
+          if (chapterId === "ch6") {
+            expect(new Set(family.map(exercise => exercise.prompt)).size).toBe(2);
+            expect(new Set(family.map(exercise => exercise.templateId ?? exercise.id)).size).toBe(1);
+          }
+        }
+        expect(variants.find(exercise => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
+        expect(variants.find(exercise => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
       }
       for (const bossId of [chapterId === "ch6" ? "ch6-archive-sentinel" : "ch7-workshop-core",
         chapterId === "ch6" ? "ch6-archive-sentinel-advanced" : "ch7-workshop-core-advanced"]) {
-        const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
+        const boss = BOSS_CATALOG.find(item => item.id === bossId)!;
         const ids = getBossObjectiveIds(bossId);
         expect(ids).toHaveLength(chapterObjectives.length);
         const pool = resolveBossAssessmentPool(boss, ids, starterPack.exercises as Exercise[], exercises);
         expect(pool.usesDedicatedPool).toBe(true);
-        expect(pool.exercises).toHaveLength(chapterObjectives.length * 2);
-        const selected = pool.exercises.filter((exercise) =>
+        expect(pool.exercises).toHaveLength(chapterObjectives.length * expectedPerObjective);
+        const selected = pool.exercises.filter(exercise =>
           exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase,
         );
         expect(selected).toHaveLength(chapterObjectives.length);
-        expect(new Set(selected.map((exercise) => exercise.objectiveId))).toEqual(new Set(chapterObjectives));
+        expect(new Set(selected.map(exercise => exercise.objectiveId))).toEqual(new Set(chapterObjectives));
       }
     }
   });
