@@ -543,7 +543,7 @@ export function LearningStudio() {
   }, [activeId, recordIncorrectBattleAnswer]);
 
   useEffect(() => {
-    if (!activeBossId || !activeBoss || !exercise || !battleProgress) {
+    if (!open || !activeBossId || !activeBoss || !exercise || !battleProgress) {
       setBattleTimeLeft(0);
       return;
     }
@@ -572,7 +572,7 @@ export function LearningStudio() {
     const interval = window.setInterval(tick, 100);
     return () => window.clearInterval(interval);
   }, [
-    activeBossId, activeBoss?.id, exercise?.id, questionTimeLimit, activeQuest?.id, activeId,
+    open, activeBossId, activeBoss?.id, exercise?.id, questionTimeLimit, activeQuest?.id, activeId,
     profile?.record.attempts.length, battleProgress?.battleQuestionId, battleProgress?.battleQuestionDeadlineAt, resolveBattleFailure,
   ]);
 
