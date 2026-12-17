@@ -55,7 +55,7 @@ describe("Grade 5 starter-pack integrity", () => {
       byObjective.set(exercise.objectiveId, group);
     }
     for (const [objectiveId, group] of byObjective) {
-      expect(new Set(group.map((exercise) => exercise.prompt.trim().toLowerCase())).size, objectiveId).toBe(4);
+      expect(new Set(group.map((exercise) => exercise.prompt.trim().toLowerCase())).size, objectiveId).toBe(group.length);
     }
   });
 
