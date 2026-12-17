@@ -101,10 +101,10 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const playerDefeated = !!activeBoss && savedPlayerHealth === 0;
   const normalizedActiveBoss = playerDefeated ? undefined : activeBoss;
   const validOutcomes = ["victory", "defeat", "retreat"] as const;
-  const lastOutcome = playerDefeated ? "defeat" : validOutcomes.includes(saved.lastOutcome as (typeof validOutcomes)[number])
-    ? saved.lastOutcome! : null;
+  const lastOutcome = playerDefeated ? "defeat" : normalizedActiveBoss ? null
+    : validOutcomes.includes(saved.lastOutcome as (typeof validOutcomes)[number]) ? saved.lastOutcome! : null;
   const lastBossId = playerDefeated ? activeBoss!.id
-    : lastOutcome && typeof saved.lastBossId === "string" && getBoss(saved.lastBossId) ? saved.lastBossId : null;
+    : !normalizedActiveBoss && lastOutcome && typeof saved.lastBossId === "string" && getBoss(saved.lastBossId) ? saved.lastBossId : null;
   const objectiveScope = normalizedActiveBoss ? new Set(getBossObjectiveIds(normalizedActiveBoss.id)) : null;
   const completedObjectiveIds = [...new Set((Array.isArray(saved.completedObjectiveIds) ? saved.completedObjectiveIds : [])
     .filter((id): id is string => typeof id === "string" && id.trim().length > 0
