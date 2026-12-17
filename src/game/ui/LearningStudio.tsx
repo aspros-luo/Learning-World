@@ -844,9 +844,13 @@ export function LearningStudio() {
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
                               const result = useBattleSkill(id);
-                              if (result.used) {\n                                setBattleAnimation(id === "knowledgeShield" ? "boss-attack" : "player-attack");\n                                setBattleAnimationKey((key) => key + 1);\n                                setBattleFeedback(id === "knowledgeShield"
-                                ? "🛡️ 知识护盾已生成：下次答错不会中断连击。"
-                                : "✨ " + skill.title + "造成 " + result.damage + " 点伤害！");\n                              }
+                              if (result.used) {
+                                setBattleAnimation(id === "knowledgeShield" ? "boss-attack" : "player-attack");
+                                setBattleAnimationKey((key) => key + 1);
+                                setBattleFeedback(id === "knowledgeShield"
+                                ? "🛡️ 知识护盾已生成：下次答错或超时会抵消 Boss 反击。"
+                                : "✨ " + skill.title + "造成 " + result.damage + " 点伤害！");
+                              }
                               const latest = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
                               if (latest && !latest.activeBossId && latest.defeatedBossIds.includes(activeBoss.id)) {
                                 setCompletedQuestTitle("击败守护者！战斗胜利");
