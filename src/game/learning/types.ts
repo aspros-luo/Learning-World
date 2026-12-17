@@ -22,7 +22,7 @@ export interface Exercise {
 }
 export interface LearningAttempt {
  id:string; exerciseId:string; objectiveId:string; subject:Subject; phase:LearningPhase;
- correct:boolean; answer:string; attemptedAt:number; contextKey:string; assessmentMode?:"objective"|"self-review";
+ correct:boolean; answer:string; attemptedAt:number; contextKey:string; templateId?:string; assessmentMode?:"objective"|"self-review";
 }
 export interface ObjectiveProgress {
  objectiveId:string; subject:Subject; status:MasteryStatus; attempts:number;
