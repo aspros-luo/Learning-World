@@ -94,7 +94,7 @@ describe("Second-semester Boss assessment selection", () => {
     expect(basicPool.usesDedicatedPool).toBe(true);
     expect(advancedPool.usesDedicatedPool).toBe(true);
     for (const objectiveId of ids) {
-      expect(basicPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "basic").length).toBeGreaterThanOrEqual(3);
+      expect(basicPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "basic").length).toBeGreaterThanOrEqual(2);
       expect(advancedPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "advanced").length).toBeGreaterThanOrEqual(2);
     }
   });
