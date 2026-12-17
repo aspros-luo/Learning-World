@@ -243,6 +243,35 @@ describe("campaign runtime", () => {
     expect(activateChapter(defeated, "ch2").activeChapterId).toBe("ch2");
   });
 
+  it("requires every Boss victory before handing off through all eight chapters", () => {
+    let progress = { ...initialCampaignProgress, crossedBridge: true };
+    const chapterIds = getCampaignChapterIds();
+    for (let index = 0; index < chapterIds.length; index += 1) {
+      const chapterId = chapterIds[index]!;
+      const nextChapterId = chapterIds[index + 1];
+      expect(progress.activeChapterId).toBe(chapterId);
+      expect(isChapterUnlocked(progress, chapterId)).toBe(true);
+      for (const quest of getCampaignQuestsForChapter(chapterId)) {
+        expect(isQuestAvailable(progress, quest.id), quest.id).toBe(true);
+        progress = startQuest(progress, quest.id);
+        progress = completeQuest(progress, quest.id);
+      }
+      expect(isChapterComplete(progress, chapterId)).toBe(false);
+      expect(isChapterUnlocked(progress, nextChapterId ?? "ch8")).toBe(chapterId === "ch8" ? true : false);
+      progress = markCampaignBossDefeated(progress, chapterId);
+      expect(isChapterComplete(progress, chapterId)).toBe(true);
+      if (nextChapterId) {
+        expect(isChapterUnlocked(progress, nextChapterId)).toBe(true);
+        progress = activateChapter(progress, nextChapterId);
+        expect(progress.activeChapterId).toBe(nextChapterId);
+      } else {
+        expect(progress.finalTrialCompleted).toBe(true);
+      }
+    }
+    expect(progress.activeChapterId).toBe("ch8");
+    expect(progress.bossClearedChapterIds).toEqual(chapterIds);
+  });
+
   it("routes every chapter through its ordered lessons without optional clue gates", () => {
     const previousChapterIds: string[] = [];
     const clearedChapters: string[] = [];
