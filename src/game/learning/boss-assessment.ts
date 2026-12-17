@@ -2,6 +2,7 @@ import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 import { selectQuestionVariant, type QuestionBankHistory } from "./question-bank";
 
 export interface BossAssessmentConfig {
+  chapterId?: string;
   difficulty: AssessmentDifficulty;
   requiredPhase: LearningPhase;
   assessmentObjectiveOrder?: string[];
