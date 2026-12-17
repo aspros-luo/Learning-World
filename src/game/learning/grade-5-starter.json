@@ -15366,7 +15366,7 @@
       "subject": "math",
       "phase": "understand",
       "context": "ma5-u11-ma5-u11-kp05-understand",
-      "contextText": "【地下立体工坊】\n2立方分米等于多少立方厘米？",
+      "contextText": "【地下立体工坊】\n修复储水箱时，量得一个小容器的容积是2立方分米。已知1立方分米=1000立方厘米，请把容积换算成更小单位。",
       "prompt": "观察并理解：修复储水箱时，一个容器的容积是2立方分米。换算成多少立方厘米？",
       "answer": {
         "kind": "number",
@@ -15886,7 +15886,7 @@
       "subject": "math",
       "phase": "understand",
       "context": "ma5-u12-ma5-u12-kp03-understand",
-      "contextText": "【资源分配账册】\n分数7/4属于哪一类？",
+      "contextText": "【资源分配账册】\n仓库把7/4份材料记作一个配给量。分子大于分母时，这个数属于哪一类分数？",
       "prompt": "观察并理解：仓库把7/4份材料记作一个配给量。7/4属于真分数还是假分数？",
       "choices": [
         {
@@ -15917,7 +15917,7 @@
       "subject": "math",
       "phase": "apply",
       "context": "ma5-u12-ma5-u12-kp03-apply",
-      "contextText": "【资源分配账册】\n分数3/5属于哪一类？",
+      "contextText": "【资源分配账册】\n分配3/5桶水时，分子小于分母。请判断3/5属于哪一类分数，并说出判断依据。",
       "prompt": "把方法用于新情境：分配3/5桶水时，3/5属于真分数还是假分数？",
       "choices": [
         {
@@ -15948,7 +15948,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ma5-u12-ma5-u12-kp03-transfer",
-      "contextText": "【资源分配账册】\n分数5/8属于哪一类？",
+      "contextText": "【资源分配账册】\n工程队领到5/8桶涂料，分子小于分母。请独立判断它属于哪一类分数，并说明理由。",
       "prompt": "独立迁移挑战：工程队用5/8桶涂料，5/8属于真分数还是假分数？",
       "choices": [
         {
@@ -16270,7 +16270,7 @@
       "subject": "math",
       "phase": "understand",
       "context": "ma5-u12-ma5-u12-kp07-understand",
-      "contextText": "【资源分配账册】\n6和8的最小公倍数是多少？",
+      "contextText": "【资源分配账册】\n两台设备分别每6分钟和8分钟完成一次循环。它们同时启动后，最少多少分钟会再次同时完成？",
       "prompt": "观察并理解：两台设备分别每6分钟和8分钟完成一次循环。它们同时启动后，最少多少分钟会再次同时完成？",
       "answer": {
         "kind": "number",
