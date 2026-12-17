@@ -7,6 +7,7 @@ import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
 import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
 import { resolveBossAssessmentPool } from "./boss-assessment";
 import { getMinimumResponseCharacters } from "./response-validation";
+import { validateQuestionBank } from "./question-bank";
 
 const exercises = bossPack.exercises as Exercise[];
 const chapter1 = campaign.chapters.find((item) => item.id === "ch1");
@@ -87,6 +88,10 @@ describe("Math Boss answer and feedback alignment", () => {
 });
 
 describe("Chapter 1 Boss assessment content", () => {
+  it("validates the complete packaged assessment bank before runtime", () => {
+    expect(validateQuestionBank(exercises)).toEqual([]);
+  });
+
   it("requires a real response and a complete task-specific reflection rubric for every Boss writing task", () => {
     const open = exercises.filter((exercise) => exercise.responseRubric);
     expect(open).toHaveLength(96);
@@ -129,8 +134,8 @@ describe("Chapter 1 Boss assessment content", () => {
   });
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
-    expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(24);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(530);
+    expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(554);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -172,14 +177,14 @@ describe("Chapter 1 Boss assessment content", () => {
     }
   });
 
-  it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
+  it("provides two application variants and two independent-transfer variants for every Chapter 1 objective", () => {
     for (const objectiveId of objectives) {
       const variants = exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-") && exercise.objectiveId === objectiveId);
-      expect(variants).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"] satisfies AssessmentDifficulty[]);
+      expect(variants).toHaveLength(4);
+      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "advanced", "basic", "basic"] satisfies AssessmentDifficulty[]);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply" satisfies LearningPhase);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer" satisfies LearningPhase);
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
     }
   });
 
