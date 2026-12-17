@@ -734,7 +734,7 @@ function WorldStationMarker({ id, activeQuestId }: { id: WorldStationId; activeQ
         <meshBasicMaterial color="#ffd76d" transparent opacity={0.7} />
       </mesh>
       <Html position={[0, 2.05, 0]} center distanceFactor={13}>
-        <div className="pointer-events-none whitespace-nowrap rounded-full border border-amber-300/70 bg-slate-950/85 px-3 py-1 text-xs font-black text-amber-100 shadow-lg">
+        <div className="pointer-events-none animate-pulse whitespace-nowrap rounded-full border border-amber-300/70 bg-slate-950/85 px-3 py-1 text-xs font-black text-amber-100 shadow-lg">
           🧩 {definition.stationName} · 互动点
         </div>
       </Html>
