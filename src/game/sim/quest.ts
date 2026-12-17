@@ -7,7 +7,8 @@ export type ForestNpcId = "forest-archivist" | "forest-naturalist" | "forest-sco
 export type CityNpcId = "city-scribe" | "city-engineer" | "city-ambassador";
 export type HeritageNpcId = "heritage-poet" | "heritage-surveyor" | "heritage-guide";
 export type TrialNpcId = "trial-archivist" | "trial-engineer" | "trial-envoy" | "star-guardian";
-export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
+export type WorldStationId = "bridge-workbench" | "records-station" | "caravan-post" | "market-stall" | "festival-board";
+export type NpcId = CharacterId | ForestNpcId | CityNpcId | HeritageNpcId | TrialNpcId | WorldStationId | "forest-pattern-stone" | "city-blueprint-board" | "heritage-inscription";
 export type DialogAction =
   | "accept" | "later" | "startMath" | "startChapterQuest"
   | "recordForestPattern" | "recordCityBlueprint" | "recordHeritageInscription" | "close";
