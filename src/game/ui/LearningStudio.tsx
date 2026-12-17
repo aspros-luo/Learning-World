@@ -374,7 +374,7 @@ export function LearningStudio() {
       exercises,
       bossExercises,
       createQuestionBankHistory(profile?.record.attempts ?? []),
-      `${activeId}:${activeBossId ?? "boss"}`,
+      `${activeId}:${activeBossId ?? "boss"}:run-${profile?.battleProgress.battleRunCount ?? 0}`,
     )
     : undefined;
   const activeBossNextObjectiveId = nextBossAssessmentExercise?.objectiveId;
