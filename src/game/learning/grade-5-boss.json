@@ -2198,7 +2198,8 @@
         ]
       },
       "hint": "优先选择能说明结构、功能和工作条件的信息。",
-      "explanation": "浮球开关如何触发水泵，直接说明了设备的工作原理。"
+      "explanation": "浮球开关如何触发水泵，直接说明了设备的工作原理。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp01"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp01",
@@ -2230,7 +2231,8 @@
         ]
       },
       "hint": "关键特征要能解释系统做什么，以及各部分怎样共同工作。",
-      "explanation": "收集、过滤、储存和再利用构成系统的核心功能，外观和人气不是关键特征。"
+      "explanation": "收集、过滤、储存和再利用构成系统的核心功能，外观和人气不是关键特征。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp01"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp02",
@@ -2262,7 +2264,8 @@
         ]
       },
       "hint": "找出具体数字，再看是否把新塔和旧塔放在一起比较。",
-      "explanation": "18米和6米是列数字；与旧塔比较高度是作比较。"
+      "explanation": "18米和6米是列数字；与旧塔比较高度是作比较。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp02"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp02",
@@ -2294,7 +2297,8 @@
         ]
       },
       "hint": "比喻帮助读者形成形象认识，但不能代替准确数据。",
-      "explanation": "把穹顶比作倒扣的伞，让读者更容易理解它的形状和覆盖方式。"
+      "explanation": "把穹顶比作倒扣的伞，让读者更容易理解它的形状和覆盖方式。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp02"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp03",
@@ -2326,7 +2330,8 @@
         ]
       },
       "hint": "测量结果带有估测性质时，保留“约”等限制词。",
-      "explanation": "“约7米”“约4米”准确表达估测范围，没有把局部测量夸大成绝对结论。"
+      "explanation": "“约7米”“约4米”准确表达估测范围，没有把局部测量夸大成绝对结论。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp03"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp03",
@@ -2358,7 +2363,8 @@
         ]
       },
       "hint": "准确说明既要讲清作用，也要保留条件和边界。",
-      "explanation": "资料明确说明“部分雨水”和影响条件，不能把效果夸大为完全不积水。"
+      "explanation": "资料明确说明“部分雨水”和影响条件，不能把效果夸大为完全不积水。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp03"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp04",
@@ -2390,7 +2396,8 @@
         ]
       },
       "hint": "按照设备实际工作的先后顺序组织内容。",
-      "explanation": "按能量收集、控制和使用的顺序说明，读者容易理解系统如何工作。"
+      "explanation": "按能量收集、控制和使用的顺序说明，读者容易理解系统如何工作。",
+      "templateId": "ch3-boss-basic-zh5-u5-kp04"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp04",
@@ -2422,7 +2429,8 @@
         ]
       },
       "hint": "抓住系统的因果链，按信息产生到行动执行的顺序组织。",
-      "explanation": "检测、判断、执行构成完整工作流程，能准确呈现各部件之间的关系。"
+      "explanation": "检测、判断、执行构成完整工作流程，能准确呈现各部件之间的关系。",
+      "templateId": "ch3-boss-advanced-zh5-u5-kp04"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp01",
@@ -2454,7 +2462,8 @@
         ]
       },
       "hint": "从人物做了什么、为什么做这些事来体会情感。",
-      "explanation": "分类材料和留下提醒都是具体行动，体现了对孩子准备情况的关心。"
+      "explanation": "分类材料和留下提醒都是具体行动，体现了对孩子准备情况的关心。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp01"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp01",
@@ -2486,7 +2495,8 @@
         ]
       },
       "hint": "情感有时藏在动作和物品安排中，不一定直接说出来。",
-      "explanation": "雨衣和热水都是照顾孙女的具体行动，表现出含蓄而细致的关心。"
+      "explanation": "雨衣和热水都是照顾孙女的具体行动，表现出含蓄而细致的关心。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp01"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp02",
@@ -2518,7 +2528,8 @@
         ]
       },
       "hint": "不要只看表达形式，要联系行动背后的用意。",
-      "explanation": "陪伴和默默准备都可能表达关爱，方式不同不代表情感有高低。"
+      "explanation": "陪伴和默默准备都可能表达关爱，方式不同不代表情感有高低。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp02"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp02",
@@ -2550,7 +2561,8 @@
         ]
       },
       "hint": "结合具体行动理解情感，不要用单一标准判断。",
-      "explanation": "语言鼓励和陪伴复盘都能支持成长，不能只用是否说出口来衡量关爱。"
+      "explanation": "语言鼓励和陪伴复盘都能支持成长，不能只用是否说出口来衡量关爱。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp02"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp03",
@@ -2582,7 +2594,8 @@
         ]
       },
       "hint": "比较文本时，关注表达方式和共同情感，而不只是外在形式。",
-      "explanation": "这条笔记指出了两篇文章的表达差异，也概括了共同主题。"
+      "explanation": "这条笔记指出了两篇文章的表达差异，也概括了共同主题。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp03"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp03",
@@ -2614,7 +2627,8 @@
         ]
       },
       "hint": "先分清材料属于谁，再归纳相同点和不同点。",
-      "explanation": "分别概括能避免混淆人物经历，之后再比较才能有依据地总结。"
+      "explanation": "分别概括能避免混淆人物经历，之后再比较才能有依据地总结。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp03"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp04",
@@ -2646,7 +2660,8 @@
         ]
       },
       "hint": "先说清观点，再给出尊重孩子想法和考虑实际情况的理由。",
-      "explanation": "这段话提出孩子先表达想法、家长共同商量的办法，并说明了尊重与安全两方面的理由。"
+      "explanation": "这段话提出孩子先表达想法、家长共同商量的办法，并说明了尊重与安全两方面的理由。",
+      "templateId": "ch3-boss-basic-zh5-u6-kp04"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp04",
@@ -2678,7 +2693,8 @@
         ]
       },
       "hint": "先回应家长真正担心的问题，再提出具体计划并邀请继续讨论。",
-      "explanation": "这段话先理解对方的担忧，再用路线确认和联系约定支持自己的想法，也为协商留出空间。"
+      "explanation": "这段话先理解对方的担忧，再用路线确认和联系约定支持自己的想法，也为协商留出空间。",
+      "templateId": "ch3-boss-advanced-zh5-u6-kp04"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp01",
@@ -2697,7 +2713,8 @@
         "tolerance": 0.01
       },
       "hint": "平行四边形面积等于底乘对应的高。",
-      "explanation": "13.5×4=54（平方米）。"
+      "explanation": "13.5×4=54（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp01"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp01",
@@ -2716,7 +2733,8 @@
         "tolerance": 0.01
       },
       "hint": "不要把斜边长度当作高，使用底边对应的垂直高度。",
-      "explanation": "8.4×3.5=29.4（平方米）。"
+      "explanation": "8.4×3.5=29.4（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp01"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp02",
@@ -2735,7 +2753,8 @@
         "tolerance": 0.01
       },
       "hint": "三角形面积等于底乘高再除以2。",
-      "explanation": "9.6×5÷2=24（平方米）。"
+      "explanation": "9.6×5÷2=24（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp02"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp02",
@@ -2754,7 +2773,8 @@
         "tolerance": 0.01
       },
       "hint": "先求同底同高平行四边形的面积，再取一半。",
-      "explanation": "12.8×4.5÷2=28.8（平方米）。"
+      "explanation": "12.8×4.5÷2=28.8（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp02"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp03",
@@ -2773,7 +2793,8 @@
         "tolerance": 0.01
       },
       "hint": "梯形面积等于上底加下底的和乘高再除以2。",
-      "explanation": "(6+9)×4÷2=30（平方米）。"
+      "explanation": "(6+9)×4÷2=30（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp03"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp03",
@@ -2792,7 +2813,8 @@
         "tolerance": 0.01
       },
       "hint": "先把两条平行边相加，再乘高的一半。",
-      "explanation": "(5.2+8.8)×4.5÷2=31.5（平方米）。"
+      "explanation": "(5.2+8.8)×4.5÷2=31.5（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp03"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp04",
@@ -2811,7 +2833,8 @@
         "tolerance": 0.01
       },
       "hint": "分别计算两部分面积，再相加。",
-      "explanation": "9×6+4×3÷2=54+6=60（平方米）。"
+      "explanation": "9×6+4×3÷2=54+6=60（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp04"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp04",
@@ -2830,7 +2853,8 @@
         "tolerance": 0.01
       },
       "hint": "先算长方形总面积，再减去花池面积。",
-      "explanation": "14×9−6×5÷2=126−15=111（平方米）。"
+      "explanation": "14×9−6×5÷2=126−15=111（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp04"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp05",
@@ -2849,7 +2873,8 @@
         "tolerance": 0.01
       },
       "hint": "先求一个方格的面积，再乘方格数量。",
-      "explanation": "0.5×0.5×36=9（平方米）。"
+      "explanation": "0.5×0.5×36=9（平方米）。",
+      "templateId": "ch3-boss-basic-ma5-u6-kp05"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp05",
@@ -2868,7 +2893,8 @@
         "tolerance": 0.01
       },
       "hint": "每个方格面积是边长乘边长，不能把边长直接乘格数。",
-      "explanation": "0.4×0.4×28=4.48（平方米）。"
+      "explanation": "0.4×0.4×28=4.48（平方米）。",
+      "templateId": "ch3-boss-advanced-ma5-u6-kp05"
     },
     {
       "id": "ch3-boss-basic-en5-reading",
@@ -2900,7 +2926,8 @@
         ]
       },
       "hint": "Check the meeting place and time first, then compare them with the museum's opening hours.",
-      "explanation": "The group must meet at the East Gate at 8:50 a.m.; the museum opens at 9:00 a.m., so this plan follows the schedule."
+      "explanation": "The group must meet at the East Gate at 8:50 a.m.; the museum opens at 9:00 a.m., so this plan follows the schedule.",
+      "templateId": "ch3-boss-basic-en5-reading"
     },
     {
       "id": "ch3-boss-advanced-en5-reading",
@@ -2932,7 +2959,8 @@
         ]
       },
       "hint": "Check all four constraints: where and when to meet, which bus to take, when the museum closes, and when the show begins.",
-      "explanation": "The group meets at 9:10, takes Bus 2 at 9:20, visits the museum before its 11:30 closing time, and attends the 1:00 p.m. show. The garden is not an option on Monday."
+      "explanation": "The group meets at 9:10, takes Bus 2 at 9:20, visits the museum before its 11:30 closing time, and attends the 1:00 p.m. show. The garden is not an option on Monday.",
+      "templateId": "ch3-boss-advanced-en5-reading"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp01",
