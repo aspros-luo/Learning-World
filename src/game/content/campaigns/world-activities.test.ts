@@ -35,8 +35,9 @@ describe("chapter one world activities", () => {
     const activities = Object.values(WORLD_ACTIVITY_CONTENT_BY_QUEST);
     expect(activities).toHaveLength(10);
     expect(new Set(activities.map((activity) => activity.title)).size).toBe(10);
-    for (const activity of activities) {
-      expect(activity.questId).toBeTruthy();
+    for (const [questId, activity] of Object.entries(WORLD_ACTIVITY_CONTENT_BY_QUEST)) {
+      expect(activity.questId).toBe(questId);
+      expect(WORLD_ACTIVITY_QUESTS[activity.stationId]).toContain(questId);
       const cardIds = activity.cards.map((card) => card.id);
       expect(new Set(cardIds).size).toBe(cardIds.length);
       if (activity.mode === "sequence") {
