@@ -719,10 +719,7 @@ function QuestWaypoint() {
   );
 }
 
-function WorldStationMarker({ id }: { id: WorldStationId }) {
-  const activeQuestId = useProfiles((state) =>
-    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeQuestId ?? null,
-  );
+function WorldStationMarker({ id, activeQuestId }: { id: WorldStationId; activeQuestId: string | null }) {
   if (!activeQuestId || !WORLD_ACTIVITY_QUESTS[id].includes(activeQuestId)) return null;
   const station = WORLD_ACTIVITY_STATIONS[id];
   const definition = WORLD_ACTIVITY_DEFINITIONS[id];
@@ -749,6 +746,9 @@ export function World() {
   const activeChapterId = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeChapterId ?? "ch1",
   );
+  const activeQuestId = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeQuestId ?? null,
+  );
   if (activeChapterId === "ch2") return <ForestWorld />;
   if (activeChapterId === "ch3") return <CityWorld />;
   if (activeChapterId === "ch4") return <HeritageWorld />;
@@ -770,11 +770,11 @@ export function World() {
       <VillageRecordsStation />
       <Landmark />
       <VillageMarket />
-      <WorldStationMarker id="bridge-workbench" />
-      <WorldStationMarker id="records-station" />
-      <WorldStationMarker id="caravan-post" />
-      <WorldStationMarker id="market-stall" />
-      <WorldStationMarker id="festival-board" />
+      <WorldStationMarker id="bridge-workbench" activeQuestId={activeQuestId} />
+      <WorldStationMarker id="records-station" activeQuestId={activeQuestId} />
+      <WorldStationMarker id="caravan-post" activeQuestId={activeQuestId} />
+      <WorldStationMarker id="market-stall" activeQuestId={activeQuestId} />
+      <WorldStationMarker id="festival-board" activeQuestId={activeQuestId} />
       <VillageStoryMilestones />
       <StormAltar />
       <Npc id="chief" />
