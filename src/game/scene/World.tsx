@@ -12,7 +12,7 @@ import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { BRIDGE, CARAVAN_ARRIVAL, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
-import { WORLD_ACTIVITY_DEFINITIONS, WORLD_ACTIVITY_QUESTS, WORLD_ACTIVITY_STATIONS } from "../content/campaigns/world-activities";
+import { WORLD_ACTIVITY_QUESTS, WORLD_ACTIVITY_STATIONS, WORLD_STATION_LABELS } from "../content/campaigns/world-activities";
 import type { WorldStationId } from "../sim/quest";
 import type { CharacterId } from "../sim/quest";
 
@@ -722,7 +722,7 @@ function QuestWaypoint() {
 function WorldStationMarker({ id, activeQuestId }: { id: WorldStationId; activeQuestId: string | null }) {
   if (!activeQuestId || !WORLD_ACTIVITY_QUESTS[id].includes(activeQuestId)) return null;
   const station = WORLD_ACTIVITY_STATIONS[id];
-  const definition = WORLD_ACTIVITY_DEFINITIONS[id];
+  const stationLabel = WORLD_STATION_LABELS[id];
   return (
     <group position={[station.x, 0, station.z]}>
       <mesh position={[0, 1.45, 0]}>
@@ -735,7 +735,7 @@ function WorldStationMarker({ id, activeQuestId }: { id: WorldStationId; activeQ
       </mesh>
       <Html position={[0, 2.05, 0]} center distanceFactor={13}>
         <div className="pointer-events-none animate-pulse whitespace-nowrap rounded-full border border-amber-300/70 bg-slate-950/85 px-3 py-1 text-xs font-black text-amber-100 shadow-lg">
-          🧩 {definition.stationName} · 互动点
+          🧩 {stationLabel} · 互动点
         </div>
       </Html>
     </group>
