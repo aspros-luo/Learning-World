@@ -210,6 +210,12 @@ function BattlePanel() {
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
             <div className="h-full rounded-full bg-destructive transition-all" style={{ width: `${(progress.bossHealth / activeBoss.maxHealth) * 100}%` }} />
           </div>
+          <div className="mt-3 flex items-center justify-between text-sm">
+            <span>玩家生命值</span><strong>{progress.playerHealth}/{100}</strong>
+          </div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-success transition-all" style={{ width: `${progress.playerHealth}%` }} />
+          </div>
           <div className="mt-2 flex items-center justify-between text-sm">
             <strong className="text-primary">⚡ {progress.combo} 连击</strong>
             <span>能量 {progress.energy}/100 · 护盾 {progress.shieldCharges}</span>
@@ -232,7 +238,7 @@ function BattlePanel() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">答对学习挑战会造成伤害并积累能量；答错通常中断连击，知识护盾可以抵消一次。</p>
+          <p className="mt-2 text-xs text-muted-foreground">答对会攻击守护者并积累能量；答错或超时会遭到反击并损失生命，知识护盾可以抵消一次。</p>
           <p className="mt-2 text-xs font-semibold text-success">累计战斗奖励：⭐ {progress.earnedXp} XP · 🪙 {progress.earnedCoins} 金币</p>
         </>
       ) : (
