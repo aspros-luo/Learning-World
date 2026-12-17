@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
+import { createQuestionBankHistory } from "../learning/question-bank";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, KnowledgeCard, LearningPhase, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
@@ -361,6 +362,8 @@ export function LearningStudio() {
       profile?.battleProgress.completedObjectiveIds ?? [],
       exercises,
       bossExercises,
+      createQuestionBankHistory(profile?.record.attempts ?? []),
+      activeBossId ?? "boss",
     )
     : undefined;
   const activeBossNextObjectiveId = nextBossAssessmentExercise?.objectiveId;
