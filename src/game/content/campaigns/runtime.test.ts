@@ -87,7 +87,7 @@ describe("campaign runtime", () => {
   it("teaches all twelve selected Chapter 1 objectives in mainline activities", () => {
     const activityIds = getCampaignQuestsForChapter("ch1").flatMap(getQuestObjectiveIds);
     expect(getCampaignQuestsForChapter("ch1")).toHaveLength(10);
-    expect(getCampaignQuestsForChapter("ch1").filter((quest) => quest.requiredActivityPhases?.includes("transfer"))).toHaveLength(3);
+    expect(getCampaignQuestsForChapter("ch1").filter((quest) => quest.requiredActivityPhases.length === 1 && quest.requiredActivityPhases[0] === "transfer")).toHaveLength(3);
     expect(new Set(activityIds).size).toBe(12);
     const available = new Set(exercises.map((exercise) => exercise.objectiveId));
     for (const id of activityIds) expect(available.has(id), id).toBe(true);
@@ -226,6 +226,7 @@ describe("campaign runtime", () => {
       const beforeApply = progress;
       expect(recordQuestActivity(progress, quest.id, objectiveId, "transfer")).toBe(beforeApply);
       progress = recordQuestActivity(progress, quest.id, objectiveId, "apply");
+      progress = recordQuestActivity(progress, quest.id, objectiveId, "transfer");
     }
     expect(isQuestActivityComplete(quest, progress.questEvidence)).toBe(true);
     expect(recordQuestActivity(progress, quest.id, "unrelated-objective", "apply")).toBe(progress);
@@ -281,7 +282,9 @@ describe("campaign runtime", () => {
     };
     expect(isChapterComplete(completed, "ch1")).toBe(false);
     expect(isChapterUnlocked(completed, "ch2")).toBe(false);
-    const tooEarly = markCampaignBossDefeated({ ...completed, completedQuestIds: completed.completedQuestIds.slice(0, -1) }, "ch1");
+    const lastChapterOneQuestId = getCampaignQuestsForChapter("ch1").at(-1)!.id;
+    const incompleteChapterOne = completed.completedQuestIds.filter((id) => id !== lastChapterOneQuestId);
+    const tooEarly = markCampaignBossDefeated({ ...completed, completedQuestIds: incompleteChapterOne }, "ch1");
     expect(tooEarly.bossClearedChapterIds).toEqual([]);
     const defeated = markCampaignBossDefeated(completed, "ch1");
     expect(isChapterComplete(defeated, "ch1")).toBe(true);
@@ -418,7 +421,7 @@ describe("second-semester campaign structure", () => {
       const quests = getCampaignQuestsForChapter(chapterId);
       expect(quests.map((quest) => quest.id)).toEqual(questIds);
       expect(quests.every((quest) => quest.masteryGate)).toBe(true);
-      expect(quests.every((quest) => quest.requiredActivityPhases.join(",") === "understand,apply")).toBe(true);
+      expect(quests.every((quest) => quest.requiredActivityPhases.join(",") === "understand,apply,transfer")).toBe(true);
       for (const quest of quests) {
         expect(quest.learningGoals.length, quest.id).toBeGreaterThan(0);
         expect(quest.storyBeat, quest.id).toBeTruthy();
@@ -435,7 +438,9 @@ describe("second-semester Boss gates", () => {
     for (const chapterId of ["ch6", "ch7", "ch8"]) {
       const quests = getCampaignQuestsForChapter(chapterId);
       const incomplete = quests.slice(0, -1).map(quest => quest.id);
-      const complete = quests.map(quest => quest.id);
+      const complete = chapterId === "ch8"
+        ? getAllCampaignQuests().map(quest => quest.id)
+        : quests.map(quest => quest.id);
       expect(isChapterComplete({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: incomplete }, chapterId)).toBe(false);
       expect(isChapterComplete({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: complete }, chapterId)).toBe(false);
       expect(isChapterComplete(markCampaignBossDefeated({ ...initialCampaignProgress, activeChapterId: chapterId, completedQuestIds: complete }, chapterId), chapterId)).toBe(true);
