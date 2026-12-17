@@ -462,11 +462,11 @@ describe("Grade 5 final guardian assessment content", () => {
 });
 
 describe("Second-semester chapter Boss assessments", () => {
-  it("provides two authored variants per objective and difficulty for Chapter 6", () => {
+  it("provides two authored variants per objective and difficulty for Chapters 6 and 7", () => {
     for (const chapterId of ["ch6", "ch7"]) {
       const chapterObjectives = [...new Set(campaign.chapters.find(chapter => chapter.id === chapterId)!.quests.flatMap(quest => quest.activityObjectiveIds ?? []))];
       const items = exercises.filter(exercise => exercise.id.startsWith(`${chapterId}-boss-`));
-      const expectedPerObjective = chapterId === "ch6" ? 4 : 2;
+      const expectedPerObjective = chapterId === "ch6" || chapterId === "ch7" ? 4 : 2;
       expect(items).toHaveLength(chapterObjectives.length * expectedPerObjective);
       for (const objectiveId of chapterObjectives) {
         const variants = items.filter(exercise => exercise.objectiveId === objectiveId);
