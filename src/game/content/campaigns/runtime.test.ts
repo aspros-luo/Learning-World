@@ -250,7 +250,7 @@ describe("campaign runtime", () => {
   it("requires every declared lesson phase for every activity objective, not long-term mastery", () => {
     const quest = getCampaignQuestsForChapter("ch1").find((item) => item.id === "ch1-math-number-tools")!;
     const ids = getQuestObjectiveIds(quest);
-    const evidence = (phases: string[]) => ({
+    const evidence = (phases: LearningPhase[]) => ({
       [quest.id]: Object.fromEntries(ids.map((id) => [id, phases])),
     });
     expect(isQuestActivityComplete(quest, evidence(["understand"]))).toBe(false);
