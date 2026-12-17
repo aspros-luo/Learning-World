@@ -71,7 +71,8 @@ export default function Game() {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      const activeProfile = useProfiles.getState().profiles.find((item) => item.id === useProfiles.getState().activeProfileId);
+      const profileState = useProfiles.getState();
+      const activeProfile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
       if (e.code === "Escape" && activeProfile?.battleProgress.activeBossId) {
         e.preventDefault();
         e.stopPropagation();
