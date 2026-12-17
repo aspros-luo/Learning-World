@@ -433,6 +433,7 @@ describe("Second-semester chapter Boss assessments", () => {
         );
         expect(selected).toHaveLength(chapterObjectives.length);
         expect(new Set(selected.map((exercise) => exercise.objectiveId))).toEqual(new Set(chapterObjectives));
+      }
     }
   });
 });
