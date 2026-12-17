@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
-import { WORLD_ACTIVITY_CONTENT_BY_QUEST } from "../content/campaigns/world-activities";
+import { getWorldActivityCardOrder, WORLD_ACTIVITY_CONTENT_BY_QUEST } from "../content/campaigns/world-activities";
 import { playGameSfx } from "../audio/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
@@ -16,6 +16,7 @@ export function WorldActivityPanel() {
 
   const activeQuestId = profile?.campaignProgress.activeQuestId ?? null;
   const activity = activeQuestId ? WORLD_ACTIVITY_CONTENT_BY_QUEST[activeQuestId] : null;
+  const displayCards = useMemo(() => activity ? getWorldActivityCardOrder(activity) : [], [activity]);
   const quest = useMemo(() => {
     if (!profile?.campaignProgress.activeQuestId) return undefined;
     return getCampaignQuestsForChapter(profile.campaignProgress.activeChapterId)
@@ -82,12 +83,12 @@ export function WorldActivityPanel() {
         {activity.mode === "sequence" ? (
           <>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
-              {activity.cards.map((card, index) => {
+              {displayCards.map((card) => {
                 const chosen = selectedIds.includes(card.id);
                 return (
                   <button key={card.id} className={chosen ? "world-activity-card is-selected" : "world-activity-card"}
                     disabled={chosen || isComplete} onClick={() => selectSequenceCard(card.id)}>
-                    <span className="world-activity-card-index">{chosen ? selectedIds.indexOf(card.id) + 1 : index + 1}</span>
+                    <span className="world-activity-card-index">{chosen ? selectedIds.indexOf(card.id) + 1 : "?"}</span>
                     <span>{card.label}</span>
                     {chosen && <strong>✓</strong>}
                   </button>
