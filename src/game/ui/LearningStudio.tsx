@@ -349,6 +349,7 @@ export function LearningStudio() {
     ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, exercises, bossExercises)
     : null;
   const hasDedicatedBossPool = activeBossPool?.usesDedicatedPool ?? false;
+  const missingBossAssessmentObjectives = activeBossPool?.missingObjectiveIds ?? [];
   const activeBossExercises = activeBossPool?.exercises ?? exercises;
   const nextBossAssessmentExercise = activeBoss
     ? getNextBossAssessmentExercise(
@@ -686,9 +687,11 @@ export function LearningStudio() {
                 })}
                 {(activeQuest || activeBossId) && available.length === 0 && (
                   <p className="p-3 text-sm text-muted-foreground">
-                    {subjectExercises.length === 0
-                      ? "当前主线目标暂时没有可用练习，请检查课程配置。"
-                      : waitingForReview
+                    {activeBossId && missingBossAssessmentObjectives.length > 0
+                      ? `Boss 专用题库缺少 ${missingBossAssessmentObjectives.length} 个知识目标的评估题，已暂停挑战，不会重复播放主线练习。`
+                      : subjectExercises.length === 0
+                        ? "当前主线目标暂时没有可用练习，请检查课程配置。"
+                        : waitingForReview
                         ? "今天的学习阶段已经完成。等到复习时间，再回来巩固这些知识吧！"
                         : "暂时没有可用练习，请稍后再试。"}
                   </p>
