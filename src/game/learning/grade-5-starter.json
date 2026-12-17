@@ -4522,7 +4522,7 @@
       "phase": "understand",
       "context": "city-triangle-planter",
       "contextText": "三角形花坛的底是10米，高6米。",
-      "prompt": "花坛面积是多少平方米？",
+      "prompt": "三角形花坛需要铺设草皮，面积是多少平方米？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -4590,7 +4590,7 @@
       "phase": "understand",
       "context": "city-trapezoid-bed",
       "contextText": "梯形花坛上底4米、下底8米、高5米。",
-      "prompt": "花坛面积是多少平方米？",
+      "prompt": "梯形花坛需要铺设草皮，面积是多少平方米？",
       "answer": {
         "kind": "number",
         "accepted": [
