@@ -149,7 +149,7 @@ describe("Second-semester Boss assessment selection", () => {
     expect(finalBoss.chapterId).toBe("ch8");
     expect(finalBoss.requiredQuestIds.length).toBe(campaign.chapters.reduce((n,ch)=>n+ch.quests.length,0));
   });
-  it("rotates the full-year final Boss across two independently authored same-difficulty variants", () => {
+  it("rotates the full-year final Boss across two same-difficulty variants", () => {
     const boss = BOSS_CATALOG.find((item) => item.id === "grade5-final-guardian")!;
     const objectiveIds = getBossObjectiveIds(boss.id);
     const first = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 0);
