@@ -27,7 +27,9 @@ export function resolveBossAssessmentPool(
 ): BossAssessmentPool {
   const dedicatedCandidates = boss.assessmentPoolId
     ? assessmentExercises.filter((exercise) => exercise.id.startsWith(`${boss.assessmentPoolId}-`))
-    : assessmentExercises;
+    : boss.chapterId
+      ? assessmentExercises.filter((exercise) => exercise.id.startsWith(`${boss.chapterId}-boss-`))
+      : assessmentExercises;
   const hasCompleteDedicatedPool = objectiveIds.length > 0 && objectiveIds.every((objectiveId) =>
     dedicatedCandidates.some((exercise) =>
       exercise.objectiveId === objectiveId
