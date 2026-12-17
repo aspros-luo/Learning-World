@@ -363,7 +363,7 @@ export function LearningStudio() {
       exercises,
       bossExercises,
       createQuestionBankHistory(profile?.record.attempts ?? []),
-      activeBossId ?? "boss",
+      `${activeId}:${activeBossId ?? "boss"}`,
     )
     : undefined;
   const activeBossNextObjectiveId = nextBossAssessmentExercise?.objectiveId;
@@ -383,7 +383,7 @@ export function LearningStudio() {
             objectiveId: pendingStep.objectiveId,
             phase: pendingStep.phase,
             history: createQuestionBankHistory(record.attempts),
-            seed: activeQuest.id,
+            seed: `${activeId}:${activeQuest.id}`,
           },
         )
         : undefined;
