@@ -3,7 +3,7 @@ import { getCampaignQuestsForChapter } from "./runtime";
 import {
   getWorldActivityForQuest,
   isWorldActivityAvailable,
-  WORLD_ACTIVITY_DEFINITIONS,
+  WORLD_ACTIVITY_CONTENT_BY_QUEST,
   WORLD_ACTIVITY_QUESTS,
   WORLD_ACTIVITY_STATIONS,
 } from "./world-activities";
@@ -30,7 +30,7 @@ describe("chapter one world activities", () => {
   });
 
   it("keeps every sequence solution complete and every budget activity internally consistent", () => {
-    for (const activity of Object.values(WORLD_ACTIVITY_DEFINITIONS)) {
+    for (const activity of Object.values(WORLD_ACTIVITY_CONTENT_BY_QUEST)) {
       const cardIds = activity.cards.map((card) => card.id);
       expect(new Set(cardIds).size).toBe(cardIds.length);
       if (activity.mode === "sequence") {
