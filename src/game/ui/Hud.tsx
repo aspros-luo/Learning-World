@@ -161,6 +161,7 @@ function BattlePanel() {
   const playerPosition = useGame((state) => state.pos);
   const progress = profile?.battleProgress;
   const activeBoss = progress ? getBoss(progress.activeBossId) : undefined;
+  const lastBoss = progress ? getBoss(progress.lastBossId) : undefined;
   const chapterComplete = !!profile && isChapterComplete(profile.campaignProgress, profile.campaignProgress.activeChapterId);
   const availableBosses = profile && progress
     ? getAvailableBosses(progress, profile.campaignProgress.completedQuestIds).filter((boss) => boss.chapterId === profile.campaignProgress.activeChapterId)
@@ -248,6 +249,13 @@ function BattlePanel() {
             <span className="text-xs text-muted-foreground">自由选择难度</span>
           </div>
           <p className="mt-1 text-xs text-muted-foreground">基础或进阶任选其一；击败后即可开启下一章。</p>
+          {lastBoss && progress.lastOutcome && (
+            <p className={progress.lastOutcome === "defeat" ? "mt-2 rounded-lg bg-destructive/10 p-2 text-xs text-destructive" : "mt-2 rounded-lg bg-muted p-2 text-xs"}>
+              {progress.lastOutcome === "defeat" ? `上次挑战：${lastBoss.title} 击败了你。学习记录已保留，可以重新挑战。`
+                : progress.lastOutcome === "retreat" ? `上次挑战：你主动退出了 ${lastBoss.title}，没有获得胜利奖励。`
+                  : `上次挑战：你已击败 ${lastBoss.title}。`}
+            </p>
+          )}
           {availableBosses[0]?.scenarioTitle && <p className="mt-3 text-sm font-semibold text-foreground">{availableBosses[0].scenarioTitle}</p>}
           {availableBosses[0]?.scenarioDescription && <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{availableBosses[0].scenarioDescription}</p>}
           {availableBosses.map((boss) => (
