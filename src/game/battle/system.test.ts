@@ -189,7 +189,8 @@ describe("chapter Boss assessment", () => {
     const shield = useBattleSkill(progress, "knowledgeShield");
     expect(shield.used).toBe(true);
     expect(shield.progress).toMatchObject({ energy: 0, shieldCharges: 1, combo: 2 });
-    expect(recordIncorrectBattleAnswer(shield.progress)).toMatchObject({ shieldCharges: 0, combo: 2 });
+    const protectedHit = recordIncorrectBattleAnswer({ ...shield.progress, battleQuestionId: "timed-question", battleQuestionDeadlineAt: 12345 });
+    expect(protectedHit).toMatchObject({ shieldCharges: 0, combo: 2, playerHealth: 100, battleQuestionId: null, battleQuestionDeadlineAt: null });
   });
 
   it("provides exactly one freely selectable basic and advanced Boss for every chapter", () => {
