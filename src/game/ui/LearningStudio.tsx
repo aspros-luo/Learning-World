@@ -534,12 +534,13 @@ export function LearningStudio() {
     if (shieldWasActive) {
       playGameSfx("shield");
       setBattleFeedback("🛡️ 知识护盾挡住了守护者的反击，连击保持！");
-    } else if (after?.lastOutcome === "defeat") {
-      playGameSfx(reason === "timeout" ? "timeout" : "bossAttack");
-      playGameSfx("bossAttack");
+      return;
+    }
+    if (reason === "timeout") playGameSfx("timeout");
+    playGameSfx("bossAttack");
+    if (after?.lastOutcome === "defeat") {
       setBattleFeedback("💥 守护者反击成功！你的生命值归零，本场挑战结束。已获得的学习记录会保留，可以重新挑战。");
     } else {
-      playGameSfx(reason === "timeout" ? "timeout" : "bossAttack");
       const damage = Math.max(0, (before?.playerHealth ?? 0) - (after?.playerHealth ?? 0));
       setBattleFeedback(reason === "timeout"
         ? `⏱️ 时间到！守护者反击，生命值 -${damage}。换一道题继续战斗！`
