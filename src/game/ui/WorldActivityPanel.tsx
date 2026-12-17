@@ -48,7 +48,7 @@ export function WorldActivityPanel() {
     }
     const next = [...selectedIds, id];
     setSelectedIds(next);
-    setFeedback(next.length === activity.solution?.length ? activity.successText : `步骤 ${next.length}/${activity.solution?.length} 完成，继续下一步。`);
+    setFeedback(next.length === activity.solution?.length ? "所有步骤都已正确完成！" : `步骤 ${next.length}/${activity.solution?.length} 完成，继续下一步。`);
     playGameSfx("correct");
   };
 
