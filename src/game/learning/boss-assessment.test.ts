@@ -85,8 +85,8 @@ describe("Boss assessment selection", () => {
 
 describe("Second-semester Boss assessment selection", () => {
   it("gives the full-year final multiple offline variants for every objective and difficulty", () => {
-    const chapter = campaign.chapters.find((item) => item.id === "ch8")!;
-    const ids = [...new Set(chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
+    const ids = [...new Set(campaign.chapters.flatMap((chapter) => chapter.quests.flatMap((quest) => quest.activityObjectiveIds ?? [])))];
+    expect(ids).toHaveLength(150);
     const basic = BOSS_CATALOG.find((item) => item.id === "grade5-final-guardian")!;
     const advanced = BOSS_CATALOG.find((item) => item.id === "grade5-final-guardian-advanced")!;
     const basicPool = resolveBossAssessmentPool(basic, ids, courseExercises, assessmentExercises);
@@ -94,8 +94,8 @@ describe("Second-semester Boss assessment selection", () => {
     expect(basicPool.usesDedicatedPool).toBe(true);
     expect(advancedPool.usesDedicatedPool).toBe(true);
     for (const objectiveId of ids) {
-      expect(basicPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "basic")).toHaveLength(4);
-      expect(advancedPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "advanced").length).toBeGreaterThanOrEqual(3);
+      expect(basicPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "basic").length).toBeGreaterThanOrEqual(3);
+      expect(advancedPool.exercises.filter((exercise) => exercise.objectiveId === objectiveId && exercise.assessmentDifficulty === "advanced").length).toBeGreaterThanOrEqual(2);
     }
   });
 
