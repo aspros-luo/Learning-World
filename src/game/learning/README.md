@@ -22,3 +22,14 @@ The learning engine is independent of React, Three.js, the campaign renderer, an
 - `coverage.integration.test.ts`: cross-checks curriculum, campaign, exercises, cards and Boss pools.
 
 Do not move curriculum mapping, mastery policy or campaign progression into the rendering layer.
+
+
+## Offline question bank and anti-repeat
+
+- All runtime selection uses questions already packaged with the game; no network or model call is allowed.
+- `templateId` groups related surface variants. A learner seeing one member of a family should count as having recently seen that family.
+- Selection is constrained by objective, phase, subject and assessment difficulty before recency is considered.
+- Recent question IDs and template families are avoided when alternatives exist. Recency may be relaxed only when the eligible pool is exhausted; curriculum and difficulty constraints are never relaxed.
+- A seed makes candidate ordering reproducible for debugging and regression tests.
+- Existing content without `templateId` remains compatible and is treated as its own family until it is explicitly curated into a variant family.
+- This selector does not generate content. New variants must be authored, validated and packaged before release.
