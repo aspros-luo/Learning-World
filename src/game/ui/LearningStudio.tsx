@@ -710,23 +710,77 @@ export function LearningStudio() {
                     </span>
                   </div>
                   {activeBoss && battleProgress && (
-                    <section className="mt-3 rounded-xl border border-primary/30 bg-muted p-3" aria-label="BOSS 战斗状态">
-                      <div className="flex items-center justify-between gap-2">
-                        <strong>⚔️ {activeBoss.title}</strong>
-                        <span className="text-xs">生命 {battleProgress.bossHealth}/{activeBoss.maxHealth}</span>
+                    <section className="mt-3 space-y-3 rounded-xl border border-amber-400/40 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-3 text-white shadow-inner" aria-label="BOSS 战斗状态" data-testid="boss-combat-status">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">Boss encounter</p>
+                          <strong className="block truncate text-base text-amber-100">⚔️ {activeBoss.title}</strong>
+                        </div>
+                        <span className="rounded-full border border-amber-200/30 bg-amber-200/10 px-3 py-1 text-xs font-bold text-amber-100">
+                          {battlePhase?.title ?? "战斗中"}
+                        </span>
                       </div>
-                      {battlePhase && <p className="mt-1 text-xs font-semibold text-secondary-foreground">{battlePhase.title}：{battlePhase.description}</p>}
-                      <div className="mt-2 flex items-center justify-between text-xs">
-                        <span>⚡ {battleProgress.combo} 连击</span>
-                        <span>能量 {battleProgress.energy}/100 · 护盾 {battleProgress.shieldCharges}</span>
-                        <span>已完成评估目标 {battleProgress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives}</span>
+
+                      <div>
+                        <div className="mb-1 flex items-center justify-between text-xs">
+                          <span className="font-bold text-rose-100">守护者生命</span>
+                          <strong className="tabular-nums text-rose-200">{battleProgress.bossHealth}/{activeBoss.maxHealth}</strong>
+                        </div>
+                        <div
+                          className="h-3 overflow-hidden rounded-full border border-rose-100/20 bg-rose-950"
+                          role="progressbar"
+                          aria-label="守护者剩余生命"
+                          aria-valuemin={0}
+                          aria-valuemax={activeBoss.maxHealth}
+                          aria-valuenow={battleProgress.bossHealth}
+                        >
+                          <div className="h-full rounded-full bg-gradient-to-r from-rose-700 via-red-500 to-orange-300 transition-[width] duration-500" style={{ width: activeBoss.maxHealth > 0 ? Math.max(0, Math.min(100, battleProgress.bossHealth / activeBoss.maxHealth * 100)) + "%" : "0%" }} />
+                        </div>
                       </div>
-                      <div className="mt-2 grid grid-cols-3 gap-1">
+
+                      <div className="grid grid-cols-3 gap-2 text-center">
+                        <div className="rounded-lg border border-amber-200/15 bg-white/5 px-2 py-2">
+                          <span className="block text-[10px] text-slate-300">连击</span>
+                          <strong className="text-lg tabular-nums text-amber-200">⚡ {battleProgress.combo}</strong>
+                        </div>
+                        <div className="rounded-lg border border-cyan-200/15 bg-white/5 px-2 py-2">
+                          <span className="block text-[10px] text-slate-300">能量</span>
+                          <strong className="text-lg tabular-nums text-cyan-200">{battleProgress.energy}/100</strong>
+                        </div>
+                        <div className="rounded-lg border border-violet-200/15 bg-white/5 px-2 py-2">
+                          <span className="block text-[10px] text-slate-300">知识护盾</span>
+                          <strong className="text-lg tabular-nums text-violet-200">🛡 {battleProgress.shieldCharges}</strong>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                          <span className="font-bold text-cyan-100">本场知识目标</span>
+                          <strong className="tabular-nums">{battleProgress.completedObjectiveIds.length}/{activeBoss.minimumUniqueObjectives} 起</strong>
+                        </div>
+                        <div className="h-2 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="已完成知识目标" aria-valuemin={0} aria-valuemax={activeBoss.minimumUniqueObjectives} aria-valuenow={Math.min(activeBoss.minimumUniqueObjectives, battleProgress.completedObjectiveIds.length)}>
+                          <div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-300 transition-[width] duration-500" style={{ width: activeBoss.minimumUniqueObjectives > 0 ? Math.min(100, battleProgress.completedObjectiveIds.length / activeBoss.minimumUniqueObjectives * 100) + "%" : "0%" }} />
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2" aria-label="学科覆盖">
+                        {activeBoss.requiredSubjects.map((item) => {
+                          const covered = battleProgress.coveredSubjects.includes(item);
+                          const label = item === "chinese" ? "语文" : item === "math" ? "数学" : "英语";
+                          return <span key={item} className={covered ? "rounded-full border border-emerald-300/40 bg-emerald-300/15 px-2 py-1 text-[11px] font-bold text-emerald-100" : "rounded-full border border-white/15 bg-white/5 px-2 py-1 text-[11px] text-slate-300"}>{covered ? "✓ " : "○ "}{label}</span>;
+                        })}
+                        <span className={battleCoverageReady ? "rounded-full bg-emerald-300/15 px-2 py-1 text-[11px] font-bold text-emerald-100" : "rounded-full bg-amber-300/10 px-2 py-1 text-[11px] text-amber-100"}>
+                          {battleCoverageReady ? "满足终结条件" : "还需覆盖知识目标与全部学科"}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2">
                         {(Object.entries(BATTLE_SKILLS) as [BattleSkillId, typeof BATTLE_SKILLS[BattleSkillId]][]).map(([id, skill]) => (
                           <button
                             key={id}
-                            className="btn-secondary px-1 py-2 text-xs"
+                            className="rounded-lg border border-cyan-200/20 bg-cyan-300/10 px-2 py-2 text-xs font-bold text-cyan-100 transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-35"
                             title={skill.title + "：" + skill.description + "；消耗 " + skill.cost + " 能量"}
+                            aria-label={skill.title + "，消耗 " + skill.cost + " 能量，" + skill.description}
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
                               const result = useBattleSkill(id);
@@ -739,11 +793,12 @@ export function LearningStudio() {
                               }
                             }}
                           >
-                            {skill.title}<br />{skill.cost} 能量
+                            <span className="block">{skill.title}</span>
+                            <span className="mt-1 block text-[10px] font-normal opacity-80">{skill.cost} 能量 · {skill.damage ? skill.damage + " 伤害" : "防御效果"}</span>
                           </button>
                         ))}
                       </div>
-                      <p className="mt-1 text-xs text-muted-foreground">每个知识目标只计入一次；期中、期末挑战还要求覆盖语文、数学和英语。</p>
+                      <p className="text-[10px] leading-relaxed text-slate-300">每个知识目标只计入一次；击败守护者还必须满足本场目标数量与语文、数学、英语覆盖要求。技能不能代替学习证据。</p>
                     </section>
                   )}
                   {!activeBoss && knowledgeCard && (
