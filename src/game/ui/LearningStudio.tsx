@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
-import { createQuestionBankHistory } from "../learning/question-bank";
+import { createQuestionBankHistory, selectQuestionVariant } from "../learning/question-bank";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, KnowledgeCard, LearningPhase, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
@@ -376,7 +376,16 @@ export function LearningStudio() {
       setSubject(activeQuestSubject);
       const pendingStep = getPendingQuestStep(activeQuest, campaignProgress.questEvidence);
       const firstExercise = pendingStep
-        ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, record))
+        ? selectQuestionVariant(
+          exercises.filter((item) => item.objectiveId === pendingStep.objectiveId
+            && item.phase === pendingStep.phase && canAttemptExercise(item, record)),
+          {
+            objectiveId: pendingStep.objectiveId,
+            phase: pendingStep.phase,
+            history: createQuestionBankHistory(record.attempts),
+            seed: activeQuest.id,
+          },
+        )
         : undefined;
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
@@ -428,10 +437,18 @@ export function LearningStudio() {
     if (activeQuest && activeQuestSubject) {
       const pendingStep = getPendingQuestStep(activeQuest, campaignProgress.questEvidence);
       if (pendingStep) {
-        const first = exercises.find((item) =>
-          item.objectiveId === pendingStep.objectiveId
-          && item.phase === pendingStep.phase
-          && canAttemptExercise(item, record),
+        const first = selectQuestionVariant(
+          exercises.filter((item) =>
+            item.objectiveId === pendingStep.objectiveId
+            && item.phase === pendingStep.phase
+            && canAttemptExercise(item, record),
+          ),
+          {
+            objectiveId: pendingStep.objectiveId,
+            phase: pendingStep.phase,
+            history: createQuestionBankHistory(record.attempts),
+            seed: activeQuest.id,
+          },
         );
         if (first) return first;
       }
