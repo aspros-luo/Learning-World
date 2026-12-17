@@ -62,6 +62,7 @@ describe("offline question bank selection", () => {
     const issues = validateQuestionBank([
       question("same-id"),
       question("same-id"),
+      question("matching-family", "family-a"),
       { ...question("wrong-family", "family-a"), objectiveId: "objective-2" },
       {
         ...question("bad-choice"),
