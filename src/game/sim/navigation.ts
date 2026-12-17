@@ -1,6 +1,6 @@
 import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
 import type { Progress } from "./quest";
-import { getWorldActivityForQuest, WORLD_ACTIVITY_DEFINITIONS, WORLD_ACTIVITY_STATIONS } from "../content/campaigns/world-activities";
+import { getWorldActivityForQuest, WORLD_ACTIVITY_STATIONS, WORLD_STATION_LABELS } from "../content/campaigns/world-activities";
 import {
   BRIDGE, CITY_BLUEPRINT_BOARD, CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_NPCS, FOREST_PATTERN_STONE,
   FOREST_GUARDIAN, HERITAGE_ECHO_ARENA, HERITAGE_INSCRIPTION, HERITAGE_NPCS, NPCS, STORM_ALTAR, STORM_ALTAR_APPROACH, TRIAL_NPCS, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS,
@@ -39,7 +39,7 @@ export function getQuestWaypoint(progress: Progress, campaign: CampaignProgress)
       const stationId = getWorldActivityForQuest(campaign.activeQuestId);
       if (stationId) {
         const station = WORLD_ACTIVITY_STATIONS[stationId];
-        return { x: station.x, z: station.z, label: `前往${WORLD_ACTIVITY_DEFINITIONS[stationId].stationName}，完成现场互动` };
+        return { x: station.x, z: station.z, label: `前往${WORLD_STATION_LABELS[stationId]}，完成现场互动` };
       }
     }
     return null;
