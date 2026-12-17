@@ -110,6 +110,7 @@ export function Player() {
       const chapterNpcs = SECOND_SEMESTER_NPCS[activeChapterId as keyof typeof SECOND_SEMESTER_NPCS] as Partial<Record<NpcId, { x: number; z: number; rot: number }>> | undefined;
       const stationQuests = WORLD_ACTIVITY_QUESTS[id as WorldStationId];
       if (stationQuests && !stationQuests.includes(campaignProgress?.activeQuestId ?? "")) return;
+      if (activeChapterId === "ch1" && campaignProgress?.activeQuestId && !stationQuests) return;
       if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : chapterNpcs ? !(id in chapterNpcs) : forestNpc || cityNpc || heritageNpc || trialNpc) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
       if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
