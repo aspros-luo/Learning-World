@@ -660,6 +660,8 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
       ...progress,
       energy: progress.energy - skill.cost,
       bossHealth,
+      battleQuestionId: defeated ? null : progress.battleQuestionId,
+      battleQuestionDeadlineAt: defeated ? null : progress.battleQuestionDeadlineAt,
       totalSkillsUsed: progress.totalSkillsUsed + 1,
       earnedXp: progress.earnedXp + (defeated ? boss.rewardXp : 0),
       earnedCoins: progress.earnedCoins + (defeated ? boss.rewardCoins : 0),
