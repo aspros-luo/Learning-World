@@ -17818,7 +17818,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-honest-guide-v2",
       "contextText": "向导带错了路线，主动向队员说明情况并带大家返回正确路口。",
-      "prompt": "最恰当的人物评价是什么？",
+      "prompt": "向导的选择体现了哪些品质？",
       "choices": [
         {
           "id": "a",
@@ -18266,7 +18266,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-marker-coordinate-v2",
       "contextText": "标记点从坐标(4,2)移动到(4,8)。",
-      "prompt": "它发生了怎样的平移？",
+      "prompt": "点A在图上移动了几个单位，方向是什么？",
       "choices": [
         {
           "id": "a",
@@ -18330,7 +18330,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-arrow-turn-v2",
       "contextText": "箭头从正下方顺时针转到正左方。",
-      "prompt": "箭头旋转了多少度？",
+      "prompt": "从起始方向到终止方向的旋转角度是多少？",
       "choices": [
         {
           "id": "a",
@@ -18586,7 +18586,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-map-cost-v2",
       "contextText": "每张地图售价p元，购买5张，另付7元运输费。",
-      "prompt": "总费用怎样表示？",
+      "prompt": "请用含p的式子写出付款总额。",
       "choices": [
         {
           "id": "a",
@@ -18746,7 +18746,7 @@
       "assessmentDifficulty": "basic",
       "context": "forest-warden-basic-dice-trial-v2",
       "contextText": "研究员掷骰子30次，记录到数字4出现了6次。",
-      "prompt": "这里的6次表示什么？",
+      "prompt": "试验记录中的6次属于哪种数据？",
       "choices": [
         {
           "id": "a",
@@ -18906,7 +18906,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-path-order-v2",
       "contextText": "队长发来指令：“Walk around the lake, then stop behind the stone gate.”",
-      "prompt": "正确的行动顺序是什么？",
+      "prompt": "队员应先经过哪里，最后停在哪里？",
       "choices": [
         {
           "id": "a",
@@ -18938,7 +18938,7 @@
       "assessmentDifficulty": "basic",
       "context": "forest-warden-basic-sentence-camp-v2",
       "contextText": "你要告诉伙伴：“我有一张地图。”",
-      "prompt": "哪句话表达正确？",
+      "prompt": "选择语法和语序都正确的句子。",
       "choices": [
         {
           "id": "a",
@@ -18970,7 +18970,7 @@
       "assessmentDifficulty": "advanced",
       "context": "forest-warden-advanced-sentence-water-v2",
       "contextText": "你要告诉队友：“他们需要一些水。”",
-      "prompt": "哪句话最自然？",
+      "prompt": "怎样用英语准确表达这件事？",
       "choices": [
         {
           "id": "a",
