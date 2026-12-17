@@ -38,6 +38,7 @@ describe("open response validation", () => {
   });
 
   it("does not impose open-response rules on objective questions", () => {
-    expect(hasSubstantiveResponse({ ...exercise("understand"), responseRubric: undefined }, "A")).toBe(true);
+    const { responseRubric: _responseRubric, ...objectiveExercise } = exercise("understand");
+    expect(hasSubstantiveResponse(objectiveExercise, "A")).toBe(true);
   });
 });
