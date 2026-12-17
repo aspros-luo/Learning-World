@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "curriculum:check": "vitest run src/game/content/curriculum/coverage.test.ts src/game/content/curriculum/coverage.integration.test.ts src/game/content/campaigns/runtime.test.ts src/game/learning/coverage.integration.test.ts src/game/learning/grade-5-starter.test.ts src/game/learning/grade-5-boss.test.ts src/game/learning/solid-view.test.ts src/game/learning/grade-5-knowledge-cards.test.ts src/game/learning/boss-assessment.test.ts src/game/battle/system.test.ts src/game/learning/question-bank.test.ts",
+    "curriculum:check": "vitest run src/game/content/curriculum/coverage.test.ts src/game/content/curriculum/coverage.integration.test.ts src/game/content/campaigns/runtime.test.ts src/game/learning/coverage.integration.test.ts src/game/learning/grade-5-starter.test.ts src/game/learning/grade-5-boss.test.ts src/game/learning/solid-view.test.ts src/game/learning/grade-5-knowledge-cards.test.ts src/game/learning/boss-assessment.test.ts src/game/battle/system.test.ts src/game/learning/question-bank.test.ts src/game/content/campaigns/world-activities.test.ts src/game/sim/navigation.test.ts src/game/store.test.ts",
     "test:watch": "vitest"
   },
   "dependencies": {
