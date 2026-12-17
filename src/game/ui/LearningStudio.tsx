@@ -566,7 +566,9 @@ export function LearningStudio() {
       if (remaining !== 0 || timeoutHandledRef.current === timeoutKey) return;
       timeoutHandledRef.current = timeoutKey;
       const latest = useProfiles.getState().profiles.find((item) => item.id === activeId);
-      if (!latest?.battleProgress.activeBossId) return;
+      if (!latest?.battleProgress.activeBossId
+        || latest.battleProgress.battleQuestionId !== exercise.id
+        || latest.battleProgress.battleQuestionDeadlineAt !== deadlineAt) return;
       submit(exercise, "", activeQuest?.id, true);
       clearDraft(activeId, exercise.id);
       setAnswer("");
