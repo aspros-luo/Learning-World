@@ -447,7 +447,7 @@ export function LearningStudio() {
             objectiveId: pendingStep.objectiveId,
             phase: pendingStep.phase,
             history: createQuestionBankHistory(record.attempts),
-            seed: activeQuest.id,
+            seed: `${activeId}:${activeQuest.id}`,
           },
         );
         if (first) return first;
@@ -458,7 +458,7 @@ export function LearningStudio() {
       ? subjectExercises.filter((item) => !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))
       : subjectExercises;
     return nextExercise(eligibleExercises, record, subject);
-  }, [subjectExercises, record, activeQuest?.id, activeBossId, learningObjectiveIds.join("|"), subject, profile?.battleProgress.completedObjectiveIds]);
+  }, [subjectExercises, record, activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), subject, profile?.battleProgress.completedObjectiveIds]);
   const hasUnfinishedPhase = subjectExercises.some((item) =>
     item.phase !== "review"
     && !record.objectives[item.objectiveId]?.successfulPhases.includes(item.phase)
