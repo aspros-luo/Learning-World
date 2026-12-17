@@ -106,10 +106,13 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     }
     const nextQuest = getNextCampaignQuest(progress);
     if (progress.activeQuestId) {
+      const stationId = getWorldActivityForQuest(progress.activeQuestId);
       return {
         name: chapterNpcNames[npc] ?? "任务伙伴",
-        lines: ["先完成手上的课程吧！学习手册会记录你的学习进度，完成后我们再继续远征。"],
-        choices: [{ label: "我会继续完成", action: "close" }],
+        lines: [stationId
+          ? `当前委托需要你前往${WORLD_STATION_LABELS[stationId]}完成现场互动，再进入正式学习任务。`
+          : "先完成手上的课程吧！学习手册会记录你的学习进度，完成后我们再继续远征。"],
+        choices: [{ label: "知道了", action: "close" }],
       };
     }
     if (!nextQuest) {
@@ -130,7 +133,7 @@ export function getDialog(npc: NpcId, stage: QuestStage, campaignProgress?: Camp
     return {
       name: chapterNpcNames[npc] ?? "任务伙伴",
       lines: [...(nextQuest.dialogue?.intro ?? [nextQuest.storyBeat ?? nextQuest.title]), nextQuest.dialogue?.prompt ?? "一起完成这项委托吧！"],
-      choices: [{ label: "开始这节课", action: "startChapterQuest" }],
+      choices: [{ label: getWorldActivityForQuest(nextQuest.id) ? "接受委托" : "开始这节课", action: "startChapterQuest" }],
     };
   }
 
