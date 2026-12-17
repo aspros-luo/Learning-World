@@ -32,13 +32,15 @@ Existing content without `templateId` remains compatible and is treated as its o
 3. Prefer template families not seen in the recent template window.
 4. If every family is recent, relax only family recency and choose an unseen exact question.
 5. If every exact question is exhausted, allow a repeat rather than silently skipping the curriculum objective.
-6. Rank eligible candidates with a deterministic hash of learner identity, activity identity and question ID. This gives per-learner variation while keeping bug reports reproducible.
+6. Rank eligible candidates with a deterministic hash of learner identity, activity identity, encounter number and question ID. This gives per-learner variation while keeping bug reports reproducible.
+
+Each Boss encounter increments a profile-scoped `battleRunCount`. The count is part of the selection seed: ordering remains stable within an encounter for reproducible debugging, while a later retry gets a different ordering when the eligible pool contains alternatives. The counter is persisted with the learner profile; legacy saves default it to zero.
 
 The current recent-template window is 20 attempts. Exact question exposure is retained for the lifetime of the learner's local learning record. This history is profile-scoped, so switching learners does not leak one learner's question exposure into another learner's selection.
 
 ## Validation
 
-`question-bank-validation.ts` is authoring/test-time code and is not imported by the runtime selector. It checks unique question IDs, required fields, valid visible choice references and template-family consistency. The starter and Boss content suites run this validation alongside their curriculum coverage, rubric and answer-alignment assertions.
+`question-bank-validation.ts` is authoring/test-time code and is not imported by the runtime selector. It checks unique question IDs, required fields, visible choice structure and answer references, finite numeric answers and tolerances, text-answer/rubric contracts, and template-family consistency. The starter and Boss content suites run this validation alongside their curriculum coverage, rubric and answer-alignment assertions.
 
 ## Current rollout
 
