@@ -6,6 +6,7 @@ import {
   WORLD_ACTIVITY_CONTENT_BY_QUEST,
   WORLD_ACTIVITY_QUESTS,
   WORLD_ACTIVITY_STATIONS,
+  getWorldActivityCardOrder,
 } from "./world-activities";
 import { INTERACTABLES } from "../../sim/world";
 
@@ -41,6 +42,7 @@ describe("chapter one world activities", () => {
       if (activity.mode === "sequence") {
         expect(activity.solution).toHaveLength(activity.cards.length);
         expect(activity.solution?.every((id) => cardIds.includes(id))).toBe(true);
+        expect(getWorldActivityCardOrder(activity).map((card) => card.id)).not.toEqual(activity.solution);
       } else {
         expect(activity.requiredCardIds?.every((id) => cardIds.includes(id))).toBe(true);
         const requiredTotal = activity.cards
