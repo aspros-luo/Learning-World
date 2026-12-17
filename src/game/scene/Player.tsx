@@ -3,6 +3,8 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useGame } from "../store";
 import { useProfiles } from "../learning/profiles";
+import { WORLD_ACTIVITY_QUESTS } from "../content/campaigns/world-activities";
+import type { WorldStationId } from "../sim/quest";
 import { cam, input, playerLive } from "../input";
 import { BRIDGE_FAR_BANK_X, CITY_OBSTACLES, FOREST_OBSTACLES, HERITAGE_OBSTACLES, TRIAL_OBSTACLES, INTERACT_RANGE, INTERACTABLES, SECOND_SEMESTER_NPCS, getSecondSemesterObstacles, STREAM, getVillageObstacles, resolveMove } from "../sim/world";
 import type { NpcId } from "../sim/quest";
@@ -106,6 +108,8 @@ export function Player() {
       const heritageNpc = id.startsWith("heritage-");
       const trialNpc = id.startsWith("trial-") || id === "star-guardian";
       const chapterNpcs = SECOND_SEMESTER_NPCS[activeChapterId as keyof typeof SECOND_SEMESTER_NPCS] as Partial<Record<NpcId, { x: number; z: number; rot: number }>> | undefined;
+      const stationQuests = WORLD_ACTIVITY_QUESTS[id as WorldStationId];
+      if (stationQuests && !stationQuests.includes(campaignProgress?.activeQuestId ?? "")) return;
       if (activeChapterId === "ch2" ? !forestNpc : activeChapterId === "ch3" ? !cityNpc : activeChapterId === "ch4" ? !heritageNpc : activeChapterId === "ch5" ? !trialNpc : chapterNpcs ? !(id in chapterNpcs) : forestNpc || cityNpc || heritageNpc || trialNpc) return;
       if (id === "forest-pattern-stone" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "forest-pattern-observation")) return;
       if (id === "city-blueprint-board" && !isCampaignClueAvailable(campaignProgress ?? initialCampaignProgress, "city-blueprint-observation")) return;
