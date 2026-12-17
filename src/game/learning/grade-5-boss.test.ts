@@ -501,6 +501,27 @@ describe("Second-semester chapter Boss assessments", () => {
   });
 });
 
+describe("Chapter 6 Archive Sentinel answer alignment", () => {
+  it("keeps three-view reconstruction feedback aligned with the accepted model", () => {
+    const exercise = exercises.find(item => item.id === "ch6-boss-advanced-ma5-u9-kp02")!;
+    expect(exercise.answer).toMatchObject({ kind: "choice", accepted: ["b"] });
+    expect(exercise.explanation).toContain("选项B");
+    expect(exercise.explanation).toContain("三个视图都符合");
+  });
+
+  it("checks whether the stated integers actually satisfy both divisibility conditions", () => {
+    const basic = exercises.find(item => item.id === "ch6-boss-basic-ma5-u10-kp02")!;
+    expect(basic.answer).toMatchObject({ kind: "choice", accepted: ["a"] });
+    expect(basic.choices?.find(choice => choice.id === "a")?.label).toContain("个位是5");
+    expect(basic.explanation).toContain("不能同时被2和5整除");
+
+    const advanced = exercises.find(item => item.id === "ch6-boss-advanced-ma5-u10-kp02")!;
+    expect(advanced.answer).toMatchObject({ kind: "choice", accepted: ["a"] });
+    expect(advanced.choices?.find(choice => choice.id === "a")?.label).toContain("个位是2");
+    expect(advanced.explanation).toContain("不能同时被2和5整除");
+  });
+});
+
 describe("Chapter 5 Signal Sentinel assessment content", () => {
   it("provides two authored contexts for every objective at both difficulties", () => {
     const ids = [...new Set(campaign.chapters.find(ch => ch.id === "ch5")!.quests.flatMap(q => q.activityObjectiveIds ?? []))];
