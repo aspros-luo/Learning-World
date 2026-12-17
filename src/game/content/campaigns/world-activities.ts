@@ -143,3 +143,24 @@ export function getWorldActivityForQuest(questId: string | null | undefined): Wo
 export function isWorldActivityAvailable(stationId: WorldStationId, questId: string | null | undefined): boolean {
   return !!questId && !!WORLD_ACTIVITY_QUESTS[stationId]?.includes(questId);
 }
+
+function hashSeed(value: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+export function getWorldActivityCardOrder(activity: WorldActivityDefinition): WorldActivityCard[] {
+  const cards = [...activity.cards];
+  let seed = hashSeed(activity.questId);
+  for (let index = cards.length - 1; index > 0; index -= 1) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const swapIndex = seed % (index + 1);
+    [cards[index], cards[swapIndex]] = [cards[swapIndex]!, cards[index]!];
+  }
+  if (activity.solution && cards.map((card) => card.id).join("|") === activity.solution.join("|")) cards.reverse();
+  return cards;
+}
