@@ -208,7 +208,7 @@ describe("Chapter 1 Boss assessment content", () => {
       expect(Math.max(...counts) - Math.min(...counts), key).toBeLessThanOrEqual(1);
     }
   });
-
+  });
 
 const chapter2 = campaign.chapters.find((item) => item.id === "ch2");
 const chapter2Objectives = [...new Set(chapter2?.quests.flatMap((quest) => quest.activityObjectiveIds ?? []) ?? [])];
