@@ -135,7 +135,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(554);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(598);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -236,14 +236,20 @@ describe("Chapter 2 Forest Guardian assessment content", () => {
   it("provides a dedicated basic and advanced assessment for every Chapter 2 objective", () => {
     expect(chapter2Objectives).toHaveLength(22);
     const chapter2Exercises = exercises.filter((exercise) => exercise.id.startsWith("ch2-boss-"));
-    expect(chapter2Exercises).toHaveLength(44);
+    expect(chapter2Exercises).toHaveLength(88);
     for (const objectiveId of chapter2Objectives) {
       const variants = chapter2Exercises.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(variants, objectiveId).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants, objectiveId).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic"), objectiveId).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced"), objectiveId).toHaveLength(2);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      for (const difficulty of ["basic", "advanced"] as const) {
+        const family = variants.filter((exercise) => exercise.assessmentDifficulty === difficulty);
+        expect(new Set(family.map((exercise) => exercise.context)).size, objectiveId).toBe(2);
+        expect(new Set(family.map((exercise) => exercise.prompt)).size, objectiveId).toBe(2);
+        expect(new Set(family.map((exercise) => exercise.templateId ?? exercise.id)).size, objectiveId).toBe(1);
+      }
       for (const exercise of variants) {
         expect(exercise.context).toMatch(/^forest-warden-/);
         expect(exercise.contextText).toBeTruthy();
