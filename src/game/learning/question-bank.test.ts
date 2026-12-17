@@ -4,8 +4,8 @@ import {
   getQuestionTemplateId,
   rankQuestionVariants,
   selectQuestionVariant,
-  validateQuestionBank,
 } from "./question-bank";
+import { validateQuestionBank } from "./question-bank-validation";
 import type { Exercise } from "./types";
 
 const question = (id: string, templateId?: string, difficulty: "basic" | "advanced" = "basic"): Exercise => ({
