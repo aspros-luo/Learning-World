@@ -359,6 +359,28 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
     }
   });
 
+  it("keeps corrected heritage explanations aligned with their actual task evidence", () => {
+    const expectedExplanationFragments: Record<string, string> = {
+      "ch4-boss-basic-zh5-u4-kp01": "遗民对故国的牵挂",
+      "ch4-boss-basic-zh5-u4-kp02": "繁华街市与远处烽烟并置",
+      "ch4-boss-basic-zh5-u4-kp04": "家书中的牵挂、档案记录的历史",
+      "ch4-boss-basic-zh5-u7-kp01": "石阶旁的一盏孤灯",
+      "ch4-boss-basic-zh5-u7-kp03": "落叶随溪水移动",
+      "ch4-boss-basic-zh5-u8-kp01": "心到",
+      "ch4-boss-advanced-zh5-u8-kp01": "心到、眼到、口到",
+      "ch4-boss-basic-ma5-u1-kp02": "左列3层、右列1层",
+      "ch4-boss-basic-ma5-u8-kp01": "18/30表示选择步行上学的18名学生",
+      "ch4-boss-basic-ma5-practice-kp02": "10+1=11棵树",
+      "ch4-boss-advanced-ma5-practice-kp02": "15+1=16个端点位置",
+      "ch4-boss-basic-en5-instruction-comprehension": "经过旧桥",
+      "ch4-boss-advanced-en5-instruction-comprehension": "在喷泉处左转",
+    };
+    for (const [id, fragment] of Object.entries(expectedExplanationFragments)) {
+      const exercise = exercises.find((item) => item.id === id);
+      expect(exercise?.explanation, id).toContain(fragment);
+    }
+  });
+
   it("keeps English answer feedback consistent with the assessment's location prompt", () => {
     const exercise = exercises.find((item) => item.id === "ch4-boss-basic-en5-sentence-building")!;
     expect(exercise.contextText).toContain("stone bridge");
