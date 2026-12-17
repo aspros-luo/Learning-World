@@ -4,7 +4,7 @@ import {
 } from "../content/campaigns/runtime";
 import { initialProgress } from "./quest";
 import { getQuestWaypoint, isWithinChapterBossArenaReach, isWithinCityColossusReach } from "./navigation";
-import { getWorldActivityForQuest, WORLD_ACTIVITY_DEFINITIONS, WORLD_ACTIVITY_STATIONS } from "../content/campaigns/world-activities";
+import { getWorldActivityForQuest, WORLD_ACTIVITY_STATIONS, WORLD_STATION_LABELS } from "../content/campaigns/world-activities";
 import { CITY_COLOSSUS_ARENA, CITY_NPCS, FOREST_GUARDIAN, FOREST_NPCS, HERITAGE_ECHO_ARENA, NPCS, STORM_ALTAR_APPROACH, TRIAL_NPCS, SECOND_SEMESTER_NPCS, SECOND_SEMESTER_BOSS_ARENAS } from "./world";
 
 describe("guided campaign navigation", () => {
@@ -27,7 +27,7 @@ describe("guided campaign navigation", () => {
       const station = WORLD_ACTIVITY_STATIONS[stationId];
       expect(getQuestWaypoint(solved, campaign)).toMatchObject({
         x: station.x, z: station.z,
-        label: `前往${WORLD_ACTIVITY_DEFINITIONS[stationId].stationName}，完成现场互动`,
+        label: `前往${WORLD_STATION_LABELS[stationId]}，完成现场互动`,
       });
       campaign = completeQuest(campaign, quest.id);
     }
