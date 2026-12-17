@@ -579,7 +579,8 @@ export function LearningStudio() {
     return () => window.clearInterval(interval);
   }, [
     open, activeBossId, activeBoss?.id, exercise?.id, questionTimeLimit, activeQuest?.id, activeId,
-    profile?.record.attempts.length, battleProgress?.battleQuestionId, battleProgress?.battleQuestionDeadlineAt, resolveBattleFailure,
+    profile?.record.attempts.length, battleProgress?.battleQuestionId, battleProgress?.battleQuestionDeadlineAt,
+    resolveBattleFailure, submit, clearDraft, setBattleQuestionTimer, setAnswer, setFeedback,
   ]);
 
   const changeSubject = (nextSubject: Subject) => {
