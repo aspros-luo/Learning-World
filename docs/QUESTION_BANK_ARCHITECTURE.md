@@ -34,6 +34,8 @@ Existing content without `templateId` remains compatible and is treated as its o
 5. If every exact question is exhausted, allow a repeat rather than silently skipping the curriculum objective.
 6. Rank eligible candidates with a deterministic hash of learner identity, activity identity, encounter number and question ID. This gives per-learner variation while keeping bug reports reproducible.
 
+Boss objective order uses the same learner/run seed. Objectives are shuffled within subject groups and interleaved, so the tested subset changes between learners and encounters without delaying required subject coverage.
+
 Each Boss encounter increments a profile-scoped `battleRunCount`. The count is part of the selection seed: ordering remains stable within an encounter for reproducible debugging, while a later retry gets a different ordering when the eligible pool contains alternatives. The counter is persisted with the learner profile; legacy saves default it to zero.
 
 The current recent-template window is 20 attempts. Exact question exposure is retained for the lifetime of the learner's local learning record. This history is profile-scoped, so switching learners does not leak one learner's question exposure into another learner's selection.
