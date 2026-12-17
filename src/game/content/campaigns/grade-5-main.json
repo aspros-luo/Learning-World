@@ -1391,8 +1391,7 @@
             "en5-sentence-building"
           ],
           "requiredActivityPhases": [
-            "understand",
-            "apply"
+            "transfer"
           ],
           "masteryGate": true,
           "npcId": "heritage-guide",
@@ -1435,8 +1434,7 @@
             "zh5-u8-kp04"
           ],
           "requiredActivityPhases": [
-            "understand",
-            "apply"
+            "transfer"
           ],
           "masteryGate": true,
           "npcId": "trial-archivist",
