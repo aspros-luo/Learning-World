@@ -746,7 +746,8 @@
         ]
       },
       "hint": "先确定要找的信息，再选择最可能包含它的栏目。",
-      "explanation": "人物索引和时间记录最贴近查找目的，定位后再精读能减少无关阅读。"
+      "explanation": "人物索引和时间记录最贴近查找目的，定位后再精读能减少无关阅读。",
+      "templateId": "ch2-boss-basic-zh5-u2-kp01"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp01",
@@ -778,7 +779,8 @@
         ]
       },
       "hint": "阅读目的决定材料和方法；要找生长环境，就查习性。",
-      "explanation": "选择与问题直接相关的栏目，再核对具体说明，才是有目的的阅读。"
+      "explanation": "选择与问题直接相关的栏目，再核对具体说明，才是有目的的阅读。",
+      "templateId": "ch2-boss-advanced-zh5-u2-kp01"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp02",
@@ -810,7 +812,8 @@
         ]
       },
       "hint": "先明确问题，再把词语连成意思完整的语组。",
-      "explanation": "带着问题阅读并按意群理解，可以保持注意力和句意连贯。"
+      "explanation": "带着问题阅读并按意群理解，可以保持注意力和句意连贯。",
+      "templateId": "ch2-boss-basic-zh5-u2-kp02"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp02",
@@ -842,7 +845,8 @@
         ]
       },
       "hint": "关键词能帮助定位，但要读完整句确认信息。",
-      "explanation": "先定位关键词，再结合上下文确认，避免只凭单词误判。"
+      "explanation": "先定位关键词，再结合上下文确认，避免只凭单词误判。",
+      "templateId": "ch2-boss-advanced-zh5-u2-kp02"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp03",
@@ -874,7 +878,8 @@
         ]
       },
       "hint": "留意“先、接着、后来”等时间词。",
-      "explanation": "按时间线索整理，事件顺序是降雨、涨水、改道。"
+      "explanation": "按时间线索整理，事件顺序是降雨、涨水、改道。",
+      "templateId": "ch2-boss-basic-zh5-u2-kp03"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp03",
@@ -906,7 +911,8 @@
         ]
       },
       "hint": "“所以”前后常连接原因和结果。",
-      "explanation": "树桥断裂造成危险，因此守林人先撤离，再在安全后修桥。"
+      "explanation": "树桥断裂造成危险，因此守林人先撤离，再在安全后修桥。",
+      "templateId": "ch2-boss-advanced-zh5-u2-kp03"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp04",
@@ -938,7 +944,8 @@
         ]
       },
       "hint": "从人物实际做了什么来判断，不要只看外表。",
-      "explanation": "停下来等候并分享饮水，体现了关心他人和责任感。"
+      "explanation": "停下来等候并分享饮水，体现了关心他人和责任感。",
+      "templateId": "ch2-boss-basic-zh5-u2-kp04"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp04",
@@ -970,7 +977,8 @@
         ]
       },
       "hint": "用人物在关键事件中的选择作为判断依据。",
-      "explanation": "主动承认错误并修正路线，说明他诚实且有责任心。"
+      "explanation": "主动承认错误并修正路线，说明他诚实且有责任心。",
+      "templateId": "ch2-boss-advanced-zh5-u2-kp04"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp05",
@@ -1002,7 +1010,8 @@
         ]
       },
       "hint": "选择能表现品质的典型行动，而不是直接贴标签。",
-      "explanation": "返回危险处救助小鹿的行动具体表现了勇敢。"
+      "explanation": "返回危险处救助小鹿的行动具体表现了勇敢。",
+      "templateId": "ch2-boss-basic-zh5-u2-kp05"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp05",
@@ -1034,7 +1043,8 @@
         ]
       },
       "hint": "典型事例应直接支撑要表现的品质。",
-      "explanation": "听取意见、核对证据并承担决策责任，能具体表现担当。"
+      "explanation": "听取意见、核对证据并承担决策责任，能具体表现担当。",
+      "templateId": "ch2-boss-advanced-zh5-u2-kp05"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp01",
@@ -1066,7 +1076,8 @@
         ]
       },
       "hint": "抓住推动故事发展的关键事件。",
-      "explanation": "关键情节构成故事主线，枝节描写不应取代主要事件。"
+      "explanation": "关键情节构成故事主线，枝节描写不应取代主要事件。",
+      "templateId": "ch2-boss-basic-zh5-u3-kp01"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp01",
@@ -1098,7 +1109,8 @@
         ]
       },
       "hint": "同时关注人物选择和关键事件。",
-      "explanation": "石匠拒绝独占报酬并帮助村民，体现诚实与互助精神。"
+      "explanation": "石匠拒绝独占报酬并帮助村民，体现诚实与互助精神。",
+      "templateId": "ch2-boss-advanced-zh5-u3-kp01"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp02",
@@ -1130,7 +1142,8 @@
         ]
       },
       "hint": "复述要有清楚的情节顺序。",
-      "explanation": "按起因、经过、结果复述，听众更容易理解故事发展。"
+      "explanation": "按起因、经过、结果复述，听众更容易理解故事发展。",
+      "templateId": "ch2-boss-basic-zh5-u3-kp02"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp02",
@@ -1162,7 +1175,8 @@
         ]
       },
       "hint": "照顾听众的理解顺序，并用少量关键细节增强画面感。",
-      "explanation": "完整结构加上有代表性的语言动作，能让复述清楚又生动。"
+      "explanation": "完整结构加上有代表性的语言动作，能让复述清楚又生动。",
+      "templateId": "ch2-boss-advanced-zh5-u3-kp02"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp03",
@@ -1194,7 +1208,8 @@
         ]
       },
       "hint": "留意故事中超出日常现实的想象。",
-      "explanation": "古树发光并指路是超常想象，也是民间故事常见表达方式。"
+      "explanation": "古树发光并指路是超常想象，也是民间故事常见表达方式。",
+      "templateId": "ch2-boss-basic-zh5-u3-kp03"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp03",
@@ -1226,7 +1241,8 @@
         ]
       },
       "hint": "从故事中的共同活动理解它承载的价值观。",
-      "explanation": "共同修渠和分享水源体现团结互助、珍惜自然资源的观念。"
+      "explanation": "共同修渠和分享水源体现团结互助、珍惜自然资源的观念。",
+      "templateId": "ch2-boss-advanced-zh5-u3-kp03"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp04",
@@ -1258,7 +1274,8 @@
         ]
       },
       "hint": "缩写不是随意删句，要保留故事主线。",
-      "explanation": "保留关键情节和因果，压缩重复枝节，才能保持故事完整。"
+      "explanation": "保留关键情节和因果，压缩重复枝节，才能保持故事完整。",
+      "templateId": "ch2-boss-basic-zh5-u3-kp04"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp04",
@@ -1290,7 +1307,8 @@
         ]
       },
       "hint": "检查缩写后，读者是否还能理解事情为何发生、如何发展和结果。",
-      "explanation": "保留主线事件并压缩重复描写，能让短文简洁且连贯。"
+      "explanation": "保留主线事件并压缩重复描写，能让短文简洁且连贯。",
+      "templateId": "ch2-boss-advanced-zh5-u3-kp04"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp01",
@@ -1322,7 +1340,8 @@
         ]
       },
       "hint": "对折后两边完全重合的直线就是对称轴。",
-      "explanation": "图形沿这条直线对折后完全重合，因此它是对称轴。"
+      "explanation": "图形沿这条直线对折后完全重合，因此它是对称轴。",
+      "templateId": "ch2-boss-basic-ma5-u4-kp01"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp01",
@@ -1354,7 +1373,8 @@
         ]
       },
       "hint": "判断关键是对应部分能否沿直线对折重合。",
-      "explanation": "对称轴把图形分成可以完全重合的两部分。"
+      "explanation": "对称轴把图形分成可以完全重合的两部分。",
+      "templateId": "ch2-boss-advanced-ma5-u4-kp01"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp02",
@@ -1386,7 +1406,8 @@
         ]
       },
       "hint": "分别记录水平方向和竖直方向。",
-      "explanation": "移动方向与格数分别是向右4格、向上2格。"
+      "explanation": "移动方向与格数分别是向右4格、向上2格。",
+      "templateId": "ch2-boss-basic-ma5-u4-kp02"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp02",
@@ -1418,7 +1439,8 @@
         ]
       },
       "hint": "横坐标增加表示向右移动。",
-      "explanation": "横坐标从2变成7，增加5，因此向右平移5格。"
+      "explanation": "横坐标从2变成7，增加5，因此向右平移5格。",
+      "templateId": "ch2-boss-advanced-ma5-u4-kp02"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp03",
@@ -1450,7 +1472,8 @@
         ]
       },
       "hint": "旋转时保持不动的固定点是旋转中心。",
-      "explanation": "图形围绕中央固定钉转动，因此固定钉所在点是旋转中心。"
+      "explanation": "图形围绕中央固定钉转动，因此固定钉所在点是旋转中心。",
+      "templateId": "ch2-boss-basic-ma5-u4-kp03"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp03",
@@ -1482,7 +1505,8 @@
         ]
       },
       "hint": "从正上方顺时针到正右方是四分之一圈。",
-      "explanation": "一周是360°，四分之一圈是90°。"
+      "explanation": "一周是360°，四分之一圈是90°。",
+      "templateId": "ch2-boss-advanced-ma5-u4-kp03"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp04",
@@ -1514,7 +1538,8 @@
         ]
       },
       "hint": "留意题目中连续出现的两种运动。",
-      "explanation": "先平移再旋转，属于组合图形运动。"
+      "explanation": "先平移再旋转，属于组合图形运动。",
+      "templateId": "ch2-boss-basic-ma5-u4-kp04"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp04",
@@ -1546,7 +1571,8 @@
         ]
       },
       "hint": "分别识别局部旋转和整体移动。",
-      "explanation": "图形先旋转再平移，使用了两种运动方式。"
+      "explanation": "图形先旋转再平移，使用了两种运动方式。",
+      "templateId": "ch2-boss-advanced-ma5-u4-kp04"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp01",
@@ -1578,7 +1604,8 @@
         ]
       },
       "hint": "每盏4块，x盏就是4个x相加。",
-      "explanation": "4+4+…（x个4）可以写成4x。"
+      "explanation": "4+4+…（x个4）可以写成4x。",
+      "templateId": "ch2-boss-basic-ma5-u5-kp01"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp01",
@@ -1610,7 +1637,8 @@
         ]
       },
       "hint": "先表示6个箱子的总量，再加备用数量。",
-      "explanation": "6个箱子共6a包，再加3包备用，总量是6a+3。"
+      "explanation": "6个箱子共6a包，再加3包备用，总量是6a+3。",
+      "templateId": "ch2-boss-advanced-ma5-u5-kp01"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp02",
@@ -1642,7 +1670,8 @@
         ]
       },
       "hint": "第1项是3，之后每项增加2。",
-      "explanation": "第n项为3+2(n-1)=2n+1。"
+      "explanation": "第n项为3+2(n-1)=2n+1。",
+      "templateId": "ch2-boss-basic-ma5-u5-kp02"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp02",
@@ -1674,7 +1703,8 @@
         ]
       },
       "hint": "首项5，之后增加n-1次，每次3颗。",
-      "explanation": "第n层是5+3(n-1)，也可化简为3n+2。"
+      "explanation": "第n层是5+3(n-1)，也可化简为3n+2。",
+      "templateId": "ch2-boss-advanced-ma5-u5-kp02"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp03",
@@ -1706,7 +1736,8 @@
         ]
       },
       "hint": "先算探测器所需电池，再加备用电池。",
-      "explanation": "探测器需要2x节，再加5节备用，总数为2x+5。"
+      "explanation": "探测器需要2x节，再加5节备用，总数为2x+5。",
+      "templateId": "ch2-boss-basic-ma5-u5-kp03"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp03",
@@ -1738,7 +1769,8 @@
         ]
       },
       "hint": "数量乘单价，再加固定费用。",
-      "explanation": "4张地图共4m元，加6元运输费，总费用为4m+6。"
+      "explanation": "4张地图共4m元，加6元运输费，总费用为4m+6。",
+      "templateId": "ch2-boss-advanced-ma5-u5-kp03"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp01",
@@ -1770,7 +1802,8 @@
         ]
       },
       "hint": "袋中只有蓝色石子，结果没有其他可能。",
-      "explanation": "无论怎样取，都会取到蓝色石子，因此是确定事件。"
+      "explanation": "无论怎样取，都会取到蓝色石子，因此是确定事件。",
+      "templateId": "ch2-boss-basic-ma5-u7-kp01"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp01",
@@ -1802,7 +1835,8 @@
         ]
       },
       "hint": "结果可能是红色，也可能是绿色。",
-      "explanation": "有两种可能结果，事先无法确定具体取到哪种，因此是不确定事件。"
+      "explanation": "有两种可能结果，事先无法确定具体取到哪种，因此是不确定事件。",
+      "templateId": "ch2-boss-advanced-ma5-u7-kp01"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp02",
@@ -1834,7 +1868,8 @@
         ]
       },
       "hint": "比较蓝色晶石数量，两个袋子的总数相同。",
-      "explanation": "袋甲有6颗蓝色，袋乙有3颗蓝色，总数相同，袋甲可能性更大。"
+      "explanation": "袋甲有6颗蓝色，袋乙有3颗蓝色，总数相同，袋甲可能性更大。",
+      "templateId": "ch2-boss-basic-ma5-u7-kp02"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp02",
@@ -1866,7 +1901,8 @@
         ]
       },
       "hint": "比较相同大小区域中绿色所占份数。",
-      "explanation": "甲有3/4是绿色，乙有1/4是绿色，所以甲更容易停在绿色。"
+      "explanation": "甲有3/4是绿色，乙有1/4是绿色，所以甲更容易停在绿色。",
+      "templateId": "ch2-boss-advanced-ma5-u7-kp02"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp03",
@@ -1898,7 +1934,8 @@
         ]
       },
       "hint": "试验数据记录已经发生的结果，不保证未来。",
-      "explanation": "4次是本次试验中6点出现的实际频数。"
+      "explanation": "4次是本次试验中6点出现的实际频数。",
+      "templateId": "ch2-boss-basic-ma5-u7-kp03"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp03",
@@ -1930,7 +1967,8 @@
         ]
       },
       "hint": "区分本次频数与下一次的确定结果。",
-      "explanation": "本次试验红球18次多于蓝球12次，但随机试验的下一次结果仍不确定。"
+      "explanation": "本次试验红球18次多于蓝球12次，但随机试验的下一次结果仍不确定。",
+      "templateId": "ch2-boss-advanced-ma5-u7-kp03"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp04",
@@ -1962,7 +2000,8 @@
         ]
       },
       "hint": "公平要比较双方获得有利结果的机会。",
-      "explanation": "甲乙中奖卡数量不同，中奖机会不相同，因此规则不公平。"
+      "explanation": "甲乙中奖卡数量不同，中奖机会不相同，因此规则不公平。",
+      "templateId": "ch2-boss-basic-ma5-u7-kp04"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp04",
@@ -1994,7 +2033,8 @@
         ]
       },
       "hint": "比较红卡占总数的比例，不只比较红卡数量。",
-      "explanation": "甲盒红卡比例为2/4=1/2，乙盒为3/6=1/2，两盒机会相同。"
+      "explanation": "甲盒红卡比例为2/4=1/2，乙盒为3/6=1/2，两盒机会相同。",
+      "templateId": "ch2-boss-advanced-ma5-u7-kp04"
     },
     {
       "id": "ch2-boss-basic-en5-instruction-comprehension",
@@ -2026,7 +2066,8 @@
         ]
       },
       "hint": "把指令拆成数量、颜色、物品和地点。",
-      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。"
+      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。",
+      "templateId": "ch2-boss-basic-en5-instruction-comprehension"
     },
     {
       "id": "ch2-boss-advanced-en5-instruction-comprehension",
@@ -2058,7 +2099,8 @@
         ]
       },
       "hint": "按 then 前后的顺序执行路线指令。",
-      "explanation": "先经过高松树，再在溪边左转，顺序和方向都要理解准确。"
+      "explanation": "先经过高松树，再在溪边左转，顺序和方向都要理解准确。",
+      "templateId": "ch2-boss-advanced-en5-instruction-comprehension"
     },
     {
       "id": "ch2-boss-basic-en5-sentence-building",
@@ -2090,7 +2132,8 @@
         ]
       },
       "hint": "描述位置可用主语 + is + near + 地点。",
-      "explanation": "The caravan is near the old tree. 表示商队在古树附近。"
+      "explanation": "The caravan is near the old tree. 表示商队在古树附近。",
+      "templateId": "ch2-boss-basic-en5-sentence-building"
     },
     {
       "id": "ch2-boss-advanced-en5-sentence-building",
@@ -2122,7 +2165,8 @@
         ]
       },
       "hint": "We 后用 need；two 后面的可数名词用复数。",
-      "explanation": "We need two maps. 语序、主谓搭配和名词复数都正确。"
+      "explanation": "We need two maps. 语序、主谓搭配和名词复数都正确。",
+      "templateId": "ch2-boss-advanced-en5-sentence-building"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp01",
