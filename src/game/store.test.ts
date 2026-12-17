@@ -17,7 +17,7 @@ afterEach(() => {
   });
   useGame.setState({
     stage: "none", xp: 0, coins: 0, rewardClaimed: false, wrongAttempts: 0, crossedBridge: false, started: false, dialog: null,
-    learningOpen: false, worldActivityId: null, poetAcademyOpen: false, mathOpen: false,
+    learningOpen: false, worldActivityId: null, nearby: null, poetAcademyOpen: false, mathOpen: false,
     paused: false, help: false, celebrate: false, pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   });
 });
