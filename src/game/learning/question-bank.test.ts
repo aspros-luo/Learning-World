@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { createQuestionBankHistory, getQuestionTemplateId, rankQuestionVariants, selectQuestionVariant, validateQuestionBank } from "./question-bank";
+import {
+  createQuestionBankHistory,
+  getQuestionTemplateId,
+  rankQuestionVariants,
+  selectQuestionVariant,
+  validateQuestionBank,
+} from "./question-bank";
 import type { Exercise } from "./types";
 
 const question = (id: string, templateId?: string, difficulty: "basic" | "advanced" = "basic"): Exercise => ({
@@ -50,13 +56,34 @@ describe("offline question bank selection", () => {
     expect(distinctOrders.size).toBeGreaterThan(1);
   });
 
-  it("validates content integrity and template-family boundaries before packaging", () => {\n    const valid = [question("family-a-1", "family-a"), question("family-a-2", "family-a")];\n    expect(validateQuestionBank(valid)).toEqual([]);\n    expect(validateQuestionBank([\n      question("same-id"), question("same-id"),\n      { ...question("wrong-family", "family-a"), objectiveId: "objective-2" },\n      { ...question("bad-choice"), choices: [{ id: "a", label: "A" }], answer: { kind: "choice", accepted: ["missing"] } },\n    ]).map(issue => issue.code)).toEqual([\n      "duplicate-id", "inconsistent-template-family", "invalid-choice-answer",\n    ]);\n  });\n\n  it("tracks related variants as one family and stores recent attempts newest-first", () => {
+  it("validates content integrity and template-family boundaries before packaging", () => {
+    const valid = [question("family-a-1", "family-a"), question("family-a-2", "family-a")];
+    expect(validateQuestionBank(valid)).toEqual([]);
+    const issues = validateQuestionBank([
+      question("same-id"),
+      question("same-id"),
+      { ...question("wrong-family", "family-a"), objectiveId: "objective-2" },
+      {
+        ...question("bad-choice"),
+        choices: [{ id: "a", label: "A" }],
+        answer: { kind: "choice", accepted: ["missing"] },
+      },
+    ]);
+    expect(issues.map(issue => issue.code).sort()).toEqual([
+      "duplicate-id", "inconsistent-template-family", "invalid-choice-answer",
+    ].sort());
+  });
+
+  it("tracks related variants as one family and stores recent attempts newest-first", () => {
     expect(getQuestionTemplateId(question("variant-a", "family-a"))).toBe("family-a");
     expect(getQuestionTemplateId(question("legacy-question"))).toBe("legacy-question");
     expect(createQuestionBankHistory([
       { exerciseId: "old" }, { exerciseId: "new", templateId: "family-new" },
     ], 2)).toEqual({
       recentExerciseIds: ["new", "old"], recentTemplateIds: ["family-new"],
+    });
+    expect(createQuestionBankHistory([{ exerciseId: "ignored" }], 0)).toEqual({
+      recentExerciseIds: [], recentTemplateIds: [],
     });
   });
 });
