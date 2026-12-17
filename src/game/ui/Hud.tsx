@@ -191,7 +191,6 @@ function BattlePanel() {
         : "panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(340px,calc(100vw-24px))] overflow-y-auto"}
       aria-label="章节训练挑战"
       data-testid="boss-battle-panel"
-      aria-live={activeBoss ? "polite" : undefined}
     >
       <button
         className={activeBoss
@@ -243,9 +242,20 @@ function BattlePanel() {
                 <span className="rounded-full bg-cyan-300/15 px-2 py-1 text-cyan-100" aria-label={`能量 ${progress.energy}/100`}>能量 {progress.energy}/100</span>
                 <span className="rounded-full bg-violet-300/15 px-2 py-1 text-violet-100">🛡 护盾 {progress.shieldCharges}</span>
               </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-700" role="progressbar" aria-label="技能能量" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.max(0, Math.min(100, progress.energy))}>
+                <div className="h-full rounded-full bg-gradient-to-r from-cyan-600 to-sky-300 transition-[width] duration-300" style={{ width: `${Math.max(0, Math.min(100, progress.energy))}%` }} />
+              </div>
             </div>
             <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-black/20 p-2 text-center sm:min-w-[210px]">
-              <div role="progressbar" aria-label="已完成知识目标" aria-valuemin={0} aria-valuemax={activeBoss.minimumUniqueObjectives} aria-valuenow={Math.min(activeBoss.minimumUniqueObjectives, progress.completedObjectiveIds.length)}><p className="text-[10px] text-slate-400">目标</p><p className="text-lg font-black tabular-nums">{progress.completedObjectiveIds.length}<span className="text-xs font-normal text-slate-400">/{activeBoss.minimumUniqueObjectives}</span></p></div>
+              <div>
+                <div className="flex items-center justify-between gap-1" role="progressbar" aria-label="已完成知识目标" aria-valuemin={0} aria-valuemax={activeBoss.minimumUniqueObjectives} aria-valuenow={Math.min(activeBoss.minimumUniqueObjectives, progress.completedObjectiveIds.length)}>
+                  <p className="text-[10px] text-slate-400">目标</p>
+                  <p className="text-lg font-black tabular-nums">{progress.completedObjectiveIds.length}<span className="text-xs font-normal text-slate-400">/{activeBoss.minimumUniqueObjectives}</span></p>
+                </div>
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-700">
+                  <div className="h-full rounded-full bg-gradient-to-r from-cyan-600 to-emerald-300 transition-[width] duration-300" style={{ width: `${activeBoss.minimumUniqueObjectives > 0 ? Math.min(100, progress.completedObjectiveIds.length / activeBoss.minimumUniqueObjectives * 100) : 0}%` }} />
+                </div>
+              </div>
               <div><p className="text-[10px] text-slate-400">命中</p><p className="text-lg font-black tabular-nums">{progress.totalCorrectHits}</p></div>
               <div><p className="text-[10px] text-slate-400">技能</p><p className="text-lg font-black tabular-nums">{progress.totalSkillsUsed}</p></div>
             </div>
