@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BossBattleStage } from "./BossBattleStage";
 import "./boss-battle.css";
 import pack from "../learning/grade-5-starter.json";
@@ -523,7 +523,7 @@ export function LearningStudio() {
     ? getBossQuestionTimeLimit(activeBoss.difficulty, exercise.answer.kind)
     : 0;
 
-  const resolveBattleFailure = (reason: "wrong" | "timeout") => {
+  const resolveBattleFailure = useCallback((reason: "wrong" | "timeout") => {
     const before = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
     const shieldWasActive = (before?.shieldCharges ?? 0) > 0;
     setBattleAnimation(shieldWasActive ? "shield-activate" : "boss-attack");
@@ -540,7 +540,7 @@ export function LearningStudio() {
         ? `⏱️ 时间到！守护者反击，生命值 -${damage}。换一道题继续战斗！`
         : `💥 回答错误！守护者反击，生命值 -${damage}，连击中断。换一道题继续战斗！`);
     }
-  };
+  }, [activeId, recordIncorrectBattleAnswer]);
 
   useEffect(() => {
     if (!activeBossId || !activeBoss || !exercise || !battleProgress) {
@@ -573,7 +573,7 @@ export function LearningStudio() {
     return () => window.clearInterval(interval);
   }, [
     activeBossId, activeBoss?.id, exercise?.id, questionTimeLimit, activeQuest?.id, activeId,
-    profile?.record.attempts.length, battleProgress?.battleQuestionId, battleProgress?.battleQuestionDeadlineAt,
+    profile?.record.attempts.length, battleProgress?.battleQuestionId, battleProgress?.battleQuestionDeadlineAt, resolveBattleFailure,
   ]);
 
   const changeSubject = (nextSubject: Subject) => {
