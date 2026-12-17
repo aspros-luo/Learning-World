@@ -18836,17 +18836,31 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch1-festival-decoration-length-v2",
-      "contextText": "装饰队分两次领取彩带：第一批4组，每组2.8米；第二批4组，每组1.2米。",
+      "contextText": "装饰队分两次领取彩带：第一批4组，每组2.8米；第二批也是4组，每组1.2米。",
       "prompt": "哪种算式能利用乘法分配律简便计算彩带总长？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          null
+          "b"
         ]
       },
       "hint": "观察两部分中相同的因数。",
-      "explanation": "4×2.8+4×1.2=4×(2.8+1.2)=16米。",
-      "templateId": "ch5-ma5-u2-kp04-transfer"
+      "explanation": "4×2.8+4×1.2=4×(2.8+1.2)=4×4=16米。",
+      "templateId": "ch5-ma5-u2-kp04-transfer",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4×2.8+1.2"
+        },
+        {
+          "id": "b",
+          "label": "4×(2.8+1.2)"
+        },
+        {
+          "id": "c",
+          "label": "4×2.8×1.2"
+        }
+      ]
     },
     {
       "id": "en5-instruction-comprehension-understand-quest2",
