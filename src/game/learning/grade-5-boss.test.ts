@@ -347,14 +347,21 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
   it("provides a dedicated basic and advanced assessment for all 22 heritage objectives", () => {
     expect(chapter4Objectives).toHaveLength(22);
     const items = exercises.filter((exercise) => exercise.id.startsWith("ch4-boss-"));
-    expect(items).toHaveLength(44);
+    expect(items).toHaveLength(88);
     for (const objectiveId of chapter4Objectives) {
       const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(variants).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
+      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "advanced", "basic", "basic"]);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      for (const difficulty of ["basic", "advanced"] as const) {
+        const family = variants.filter((exercise) => exercise.assessmentDifficulty === difficulty);
+        expect(new Set(family.map((exercise) => exercise.context)).size).toBe(2);
+        expect(new Set(family.map((exercise) => exercise.prompt)).toBe(2);
+        expect(new Set(family.map((exercise) => exercise.templateId ?? exercise.id)).size).toBe(1);
+      }
       expect(variants.every((exercise) => exercise.context.startsWith("echo-keeper-"))).toBe(true);
     }
   });
