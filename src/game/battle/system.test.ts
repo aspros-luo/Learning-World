@@ -155,6 +155,8 @@ describe("chapter Boss assessment", () => {
     const attacked = recordIncorrectBattleAnswer(hit);
     expect(getBossCounterDamage("ch1-bridge-guardian")).toBe(10);
     expect(getBossCounterDamage("ch1-storm-guardian-advanced")).toBe(15);
+    expect(getBossCounterDamage("grade5-final-guardian")).toBe(12);
+    expect(getBossCounterDamage("grade5-final-guardian-advanced")).toBe(18);
     expect(attacked).toMatchObject({
       playerHealth: 90, bossHealth: hit.bossHealth, energy: hit.energy, combo: 0,
       activeBossId: "ch1-bridge-guardian",
