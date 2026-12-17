@@ -501,6 +501,15 @@ describe("Second-semester chapter Boss assessments", () => {
   });
 });
 
+describe("Chapter 7 Workshop Core numeric feedback alignment", () => {
+  it("keeps water-displacement units and the accepted volume consistent", () => {
+    const exercise = exercises.find(item => item.id === "ch7-boss-basic-ma5-u11-kp07-v2")!;
+    expect(exercise.answer).toMatchObject({ kind: "number", accepted: [75] });
+    expect(exercise.explanation).toContain("320−245=75");
+    expect(exercise.explanation).toContain("75立方厘米");
+  });
+});
+
 describe("Chapter 6 Archive Sentinel answer alignment", () => {
   it("keeps three-view reconstruction feedback aligned with the accepted model", () => {
     const exercise = exercises.find(item => item.id === "ch6-boss-advanced-ma5-u9-kp02")!;
