@@ -14,6 +14,8 @@ describe("chapter one world activities", () => {
     const quests = getCampaignQuestsForChapter("ch1");
     expect(quests).toHaveLength(10);
     for (const quest of quests) {
+      const matches = Object.entries(WORLD_ACTIVITY_QUESTS).filter(([, questIds]) => questIds.includes(quest.id));
+      expect(matches, quest.id).toHaveLength(1);
       const stationId = getWorldActivityForQuest(quest.id);
       expect(stationId, quest.id).toBeTruthy();
       expect(WORLD_ACTIVITY_QUESTS[stationId!]).toContain(quest.id);
