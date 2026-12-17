@@ -19,7 +19,8 @@
         "tolerance": 0.01
       },
       "hint": "用每根木条的长度乘以根数。",
-      "explanation": "0.8×8=6.4（米）。"
+      "explanation": "0.8×8=6.4（米）。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp01"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp01",
@@ -38,7 +39,8 @@
         "tolerance": 0.01
       },
       "hint": "这是小数乘整数，先按整数乘法计算，再确定小数点位置。",
-      "explanation": "1.35×8=10.8（米）。"
+      "explanation": "1.35×8=10.8（米）。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp01"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp05",
@@ -57,7 +59,8 @@
         "tolerance": 0.01
       },
       "hint": "把每份用量乘以份数。",
-      "explanation": "1.25×4=5（升）。"
+      "explanation": "1.25×4=5（升）。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp05"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp05",
@@ -76,7 +79,8 @@
         "tolerance": 0.01
       },
       "hint": "把每小时抽水量乘以运行时间。",
-      "explanation": "62.5×1.6=100（升）。"
+      "explanation": "62.5×1.6=100（升）。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp05"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp02",
@@ -95,7 +99,8 @@
         "tolerance": 0.01
       },
       "hint": "长方形面积等于长乘宽。",
-      "explanation": "2.4×1.5=3.6（平方米）。"
+      "explanation": "2.4×1.5=3.6（平方米）。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp02"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp02",
@@ -114,7 +119,8 @@
         "tolerance": 0.01
       },
       "hint": "列出小数乘小数的算式，再检查积的小数位数。",
-      "explanation": "3.6×2.5=9.0（平方米），也就是9平方米。"
+      "explanation": "3.6×2.5=9.0（平方米），也就是9平方米。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp02"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp03",
@@ -146,7 +152,8 @@
         ]
       },
       "hint": "把18.6看成接近的整数，再乘以5。",
-      "explanation": "18.6接近20，20×5=100；精确结果是93元，所以100元够。"
+      "explanation": "18.6接近20，20×5=100；精确结果是93元，所以100元够。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp03"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp03",
@@ -178,7 +185,8 @@
         ]
       },
       "hint": "先把17.8看成18估算，再核对精确结果。",
-      "explanation": "18×6=108，估算值低于110；精确计算17.8×6=106.8元，也低于110元。"
+      "explanation": "18×6=108，估算值低于110；精确计算17.8×6=106.8元，也低于110元。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp03"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp04",
@@ -210,7 +218,8 @@
         ]
       },
       "hint": "想想哪个数乘4后更容易得到整数。",
-      "explanation": "2.5×4=(2+0.5)×4=8+2=10，也可以直接记住2.5×4=10。"
+      "explanation": "2.5×4=(2+0.5)×4=8+2=10，也可以直接记住2.5×4=10。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp04"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp04",
@@ -242,7 +251,8 @@
         ]
       },
       "hint": "两项都含有相同的因数2.8，可以运用乘法分配律。",
-      "explanation": "2.8×1.5+2.8×0.5=2.8×(1.5+0.5)=2.8×2=5.6。"
+      "explanation": "2.8×1.5+2.8×0.5=2.8×(1.5+0.5)=2.8×2=5.6。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp04"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp01",
@@ -274,7 +284,8 @@
         ]
       },
       "hint": "选择能说明位置、样子和变化的具体细节。",
-      "explanation": "具体位置、裂缝长度和水位刻痕都是可观察的证据，能帮助别人准确判断。"
+      "explanation": "具体位置、裂缝长度和水位刻痕都是可观察的证据，能帮助别人准确判断。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp01"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp01",
@@ -306,7 +317,8 @@
         ]
       },
       "hint": "既要写清位置和形态，也要保留能判断风险的现场证据。",
-      "explanation": "这条记录包含巡查位置、裂缝长度、方向、状态和水位变化，细节具体且有判断价值。"
+      "explanation": "这条记录包含巡查位置、裂缝长度、方向、状态和水位变化，细节具体且有判断价值。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp01"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp03",
@@ -338,7 +350,8 @@
         ]
       },
       "hint": "比较两种事物的不同特点，让描写更鲜明。",
-      "explanation": "通过细节描写和白鹭、乌鸦的对照，能突出白鹭轻巧的特点。"
+      "explanation": "通过细节描写和白鹭、乌鸦的对照，能突出白鹭轻巧的特点。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp03"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp03",
@@ -370,7 +383,8 @@
         ]
       },
       "hint": "用动作和姿态作证据，再用对比突出核心特点。",
-      "explanation": "这段描写选取静立和起飞两个典型动作，并与乌鸦形成对照，特点鲜明而不堆砌词语。"
+      "explanation": "这段描写选取静立和起飞两个典型动作，并与乌鸦形成对照，特点鲜明而不堆砌词语。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp03"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp05",
@@ -402,7 +416,8 @@
         ]
       },
       "hint": "先倾听，再寻找共同目标和可执行的办法。",
-      "explanation": "协商需要倾听不同意见，围绕共同目标比较理由，最后形成可执行的约定。"
+      "explanation": "协商需要倾听不同意见，围绕共同目标比较理由，最后形成可执行的约定。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp05"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp05",
@@ -434,7 +449,8 @@
         ]
       },
       "hint": "公平不是机械平均，而是把共同目标、风险和资源一起考虑。",
-      "explanation": "先明确目标、充分倾听，再按风险和紧急程度分配有限人手，并约定复查，方案才公平可执行。"
+      "explanation": "先明确目标、充分倾听，再按风险和紧急程度分配有限人手，并约定复查，方案才公平可执行。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp05"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp02",
@@ -466,7 +482,8 @@
         ]
       },
       "hint": "不只写物品外形，还要联系它承载的经历和感情。",
-      "explanation": "把木牌与共同修桥的经历联系起来，就能借物表达感激和守望的情感。"
+      "explanation": "把木牌与共同修桥的经历联系起来，就能借物表达感激和守望的情感。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp02"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp02",
@@ -498,7 +515,8 @@
         ]
       },
       "hint": "让物品的特点成为情感的寄托，并联系共同经历。",
-      "explanation": "这段文字从斑驳字迹联想到村民互助的经历，借木牌表达守望和感恩。"
+      "explanation": "这段文字从斑驳字迹联想到村民互助的经历，借木牌表达守望和感恩。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp02"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp04",
@@ -530,7 +548,8 @@
         ]
       },
       "hint": "选择能突出中心、帮助读者理解经历的典型细节。",
-      "explanation": "典型细节与报告中心有关，能说明损坏、修复和共同努力的过程。"
+      "explanation": "典型细节与报告中心有关，能说明损坏、修复和共同努力的过程。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp04"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp04",
@@ -562,7 +581,8 @@
         ]
       },
       "hint": "围绕中心组织材料：问题、证据、变化和意义。",
-      "explanation": "先提出问题，再用典型细节证明，最后写结果与意义，层次清楚且中心突出。"
+      "explanation": "先提出问题，再用典型细节证明，最后写结果与意义，层次清楚且中心突出。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp04"
     },
     {
       "id": "ch1-boss-basic-en5-vocabulary-in-context",
@@ -594,7 +614,8 @@
         ]
       },
       "hint": "Look at the two things the caravan needs.",
-      "explanation": "Food means 食物. The caravan needs food and water."
+      "explanation": "Food means 食物. The caravan needs food and water.",
+      "templateId": "ch1-boss-basic-en5-vocabulary-in-context"
     },
     {
       "id": "ch1-boss-advanced-en5-vocabulary-in-context",
@@ -626,7 +647,8 @@
         ]
       },
       "hint": "Use the contrast with “safe” and the situation of the road.",
-      "explanation": "Blocked means the road is stopped or cannot be passed. The message says the bridge is safe, but the road is blocked."
+      "explanation": "Blocked means the road is stopped or cannot be passed. The message says the bridge is safe, but the road is blocked.",
+      "templateId": "ch1-boss-advanced-en5-vocabulary-in-context"
     },
     {
       "id": "ch1-boss-basic-en5-dialogue",
@@ -658,7 +680,8 @@
         ]
       },
       "hint": "Answer the greeting politely.",
-      "explanation": "“I'm fine, thank you.” is a natural response to “How are you?”"
+      "explanation": "“I'm fine, thank you.” is a natural response to “How are you?”",
+      "templateId": "ch1-boss-basic-en5-dialogue"
     },
     {
       "id": "ch1-boss-advanced-en5-dialogue",
@@ -690,7 +713,8 @@
         ]
       },
       "hint": "A good reply should answer the question and give clear directions.",
-      "explanation": "The first reply gives two clear steps and directly answers the request for a safe route."
+      "explanation": "The first reply gives two clear steps and directly answers the request for a safe route.",
+      "templateId": "ch1-boss-advanced-en5-dialogue"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp01",
@@ -16895,6 +16919,720 @@
       "explanation": "because 用来说明原因。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch1-boss-basic-ma5-u2-kp01-v2",
+      "objectiveId": "ma5-u2-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-waterproof-rope-v2",
+      "contextText": "维修队要给6个木箱各装一圈防水绳，每圈需要1.2米。",
+      "prompt": "准备这些防水绳一共需要多少米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          7.2
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "把每个木箱的用量乘以木箱数量。",
+      "explanation": "1.2×6=7.2（米）。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp01"
+    },
+    {
+      "id": "ch1-boss-advanced-ma5-u2-kp01-v2",
+      "objectiveId": "ma5-u2-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-signal-cable-v2",
+      "contextText": "信号塔需要铺设3段电缆，每段长2.4米，另需预留总长的0.5倍作为检修余量。",
+      "prompt": "连同检修余量，一共需要多少米电缆？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          10.8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "先算3段电缆的总长，再增加总长的一半。",
+      "explanation": "2.4×3=7.2米，检修余量为7.2×0.5=3.6米，合计7.2+3.6=10.8米。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp01"
+    },
+    {
+      "id": "ch1-boss-basic-ma5-u2-kp05-v2",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-lantern-oil-v2",
+      "contextText": "每盏巡查灯需要0.75升燃料，夜间巡查要准备8盏灯。",
+      "prompt": "准备8盏灯的燃料一共需要多少升？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "用每盏灯的燃料量乘以灯的数量。",
+      "explanation": "0.75×8=6（升）。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp05"
+    },
+    {
+      "id": "ch1-boss-advanced-ma5-u2-kp05-v2",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-generator-v2",
+      "contextText": "备用发电机每小时消耗48.6升燃料，连续工作1.5小时。",
+      "prompt": "发电机工作期间一共消耗多少升燃料？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          72.9
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "把每小时消耗量乘以工作时间。",
+      "explanation": "48.6×1.5=72.9（升）。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp05"
+    },
+    {
+      "id": "ch1-boss-basic-ma5-u2-kp02-v2",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-shelter-floor-v2",
+      "contextText": "临时避雨棚的地面长3.2米、宽1.25米，需要铺设防潮垫。",
+      "prompt": "防潮垫至少要覆盖多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          4
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "长方形面积等于长乘宽。",
+      "explanation": "3.2×1.25=4（平方米）。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp02"
+    },
+    {
+      "id": "ch1-boss-advanced-ma5-u2-kp02-v2",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-storage-cover-v2",
+      "contextText": "物资仓库入口要铺一块长4.8米、宽3.5米的防雨布，四周不需要额外延伸。",
+      "prompt": "这块防雨布的面积是多少平方米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          16.8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "用长乘宽计算长方形面积。",
+      "explanation": "4.8×3.5=16.8（平方米）。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp02"
+    },
+    {
+      "id": "ch1-boss-basic-ma5-u2-kp03-v2",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-rice-budget-v2",
+      "contextText": "救援食堂要买4袋大米，每袋19.7元，现有80元。",
+      "prompt": "先估算再核对：80元够买这些大米吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不够，19.7×4超过80元"
+        },
+        {
+          "id": "b",
+          "label": "够，19.7×4约等于20×4=80元，精确结果是78.8元"
+        },
+        {
+          "id": "c",
+          "label": "正好需要80元，没有剩余"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把19.7看成接近的整十数，再用精确结果检查。",
+      "explanation": "19.7接近20，20×4=80；精确计算19.7×4=78.8元，小于80元，所以够。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp03"
+    },
+    {
+      "id": "ch1-boss-advanced-ma5-u2-kp03-v2",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-blanket-budget-v2",
+      "contextText": "救援站要买6条保温毯，每条23.6元，采购预算为145元。",
+      "prompt": "哪项判断同时正确使用了估算和精确计算？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "预算不足，因为24×6=144，大于145"
+        },
+        {
+          "id": "b",
+          "label": "预算刚好用完，因为23.6×6=145"
+        },
+        {
+          "id": "c",
+          "label": "预算充足，先估算24×6=144，再核对23.6×6=141.6元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先把23.6看成24估算，再核对实际总价。",
+      "explanation": "24×6=144元，估算值不超过145元；精确结果23.6×6=141.6元，因此预算充足。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp03"
+    },
+    {
+      "id": "ch1-boss-basic-ma5-u2-kp04-v2",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-bandage-v2",
+      "contextText": "每卷防水布重3.6千克，救援队领到2.5卷和1.5卷两批材料。",
+      "prompt": "计算两批材料的总重量，哪种方法最简便？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.6×2.5+3.6×1.5=3.6×(2.5+1.5)"
+        },
+        {
+          "id": "b",
+          "label": "3.6×2.5+3.6×1.5=3.6+2.5+1.5"
+        },
+        {
+          "id": "c",
+          "label": "3.6×2.5+3.6×1.5=3.6×2.5×1.5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "两项有相同因数，可以先把另两个数相加。",
+      "explanation": "3.6×(2.5+1.5)=3.6×4=14.4千克。",
+      "templateId": "ch1-boss-basic-ma5-u2-kp04"
+    },
+    {
+      "id": "ch1-boss-advanced-ma5-u2-kp04-v2",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-water-tanks-v2",
+      "contextText": "两处蓄水点分别需要4.2×1.25吨和4.2×0.75吨的水泥。",
+      "prompt": "要快速计算两处所需水泥的总量，应选择哪个算式？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4.2×1.25+4.2×0.75=4.2×(1.25+0.75)"
+        },
+        {
+          "id": "b",
+          "label": "4.2×1.25+4.2×0.75=4.2+1.25+0.75"
+        },
+        {
+          "id": "c",
+          "label": "4.2×1.25+4.2×0.75=4.2×1.25×0.75"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "观察两个乘积中相同的因数。",
+      "explanation": "4.2×(1.25+0.75)=4.2×2=8.4吨。",
+      "templateId": "ch1-boss-advanced-ma5-u2-kp04"
+    },
+    {
+      "id": "ch1-boss-basic-zh5-u1-kp01-v2",
+      "objectiveId": "zh5-u1-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-gate-record-v2",
+      "contextText": "巡查员发现南岸闸门旁的石阶受损，需要把情况交给维修队。",
+      "prompt": "哪条记录最便于维修队准确找到并判断问题？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "南岸闸门向东第三阶石阶缺了一角，缺口约有手掌大小。"
+        },
+        {
+          "id": "b",
+          "label": "石阶坏了，看起来很危险。"
+        },
+        {
+          "id": "c",
+          "label": "河边的石头很多，天气也不好。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "选择包含具体位置、数量或可观察变化的记录。",
+      "explanation": "记录写清了方位、具体位置和损坏程度，别人可以据此复查。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp01"
+    },
+    {
+      "id": "ch1-boss-advanced-zh5-u1-kp01-v2",
+      "objectiveId": "zh5-u1-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-dam-report-v2",
+      "contextText": "接班队员没有到过北岸，需要根据你的文字决定先检查哪一段堤坝。",
+      "prompt": "哪条记录最能让接班队员独立判断现场情况？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "堤坝有问题，最好尽快处理。"
+        },
+        {
+          "id": "b",
+          "label": "北岸第三个红色警示桩以西约两米处，堤面出现一条横向裂缝，长度约40厘米，裂缝旁地面有新鲜湿痕。"
+        },
+        {
+          "id": "c",
+          "label": "北岸风很大，水面有波浪。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用明确参照物定位，并记录能核对的变化和迹象。",
+      "explanation": "记录给出了参照物、距离、裂缝方向与长度，以及湿痕等现场证据，便于接班队员定位和判断。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp01"
+    },
+    {
+      "id": "ch1-boss-basic-zh5-u1-kp03-v2",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-heron-v2",
+      "contextText": "救援队在河滩观察到一只白鹭，准备写一段简短介绍。",
+      "prompt": "哪句话最能用典型细节和对照突出白鹭的轻盈？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "白鹭有白色羽毛，乌鸦有黑色羽毛。"
+        },
+        {
+          "id": "b",
+          "label": "白鹭迈着细长的腿轻点浅水，起飞时身影轻巧，与岸边乌鸦厚重的姿态形成对照。"
+        },
+        {
+          "id": "c",
+          "label": "白鹭非常漂亮，是一种很好看的鸟。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "抓住动作或姿态等典型细节，再通过对照突出特点。",
+      "explanation": "细长的腿、轻点水面和起飞姿态是典型细节，与乌鸦的姿态对照后更能突出白鹭的轻盈。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp03"
+    },
+    {
+      "id": "ch1-boss-advanced-zh5-u1-kp03-v2",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-swallow-v2",
+      "contextText": "村庄档案要描写一只燕子，要求文字具体、有画面感，不堆砌形容词。",
+      "prompt": "哪段描写最能用动作细节与对照表现燕子的灵巧？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "燕子很漂亮、可爱、灵活，大家都喜欢它。"
+        },
+        {
+          "id": "b",
+          "label": "燕子有翅膀、尾巴和两只脚，身上有羽毛。"
+        },
+        {
+          "id": "c",
+          "label": "燕子贴着屋檐掠过，忽然转身穿过窄窗；与停在地上的麻雀相比，它的动作更显轻捷。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "用连续动作呈现特点，并选择合适对象形成对照。",
+      "explanation": "贴檐掠过、转身穿窗是具体动作，与麻雀停在地上的姿态形成对照，突出燕子的轻捷。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp03"
+    },
+    {
+      "id": "ch1-boss-basic-zh5-u1-kp05-v2",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-work-groups-v2",
+      "contextText": "村民要安排两组人手：一组清理道路，一组运送药品，大家对先后顺序意见不同。",
+      "prompt": "哪种讨论方式最有利于达成互助约定？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "各组坚持自己的安排，直到另一组让步。"
+        },
+        {
+          "id": "b",
+          "label": "先听双方说明困难，再比较任务的紧急程度，共同确定顺序和交接办法。"
+        },
+        {
+          "id": "c",
+          "label": "由最年长的人直接决定，不需要说明理由。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先倾听不同需要，再围绕共同目标比较理由并形成约定。",
+      "explanation": "协商要让各方表达理由，围绕共同目标作出安排，并形成能执行的约定。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp05"
+    },
+    {
+      "id": "ch1-boss-advanced-zh5-u1-kp05-v2",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-shared-supplies-v2",
+      "contextText": "救援物资只够先保障两个地点，河岸巡查组和临时安置点都提出了需求。",
+      "prompt": "哪项协商方案兼顾公平、理由和后续执行？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先核对两处的安全风险和人数，听取双方说明，确定优先次序，并约定下一批物资的分配时间。"
+        },
+        {
+          "id": "b",
+          "label": "把物资平均分成两份，不考虑两处实际需要。"
+        },
+        {
+          "id": "c",
+          "label": "先满足提出要求声音最大的一方。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "公平分配要考虑真实需要、风险和可执行的后续安排。",
+      "explanation": "先依据风险和实际人数了解需求，再说明分配理由并约定后续补给，方案才兼顾公平与执行。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp05"
+    },
+    {
+      "id": "ch1-boss-basic-zh5-u1-kp02-v2",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-compass-v2",
+      "contextText": "老队长留下了一枚磨旧的指南针，曾带领村民在洪水中找到安全道路。",
+      "prompt": "哪句话最能借指南针表达对互助精神的珍惜？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "指南针外壳是铜色的，玻璃上有细小划痕。"
+        },
+        {
+          "id": "b",
+          "label": "指南针放在木盒里，盒子有点旧。"
+        },
+        {
+          "id": "c",
+          "label": "指南针虽已磨旧，却让我们想起老队长带领大家互相照应、寻找生路的那段日子。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把物品特点与共同经历联系起来，让物品承载情感。",
+      "explanation": "指南针不仅是物品，还联系着村民共同脱险的经历，借物表达感激与怀念。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp02"
+    },
+    {
+      "id": "ch1-boss-advanced-zh5-u1-kp02-v2",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-bell-v2",
+      "contextText": "村庄要为一口旧铜钟写展签，它曾在洪水来临时提醒村民互相帮助。",
+      "prompt": "哪段文字最能做到借物抒情并联系共同记忆？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "铜钟高约半米，表面有几处绿色锈迹。"
+        },
+        {
+          "id": "b",
+          "label": "每当钟声在雨夜响起，我们便想起邻里提灯相助的身影；铜钟留下的回声，也提醒后来的人守望相助。"
+        },
+        {
+          "id": "c",
+          "label": "铜钟挂在广场边，平时很少有人敲它。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "让物品的声音或形态成为情感寄托，并联系真实经历。",
+      "explanation": "文字由钟声联想到雨夜互助的经历，再点出守望相助的意义，借物表达情感。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp02"
+    },
+    {
+      "id": "ch1-boss-basic-zh5-u1-kp04-v2",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-repair-story-v2",
+      "contextText": "你要向新来的队员介绍村民修复堤坝的经历。",
+      "prompt": "哪组材料最能围绕“共同努力修复堤坝”这一中心？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "重点写堤坝旁花草的颜色和种类。"
+        },
+        {
+          "id": "b",
+          "label": "写清堤坝破损的位置、村民分工搬运石料的场景，以及修复后水位恢复的变化。"
+        },
+        {
+          "id": "c",
+          "label": "把当天每个人吃过的食物都列出来。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "选取与中心直接相关、能表现过程和结果的典型材料。",
+      "explanation": "破损位置、分工场景和修复结果共同支撑中心，能说明村民如何合作完成任务。",
+      "templateId": "ch1-boss-basic-zh5-u1-kp04"
+    },
+    {
+      "id": "ch1-boss-advanced-zh5-u1-kp04-v2",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-chronicle-v2",
+      "contextText": "档案馆要把一次救援经历整理成简明纪事，读者需要看清问题、行动和结果。",
+      "prompt": "哪种材料组织顺序最能突出事件中心？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "先写天气和景色，再罗列所有人物，最后随意补充结果。"
+        },
+        {
+          "id": "b",
+          "label": "按人物姓名排列材料，不必交代事情经过。"
+        },
+        {
+          "id": "c",
+          "label": "先交代险情和目标，再选择关键行动细节作证，最后写修复结果及其意义。"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "围绕中心组织材料，让问题、行动证据和结果形成清楚的逻辑。",
+      "explanation": "先交代问题与目标，再用典型行动支撑，最后呈现结果和意义，层次清晰且中心突出。",
+      "templateId": "ch1-boss-advanced-zh5-u1-kp04"
+    },
+    {
+      "id": "ch1-boss-basic-en5-vocabulary-in-context-v2",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-supply-list-v2",
+      "contextText": "The note says: “We have water, food and blankets.”",
+      "prompt": "Which word means “毯子”？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "water"
+        },
+        {
+          "id": "b",
+          "label": "food"
+        },
+        {
+          "id": "c",
+          "label": "blankets"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "Look at the list of things people use to keep warm.",
+      "explanation": "Blankets means 毯子. People use blankets to keep warm.",
+      "templateId": "ch1-boss-basic-en5-vocabulary-in-context"
+    },
+    {
+      "id": "ch1-boss-advanced-en5-vocabulary-in-context-v2",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-safety-note-v2",
+      "contextText": "The note says: “Be careful near the river. The stones are wet.”",
+      "prompt": "What does “careful” mean in this safety message?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小心的，谨慎的"
+        },
+        {
+          "id": "b",
+          "label": "饥饿的"
+        },
+        {
+          "id": "c",
+          "label": "遥远的"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Think about what you should do when the stones are wet.",
+      "explanation": "Careful means 小心的. Wet stones can be slippery, so people should be careful.",
+      "templateId": "ch1-boss-advanced-en5-vocabulary-in-context"
+    },
+    {
+      "id": "ch1-boss-basic-en5-dialogue-v2",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "apply",
+      "assessmentDifficulty": "basic",
+      "context": "storm-rescue-basic-water-offer-v2",
+      "contextText": "A helper asks: “Would you like some water?”",
+      "prompt": "Choose the most natural reply.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Yes, please. Thank you."
+        },
+        {
+          "id": "b",
+          "label": "I am a river."
+        },
+        {
+          "id": "c",
+          "label": "Yesterday is blue."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "Accept the offer politely.",
+      "explanation": "“Yes, please. Thank you.” is a polite and natural reply to an offer.",
+      "templateId": "ch1-boss-basic-en5-dialogue"
+    },
+    {
+      "id": "ch1-boss-advanced-en5-dialogue-v2",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "transfer",
+      "assessmentDifficulty": "advanced",
+      "context": "storm-rescue-advanced-route-repeat-v2",
+      "contextText": "You give directions. The visitor asks: “Could you say that again, please?”",
+      "prompt": "Choose the clearest and most helpful reply.",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I like apples. Goodbye."
+        },
+        {
+          "id": "b",
+          "label": "Of course. Follow the river path, then turn right at the old gate."
+        },
+        {
+          "id": "c",
+          "label": "The gate is hungry."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "Respond politely and repeat the route in clear steps.",
+      "explanation": "“Of course” is polite, and the two route steps repeat the information clearly.",
+      "templateId": "ch1-boss-advanced-en5-dialogue"
     }
   ]
 }
