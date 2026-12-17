@@ -16,7 +16,7 @@ The station activity is a narrative/exploration interaction. It does **not** gra
 | Market stall | ch1-market-reconstruction, ch1-math-festival-audit | Select required repair supplies within the budget |
 | Festival board | ch1-festival-story, ch1-festival-plan | Arrange the announcement title, event details and invitation |
 
-All ten Chapter One quests must map to exactly one station. Tests enforce the mapping and verify that station coordinates used by navigation and proximity detection stay aligned.
+All ten Chapter One quests map to exactly one station and have distinct activity content, even when they share a physical station. Tests enforce unique quest routing, unique activity titles, valid answer sequences/budget sets, and matching station coordinates for navigation and proximity detection.
 
 ## Runtime flow
 
