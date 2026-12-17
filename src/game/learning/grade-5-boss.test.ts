@@ -112,7 +112,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(670);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(684);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -437,11 +437,15 @@ describe("Chapter 5 Signal Sentinel assessment content", () => {
   it("provides application and transfer assessments for every Chapter 5 objective", () => {
     const ids = [...new Set(campaign.chapters.find(ch => ch.id === "ch5")!.quests.flatMap(q => q.activityObjectiveIds ?? []))];
     const items = exercises.filter(e => e.id.startsWith("ch5-boss-"));
-    expect(items).toHaveLength(ids.length * 2);
+    expect(items).toHaveLength(ids.length * 4);
     for (const id of ids) {
       const variants = items.filter(e => e.objectiveId === id);
-      expect(variants).toHaveLength(2);
-      expect(variants.map(e => e.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants).toHaveLength(4);
+      expect(variants.filter(e => e.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter(e => e.assessmentDifficulty === "advanced")).toHaveLength(2);
+      expect(new Set(variants.map(e => e.context)).size).toBe(4);
+      expect(new Set(variants.map(e => e.prompt)).size).toBe(4);
+      expect(variants.every(e => e.contextText && e.prompt && e.hint && e.explanation)).toBe(true);
       expect(variants.find(e => e.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find(e => e.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
     }
