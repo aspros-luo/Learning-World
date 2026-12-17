@@ -12,6 +12,8 @@ import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { BRIDGE, CARAVAN_ARRIVAL, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
+import { WORLD_ACTIVITY_DEFINITIONS, WORLD_ACTIVITY_QUESTS, WORLD_ACTIVITY_STATIONS } from "../content/campaigns/world-activities";
+import type { WorldStationId } from "../sim/quest";
 import type { CharacterId } from "../sim/quest";
 
 function makeGrassTexture() {
@@ -717,6 +719,32 @@ function QuestWaypoint() {
   );
 }
 
+function WorldStationMarker({ id }: { id: WorldStationId }) {
+  const activeQuestId = useProfiles((state) =>
+    state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeQuestId ?? null,
+  );
+  if (!activeQuestId || !WORLD_ACTIVITY_QUESTS[id].includes(activeQuestId)) return null;
+  const station = WORLD_ACTIVITY_STATIONS[id];
+  const definition = WORLD_ACTIVITY_DEFINITIONS[id];
+  return (
+    <group position={[station.x, 0, station.z]}>
+      <mesh position={[0, 1.45, 0]}>
+        <sphereGeometry args={[0.16, 16, 16]} />
+        <meshBasicMaterial color="#ffd76d" transparent opacity={0.9} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.08, 0]}>
+        <torusGeometry args={[1.05, 0.055, 8, 32]} />
+        <meshBasicMaterial color="#ffd76d" transparent opacity={0.7} />
+      </mesh>
+      <Html position={[0, 2.05, 0]} center distanceFactor={13}>
+        <div className="pointer-events-none whitespace-nowrap rounded-full border border-amber-300/70 bg-slate-950/85 px-3 py-1 text-xs font-black text-amber-100 shadow-lg">
+          🧩 {definition.stationName} · E
+        </div>
+      </Html>
+    </group>
+  );
+}
+
 export function World() {
   const activeChapterId = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeChapterId ?? "ch1",
@@ -742,6 +770,11 @@ export function World() {
       <VillageRecordsStation />
       <Landmark />
       <VillageMarket />
+      <WorldStationMarker id="bridge-workbench" />
+      <WorldStationMarker id="records-station" />
+      <WorldStationMarker id="caravan-post" />
+      <WorldStationMarker id="market-stall" />
+      <WorldStationMarker id="festival-board" />
       <VillageStoryMilestones />
       <StormAltar />
       <Npc id="chief" />
