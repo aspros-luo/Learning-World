@@ -16561,7 +16561,8 @@
       "hint": "按听众需要的信息组织。",
       "explanation": "完整推荐包含书名、内容、读者和理由。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-zh5-u8-kp04"
     },
     {
       "id": "ch5-boss-advanced-zh5-u8-kp04",
@@ -16594,7 +16595,8 @@
       "hint": "根据听众兴趣选择相关内容。",
       "explanation": "突出科学观察内容回应听众兴趣。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-zh5-u8-kp04"
     },
     {
       "id": "ch5-boss-basic-ma5-u3-kp01",
@@ -16627,7 +16629,8 @@
       "hint": "用总长度除以段数。",
       "explanation": "9.6÷4=2.4米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp01"
     },
     {
       "id": "ch5-boss-advanced-ma5-u3-kp01",
@@ -16660,7 +16663,8 @@
       "hint": "先按整数除法计算，再确定小数点。",
       "explanation": "6.3÷3=2.1升。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp01"
     },
     {
       "id": "ch5-boss-basic-ma5-u3-kp02",
@@ -16693,7 +16697,8 @@
       "hint": "把两个数同时扩大10倍。",
       "explanation": "4.2÷0.7=42÷7=6段。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp02"
     },
     {
       "id": "ch5-boss-advanced-ma5-u3-kp02",
@@ -16726,7 +16731,8 @@
       "hint": "用总面积除以每桶覆盖面积。",
       "explanation": "6.4÷0.8=64÷8=8桶。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp02"
     },
     {
       "id": "ch5-boss-basic-ma5-u3-kp03",
@@ -16759,7 +16765,8 @@
       "hint": "先算10÷3，再按一位小数四舍五入。",
       "explanation": "10÷3=3.333…，约3.3元。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp03"
     },
     {
       "id": "ch5-boss-advanced-ma5-u3-kp03",
@@ -16792,7 +16799,8 @@
       "hint": "7÷6=1.1666…，看第三位小数。",
       "explanation": "第三位是6，进一后为1.17米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp03"
     },
     {
       "id": "ch5-boss-basic-ma5-u3-kp04",
@@ -16825,7 +16833,8 @@
       "hint": "找小数部分无限重复的数。",
       "explanation": "27不断重复，属于循环小数。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp04"
     },
     {
       "id": "ch5-boss-advanced-ma5-u3-kp04",
@@ -16858,7 +16867,8 @@
       "hint": "判断小数是否无限且有规律地重复。",
       "explanation": "2÷11=0.181818…，是循环小数。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp04"
     },
     {
       "id": "ch5-boss-basic-ma5-u3-kp05",
@@ -16891,7 +16901,8 @@
       "hint": "用表格记录被除数和循环节。",
       "explanation": "记录结果后才能比较循环节的变化。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp05"
     },
     {
       "id": "ch5-boss-advanced-ma5-u3-kp05",
@@ -16924,7 +16935,8 @@
       "hint": "比较相邻算式中的变化。",
       "explanation": "观察到分子和重复数字同步增加。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp05"
     },
     {
       "id": "ch5-boss-basic-en5-expression",
@@ -16957,7 +16969,8 @@
       "hint": "tomorrow 表示未来计划；比较 will go 和表示过去的 went。",
       "explanation": "I will go… 表示将来计划。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-en5-expression"
     },
     {
       "id": "ch5-boss-advanced-en5-expression",
@@ -16990,7 +17003,8 @@
       "hint": "because 后面提供原因；检查句子是否先说喜欢什么，再说明原因。",
       "explanation": "because 用来说明原因。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "ch5-boss"
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-en5-expression"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp01-v2",
@@ -21350,6 +21364,482 @@
       "explanation": "I'd like… 是礼貌表达需求的句型，some water 表示一些水。",
       "assessmentDifficulty": "advanced",
       "templateId": "ch4-boss-advanced-en5-sentence-building"
+    },
+    {
+      "id": "ch5-boss-advanced-en5-expression-v2",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-en5-expression",
+      "contextText": "Your friend asks why you want to join the school garden club. You want to say that you enjoy plants.",
+      "prompt": "Which sentence gives your reason clearly?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I want to join because I like growing flowers."
+        },
+        {
+          "id": "b",
+          "label": "Because garden yesterday."
+        },
+        {
+          "id": "c",
+          "label": "I join plants tomorrow."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "because 后面提供原因；检查句子是否先说喜欢什么，再说明原因。",
+      "explanation": "because 引出原因；I like growing flowers 说明想参加园艺社团的理由。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-en5-expression"
+    },
+    {
+      "id": "ch5-boss-basic-en5-expression-v2",
+      "objectiveId": "en5-expression",
+      "subject": "english",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-en5-expression",
+      "contextText": "You are telling a friend about your plan for Saturday. You plan to visit the museum.",
+      "prompt": "Which sentence correctly describes your future plan?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I visited the museum tomorrow."
+        },
+        {
+          "id": "b",
+          "label": "I will visit the museum on Saturday."
+        },
+        {
+          "id": "c",
+          "label": "I am visit museum Saturday."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "tomorrow 表示未来计划；比较 will go 和表示过去的 went。",
+      "explanation": "I will visit… 表示将来的计划；on Saturday 说明计划发生的时间。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-en5-expression"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp01-v2",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-ma5-u3-kp01",
+      "contextText": "水箱里有7.56升水，平均装入6个相同的瓶子。",
+      "prompt": "每个瓶子装多少升水？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "12.6升"
+        },
+        {
+          "id": "b",
+          "label": "0.126升"
+        },
+        {
+          "id": "c",
+          "label": "1.26升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "先按整数除法计算，再确定小数点。",
+      "explanation": "7.56÷6=1.26（升），所以每个瓶子装1.26升。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp01"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp01-v2",
+      "objectiveId": "ma5-u3-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-ma5-u3-kp01",
+      "contextText": "一根长12.8米的彩绳平均分给4个小组，每组得到同样长的一段。",
+      "prompt": "每个小组分到多少米彩绳？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.2米"
+        },
+        {
+          "id": "b",
+          "label": "32米"
+        },
+        {
+          "id": "c",
+          "label": "0.32米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用总长度除以段数。",
+      "explanation": "12.8÷4=3.2（米），把总长度平均分成4份，每份是3.2米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp01"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp02-v2",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-ma5-u3-kp02",
+      "contextText": "一桶有8.4千克的谷物，每个小袋装0.7千克。",
+      "prompt": "可以装满多少个小袋？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.2袋"
+        },
+        {
+          "id": "b",
+          "label": "12袋"
+        },
+        {
+          "id": "c",
+          "label": "120袋"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "用总面积除以每桶覆盖面积。",
+      "explanation": "8.4÷0.7=84÷7=12（袋），所以可以装满12袋。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp02"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp02-v2",
+      "objectiveId": "ma5-u3-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-ma5-u3-kp02",
+      "contextText": "一根长5.4米的绳子，每段剪0.6米，剪出的每段都一样长。",
+      "prompt": "最多可以剪成多少段？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "90段"
+        },
+        {
+          "id": "b",
+          "label": "0.9段"
+        },
+        {
+          "id": "c",
+          "label": "9段"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把两个数同时扩大10倍。",
+      "explanation": "5.4÷0.6=54÷6=9（段），被除数和除数同时扩大到整数后商不变。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp02"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp03-v2",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-ma5-u3-kp03",
+      "contextText": "一段长11米的布平均分成8份，每份长多少米？结果保留两位小数。",
+      "prompt": "每份布长约多少米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1.38米"
+        },
+        {
+          "id": "b",
+          "label": "1.37米"
+        },
+        {
+          "id": "c",
+          "label": "1.40米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "7÷6=1.1666…，看第三位小数。",
+      "explanation": "11÷8=1.375（米），按四舍五入保留两位小数是1.38米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp03"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp03-v2",
+      "objectiveId": "ma5-u3-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-ma5-u3-kp03",
+      "contextText": "4千克苹果共售出13元，平均每千克多少钱？结果保留一位小数。",
+      "prompt": "平均每千克苹果约多少钱？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3.2元"
+        },
+        {
+          "id": "b",
+          "label": "3.3元"
+        },
+        {
+          "id": "c",
+          "label": "4.0元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先算10÷3，再按一位小数四舍五入。",
+      "explanation": "13÷4=3.25（元），按四舍五入保留一位小数是3.3元。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp03"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp04-v2",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-ma5-u3-kp04",
+      "contextText": "把5÷6写成小数，得到0.8333…。",
+      "prompt": "这个商有什么特点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "小数位数有限"
+        },
+        {
+          "id": "b",
+          "label": "它是一个整数"
+        },
+        {
+          "id": "c",
+          "label": "小数部分有数字3不断重复，是循环小数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "判断小数是否无限且有规律地重复。",
+      "explanation": "5÷6=0.8333…，数字3从某一位起不断重复，因此是循环小数。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp04"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp04-v2",
+      "objectiveId": "ma5-u3-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-ma5-u3-kp04",
+      "contextText": "小数0.363636…中，数字36不断重复出现。",
+      "prompt": "这个小数属于哪一类？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "循环小数"
+        },
+        {
+          "id": "b",
+          "label": "有限小数"
+        },
+        {
+          "id": "c",
+          "label": "整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "找小数部分无限重复的数。",
+      "explanation": "小数部分的36依次不断重复，属于循环小数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp04"
+    },
+    {
+      "id": "ch5-boss-advanced-ma5-u3-kp05-v2",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-ma5-u3-kp05",
+      "contextText": "已知1÷9=0.111…、2÷9=0.222…、3÷9=0.333…。",
+      "prompt": "根据这些例子，哪项规律正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "分子每增加1，商就变成整数"
+        },
+        {
+          "id": "b",
+          "label": "商的小数部分对应数字随分子同步增加"
+        },
+        {
+          "id": "c",
+          "label": "所有结果都没有循环节"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "比较相邻算式中的变化。",
+      "explanation": "在这些例子中，分子从1增加到2、3，循环数字也从1变为2、3。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-ma5-u3-kp05"
+    },
+    {
+      "id": "ch5-boss-basic-ma5-u3-kp05-v2",
+      "objectiveId": "ma5-u3-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-ma5-u3-kp05",
+      "contextText": "计算1÷7、2÷7和3÷7，发现它们的小数部分都出现循环节。",
+      "prompt": "研究这些结果时，怎样记录最有助于发现规律？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只记录商的整数部分"
+        },
+        {
+          "id": "b",
+          "label": "把循环节删掉，只写约等号"
+        },
+        {
+          "id": "c",
+          "label": "写出每个商的循环节，再比较循环节的排列变化"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "用表格记录被除数和循环节。",
+      "explanation": "分别记录循环节并比较它们的数字排列，才能发现不同分数对应的循环规律。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-ma5-u3-kp05"
+    },
+    {
+      "id": "ch5-boss-advanced-zh5-u8-kp04-v2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "signal-sentinel-advanced-v2-zh5-u8-kp04",
+      "contextText": "一位同学喜欢历史故事，你准备推荐一本介绍古城遗址的读物。",
+      "prompt": "哪项介绍最能回应这位同学的兴趣？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "说明书中如何通过遗址、文物和故事了解古城生活"
+        },
+        {
+          "id": "b",
+          "label": "介绍书的封面颜色"
+        },
+        {
+          "id": "c",
+          "label": "只说作者很有名"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "根据听众兴趣选择相关内容。",
+      "explanation": "遗址、文物和历史故事直接回应读者对历史的兴趣，推荐理由具体而有针对性。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-advanced-zh5-u8-kp04"
+    },
+    {
+      "id": "ch5-boss-basic-zh5-u8-kp04-v2",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "signal-sentinel-basic-v2-zh5-u8-kp04",
+      "contextText": "班级准备给刚转来的同学推荐一本适合入门的自然观察书。",
+      "prompt": "哪种推荐最能帮助新同学判断这本书是否适合自己？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "只说“大家都喜欢”"
+        },
+        {
+          "id": "b",
+          "label": "介绍观察主题、适合年龄和一个有趣案例"
+        },
+        {
+          "id": "c",
+          "label": "只读出书名"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "按听众需要的信息组织。",
+      "explanation": "推荐时说明主题、适合读者和具体内容，能让对方判断是否符合自己的兴趣。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch5-boss",
+      "templateId": "ch5-boss-basic-zh5-u8-kp04"
     }
   ]
 }
