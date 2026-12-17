@@ -23211,7 +23211,8 @@
       "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-zh5-u11-kp01"
+      "templateId": "ch7-boss-basic-zh5-u11-kp01",
+      "explanation": "偏旁可能提示意义类别，声旁可能提示读音，但都需要语境核实。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp01-v2",
@@ -23251,7 +23252,8 @@
       "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-zh5-u11-kp01"
+      "templateId": "ch7-boss-advanced-zh5-u11-kp01",
+      "explanation": "偏旁可能提示意义类别，声旁可能提示读音，但都需要语境核实。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp02-v2",
@@ -23291,7 +23293,8 @@
       "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-zh5-u11-kp02"
+      "templateId": "ch7-boss-basic-zh5-u11-kp02",
+      "explanation": "字体演变与记录工具、书写材料、社会使用和规范化有关。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp02-v2",
@@ -23331,7 +23334,8 @@
       "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-zh5-u11-kp02"
+      "templateId": "ch7-boss-advanced-zh5-u11-kp02",
+      "explanation": "字体演变与记录工具、书写材料、社会使用和规范化有关。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp03-v2",
@@ -23371,7 +23375,8 @@
       "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-zh5-u11-kp03"
+      "templateId": "ch7-boss-basic-zh5-u11-kp03",
+      "explanation": "研究要从问题出发，筛选资料并交叉核实，不能把搜索结果数量当成可信度。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp03-v2",
@@ -23411,7 +23416,8 @@
       "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-zh5-u11-kp03"
+      "templateId": "ch7-boss-advanced-zh5-u11-kp03",
+      "explanation": "研究要从问题出发，筛选资料并交叉核实，不能把搜索结果数量当成可信度。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-basic-zh5-u11-kp04-v2",
@@ -23451,7 +23457,8 @@
       "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-zh5-u11-kp04"
+      "templateId": "ch7-boss-basic-zh5-u11-kp04",
+      "explanation": "合作成果需要分工清楚、证据可查、结构清晰，并根据听众调整表达。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-advanced-zh5-u11-kp04-v2",
@@ -23491,7 +23498,8 @@
       "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-zh5-u11-kp04"
+      "templateId": "ch7-boss-advanced-zh5-u11-kp04",
+      "explanation": "合作成果需要分工清楚、证据可查、结构清晰，并根据听众调整表达。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp01-v2",
@@ -23813,7 +23821,7 @@
         "tolerance": 0.01
       },
       "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
-      "explanation": "320−245=75（毫升），1毫升=1立方厘米，所以石块体积是75立方厘米。",
+      "explanation": "1毫升=1立方厘米；320−245=75毫升，因此石块体积是75立方厘米。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-basic-ma5-u11-kp07"
