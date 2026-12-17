@@ -899,8 +899,11 @@ export function LearningStudio() {
                   {exercise.objectiveId.startsWith("ma5-u9-") && (
                     <SolidViewWorkbench objectiveId={exercise.objectiveId} />
                   )}
-                  <p className="mt-3 text-sm text-muted-foreground">{exercise.contextText}</p>
-                  <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
+                  <div className={activeBoss ? "boss-question-console mt-3 rounded-xl border p-4" : "mt-3"}>
+                    {activeBoss && <p className="text-xs font-black tracking-widest text-primary">BATTLE QUESTION · 命中目标以造成伤害</p>}
+                    <p className="mt-1 text-sm text-muted-foreground">{exercise.contextText}</p>
+                    <h3 className="mt-2 text-xl font-bold">{exercise.prompt}</h3>
+                  </div>
                   {exercise.responseRubric ? (
                     <div className="mt-4 space-y-3">
                       <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答（至少 {getMinimumResponseCharacters(exercise)} 个字符）</label>
@@ -961,9 +964,9 @@ export function LearningStudio() {
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button className="btn-primary" disabled={!answer.trim() || feedback === "correct" || (!!exercise.responseRubric && !hasSubstantiveResponse(exercise, answer))} onClick={handleSubmit}>
-                      {feedback === "correct" ? "已记录 ✓" : "提交答案"}
+                      {feedback === "correct" ? "命中 ✓" : activeBoss ? "⚔️ 出招" : "提交答案"}
                     </button>
-                    {feedback === "correct" && recommendedExercise && recommendedExercise.id !== exercise.id && (
+                    {!activeBoss && feedback === "correct" && recommendedExercise && recommendedExercise.id !== exercise.id && (
                       <button className="btn-secondary" onClick={() => {
                         setSelected(recommendedExercise.id);
                         resetAnswer();
@@ -977,7 +980,7 @@ export function LearningStudio() {
                   {battleFeedback && <p className="feedback mt-3" role="status">{battleFeedback}</p>}
                   {feedback && (
                     <div className="feedback mt-3" role="status">
-                      {feedback === "correct" ? (exercise.responseRubric ? "表达任务已提交。系统只检查文本长度和明显的重复填充；清单用于自我反思，不代表系统已经判断全文质量。可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? `请补充更具体的表达（至少 ${getMinimumResponseCharacters(exercise)} 个字符），再对照清单检查是否有细节、依据和清楚的组织。` : "这次还不正确，看看提示，再试一次。"}
+                      {feedback === "correct" ? (activeBoss ? "命中！你对守护者造成了伤害，下一题会继续推进战斗。" : exercise.responseRubric ? "表达任务已提交。系统只检查文本长度和明显的重复填充；清单用于自我反思，不代表系统已经判断全文质量。可以朗读一遍，或请家人听听是否清楚。" : "回答正确！这只是一次学习证据。请选择已解锁的下一阶段继续。") : exercise.responseRubric ? `请补充更具体的表达（至少 ${getMinimumResponseCharacters(exercise)} 个字符），再对照清单检查是否有细节、依据和清楚的组织。` : "这次还不正确，看看提示，再试一次。"}
                       <p className="mt-1 text-sm">{exercise.explanation}</p>
                       {feedback === "correct" && activeQuest && isQuestActivityComplete(
                         activeQuest,
