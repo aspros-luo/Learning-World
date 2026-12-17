@@ -38,6 +38,7 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 - 不同章节的学科覆盖要求按 Boss 配置决定。ch1-ch5要求语文、数学、英语；ch6和ch7的目标范围是语文与数学，不应强制要求没有对应目标的英语题。
 - `getBossObjectiveIds` 根据 Boss 的 `assessmentChapterIds` 和 Campaign 的课程来源 ID 推导评估范围，不在战斗代码里复制知识点列表。
 - `minimumUniqueObjectives` 是通关所需的不同目标数量门槛，不等于题库总目标数。基础/进阶两种难度分别要求不同覆盖量，但都必须满足配置的学科覆盖。
+- Boss目标顺序按学习者ID与本场挑战次数生成稳定随机序列，并按学科分组交错；不同学习者或重开挑战会得到不同目标子集，同时尽早覆盖必需学科。
 
 ## Unlock and battle invariants
 
