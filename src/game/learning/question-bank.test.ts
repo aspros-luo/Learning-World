@@ -93,7 +93,35 @@ describe("offline question bank selection", () => {
       },
     ]);
     expect(issues.map(issue => issue.code).sort()).toEqual([
-      "duplicate-id", "inconsistent-template-family", "invalid-choice-answer",
+      "duplicate-id", "inconsistent-template-family", "invalid-choice-answer", "invalid-choice-content",
+    ].sort());
+  });
+
+  it("rejects malformed numeric, text and self-review answer contracts", () => {
+    const issues = validateQuestionBank([
+      {
+        ...question("bad-number"),
+        answer: { kind: "number", accepted: [Number.NaN], tolerance: -1 },
+      },
+      {
+        ...question("bad-text"),
+        answer: { kind: "text", accepted: [] },
+      },
+      {
+        ...question("bad-rubric"),
+        answer: { kind: "text", accepted: [] },
+        responseRubric: {
+          intro: "",
+          minimumCharacters: 0,
+          criteria: [{ id: "same", label: "检查内容" }, { id: "same", label: "" }],
+          exemplar: "",
+        },
+      },
+    ]);
+    expect(issues.map(issue => issue.code).sort()).toEqual([
+      "invalid-numeric-answer",
+      "invalid-response-rubric",
+      "invalid-text-answer",
     ].sort());
   });
 
