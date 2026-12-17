@@ -553,7 +553,7 @@ export function LearningStudio() {
     const deadlineAt = savedDeadline ?? Date.now() + questionTimeLimit * 1000;
     if (savedDeadline === null) setBattleQuestionTimer(exercise.id, deadlineAt);
 
-    const timeoutKey = `${exercise.id}:${profile?.record.attempts.length ?? 0}`;
+    const timeoutKey = `${activeId}:${exercise.id}:${profile?.record.attempts.length ?? 0}`;
     const tick = () => {
       const remaining = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000));
       setBattleTimeLeft(remaining);
