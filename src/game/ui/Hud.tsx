@@ -152,6 +152,7 @@ function TopBar() {
 
 function BattlePanel() {
   const [collapsed, setCollapsed] = useState(true);
+  const [skillFeedback, setSkillFeedback] = useState<string | null>(null);
   const profile = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId));
   const startBoss = useGame((state) => state.startCampaignBoss);
   const abandonBoss = useProfiles((state) => state.abandonBoss);
@@ -190,6 +191,7 @@ function BattlePanel() {
         : "panel-sm absolute right-3 top-16 z-10 max-h-[70vh] w-[min(340px,calc(100vw-24px))] overflow-y-auto"}
       aria-label="章节训练挑战"
       data-testid="boss-battle-panel"
+      aria-live={activeBoss ? "polite" : undefined}
     >
       <button
         className={activeBoss
@@ -233,17 +235,17 @@ function BattlePanel() {
                 <span className="font-bold text-rose-100">👹 守护者生命</span>
                 <strong className="tabular-nums text-rose-200">{progress.bossHealth} / {activeBoss.maxHealth}</strong>
               </div>
-              <div className="h-3 overflow-hidden rounded-full border border-rose-100/20 bg-rose-950">
+              <div className="h-3 overflow-hidden rounded-full border border-rose-100/20 bg-rose-950" role="progressbar" aria-label="守护者剩余生命" aria-valuemin={0} aria-valuemax={activeBoss.maxHealth} aria-valuenow={progress.bossHealth}>
                 <div className="h-full rounded-full bg-gradient-to-r from-rose-700 via-red-500 to-orange-300 transition-[width] duration-500" style={{ width: `${healthPercent}%` }} />
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
                 <span className="rounded-full bg-amber-300/15 px-2 py-1 font-bold text-amber-200">⚡ {progress.combo} 连击</span>
-                <span className="rounded-full bg-cyan-300/15 px-2 py-1 text-cyan-100">能量 {progress.energy}/100</span>
+                <span className="rounded-full bg-cyan-300/15 px-2 py-1 text-cyan-100" aria-label={`能量 ${progress.energy}/100`}>能量 {progress.energy}/100</span>
                 <span className="rounded-full bg-violet-300/15 px-2 py-1 text-violet-100">🛡 护盾 {progress.shieldCharges}</span>
               </div>
             </div>
             <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-black/20 p-2 text-center sm:min-w-[210px]">
-              <div><p className="text-[10px] text-slate-400">目标</p><p className="text-lg font-black tabular-nums">{progress.completedObjectiveIds.length}<span className="text-xs font-normal text-slate-400">/{activeBoss.minimumUniqueObjectives}</span></p></div>
+              <div role="progressbar" aria-label="已完成知识目标" aria-valuemin={0} aria-valuemax={activeBoss.minimumUniqueObjectives} aria-valuenow={Math.min(activeBoss.minimumUniqueObjectives, progress.completedObjectiveIds.length)}><p className="text-[10px] text-slate-400">目标</p><p className="text-lg font-black tabular-nums">{progress.completedObjectiveIds.length}<span className="text-xs font-normal text-slate-400">/{activeBoss.minimumUniqueObjectives}</span></p></div>
               <div><p className="text-[10px] text-slate-400">命中</p><p className="text-lg font-black tabular-nums">{progress.totalCorrectHits}</p></div>
               <div><p className="text-[10px] text-slate-400">技能</p><p className="text-lg font-black tabular-nums">{progress.totalSkillsUsed}</p></div>
             </div>
@@ -268,7 +270,13 @@ function BattlePanel() {
                 key={id}
                 className="rounded-xl border border-cyan-200/20 bg-cyan-300/10 px-2 py-2 text-left transition hover:bg-cyan-300/20 disabled:cursor-not-allowed disabled:opacity-40"
                 disabled={progress.energy < skill.cost || (progress.bossHealth <= skill.damage && !coverageReady)}
-                onClick={() => useSkill(id)}
+                onClick={() => {
+                  const result = useSkill(id);
+                  setSkillFeedback(result.used
+                    ? id === "knowledgeShield" ? "🛡️ 知识护盾已生成：下次答错不会中断连击。" : `✨ ${skill.title}造成 ${result.damage} 点伤害！`
+                    : "当前能量不足，暂时无法释放技能。");
+                }}
+                aria-label={`${skill.title}，消耗 ${skill.cost} 能量，${skill.description}`}
                 title={`${skill.title}：${skill.description}；消耗 ${skill.cost} 能量`}
               >
                 <span className="block text-xs font-black text-cyan-100">{skill.title}</span>
@@ -276,6 +284,7 @@ function BattlePanel() {
               </button>
             ))}
           </div>
+          {skillFeedback && <p className="rounded-lg border border-cyan-200/20 bg-cyan-300/10 px-3 py-2 text-xs text-cyan-100" role="status">{skillFeedback}</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2 text-[11px] text-slate-300">
             <span>答对触发命中与能量；答错中断连击，护盾可抵消一次。</span>
             <strong className="text-amber-200">🏆 ⭐ {progress.earnedXp} XP · 🪙 {progress.earnedCoins}</strong>
