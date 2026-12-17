@@ -112,7 +112,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(684);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(760);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -381,7 +381,8 @@ describe("Grade 5 final guardian assessment content", () => {
       expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
+        expect(new Set(variants.map((exercise) => exercise.prompt)).size).toBe(4);
       expect(variants.every((exercise) => /^year-guardian-(basic|advanced)-/.test(exercise.context))).toBe(true);
     }
   });
@@ -410,11 +411,12 @@ describe("Second-semester chapter Boss assessments", () => {
     for (const chapterId of ["ch6", "ch7"]) {
       const chapterObjectives = [...new Set(campaign.chapters.find((chapter) => chapter.id === chapterId)!.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
       const items = exercises.filter((exercise) => exercise.id.startsWith(`${chapterId}-boss-`));
-      expect(items).toHaveLength(chapterObjectives.length * 2);
+      expect(items).toHaveLength(chapterObjectives.length * 4);
       for (const objectiveId of chapterObjectives) {
         const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
-        expect(variants).toHaveLength(2);
-        expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+        expect(variants).toHaveLength(4);
+        expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+        expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
         expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
         expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
         expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
@@ -427,7 +429,7 @@ describe("Second-semester chapter Boss assessments", () => {
         expect(ids).toHaveLength(chapterObjectives.length);
         const pool = resolveBossAssessmentPool(boss, ids, starterPack.exercises as Exercise[], exercises);
         expect(pool.usesDedicatedPool).toBe(true);
-        expect(pool.exercises).toHaveLength(chapterObjectives.length);
+        expect(pool.exercises).toHaveLength(chapterObjectives.length * 2);
       }
     }
   });
