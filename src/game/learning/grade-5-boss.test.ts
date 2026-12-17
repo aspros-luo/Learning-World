@@ -218,14 +218,15 @@ describe("Chapter 2 Forest Guardian assessment content", () => {
   it("provides a dedicated basic and advanced assessment for every Chapter 2 objective", () => {
     expect(chapter2Objectives).toHaveLength(22);
     const chapter2Exercises = exercises.filter((exercise) => exercise.id.startsWith("ch2-boss-"));
-    expect(chapter2Exercises).toHaveLength(44);
+    expect(chapter2Exercises).toHaveLength(88);
     for (const objectiveId of chapter2Objectives) {
       const variants = chapter2Exercises.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(variants, objectiveId).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants, objectiveId).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
       for (const exercise of variants) {
         expect(exercise.context).toMatch(/^forest-warden-/);
         expect(exercise.contextText).toBeTruthy();
