@@ -6,6 +6,8 @@ import { LearningStudio } from "./LearningStudio";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
+import { applyAudioSettings, setAudioScene, unlockGameAudio } from "../audio/engine";
+import { useAudioSettings } from "../audio/settings";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
 
@@ -24,7 +26,11 @@ const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿�
 
 export function Hud() {
   const started = useGame((s) => s.started);
+  const activeBossId = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId)?.battleProgress.activeBossId ?? null);
   const [touch, setTouch] = useState(false);
+  useEffect(() => {
+    setAudioScene(activeBossId ? "boss" : "world");
+  }, [activeBossId]);
   useEffect(() => {
     setTouch(window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
   }, []);
@@ -127,7 +133,7 @@ function StartScreen() {
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
           <li>平板：左下角摇杆走路，滑动屏幕转视角，点「对话」按钮</li>
         </ul>
-        <button className="btn-primary mt-6 text-2xl" onClick={start}>
+        <button className="btn-primary mt-6 text-2xl" onClick={() => { void unlockGameAudio(); start(); }}>
           {stage === "none" ? "进入奇幻大陆" : "进入奇幻大陆（继续冒险）"}
         </button>
       </div>
@@ -141,10 +147,18 @@ function TopBar() {
   const setHelp = useGame((s) => s.setHelp);
   const setPaused = useGame((s) => s.setPaused);
   const bossBattleActive = useProfiles((state) => !!state.profiles.find((item) => item.id === state.activeProfileId)?.battleProgress.activeBossId);
+  const musicEnabled = useAudioSettings((state) => state.musicEnabled);
+  const sfxEnabled = useAudioSettings((state) => state.sfxEnabled);
+  const setMusicEnabled = useAudioSettings((state) => state.setMusicEnabled);
+  const setSfxEnabled = useAudioSettings((state) => state.setSfxEnabled);
+  const toggleMusic = () => { setMusicEnabled(!musicEnabled); void unlockGameAudio(); applyAudioSettings(); };
+  const toggleSfx = () => { setSfxEnabled(!sfxEnabled); void unlockGameAudio(); applyAudioSettings(); };
   return (
     <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
       <div className="chip" aria-label="经验值">⭐ <span data-testid="xp">{xp}</span> XP</div>
       <div className="chip" aria-label="金币">🪙 <span data-testid="coins">{coins}</span></div>
+      <button className="icon-btn" aria-label={musicEnabled ? "关闭背景音乐" : "开启背景音乐"} title={musicEnabled ? "背景音乐：开" : "背景音乐：关"} aria-pressed={musicEnabled} onClick={toggleMusic}>♪</button>
+      <button className="icon-btn" aria-label={sfxEnabled ? "关闭音效" : "开启音效"} title={sfxEnabled ? "音效：开" : "音效：关"} aria-pressed={sfxEnabled} onClick={toggleSfx}>♫</button>
       <button className="icon-btn" aria-label="操作说明" onClick={() => setHelp(true)}>?</button>
       <button className="icon-btn" aria-label={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} title={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} disabled={bossBattleActive} onClick={() => setPaused(true)}>Ⅱ</button>
     </div>
