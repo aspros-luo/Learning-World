@@ -21913,7 +21913,8 @@
       "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u9-kp01"
+      "templateId": "ch6-boss-basic-zh5-u9-kp01",
+      "explanation": "注释帮助理解词义，关键词句帮助还原人物、动作和场景。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp01-v2",
@@ -21953,7 +21954,8 @@
       "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u9-kp01"
+      "templateId": "ch6-boss-advanced-zh5-u9-kp01",
+      "explanation": "注释帮助理解词义，关键词句帮助还原人物、动作和场景。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u9-kp02-v2",
@@ -21993,7 +21995,8 @@
       "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u9-kp02"
+      "templateId": "ch6-boss-basic-zh5-u9-kp02",
+      "explanation": "人物情感通常藏在具体行为里；把细节与情感联系起来，解释才有说服力。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp02-v2",
@@ -22033,7 +22036,8 @@
       "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u9-kp02"
+      "templateId": "ch6-boss-advanced-zh5-u9-kp02",
+      "explanation": "人物情感通常藏在具体行为里；把细节与情感联系起来，解释才有说服力。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u9-kp03-v2",
@@ -22073,7 +22077,8 @@
       "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u9-kp03"
+      "templateId": "ch6-boss-basic-zh5-u9-kp03",
+      "explanation": "成长经历写作要用具体事件承载感受，细节比空泛的‘我长大了’更能打动读者。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp03-v2",
@@ -22113,7 +22118,8 @@
       "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u9-kp03"
+      "templateId": "ch6-boss-advanced-zh5-u9-kp03",
+      "explanation": "成长经历写作要用具体事件承载感受，细节比空泛的‘我长大了’更能打动读者。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u9-kp04-v2",
@@ -22153,7 +22159,8 @@
       "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u9-kp04"
+      "templateId": "ch6-boss-basic-zh5-u9-kp04",
+      "explanation": "有效访谈包含主题、倾听、追问和整理。追问应建立在对方刚刚说出的信息上。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u9-kp04-v2",
@@ -22193,7 +22200,8 @@
       "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u9-kp04"
+      "templateId": "ch6-boss-advanced-zh5-u9-kp04",
+      "explanation": "有效访谈包含主题、倾听、追问和整理。追问应建立在对方刚刚说出的信息上。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp01-v2",
@@ -22233,7 +22241,8 @@
       "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u10-kp01"
+      "templateId": "ch6-boss-basic-zh5-u10-kp01",
+      "explanation": "梳理名著要看人物关系、事件顺序和因果，不是只记住人物名字。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp01-v2",
@@ -22273,7 +22282,8 @@
       "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u10-kp01"
+      "templateId": "ch6-boss-advanced-zh5-u10-kp01",
+      "explanation": "梳理名著要看人物关系、事件顺序和因果，不是只记住人物名字。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp02-v2",
@@ -22313,7 +22323,8 @@
       "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u10-kp02"
+      "templateId": "ch6-boss-basic-zh5-u10-kp02",
+      "explanation": "人物形象来自多个细节；把语言、动作和关键事件放在一起分析更准确。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp02-v2",
@@ -22353,7 +22364,8 @@
       "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u10-kp02"
+      "templateId": "ch6-boss-advanced-zh5-u10-kp02",
+      "explanation": "人物形象来自多个细节；把语言、动作和关键事件放在一起分析更准确。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp03-v2",
@@ -22393,7 +22405,8 @@
       "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u10-kp03"
+      "templateId": "ch6-boss-basic-zh5-u10-kp03",
+      "explanation": "古典白话词义要结合语境理解；复述时保留主要人物、行动和结果，不必逐字翻译。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp03-v2",
@@ -22433,7 +22446,8 @@
       "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u10-kp03"
+      "templateId": "ch6-boss-advanced-zh5-u10-kp03",
+      "explanation": "古典白话词义要结合语境理解；复述时保留主要人物、行动和结果，不必逐字翻译。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp04-v2",
@@ -22473,7 +22487,8 @@
       "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u10-kp04"
+      "templateId": "ch6-boss-basic-zh5-u10-kp04",
+      "explanation": "读后感需要观点和文本证据。情节要能证明观点，而不是简单复述全文。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp04-v2",
@@ -22513,7 +22528,8 @@
       "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u10-kp04"
+      "templateId": "ch6-boss-advanced-zh5-u10-kp04",
+      "explanation": "读后感需要观点和文本证据。情节要能证明观点，而不是简单复述全文。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-zh5-u10-kp05-v2",
@@ -22553,7 +22569,8 @@
       "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-zh5-u10-kp05"
+      "templateId": "ch6-boss-basic-zh5-u10-kp05",
+      "explanation": "改编不是照搬原文，而是把叙述转成可听见的台词和可看见的动作。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-advanced-zh5-u10-kp05-v2",
@@ -22593,7 +22610,8 @@
       "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-zh5-u10-kp05"
+      "templateId": "ch6-boss-advanced-zh5-u10-kp05",
+      "explanation": "改编不是照搬原文，而是把叙述转成可听见的台词和可看见的动作。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。"
     },
     {
       "id": "ch6-boss-basic-ma5-u9-kp01-v2",
