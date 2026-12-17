@@ -47,7 +47,7 @@ function synthesizeMusic(scene: AudioScene, audio: AudioContext): AudioBuffer {
       const wave = triangle
         ? (2 / Math.PI) * Math.asin(Math.sin(phase))
         : Math.sin(phase) + 0.22 * Math.sin(phase * 2);
-      data[index] += wave * volume * envelope;
+      data[index] = data[index]! + wave * volume * envelope;
     }
   };
 
@@ -61,7 +61,7 @@ function synthesizeMusic(scene: AudioScene, audio: AudioContext): AudioBuffer {
   for (let index = 0; index < data.length; index += 1) peak = Math.max(peak, Math.abs(data[index]!));
   if (peak > 0.85) {
     const scale = 0.85 / peak;
-    for (let index = 0; index < data.length; index += 1) data[index] *= scale;
+    for (let index = 0; index < data.length; index += 1) data[index] = data[index]! * scale;
   }
   return buffer;
 }
