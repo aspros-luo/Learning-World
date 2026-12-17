@@ -38,7 +38,16 @@ describe("offline question bank selection", () => {
     expect(selected?.id).toBe("variant-c");
   });
 
-  it("moves to a different authored variant after an incorrect attempt in the same template family", () => {\n    const familyVariants = [question("family-v1", "same-family"), question("family-v2", "same-family")];\n    const selected = selectQuestionVariant(familyVariants, {\n      objectiveId: "objective-1", phase: "apply", difficulty: "basic", seed: "retry",\n      history: { recentExerciseIds: ["family-v1"], recentTemplateIds: ["same-family"] },\n    });\n    expect(selected?.id).toBe("family-v2");\n  });\n\n  it("does not relax objective constraints when every variant is recent", () => {
+  it("moves to a different authored variant after an incorrect attempt in the same template family", () => {
+    const familyVariants = [question("family-v1", "same-family"), question("family-v2", "same-family")];
+    const selected = selectQuestionVariant(familyVariants, {
+      objectiveId: "objective-1", phase: "apply", difficulty: "basic", seed: "retry",
+      history: { recentExerciseIds: ["family-v1"], recentTemplateIds: ["same-family"] },
+    });
+    expect(selected?.id).toBe("family-v2");
+  });
+
+  it("does not relax objective constraints when every variant is recent", () => {
     const selected = selectQuestionVariant(bank, {
       objectiveId: "objective-1", phase: "apply", difficulty: "basic", seed: 1,
       history: { recentExerciseIds: ["variant-a", "variant-b", "variant-c"] },
