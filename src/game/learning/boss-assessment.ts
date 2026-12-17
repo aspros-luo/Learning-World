@@ -33,9 +33,28 @@ export function resolveBossAssessmentPool(
       && exercise.phase === boss.requiredPhase,
     ),
   );
+  if (!hasCompleteDedicatedPool) {
+    return { exercises: courseExercises, usesDedicatedPool: false };
+  }
+
+  // Add offline course contexts as alternate Boss variants. Their source template IDs
+  // preserve anti-repeat history from the learner's earlier lessons.
+  const reusablePhases: LearningPhase[] = boss.difficulty === "basic"
+    ? ["understand", "apply", "review"]
+    : ["transfer", "review"];
+  const courseVariants = courseExercises
+    .filter((exercise) => objectiveIds.includes(exercise.objectiveId) && reusablePhases.includes(exercise.phase))
+    .map((exercise) => ({
+      ...exercise,
+      id: `course-variant-${boss.assessmentPoolId ?? "boss"}-${boss.difficulty}-${exercise.id}`,
+      templateId: exercise.templateId ?? exercise.id,
+      phase: boss.requiredPhase,
+      assessmentDifficulty: boss.difficulty,
+    }));
+
   return {
-    exercises: hasCompleteDedicatedPool ? dedicatedCandidates : courseExercises,
-    usesDedicatedPool: hasCompleteDedicatedPool,
+    exercises: [...dedicatedCandidates, ...courseVariants],
+    usesDedicatedPool: true,
   };
 }
 
