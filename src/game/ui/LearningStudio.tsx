@@ -300,7 +300,7 @@ export function LearningStudio() {
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [battleTimeLeft, setBattleTimeLeft] = useState(0);
-  const [battleAnimation, setBattleAnimation] = useState<"player-attack" | "boss-attack" | null>(null);
+  const [battleAnimation, setBattleAnimation] = useState<"player-attack" | "boss-attack" | "shield-activate" | null>(null);
   const [battleAnimationKey, setBattleAnimationKey] = useState(0);
   const timeoutHandledRef = useRef<string | null>(null);
   const [showHint, setShowHint] = useState(false);
@@ -526,7 +526,7 @@ export function LearningStudio() {
   const resolveBattleFailure = (reason: "wrong" | "timeout") => {
     const before = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
     const shieldWasActive = (before?.shieldCharges ?? 0) > 0;
-    setBattleAnimation("boss-attack");
+    setBattleAnimation(shieldWasActive ? "shield-activate" : "boss-attack");
     setBattleAnimationKey((key) => key + 1);
     recordIncorrectBattleAnswer();
     const after = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
@@ -849,7 +849,7 @@ export function LearningStudio() {
                             onClick={() => {
                               const result = useBattleSkill(id);
                               if (result.used) {
-                                setBattleAnimation(id === "knowledgeShield" ? "boss-attack" : "player-attack");
+                                setBattleAnimation(id === "knowledgeShield" ? "shield-activate" : "player-attack");
                                 setBattleAnimationKey((key) => key + 1);
                                 setBattleFeedback(id === "knowledgeShield"
                                 ? "🛡️ 知识护盾已生成：下次答错或超时会抵消 Boss 反击。"
