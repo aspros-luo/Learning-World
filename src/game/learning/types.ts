@@ -17,6 +17,8 @@ export interface Exercise {
  id:string; objectiveId:string; subject:Subject; phase:LearningPhase;
  context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
  assessmentDifficulty?:AssessmentDifficulty;
+ /** Identifies the dedicated assessment pool used by Boss encounters. */
+ assessmentPoolId?: string;
  responseRubric?: ResponseRubric;
  answer:AnswerSpec; hint:string; explanation:string;
 }
