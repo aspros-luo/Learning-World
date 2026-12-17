@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BossBattleStage } from "./BossBattleStage";
+import "./boss-battle.css";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
@@ -17,7 +19,7 @@ import {
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
-import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, getBossQuestionTimeLimit, type BattleSkillId } from "../battle/system";
+import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, getBossQuestionTimeLimit, PLAYER_MAX_HEALTH, type BattleSkillId } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
 const bossExercises = bossPack.exercises as unknown as Exercise[];
@@ -298,6 +300,8 @@ export function LearningStudio() {
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [battleTimeLeft, setBattleTimeLeft] = useState(0);
+  const [battleAnimation, setBattleAnimation] = useState<"player-attack" | "boss-attack" | null>(null);
+  const [battleAnimationKey, setBattleAnimationKey] = useState(0);
   const timeoutHandledRef = useRef<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [knowledgeCardOpen, setKnowledgeCardOpen] = useState(false);
@@ -347,6 +351,7 @@ export function LearningStudio() {
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
   const battleActive = !!activeBossId;
   const activeBoss = getBoss(activeBossId);
+  const lastBoss = getBoss(profile?.battleProgress.lastBossId);
   const battleProgress = profile?.battleProgress;
   const battlePhase = battleProgress ? getBossPhase(battleProgress) : null;
   const battleCoverageReady = !!activeBoss && !!battleProgress
@@ -488,6 +493,7 @@ export function LearningStudio() {
     setAnswer(draft?.answer ?? "");
     setRubricChecks(draft?.rubricChecks ?? []);
     setFeedback(null);
+    setBattleAnimation(null);
     setShowHint(false);
     setKnowledgeCardOpen(isMainlineFirstTeaching);
   }, [exercise?.id, activeId, activeQuest?.id, isMainlineFirstTeaching, open]);
@@ -519,6 +525,8 @@ export function LearningStudio() {
   const resolveBattleFailure = (reason: "wrong" | "timeout") => {
     const before = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
     const shieldWasActive = (before?.shieldCharges ?? 0) > 0;
+    setBattleAnimation("boss-attack");
+    setBattleAnimationKey((key) => key + 1);
     recordIncorrectBattleAnswer();
     const after = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
     if (shieldWasActive) {
@@ -596,6 +604,8 @@ export function LearningStudio() {
     setBattleFeedback(null);
     if (activeBossId) {
       if (correct) {
+        setBattleAnimation("player-attack");
+        setBattleAnimationKey((key) => key + 1);
         const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
@@ -650,15 +660,23 @@ export function LearningStudio() {
       <button className="poet-entry learning-entry" onClick={() => { setOpen(true); setLearningOpen(true); }}>📚 学习手册</button>
       {open && (
         <div className="modal-backdrop learning-backdrop" role="dialog" aria-modal="true" aria-label="学习手册">
-          <article className="panel learning-panel">
+          <article className={activeBoss ? "panel learning-panel boss-battle-panel" : "panel learning-panel"}>
             <header className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-bold tracking-widest text-secondary-foreground">LEARNING STUDIO</p>
-                <h2 className="font-display text-3xl text-primary">学习手册</h2>
-                <p className="text-sm text-muted-foreground">主线任务带你学习新知识；学习手册随时可查阅、复习和练习。</p>
+                <h2 className="font-display text-3xl text-primary">{activeBoss ? "⚔️ BOSS ARENA" : "学习手册"}</h2>
+                <p className="text-sm text-muted-foreground">{activeBoss ? "答题就是攻击。答错或超时会遭到反击，任一方生命归零即结束战斗。" : "主线任务带你学习新知识；学习手册随时可查阅、复习和练习。"}</p>
               </div>
               <button className="icon-btn" onClick={close} aria-label="关闭学习手册">✕</button>
             </header>
+
+            {!completedQuestTitle && !activeBossId && profile?.battleProgress.lastOutcome === "defeat" && lastBoss && (
+              <section className="mt-4 rounded-xl border-2 border-destructive bg-muted p-4" role="status" aria-live="polite">
+                <p className="text-lg font-bold text-destructive">💥 {lastBoss.title} 击败了你</p>
+                <p className="mt-1 text-sm">本场挑战结束。已完成的学科练习和答题记录都会保留；重新开始时 Boss 生命和玩家生命都会恢复。</p>
+                <button className="btn-primary mt-3 w-full" onClick={close}>返回冒险 · 重新挑战</button>
+              </section>
+            )}
 
             {completedQuestTitle && (
               <section className="mt-4 rounded-xl border-2 border-success bg-muted p-4" role="status" aria-live="polite">
@@ -789,6 +807,23 @@ export function LearningStudio() {
                     </span>
                   </div>
                   {activeBoss && battleProgress && (
+                    <BossBattleStage
+                      playerHealth={battleProgress.playerHealth}
+                      maxPlayerHealth={PLAYER_MAX_HEALTH}
+                      bossHealth={battleProgress.bossHealth}
+                      maxBossHealth={activeBoss.maxHealth}
+                      timeLeft={battleTimeLeft}
+                      timeLimit={questionTimeLimit}
+                      combo={battleProgress.combo}
+                      energy={battleProgress.energy}
+                      shieldCharges={battleProgress.shieldCharges}
+                      playerName={profile?.name ?? "探险者"}
+                      bossName={activeBoss.title}
+                      animation={battleAnimation}
+                      animationKey={battleAnimationKey}
+                    />
+                  )}
+                  {activeBoss && battleProgress && (
                     <section className="mt-3 rounded-xl border border-primary/30 bg-muted p-3" aria-label="BOSS 战斗状态">
                       <div className="flex items-center justify-between gap-2">
                         <strong>⚔️ {activeBoss.title}</strong>
@@ -809,9 +844,9 @@ export function LearningStudio() {
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
                               const result = useBattleSkill(id);
-                              if (result.used) setBattleFeedback(id === "knowledgeShield"
+                              if (result.used) {\n                                setBattleAnimation(id === "knowledgeShield" ? "boss-attack" : "player-attack");\n                                setBattleAnimationKey((key) => key + 1);\n                                setBattleFeedback(id === "knowledgeShield"
                                 ? "🛡️ 知识护盾已生成：下次答错不会中断连击。"
-                                : "✨ " + skill.title + "造成 " + result.damage + " 点伤害！");
+                                : "✨ " + skill.title + "造成 " + result.damage + " 点伤害！");\n                              }
                               const latest = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
                               if (latest && !latest.activeBossId && latest.defeatedBossIds.includes(activeBoss.id)) {
                                 setCompletedQuestTitle("击败守护者！战斗胜利");
