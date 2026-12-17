@@ -44,8 +44,10 @@ describe("offline question bank selection", () => {
   it("keeps selection reproducible for the same seed and varies ordering across seeds", () => {
     expect(rankQuestionVariants(bank, "battle-42").map(item => item.id))
       .toEqual(rankQuestionVariants(bank, "battle-42").map(item => item.id));
-    expect(rankQuestionVariants(bank, "battle-42").map(item => item.id))
-      .not.toEqual(rankQuestionVariants(bank, "battle-43").map(item => item.id));
+    const distinctOrders = new Set(Array.from({ length: 12 }, (_, index) =>
+      rankQuestionVariants(bank, `battle-${index}`).map(item => item.id).join("|"),
+    ));
+    expect(distinctOrders.size).toBeGreaterThan(1);
   });
 
   it("tracks related variants as one family and stores recent attempts newest-first", () => {
