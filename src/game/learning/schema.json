@@ -29,6 +29,10 @@
           "type": "string",
           "minLength": 1
         },
+        "templateId": {
+          "type": "string",
+          "minLength": 1
+        },
         "objectiveId": {
           "type": "string",
           "minLength": 1
