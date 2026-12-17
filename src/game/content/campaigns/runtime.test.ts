@@ -119,6 +119,22 @@ describe("campaign runtime", () => {
     }
   });
 
+  it("requires repeated curriculum objectives in later mainline commissions to use transfer-only activities", () => {
+    const firstQuestByObjective = new Map<string, string>();
+    for (const chapter of campaignData.chapters) {
+      for (const quest of chapter.quests) {
+        for (const objectiveId of quest.activityObjectiveIds ?? []) {
+          const firstQuestId = firstQuestByObjective.get(objectiveId);
+          if (firstQuestId) {
+            expect(quest.requiredActivityPhases, `${quest.id} repeats ${objectiveId} first taught in ${firstQuestId}`).toEqual(["transfer"]);
+          } else {
+            firstQuestByObjective.set(objectiveId, quest.id);
+          }
+        }
+      }
+    }
+  });
+
   it("provides four learning phases and four contexts for every Chapter 1 objective", () => {
     for (const quest of getCampaignQuestsForChapter("ch1")) {
       const sourceIds = [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
