@@ -8,6 +8,8 @@ import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter,
 import { useProfiles } from "../learning/profiles";
 import { applyAudioSettings, playGameSfx, setAudioScene, unlockGameAudio } from "../audio/engine";
 import { useAudioSettings } from "../audio/settings";
+import { WORLD_ACTIVITY_DEFINITIONS } from "../content/campaigns/world-activities";
+import { WorldActivityPanel } from "./WorldActivityPanel";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
 
@@ -22,7 +24,7 @@ const BOSS_ARENA_GUIDANCE: Record<string, string> = {
   ch8: "先走到星辰中枢场地，再开始挑战。",
 };
 
-const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
+const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "bridge-workbench": "修桥工坊", "records-station": "档案台", "caravan-post": "商队信箱", "market-stall": "集市摊位", "festival-board": "庆典公告板", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
 export function Hud() {
   const started = useGame((s) => s.started);
@@ -44,6 +46,7 @@ export function Hud() {
       <BattlePanel />
       <InteractControl touch={touch} />
       {touch && <Joystick />}
+      <WorldActivityPanel />
       <DialogPanel />
       <MathModal />
       <Celebrate />
@@ -366,14 +369,15 @@ function QuestTracker() {
 
 function InteractControl({ touch }: { touch: boolean }) {
   const nearby = useGame((s) => s.nearby);
-  const busy = useGame((s) => !!s.dialog || s.mathOpen || s.learningOpen || s.poetAcademyOpen || s.celebrate || s.paused || s.help);
+  const busy = useGame((s) => !!s.dialog || s.mathOpen || s.learningOpen || s.poetAcademyOpen || !!s.worldActivityId || s.celebrate || s.paused || s.help);
   const interact = useGame((s) => s.interact);
   if (!nearby || busy) return null;
   const isWorldClue = nearby === "forest-pattern-stone" || nearby === "city-blueprint-board" || nearby === "heritage-inscription";
+  const isWorldActivity = nearby in WORLD_ACTIVITY_DEFINITIONS;
   return (
     <div className="absolute bottom-6 right-6 z-10 flex flex-col items-end gap-2">
-      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isWorldClue ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
-      <button className="interact-btn" onClick={interact}>{isWorldClue ? "🔎 查看线索" : "💬 对话"}<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
+      {!touch && <div className="chip text-lg">按 <kbd className="kbd">E</kbd> {isWorldActivity ? "开始现场互动" : isWorldClue ? "查看线索" : `和${NPC_NAME[nearby]}说话`}</div>}
+      <button className="interact-btn" onClick={interact}>{isWorldActivity ? "🧩 开始互动" : isWorldClue ? "🔎 查看线索" : "💬 对话"}<br /><span className="text-sm">{NPC_NAME[nearby]}</span></button>
     </div>
   );
 }
