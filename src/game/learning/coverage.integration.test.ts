@@ -61,7 +61,7 @@ describe("Grade 5 curriculum integration", () => {
     expect(chapter3.storyGoal).toContain("第二枚信号铭片");
     expect(chapter3.quests[chapter3.quests.length - 1]?.dialogue.completed).toContain("第三枚信号铭片");
     expect(chapter4.storyGoal).toContain("第四枚信号铭片");
-    expect(chapter5.storyGoal).toContain("前四枚铭片");
+    expect(chapter5.storyGoal).toContain("前四枚信号铭片");
   });
 
   it("teaches city-guide reading through connected schedules, notices and route messages", () => {
