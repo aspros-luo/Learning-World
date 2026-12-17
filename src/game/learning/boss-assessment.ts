@@ -75,11 +75,12 @@ export function getBossObjectiveOrder(
 ): string[] {
   const sourceOrder = (boss.assessmentObjectiveOrder ?? objectiveIds)
     .filter((objectiveId) => objectiveIds.includes(objectiveId));
+  const hasDifficultyTaggedPool = pool.some((exercise) => exercise.phase === boss.requiredPhase && exercise.assessmentDifficulty === boss.difficulty);
   const subjectByObjective = new Map<string, Subject>();
   for (const exercise of pool) {
     if (sourceOrder.includes(exercise.objectiveId)
       && exercise.phase === boss.requiredPhase
-      && (!boss.assessmentPoolId || exercise.assessmentDifficulty === boss.difficulty)
+      && (!hasDifficultyTaggedPool || exercise.assessmentDifficulty === boss.difficulty)
       && !subjectByObjective.has(exercise.objectiveId)) {
       subjectByObjective.set(exercise.objectiveId, exercise.subject);
     }
