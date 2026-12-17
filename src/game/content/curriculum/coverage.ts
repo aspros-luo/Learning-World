@@ -43,7 +43,7 @@ export interface CampaignQuest {
 }
 
 export interface Campaign {
-  chapters: Array<{ quests: CampaignQuest[] }>;
+  chapters: Array<{ id: string; quests: CampaignQuest[] }>;
 }
 
 export interface CoverageIssue {
