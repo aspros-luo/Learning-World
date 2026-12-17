@@ -39,7 +39,7 @@ export function Player() {
     const activeProfile = useProfiles.getState().profiles.find((profile) => profile.id === useProfiles.getState().activeProfileId);
     const campaignProgress = activeProfile?.campaignProgress;
     const activeChapterId = campaignProgress?.activeChapterId ?? "ch1";
-    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || (s.poetAcademyOpen && activeChapterId === "ch4") || s.paused || s.celebrate || s.help;
+    const frozen = !s.started || !!s.dialog || s.mathOpen || s.learningOpen || !!s.worldActivityId || (s.poetAcademyOpen && activeChapterId === "ch4") || s.paused || s.celebrate || s.help;
     const repaired = s.stage === "solved";
 
     let ix = 0, iz = 0;
