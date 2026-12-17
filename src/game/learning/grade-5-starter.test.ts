@@ -4,7 +4,7 @@ import curriculum from "../content/curriculum/grade-5.json";
 import campaign from "../content/campaigns/grade-5-main.json";
 import type { Exercise, LearningPhase } from "./types";
 import { getMinimumResponseCharacters } from "./response-validation";
-import { validateQuestionBank } from "./question-bank";
+import { validateQuestionBank } from "./question-bank-validation";
 
 const exercises = pack.exercises as Exercise[];
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
