@@ -2,12 +2,13 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import {
   checkAnswer, completeChallenge, initialProgress,
-  type AnswerResult, type DialogAction, type NpcId, type Progress,
+  type AnswerResult, type DialogAction, type NpcId, type Progress, type WorldStationId,
 } from "./sim/quest";
 import { BRIDGE_FAR_BANK_X, CAMPAIGN_SPAWNS, SPAWN } from "./sim/world";
 import { getProfileWorldProgress, initialLearnerTutorialProgress, useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 import { isWithinChapterBossArenaReach } from "./sim/navigation";
+import { isWorldActivityAvailable } from "./content/campaigns/world-activities";
 
 export const SAVE_KEY = "learning-world-save-v1";
 
@@ -25,6 +26,8 @@ interface GameState extends Saved {
   paused: boolean;
   help: boolean;
   nearby: NpcId | null;
+  worldActivityId: WorldStationId | null;
+  closeWorldActivity: () => void;
   learningOpen: boolean;
   poetAcademyOpen: boolean;
   setPoetAcademyOpen: (open: boolean) => void;
@@ -109,9 +112,11 @@ export const useGame = create<GameState>()(
       paused: false,
       help: false,
       nearby: null,
+      worldActivityId: null,
+      closeWorldActivity: () => set({ worldActivityId: null }),
       learningOpen: false,
   poetAcademyOpen: false,
-      setLearningOpen: (learningOpen) => set({ learningOpen }),
+      setLearningOpen: (learningOpen) => set({ learningOpen, ...(learningOpen ? { worldActivityId: null } : {}) }),
       setPoetAcademyOpen: (poetAcademyOpen) => set({ poetAcademyOpen }),
       enterChapterExpedition: (chapterId) => {
         const spawn = CAMPAIGN_SPAWNS[chapterId as keyof typeof CAMPAIGN_SPAWNS];
@@ -154,7 +159,8 @@ export const useGame = create<GameState>()(
         if (!profile || profile.battleProgress.activeBossId || !isQuestAvailable(profile.campaignProgress, questId)) return;
         profileState.startCampaignQuest(questId);
         const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
-        set({ learningOpen: updated?.campaignProgress.activeQuestId === questId });
+        const isChapterOneStationQuest = questId.startsWith("ch1-");
+        set({ learningOpen: !isChapterOneStationQuest && updated?.campaignProgress.activeQuestId === questId, worldActivityId: null });
       },
       completeCampaignQuest: (questId) => {
         useProfiles.getState().completeCampaignQuest(questId);
@@ -179,7 +185,13 @@ export const useGame = create<GameState>()(
       setNearby: (nearby) => set({ nearby }),
       interact: () => {
         const s = get();
-        if (!s.started || s.dialog || s.mathOpen || s.learningOpen || s.paused || s.celebrate || s.help || !s.nearby) return;
+        if (!s.started || s.dialog || s.mathOpen || s.learningOpen || s.worldActivityId || s.paused || s.celebrate || s.help || !s.nearby) return;
+        const profileState = useProfiles.getState();
+        const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
+        if (profile && isWorldActivityAvailable(s.nearby as WorldStationId, profile.campaignProgress.activeQuestId)) {
+          set({ worldActivityId: s.nearby as WorldStationId });
+          return;
+        }
         set({ dialog: { npc: s.nearby, line: 0 } });
       },
       nextLine: () => {
@@ -230,7 +242,8 @@ export const useGame = create<GameState>()(
       closeMath: () => set({ mathOpen: false, feedback: null }),
       closeTop: () => {
         const s = get();
-        if (s.celebrate) set({ celebrate: false });
+        if (s.worldActivityId) set({ worldActivityId: null });
+        else if (s.celebrate) set({ celebrate: false });
         else if (s.mathOpen) set({ mathOpen: false, feedback: null });
         else if (s.learningOpen) set({ learningOpen: false });
         else if (s.poetAcademyOpen) set({ poetAcademyOpen: false });
@@ -249,7 +262,7 @@ export const useGame = create<GameState>()(
       savePos: (x, z, rot) => set({ pos: { x, z, rot } }),
       resetSave: () => {
         useProfiles.getState().resetAllCampaignProgress();
-        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, resetNonce: s.resetNonce + 1 }));
+        set((s) => ({ ...savedDefaults(), dialog: null, mathOpen: false, feedback: null, celebrate: false, paused: false, learningOpen: false, worldActivityId: null, resetNonce: s.resetNonce + 1 }));
       },
     }),
     {
