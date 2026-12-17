@@ -104,7 +104,7 @@ export function WorldActivityPanel() {
               <strong className="text-lg tabular-nums">{totalCost}/{activity.budget} 枚银币</strong>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {activity.cards.map((card) => {
+              {displayCards.map((card) => {
                 const chosen = selectedIds.includes(card.id);
                 return (
                   <button key={card.id} className={chosen ? "world-activity-card is-selected" : "world-activity-card"}
