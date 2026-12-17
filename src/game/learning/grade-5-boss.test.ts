@@ -112,7 +112,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(598);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(626);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -264,14 +264,15 @@ describe("Chapter 3 City Colossus assessment content", () => {
   it("provides a dedicated basic and advanced assessment for all 14 city objectives", () => {
     expect(chapter3Objectives).toHaveLength(14);
     const chapter3Exercises = exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-"));
-    expect(chapter3Exercises).toHaveLength(28);
+    expect(chapter3Exercises).toHaveLength(56);
     for (const objectiveId of chapter3Objectives) {
       const variants = chapter3Exercises.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(variants, objectiveId).toHaveLength(2);
-      expect(variants.map((exercise) => exercise.assessmentDifficulty).sort()).toEqual(["advanced", "basic"]);
+      expect(variants, objectiveId).toHaveLength(4);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "basic")).toHaveLength(2);
+      expect(variants.filter((exercise) => exercise.assessmentDifficulty === "advanced")).toHaveLength(2);
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "basic")?.phase).toBe("apply");
       expect(variants.find((exercise) => exercise.assessmentDifficulty === "advanced")?.phase).toBe("transfer");
-      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+      expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(4);
       for (const exercise of variants) {
         expect(exercise.context).toMatch(/^city-colossus-/);
         expect(exercise.contextText).toBeTruthy();
