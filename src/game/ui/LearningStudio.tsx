@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
 import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
@@ -17,7 +17,7 @@ import {
   isQuestActivityComplete,
 } from "../content/campaigns/runtime";
 import { getQuestWaypoint } from "../sim/navigation";
-import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, type BattleSkillId } from "../battle/system";
+import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, getBossQuestionTimeLimit, type BattleSkillId } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
 const bossExercises = bossPack.exercises as unknown as Exercise[];
@@ -297,6 +297,8 @@ export function LearningStudio() {
   const [rubricChecks, setRubricChecks] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
+  const [battleTimeLeft, setBattleTimeLeft] = useState(0);
+  const timeoutHandledRef = useRef<string | null>(null);
   const [showHint, setShowHint] = useState(false);
   const [knowledgeCardOpen, setKnowledgeCardOpen] = useState(false);
   const [selectedHandbookObjectiveId, setSelectedHandbookObjectiveId] = useState<string | null>(null);
@@ -322,6 +324,8 @@ export function LearningStudio() {
   const clearDraft = useLearningDrafts((s) => s.clearDraft);
   const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
   const recordIncorrectBattleAnswer = useProfiles((s) => s.recordIncorrectBattleAnswer);
+  const setBattleQuestionTimer = useProfiles((s) => s.setBattleQuestionTimer);
+  const abandonBoss = useProfiles((s) => s.abandonBoss);
   const useBattleSkill = useProfiles((s) => s.useBattleSkill);
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
@@ -508,6 +512,61 @@ export function LearningStudio() {
     setShowHint(false);
   };
 
+  const questionTimeLimit = activeBoss && exercise
+    ? getBossQuestionTimeLimit(activeBoss.difficulty, exercise.answer.kind)
+    : 0;
+
+  const resolveBattleFailure = (reason: "wrong" | "timeout") => {
+    const before = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
+    const shieldWasActive = (before?.shieldCharges ?? 0) > 0;
+    recordIncorrectBattleAnswer();
+    const after = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
+    if (shieldWasActive) {
+      setBattleFeedback("🛡️ 知识护盾挡住了守护者的反击，连击保持！");
+    } else if (after?.lastOutcome === "defeat") {
+      setBattleFeedback("💥 守护者反击成功！你的生命值归零，本场挑战结束。已获得的学习记录会保留，可以重新挑战。");
+    } else {
+      const damage = Math.max(0, (before?.playerHealth ?? 0) - (after?.playerHealth ?? 0));
+      setBattleFeedback(reason === "timeout"
+        ? `⏱️ 时间到！守护者反击，生命值 -${damage}。换一道题继续战斗！`
+        : `💥 回答错误！守护者反击，生命值 -${damage}，连击中断。换一道题继续战斗！`);
+    }
+  };
+
+  useEffect(() => {
+    if (!activeBossId || !activeBoss || !exercise || !battleProgress) {
+      setBattleTimeLeft(0);
+      return;
+    }
+    const savedDeadline = battleProgress.battleQuestionId === exercise.id
+      ? battleProgress.battleQuestionDeadlineAt
+      : null;
+    const deadlineAt = savedDeadline ?? Date.now() + questionTimeLimit * 1000;
+    if (savedDeadline === null) setBattleQuestionTimer(exercise.id, deadlineAt);
+
+    const timeoutKey = `${exercise.id}:${profile?.record.attempts.length ?? 0}`;
+    const tick = () => {
+      const remaining = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000));
+      setBattleTimeLeft(remaining);
+      if (remaining !== 0 || timeoutHandledRef.current === timeoutKey) return;
+      timeoutHandledRef.current = timeoutKey;
+      const latest = useProfiles.getState().profiles.find((item) => item.id === activeId);
+      if (!latest?.battleProgress.activeBossId) return;
+      submit(exercise, "", activeQuest?.id, true);
+      clearDraft(activeId, exercise.id);
+      setAnswer("");
+      setFeedback("wrong");
+      resolveBattleFailure("timeout");
+    };
+
+    tick();
+    const interval = window.setInterval(tick, 100);
+    return () => window.clearInterval(interval);
+  }, [
+    activeBossId, activeBoss?.id, exercise?.id, questionTimeLimit, activeQuest?.id, activeId,
+    profile?.record.attempts.length, battleProgress?.battleQuestionId, battleProgress?.battleQuestionDeadlineAt,
+  ]);
+
   const changeSubject = (nextSubject: Subject) => {
     if (activeBossId || (activeQuestSubject && nextSubject !== activeQuestSubject)) return;
     setSubject(nextSubject);
@@ -554,11 +613,7 @@ export function LearningStudio() {
           setCompletedQuestTitle("击败守护者！战斗胜利");
         }
       } else {
-        const shieldWasActive = (useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress.shieldCharges ?? 0) > 0;
-        recordIncorrectBattleAnswer();
-        setBattleFeedback(shieldWasActive
-          ? "🛡️ 知识护盾抵消了失误，连击保持！再试一次。"
-          : "这次没有命中，连击暂时中断。生命和能量不会扣除，再想一想！");
+        resolveBattleFailure("wrong");
       }
     }
     if (!correct || !activeQuest || !profile) return;
@@ -576,6 +631,7 @@ export function LearningStudio() {
   };
 
   const close = () => {
+    if (activeBossId) abandonBoss();
     if (recommendedExercise) setSelected(recommendedExercise.id);
     setOpen(false);
     setLearningOpen(false);
