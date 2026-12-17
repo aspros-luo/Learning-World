@@ -21590,6 +21590,2388 @@
       "explanation": "I like the science room because I can do experiments there. 先说喜欢，再说明原因。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch5-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp01-variant-2",
+      "objectiveId": "zh5-u9-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-ice-poem-v2",
+      "contextText": "【旧档案谷的童年录音·第二份】原创诗句写道：“冰纹映着晨光亮，木鞋踏过石桥响。”",
+      "prompt": "结合诗句中的动作和声音词，描述孩子经过石桥时的画面。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "找出注释或关键词句所提示的意思"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句怎样帮助你想象画面"
+          },
+          {
+            "id": "structure",
+            "label": "按观察顺序表达画面，内容连贯"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言表达，不只抄写诗句"
+          }
+        ],
+        "exemplar": "先解释关键字词，再把人物、动作和环境连成画面，最后说说哪处词句最有画面感。"
+      },
+      "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
+      "explanation": "“映着晨光”交代光线，“踏过”“响”表现动作和声音；把人物、动作与环境连起来，画面会更具体。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp01-variant-2",
+      "objectiveId": "zh5-u9-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-ice-poem-v2",
+      "contextText": "【旧档案谷的童年录音·新拓片】原创诗句写道：“薄雪留脚印，竹梢落碎声，远巷传来笑。”",
+      "prompt": "不依赖图片，怎样从这几处词句还原人物活动和周围环境？",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "找出注释或关键词句所提示的意思"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句怎样帮助你想象画面"
+          },
+          {
+            "id": "structure",
+            "label": "按观察顺序表达画面，内容连贯"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言表达，不只抄写诗句"
+          }
+        ],
+        "exemplar": "先解释关键字词，再把人物、动作和环境连成画面，最后说说哪处词句最有画面感。"
+      },
+      "hint": "先解释注释中的词，再抓住动作、声音、颜色等关键词，最后把词句连成画面。",
+      "explanation": "“脚印”“落碎声”“笑”分别提示人物活动、环境声音和情绪，需要结合起来想象场景。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp02-variant-2",
+      "objectiveId": "zh5-u9-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-childhood-detail-v2",
+      "contextText": "【旧档案谷的童年录音·风筝日】回忆中，孩子追着被风吹跑的纸鸢，跑到田埂边才拉住线，脸上沾了泥点却一直笑。",
+      "prompt": "从动作和神态中找出两处细节，说明它们怎样表现童年的情趣。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出具体的动作、语言或场景细节"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样表现人物心情或童年情趣"
+          },
+          {
+            "id": "structure",
+            "label": "把细节与情感联系起来，表达有条理"
+          },
+          {
+            "id": "independence",
+            "label": "结合材料表达自己的理解"
+          }
+        ],
+        "exemplar": "先找人物做了什么、说了什么，再联系场景说明这些细节带来怎样的情趣。"
+      },
+      "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
+      "explanation": "追风筝、拉住线和沾泥仍笑都是具体细节，能表现孩子投入游戏时的快乐。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp02-variant-2",
+      "objectiveId": "zh5-u9-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-childhood-detail-v2",
+      "contextText": "【旧档案谷的童年录音·雨后】一个孩子把自己的伞递给淋雨的同伴，自己跑进屋檐下，还回头确认同伴安全。",
+      "prompt": "这段回忆没有直接写“关心”，你会引用哪些动作说明人物情感？",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出具体的动作、语言或场景细节"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样表现人物心情或童年情趣"
+          },
+          {
+            "id": "structure",
+            "label": "把细节与情感联系起来，表达有条理"
+          },
+          {
+            "id": "independence",
+            "label": "结合材料表达自己的理解"
+          }
+        ],
+        "exemplar": "先找人物做了什么、说了什么，再联系场景说明这些细节带来怎样的情趣。"
+      },
+      "hint": "不要只写‘很开心’或‘很善良’，要引用动作、语言、神态和环境细节。",
+      "explanation": "递伞和回头确认安全是可观察的行动，可以据此推断关心他人，而不是只贴人物标签。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp03-variant-2",
+      "objectiveId": "zh5-u9-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-growth-v2",
+      "contextText": "成长记录：第一次做饭时，小禾忘记关小火把锅烧糊；后来她按步骤准备食材，并请家人检查火候。",
+      "prompt": "写一段成长经历，交代起因、关键过程和心情变化，并用一个细节表现成长。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选择一个真实、具体的成长事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "写出关键动作、对话或心情变化"
+          },
+          {
+            "id": "structure",
+            "label": "按起因、经过和变化组织内容"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的经历和语言表达真情实感"
+          }
+        ],
+        "exemplar": "先交代事情背景，再写最能表现变化的动作或对话，最后写出当时的心情与现在的认识。"
+      },
+      "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
+      "explanation": "从忘记关火到按步骤准备并主动求助，具体行动表现了经验积累和责任感。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp03-variant-2",
+      "objectiveId": "zh5-u9-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-growth-v2",
+      "contextText": "成长记录：小航第一次参加接力赛时因紧张掉棒，后来主动和队友练习交接，并在下一次比赛中稳稳接住。",
+      "prompt": "换成一次克服困难的经历，写出关键行动、心情变化和你现在的认识。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "选择一个真实、具体的成长事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "写出关键动作、对话或心情变化"
+          },
+          {
+            "id": "structure",
+            "label": "按起因、经过和变化组织内容"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的经历和语言表达真情实感"
+          }
+        ],
+        "exemplar": "先交代事情背景，再写最能表现变化的动作或对话，最后写出当时的心情与现在的认识。"
+      },
+      "hint": "选择一件真实、具体的小事；不要只写结果，要写当时怎么做、怎么想以及后来有什么变化。",
+      "explanation": "通过掉棒、练习交接和再次成功的过程，写出困难、行动和认识变化，成长经历才具体。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u9-kp04-variant-2",
+      "objectiveId": "zh5-u9-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-interview-v2",
+      "contextText": "你准备采访爷爷关于小时候最喜欢的一项游戏。爷爷先说“我们常在院子里玩”，还没有讲具体玩法。",
+      "prompt": "设计三个由浅入深的问题，并写出一个根据回答继续追问的例子。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "问题紧扣访谈主题且由浅入深"
+          },
+          {
+            "id": "reasoning",
+            "label": "追问能回应对方刚才提供的信息"
+          },
+          {
+            "id": "structure",
+            "label": "体现尊重、倾听并准确整理回答"
+          },
+          {
+            "id": "independence",
+            "label": "问题和整理内容清楚、完整"
+          }
+        ],
+        "exemplar": "先问经历背景，再追问具体过程，最后请对方补充感受；记录时保留对方原意。"
+      },
+      "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
+      "explanation": "先问时间地点，再问规则和难忘细节；追问要承接对方刚才提供的信息。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u9-kp04-variant-2",
+      "objectiveId": "zh5-u9-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-interview-v2",
+      "contextText": "采访对象谈到小时候搬家时沉默了一会儿。你仍需要完成口述史记录，但不应让对方感到被逼问。",
+      "prompt": "怎样调整提问顺序和语气，既尊重采访对象又保留有价值的信息？",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "问题紧扣访谈主题且由浅入深"
+          },
+          {
+            "id": "reasoning",
+            "label": "追问能回应对方刚才提供的信息"
+          },
+          {
+            "id": "structure",
+            "label": "体现尊重、倾听并准确整理回答"
+          },
+          {
+            "id": "independence",
+            "label": "问题和整理内容清楚、完整"
+          }
+        ],
+        "exemplar": "先问经历背景，再追问具体过程，最后请对方补充感受；记录时保留对方原意。"
+      },
+      "hint": "先确定主题，问题要具体；认真听回答，再追问细节，不要连续问与回答无关的问题。",
+      "explanation": "先确认对方是否愿意继续，再用开放、温和的问题；允许跳过敏感内容，并准确记录对方原意。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp01-variant-2",
+      "objectiveId": "zh5-u10-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-story-order-v2",
+      "contextText": "故事梗概：学徒先发现工具不见了，随后询问同伴，最后在工作台下找到工具并向大家说明。",
+      "prompt": "按顺序整理人物、事件和因果，说明故事的关键转折是什么。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确指出主要人物与关键事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明事件之间的先后和因果联系"
+          },
+          {
+            "id": "structure",
+            "label": "用关系图或有序叙述呈现故事"
+          },
+          {
+            "id": "independence",
+            "label": "区分材料事实与自己的推测"
+          }
+        ],
+        "exemplar": "先列出关键事件，再用“因为—所以”连接原因和结果，检查顺序是否合理。"
+      },
+      "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
+      "explanation": "工具丢失引发寻找，询问同伴提供线索，最后找到工具并说明，事件之间有清楚的因果联系。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp01-variant-2",
+      "objectiveId": "zh5-u10-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-story-order-v2",
+      "contextText": "三张故事卡片被打乱：修复师发现图纸缺页；他向旧档案员询问；档案员找到备份后，修复工作继续。",
+      "prompt": "把三张故事卡按合理顺序排列，并解释哪一件事推动了后续变化。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "准确指出主要人物与关键事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明事件之间的先后和因果联系"
+          },
+          {
+            "id": "structure",
+            "label": "用关系图或有序叙述呈现故事"
+          },
+          {
+            "id": "independence",
+            "label": "区分材料事实与自己的推测"
+          }
+        ],
+        "exemplar": "先列出关键事件，再用“因为—所以”连接原因和结果，检查顺序是否合理。"
+      },
+      "hint": "把人物和事件分开记录，再用‘因为、所以、后来’连接，避免只罗列情节。",
+      "explanation": "发现缺页是问题起点，询问档案员是解决行动，找到备份使修复继续；备份是推动情节转折的关键。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp02-variant-2",
+      "objectiveId": "zh5-u10-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-character-v2",
+      "contextText": "故事片段：队伍遇到岔路时，阿宁先查看路标，再听同伴意见，最后提出大家一起核对地图。",
+      "prompt": "引用一个动作和一句话，分析阿宁表现出的性格特点，并说明理由。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出人物有代表性的语言或动作"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样体现人物性格或选择"
+          },
+          {
+            "id": "structure",
+            "label": "结合关键事件形成完整判断"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言说明，不只贴标签"
+          }
+        ],
+        "exemplar": "先引用人物的一句话或一个动作，再联系当时处境说明它体现了怎样的性格。"
+      },
+      "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
+      "explanation": "查看路标、听取意见和提出核对地图的办法，体现了细心、合作和负责。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp02-variant-2",
+      "objectiveId": "zh5-u10-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-character-v2",
+      "contextText": "旁人只转述：一位陌生旅人曾把找到的钥匙交还给失主，并留下修理损坏门锁的工具。",
+      "prompt": "面对没有直接人物描写的材料，你会怎样区分事实、推断和人物评价？",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出人物有代表性的语言或动作"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释细节怎样体现人物性格或选择"
+          },
+          {
+            "id": "structure",
+            "label": "结合关键事件形成完整判断"
+          },
+          {
+            "id": "independence",
+            "label": "用自己的语言说明，不只贴标签"
+          }
+        ],
+        "exemplar": "先引用人物的一句话或一个动作，再联系当时处境说明它体现了怎样的性格。"
+      },
+      "hint": "人物评价要由行为和语言支撑，避免只贴‘勇敢、聪明’等标签。",
+      "explanation": "交还钥匙和留下工具是材料事实；据此推断诚实、乐于助人时，要说明证据，避免把推断说成作者明示。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp03-variant-2",
+      "objectiveId": "zh5-u10-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-classical-vocab-v2",
+      "contextText": "古典故事句子：“众人整顿行装，径往渡口而去。”旁注：径，直接、径直。",
+      "prompt": "借助旁注解释句意，再用三到四句话复述人物接下来做了什么。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "结合上下文或注释解释关键词句"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句在当前情节中的意思"
+          },
+          {
+            "id": "structure",
+            "label": "按事件顺序复述主要内容"
+          },
+          {
+            "id": "independence",
+            "label": "表达连贯，避免照搬原文"
+          }
+        ],
+        "exemplar": "先解释难懂词句，再按人物、行动和结果的顺序，用自己的话讲清这一段。"
+      },
+      "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
+      "explanation": "“径往渡口”表示直接前往渡口；复述时保留人物、行动和先后关系即可。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp03-variant-2",
+      "objectiveId": "zh5-u10-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-classical-vocab-v2",
+      "contextText": "古典故事句子：“店家见客至，慌忙款待。”上下文写客人刚走完远路，店家准备茶水和饭食。",
+      "prompt": "没有词语注释时，怎样利用上下文推断“款待”的意思，并说明判断依据？",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "结合上下文或注释解释关键词句"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明词句在当前情节中的意思"
+          },
+          {
+            "id": "structure",
+            "label": "按事件顺序复述主要内容"
+          },
+          {
+            "id": "independence",
+            "label": "表达连贯，避免照搬原文"
+          }
+        ],
+        "exemplar": "先解释难懂词句，再按人物、行动和结果的顺序，用自己的话讲清这一段。"
+      },
+      "hint": "先看词语所在句，再看前后发生了什么，最后用现代语言说清楚整件事。",
+      "explanation": "客人远行后店家准备茶饭，说明“款待”是热情招待；上下文中的行动提供了词义证据。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp04-variant-2",
+      "objectiveId": "zh5-u10-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-reading-response-v2",
+      "contextText": "读完故事后，你认为主人公在遇到困难时愿意求助，是他最值得学习的地方。",
+      "prompt": "写一段读后感，明确表达观点，并用两个具体情节支持你的看法。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "清楚表达自己的阅读观点或感受"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取具体情节作为支持理由"
+          },
+          {
+            "id": "structure",
+            "label": "解释情节与观点之间的联系"
+          },
+          {
+            "id": "independence",
+            "label": "表达有条理，尊重文本事实"
+          }
+        ],
+        "exemplar": "先说清自己赞同、欣赏或疑惑的地方，再选一两个情节解释原因。"
+      },
+      "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
+      "explanation": "读后感要有明确观点，并选择能证明观点的情节；只复述故事不能充分表达感受。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp04-variant-2",
+      "objectiveId": "zh5-u10-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-reading-response-v2",
+      "contextText": "有读者认为故事主人公太谨慎，也有人认为他做事负责。你需要表达自己的判断。",
+      "prompt": "提出自己的观点，回应一个可能的不同看法，并用文本情节作为依据。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "清楚表达自己的阅读观点或感受"
+          },
+          {
+            "id": "reasoning",
+            "label": "选取具体情节作为支持理由"
+          },
+          {
+            "id": "structure",
+            "label": "解释情节与观点之间的联系"
+          },
+          {
+            "id": "independence",
+            "label": "表达有条理，尊重文本事实"
+          }
+        ],
+        "exemplar": "先说清自己赞同、欣赏或疑惑的地方，再选一两个情节解释原因。"
+      },
+      "hint": "观点先说清，再选最有代表性的情节；不要只写‘我很喜欢’。",
+      "explanation": "先明确立场，再公平呈现不同看法，最后用具体情节说明为什么自己的判断更有依据。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-zh5-u10-kp05-variant-2",
+      "objectiveId": "zh5-u10-kp05",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-drama-v2",
+      "contextText": "故事片段：两个伙伴发现桥边的灯熄灭了，一个去找灯油，另一个留在路口提醒行人。",
+      "prompt": "把片段改编成短剧，分配角色，写出简洁台词和至少两个舞台动作。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "保留原故事的关键人物和事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "台词符合人物身份与情境"
+          },
+          {
+            "id": "structure",
+            "label": "舞台动作能帮助观众理解情节"
+          },
+          {
+            "id": "independence",
+            "label": "分工明确，改编有创意且不歪曲原意"
+          }
+        ],
+        "exemplar": "先确定场景和人物目标，再安排台词与动作，最后检查观众能否看懂冲突和结果。"
+      },
+      "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
+      "explanation": "短剧要把叙述转成角色台词和可表演动作，例如指路、举灯或提醒行人。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-zh5-u10-kp05-variant-2",
+      "objectiveId": "zh5-u10-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-drama-v2",
+      "contextText": "同一段故事要分别演成紧张版和幽默版，角色、事件不变，但表演节奏可以调整。",
+      "prompt": "设计两处台词或舞台动作的变化，说明它们怎样让同一情节呈现不同风格。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "保留原故事的关键人物和事件"
+          },
+          {
+            "id": "reasoning",
+            "label": "台词符合人物身份与情境"
+          },
+          {
+            "id": "structure",
+            "label": "舞台动作能帮助观众理解情节"
+          },
+          {
+            "id": "independence",
+            "label": "分工明确，改编有创意且不歪曲原意"
+          }
+        ],
+        "exemplar": "先确定场景和人物目标，再安排台词与动作，最后检查观众能否看懂冲突和结果。"
+      },
+      "hint": "舞台剧要让观众看得懂：人物目标清楚，台词简洁，动作能帮助表达。",
+      "explanation": "语气、停顿、动作幅度和节奏会改变观众感受；改编时仍要保留故事核心事件。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u9-kp01-variant-2",
+      "objectiveId": "ma5-u9-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-solid-view-v2",
+      "contextText": "一个方块模型正面看到三列高度1、3、2，左面看到两行高度3、2。要确认底层每个格子是否占位。",
+      "prompt": "还需要补充哪个方向的视图，才能确定底面占位？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "上面视图，记录底面每个位置是否有方块"
+        },
+        {
+          "id": "b",
+          "label": "只看正面，因为正面能显示所有位置"
+        },
+        {
+          "id": "c",
+          "label": "只看左面，因为左面能代替上面"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
+      "explanation": "正面和左面给出高度轮廓，上面视图补充底面占位信息。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u9-kp01-variant-2",
+      "objectiveId": "ma5-u9-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-solid-view-v2",
+      "contextText": "一座方块展台正面高度为1、2、3、2、1，左面高度为3、2、1。",
+      "prompt": "如果要确定每一格底面是否有方块，最需要补充什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "上面视图或逐格占位图"
+        },
+        {
+          "id": "b",
+          "label": "再测一次正面最高高度"
+        },
+        {
+          "id": "c",
+          "label": "只记录总方块数量"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
+      "explanation": "底面逐格占位不能仅由正面和左面高度唯一确定，需要上面视图或占位图。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u9-kp02-variant-2",
+      "objectiveId": "ma5-u9-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-solid-rebuild-v2",
+      "contextText": "俯视图显示：第一行第1、2格占位，第二行第1格占位；正视图显示第一列最高2层、第二列最高1层。",
+      "prompt": "哪种摆法同时符合俯视图和正视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "第一行第一格2层、第一行第二格1层、第二行第一格1层"
+        },
+        {
+          "id": "b",
+          "label": "三格都摆2层"
+        },
+        {
+          "id": "c",
+          "label": "把第二行第一格移到第二列"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
+      "explanation": "摆法既保留俯视图的三格占位，也满足两列最高高度分别为2层和1层。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u9-kp02-variant-2",
+      "objectiveId": "ma5-u9-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-solid-rebuild-v2",
+      "contextText": "俯视图显示第一行两格、第二行第二格占位；正视图两列最高1层和2层；左视图两行最高2层和1层。",
+      "prompt": "哪种摆法同时符合三个视图？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "第一行第一格1层、第一行第二格1层、第二行第二格2层"
+        },
+        {
+          "id": "b",
+          "label": "第一行第一格1层、第一行第二格2层、第二行第二格1层"
+        },
+        {
+          "id": "c",
+          "label": "第一行第一格2层、第一行第二格1层、第二行第二格1层"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
+      "explanation": "第二种摆法的列高为1、2层，行高为2、1层，且占位与俯视图一致。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u9-kp03-variant-2",
+      "objectiveId": "ma5-u9-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-solid-ambiguity-v2",
+      "contextText": "两座模型的正视图和左视图完全相同，但其中一座底层中间有空格，另一座没有。",
+      "prompt": "要判断两座模型是否不同，最有用的补充信息是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "再观察一次正视图"
+        },
+        {
+          "id": "b",
+          "label": "上面视图或逐格底面占位记录"
+        },
+        {
+          "id": "c",
+          "label": "只记录模型的颜色"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
+      "explanation": "正面和左面无法显示所有底层占位，上面视图能揭示两座模型的差异。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u9-kp03-variant-2",
+      "objectiveId": "ma5-u9-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-solid-ambiguity-v2",
+      "contextText": "两组石块模型从正面和左面看起来相同，修复师怀疑其中一组内部有空腔。",
+      "prompt": "哪项补充证据最有助于判断内部结构是否相同？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "底面或俯视占位记录，并在必要时补充剖面图"
+        },
+        {
+          "id": "b",
+          "label": "只比较外表颜色"
+        },
+        {
+          "id": "c",
+          "label": "只数模型外侧可见的方块"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
+      "explanation": "俯视占位和剖面信息能补充外部投影看不到的内部差异。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp01-variant-2",
+      "objectiveId": "ma5-u10-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-divisors-v2",
+      "contextText": "数字门锁要求列出24的所有正因数。",
+      "prompt": "24一共有多少个正因数？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          8
+        ]
+      },
+      "hint": "有序列举：1、2、3、4、6、8、12、24。",
+      "explanation": "24的正因数是1、2、3、4、6、8、12、24，共8个。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp01-variant-2",
+      "objectiveId": "ma5-u10-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-divisors-v2",
+      "contextText": "仓库编号28需要检查所有能整除它的正整数。",
+      "prompt": "28一共有多少个正因数？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ]
+      },
+      "hint": "按从小到大的顺序成对寻找因数。",
+      "explanation": "28的正因数是1、2、4、7、14、28，共6个。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp02-variant-2",
+      "objectiveId": "ma5-u10-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-divisibility-v2",
+      "contextText": "物资箱编号640需要同时满足能被2和5整除。",
+      "prompt": "判断640能否同时被2和5整除，依据是什么？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "末位是0，因此能同时被2和5整除"
+        },
+        {
+          "id": "b",
+          "label": "只要各位数字和是5的倍数就可以"
+        },
+        {
+          "id": "c",
+          "label": "只要百位是偶数就可以"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
+      "explanation": "能被2整除要求个位是偶数，能被5整除要求个位是0或5；个位是0同时满足。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp02-variant-2",
+      "objectiveId": "ma5-u10-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-divisibility-v2",
+      "contextText": "一张编号为735的通行卡需要检查能否同时被2和5整除。",
+      "prompt": "735能否同时被2和5整除？哪项判断正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "能，因为个位是5"
+        },
+        {
+          "id": "b",
+          "label": "能，因为735是奇数"
+        },
+        {
+          "id": "c",
+          "label": "不能，因为个位不是0"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
+      "explanation": "735个位是5，能被5整除但不能被2整除，因此不能同时被2和5整除。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp03-variant-2",
+      "objectiveId": "ma5-u10-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-divisibility-v2",
+      "contextText": "数字门锁的密码是531，各位数字之和为9。",
+      "prompt": "531能被3整除吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "能，因为各位数字和9能被3整除"
+        },
+        {
+          "id": "b",
+          "label": "不能，只看个位数字是1"
+        },
+        {
+          "id": "c",
+          "label": "不能，因为百位数字是5"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
+      "explanation": "5+3+1=9，9能被3整除，所以531能被3整除。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp03-variant-2",
+      "objectiveId": "ma5-u10-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-divisibility-v2",
+      "contextText": "工坊编号724的各位数字之和为13。",
+      "prompt": "724能被3整除吗？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "能，因为个位是4"
+        },
+        {
+          "id": "b",
+          "label": "不能，因为各位数字和13不能被3整除"
+        },
+        {
+          "id": "c",
+          "label": "能，因为百位是7"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
+      "explanation": "7+2+4=13，13不能被3整除，所以724不能被3整除。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp04-variant-2",
+      "objectiveId": "ma5-u10-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-prime-v2",
+      "contextText": "维修师检查数字35，想知道它除了1和35以外是否还有其他正因数。",
+      "prompt": "35是质数还是合数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "合数，因为35还可以被5和7整除"
+        },
+        {
+          "id": "b",
+          "label": "质数，因为它是奇数"
+        },
+        {
+          "id": "c",
+          "label": "合数，因为所有奇数都是合数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
+      "explanation": "35=5×7，除1和35外还有5和7两个正因数，所以35是合数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp04-variant-2",
+      "objectiveId": "ma5-u10-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-prime-v2",
+      "contextText": "研究员检查数字47，想判断它是否只有两个正因数。",
+      "prompt": "47是质数还是合数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "合数，因为47是奇数"
+        },
+        {
+          "id": "b",
+          "label": "质数，因为只有1和47两个正因数"
+        },
+        {
+          "id": "c",
+          "label": "合数，因为它不能被2整除"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
+      "explanation": "47不能被2、3、5整除，且小于7×7；它只有1和47两个正因数，是质数。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-basic-ma5-u10-kp05-variant-2",
+      "objectiveId": "ma5-u10-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch6-guardian-basic-parity-v2",
+      "contextText": "工坊将一个奇数零件编号与一个偶数零件编号相加。",
+      "prompt": "一个奇数加一个偶数，结果一定是什么数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "奇数"
+        },
+        {
+          "id": "b",
+          "label": "偶数"
+        },
+        {
+          "id": "c",
+          "label": "无法判断"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "用几个奇数和偶数举例，观察个位变化。",
+      "explanation": "奇数加偶数的结果一定是奇数。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch6-boss-advanced-ma5-u10-kp05-variant-2",
+      "objectiveId": "ma5-u10-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch6-guardian-advanced-parity-v2",
+      "contextText": "研究员把两个奇数编号相加，并准备解释结果的规律。",
+      "prompt": "任意两个奇数相加，结果一定是什么数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "奇数"
+        },
+        {
+          "id": "b",
+          "label": "无法判断"
+        },
+        {
+          "id": "c",
+          "label": "偶数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "用几个奇数和偶数举例，观察个位变化。",
+      "explanation": "奇数加奇数的结果一定是偶数。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch6-boss"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp01-variant-2",
+      "objectiveId": "zh5-u11-kp01",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-phonetic-radical-v2",
+      "contextText": "汉字展台展示“清、晴、情”三个字，它们都有声旁“青”，偏旁分别是氵、日、忄。",
+      "prompt": "说明这三个字的声旁和偏旁分别提供了什么线索，并按意义类别归纳。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出汉字的部件、读音或意义线索"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明音、形、义之间的联系"
+          },
+          {
+            "id": "structure",
+            "label": "用具体汉字例子比较或归纳"
+          },
+          {
+            "id": "independence",
+            "label": "区分可靠解释与有趣猜想"
+          }
+        ],
+        "exemplar": "选一个汉字，分别观察读音、部件和词义，再说明它们之间有哪些联系或变化。"
+      },
+      "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
+      "explanation": "“青”提供相近的读音线索，氵、日、忄分别提示水、天气和心理情感相关意义；仍需结合词语和字典验证。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp01-variant-2",
+      "objectiveId": "zh5-u11-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-phonetic-radical-v2",
+      "contextText": "你遇到“铜、桐、筒”三个字，它们都含有“同”这一声旁，但偏旁不同。",
+      "prompt": "利用偏旁和声旁推测三个字的读音与意义，再说明为什么不能只靠部件猜测。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出汉字的部件、读音或意义线索"
+          },
+          {
+            "id": "reasoning",
+            "label": "说明音、形、义之间的联系"
+          },
+          {
+            "id": "structure",
+            "label": "用具体汉字例子比较或归纳"
+          },
+          {
+            "id": "independence",
+            "label": "区分可靠解释与有趣猜想"
+          }
+        ],
+        "exemplar": "选一个汉字，分别观察读音、部件和词义，再说明它们之间有哪些联系或变化。"
+      },
+      "hint": "观察偏旁和声旁，但不要只凭读音猜字义；还要结合词语和语境验证。",
+      "explanation": "“同”提供读音线索，钅、木、竹分别提示金属、树木和竹制器物；形声字规律有例外，需要查证。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp02-variant-2",
+      "objectiveId": "zh5-u11-kp02",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-script-history-v2",
+      "contextText": "博物馆把甲骨文、金文、小篆、隶书、楷书五张图片的标签打乱了。",
+      "prompt": "按大致演变顺序排列五种字体，并说出其中两种在笔画或结构上的明显特点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出不同字体在形态上的具体特点"
+          },
+          {
+            "id": "reasoning",
+            "label": "按时代或演变线索整理信息"
+          },
+          {
+            "id": "structure",
+            "label": "说明字体变化与书写、生活或文化的联系"
+          },
+          {
+            "id": "independence",
+            "label": "不把未经核实的说法当作事实"
+          }
+        ],
+        "exemplar": "先比较字形的线条和结构，再按资料线索排列变化，最后说明你能确认的文化信息。"
+      },
+      "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
+      "explanation": "按甲骨文、金文、小篆、隶书、楷书的顺序梳理，并结合形态特点说明，不能只凭“漂亮程度”排序。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp02-variant-2",
+      "objectiveId": "zh5-u11-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-script-history-v2",
+      "contextText": "展览解说员说：“汉字字体变化只是为了写得更美。”你需要补充更完整的解释。",
+      "prompt": "从书写材料、工具、记录效率和社会使用等角度，说明字体演变不只是外观变化。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "指出不同字体在形态上的具体特点"
+          },
+          {
+            "id": "reasoning",
+            "label": "按时代或演变线索整理信息"
+          },
+          {
+            "id": "structure",
+            "label": "说明字体变化与书写、生活或文化的联系"
+          },
+          {
+            "id": "independence",
+            "label": "不把未经核实的说法当作事实"
+          }
+        ],
+        "exemplar": "先比较字形的线条和结构，再按资料线索排列变化，最后说明你能确认的文化信息。"
+      },
+      "hint": "先记住大致先后，再比较字形特点；不要把字体演变理解成简单的美观比赛。",
+      "explanation": "字体演变还与材料、工具、书写效率、行政记录和规范化需求有关。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp03-variant-2",
+      "objectiveId": "zh5-u11-kp03",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-research-source-v2",
+      "contextText": "两本资料对一项古代发明的年代说法不同，一本注明作者和出版年份，另一本没有出处。",
+      "prompt": "为这个研究问题选择资料，说明怎样核实作者、出处、发布时间和证据。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "研究问题明确，资料与问题相关"
+          },
+          {
+            "id": "reasoning",
+            "label": "核对作者、出处、时间和证据"
+          },
+          {
+            "id": "structure",
+            "label": "比较不同资料并说明取舍理由"
+          },
+          {
+            "id": "independence",
+            "label": "标明事实、观点和仍待查证的信息"
+          }
+        ],
+        "exemplar": "先写清要回答的问题，再比较资料来源和证据，最后说明哪些信息可信、哪些还需核实。"
+      },
+      "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
+      "explanation": "应优先追溯可核实的来源，比较资料形成时间和证据，并记录仍待确认的部分。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp03-variant-2",
+      "objectiveId": "zh5-u11-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-research-source-v2",
+      "contextText": "社交平台一则热门帖称某古代器物有特殊用途，却没有作者、出处或原始照片。",
+      "prompt": "判断这则热门说法能否作为研究依据，并设计进一步查证的步骤。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "研究问题明确，资料与问题相关"
+          },
+          {
+            "id": "reasoning",
+            "label": "核对作者、出处、时间和证据"
+          },
+          {
+            "id": "structure",
+            "label": "比较不同资料并说明取舍理由"
+          },
+          {
+            "id": "independence",
+            "label": "标明事实、观点和仍待查证的信息"
+          }
+        ],
+        "exemplar": "先写清要回答的问题，再比较资料来源和证据，最后说明哪些信息可信、哪些还需核实。"
+      },
+      "hint": "资料多不等于可靠；核对出处、作者、证据和不同来源是否相互支持。",
+      "explanation": "转发量不能代替证据；应寻找原始记录、可靠机构资料和可交叉核对的材料。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-zh5-u11-kp04-variant-2",
+      "objectiveId": "zh5-u11-kp04",
+      "subject": "chinese",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-project-summary-v2",
+      "contextText": "小组调查了工坊节水方法，发现修复漏水管道比单纯张贴节水标语更能减少浪费。",
+      "prompt": "为参观者安排一份简短成果介绍，写清主题、分工、核心发现和一项证据。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 35,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "成果围绕共同主题且分工清楚"
+          },
+          {
+            "id": "reasoning",
+            "label": "内容有依据，重点突出"
+          },
+          {
+            "id": "structure",
+            "label": "介绍顺序合理，语言清楚"
+          },
+          {
+            "id": "independence",
+            "label": "能回应听众问题并尊重同伴贡献"
+          }
+        ],
+        "exemplar": "先说明研究问题和分工，再展示最重要的发现，最后回答听众最关心的问题。"
+      },
+      "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
+      "explanation": "成果介绍要围绕共同主题，分工清楚，并用具体证据支撑核心发现。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-zh5-u11-kp04-variant-2",
+      "objectiveId": "zh5-u11-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-project-summary-v2",
+      "contextText": "小组成员对“是否应该更换全部旧设备”意见不同，现有记录显示部分设备仍可修复。",
+      "prompt": "设计一套呈现证据、组织讨论并形成共同结论的办法，再写出面向参观者的介绍重点。",
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "responseRubric": {
+        "intro": "这是开放式表达任务，没有唯一标准答案。请依据题目要求完成，再逐项对照清单自评；系统不会自动判断全文质量。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "evidence",
+            "label": "成果围绕共同主题且分工清楚"
+          },
+          {
+            "id": "reasoning",
+            "label": "内容有依据，重点突出"
+          },
+          {
+            "id": "structure",
+            "label": "介绍顺序合理，语言清楚"
+          },
+          {
+            "id": "independence",
+            "label": "能回应听众问题并尊重同伴贡献"
+          }
+        ],
+        "exemplar": "先说明研究问题和分工，再展示最重要的发现，最后回答听众最关心的问题。"
+      },
+      "hint": "展板要有研究问题、资料、发现和结论；介绍时先说主题，再说证据和发现。",
+      "explanation": "先列出证据和不同意见，再比较成本、效果与风险，最后形成有依据且能说明分歧的结论。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp01-variant-2",
+      "objectiveId": "ma5-u11-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-solid-facts-v2",
+      "contextText": "工匠要制作一个正方体框架，需要知道它的面、棱和顶点数量。",
+      "prompt": "正方体有多少个面、多少条棱、多少个顶点？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6个面、12条棱、8个顶点"
+        },
+        {
+          "id": "b",
+          "label": "8个面、12条棱、6个顶点"
+        },
+        {
+          "id": "c",
+          "label": "6个面、8条棱、12个顶点"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
+      "explanation": "正方体有6个面、12条棱和8个顶点。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp01-variant-2",
+      "objectiveId": "ma5-u11-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-solid-facts-v2",
+      "contextText": "一个长方体框架的8个顶点都已标记，工匠要沿每条棱安装金属条。",
+      "prompt": "一共需要安装多少条金属条？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8条"
+        },
+        {
+          "id": "b",
+          "label": "12条"
+        },
+        {
+          "id": "c",
+          "label": "6条"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
+      "explanation": "长方体有12条棱，每条棱安装一条金属条。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp02-variant-2",
+      "objectiveId": "ma5-u11-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-surface-area-v2",
+      "contextText": "一个长方体零件盒长4厘米、宽3厘米、高2厘米，需要贴满六个外表面。",
+      "prompt": "这个零件盒的表面积是多少平方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          52
+        ]
+      },
+      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
+      "explanation": "2×(4×3+4×2+3×2)=2×(12+8+6)=52平方厘米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp02-variant-2",
+      "objectiveId": "ma5-u11-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-surface-area-v2",
+      "contextText": "一个长方体储物盒长7厘米、宽3厘米、高2厘米，六个面都要贴保护膜。",
+      "prompt": "保护膜至少需要覆盖多少平方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          82
+        ]
+      },
+      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
+      "explanation": "2×(7×3+7×2+3×2)=2×(21+14+6)=82平方厘米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp03-variant-2",
+      "objectiveId": "ma5-u11-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-cube-count-v2",
+      "contextText": "用棱长1厘米的小正方体摆成一个长3格、宽2格、高3格的长方体。",
+      "prompt": "一共需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          18
+        ]
+      },
+      "hint": "每层有长×宽个小正方体，再乘层数。",
+      "explanation": "3×2×3=18个小正方体。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp03-variant-2",
+      "objectiveId": "ma5-u11-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-cube-count-v2",
+      "contextText": "用棱长1厘米的小正方体摆成一个长4格、宽3格、高2格的长方体。",
+      "prompt": "一共需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "每层有长×宽个小正方体，再乘层数。",
+      "explanation": "4×3×2=24个小正方体。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp04-variant-2",
+      "objectiveId": "ma5-u11-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-volume-v2",
+      "contextText": "一个储水箱内部长4分米、宽3分米、高2分米。",
+      "prompt": "储水箱的容积是多少立方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "长方体体积=长×宽×高。",
+      "explanation": "4×3×2=24立方分米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp04-variant-2",
+      "objectiveId": "ma5-u11-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-volume-v2",
+      "contextText": "一个工具箱内部长5分米、宽3分米、高2分米。",
+      "prompt": "工具箱的容积是多少立方分米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ]
+      },
+      "hint": "长方体体积=长×宽×高。",
+      "explanation": "5×3×2=30立方分米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp05-variant-2",
+      "objectiveId": "ma5-u11-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-volume-conversion-v2",
+      "contextText": "工坊量得一块石料体积为2.4立方分米。",
+      "prompt": "这块石料的体积是多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          2400
+        ]
+      },
+      "hint": "1立方分米=1000立方厘米。",
+      "explanation": "1立方分米=1000立方厘米，2.4×1000=2400立方厘米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp05-variant-2",
+      "objectiveId": "ma5-u11-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-volume-conversion-v2",
+      "contextText": "一块零件体积为0.75立方分米，需要换算成更小的单位登记。",
+      "prompt": "这块零件的体积是多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          750
+        ]
+      },
+      "hint": "1立方分米=1000立方厘米。",
+      "explanation": "0.75×1000=750立方厘米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp06-variant-2",
+      "objectiveId": "ma5-u11-kp06",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-capacity-v2",
+      "contextText": "一个水壶内部最多能装2.5升水。",
+      "prompt": "水壶的容积是多少立方分米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "25立方分米"
+        },
+        {
+          "id": "b",
+          "label": "2.5立方分米"
+        },
+        {
+          "id": "c",
+          "label": "250立方分米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
+      "explanation": "1升=1立方分米，所以2.5升=2.5立方分米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp06-variant-2",
+      "objectiveId": "ma5-u11-kp06",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-capacity-v2",
+      "contextText": "一个储液罐标注容积为3.2升，需要换算成毫升以便配料。",
+      "prompt": "储液罐的容积是多少毫升？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "320毫升"
+        },
+        {
+          "id": "b",
+          "label": "32毫升"
+        },
+        {
+          "id": "c",
+          "label": "3200毫升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
+      "explanation": "1升=1000毫升，3.2升=3200毫升。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp07-variant-2",
+      "objectiveId": "ma5-u11-kp07",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-displacement-v2",
+      "contextText": "量筒原有水210毫升，放入一块完全浸没的矿石后水面升到268毫升。",
+      "prompt": "矿石的体积是多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          58
+        ]
+      },
+      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
+      "explanation": "268-210=58毫升，也就是58立方厘米。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp07-variant-2",
+      "objectiveId": "ma5-u11-kp07",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-displacement-v2",
+      "contextText": "量筒原有水325毫升，放入一块完全浸没的石块后水面升到402毫升。",
+      "prompt": "石块的体积是多少立方厘米？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          77
+        ]
+      },
+      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
+      "explanation": "402-325=77毫升，也就是77立方厘米。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u11-kp08-variant-2",
+      "objectiveId": "ma5-u11-kp08",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-cube-volume-v2",
+      "contextText": "用棱长1厘米的小正方体摆成棱长5厘米的大正方体。",
+      "prompt": "需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          125
+        ]
+      },
+      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
+      "explanation": "5×5×5=125个小正方体。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u11-kp08-variant-2",
+      "objectiveId": "ma5-u11-kp08",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-cube-volume-v2",
+      "contextText": "用棱长1厘米的小正方体摆成棱长6厘米的大正方体。",
+      "prompt": "需要多少个小正方体？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          216
+        ]
+      },
+      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
+      "explanation": "6×6×6=216个小正方体。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp01-variant-2",
+      "objectiveId": "ma5-u12-kp01",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-fraction-of-quantity-v2",
+      "contextText": "资源箱里有24张修复券，其中3/4用于桥梁维修。",
+      "prompt": "用于桥梁维修的修复券有多少张？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          18
+        ]
+      },
+      "hint": "先把总数平均分成分母那么多份，再取分子份。",
+      "explanation": "24÷4×3=18张。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp01-variant-2",
+      "objectiveId": "ma5-u12-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-fraction-of-quantity-v2",
+      "contextText": "工坊收到36枚备用齿轮，其中5/6需要先进行检测。",
+      "prompt": "需要先检测多少枚齿轮？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          30
+        ]
+      },
+      "hint": "先把总数平均分成分母那么多份，再取分子份。",
+      "explanation": "36÷6×5=30枚。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp02-variant-2",
+      "objectiveId": "ma5-u12-kp02",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-fraction-division-v2",
+      "contextText": "把5个同样大小的面包平均分给8名队员。",
+      "prompt": "每名队员分得多少个面包？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "8/5个"
+        },
+        {
+          "id": "b",
+          "label": "5/8个"
+        },
+        {
+          "id": "c",
+          "label": "13/8个"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
+      "explanation": "5÷8=5/8，每人分得5/8个。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp02-variant-2",
+      "objectiveId": "ma5-u12-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-fraction-division-v2",
+      "contextText": "把11升饮用水平均装入16个相同水壶。",
+      "prompt": "每个水壶装多少升水？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "16/11升"
+        },
+        {
+          "id": "b",
+          "label": "27/16升"
+        },
+        {
+          "id": "c",
+          "label": "11/16升"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
+      "explanation": "11÷16=11/16，每个水壶装11/16升。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp03-variant-2",
+      "objectiveId": "ma5-u12-kp03",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-proper-fraction-v2",
+      "contextText": "维修记录中出现分数7/9。",
+      "prompt": "7/9属于真分数还是假分数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "真分数，因为分子小于分母"
+        },
+        {
+          "id": "b",
+          "label": "假分数，因为分母大于分子"
+        },
+        {
+          "id": "c",
+          "label": "整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
+      "explanation": "7小于9，所以7/9是真分数，且小于1。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp03-variant-2",
+      "objectiveId": "ma5-u12-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-proper-fraction-v2",
+      "contextText": "档案中有分数11/8。",
+      "prompt": "11/8属于真分数还是假分数？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "真分数，因为分子小于分母"
+        },
+        {
+          "id": "b",
+          "label": "假分数，因为分子大于分母"
+        },
+        {
+          "id": "c",
+          "label": "整数"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
+      "explanation": "11大于8，所以11/8是假分数，且大于1。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp04-variant-2",
+      "objectiveId": "ma5-u12-kp04",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-equivalent-fraction-v2",
+      "contextText": "把3/5的分母扩大到40，分数大小保持不变。",
+      "prompt": "分子应该扩大到多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
+      "explanation": "40÷5=8，3×8=24。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp04-variant-2",
+      "objectiveId": "ma5-u12-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-equivalent-fraction-v2",
+      "contextText": "把5/8的分母扩大到40，分数大小保持不变。",
+      "prompt": "分子应该扩大到多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          25
+        ]
+      },
+      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
+      "explanation": "40÷8=5，5×5=25。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp05-variant-2",
+      "objectiveId": "ma5-u12-kp05",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-gcd-v2",
+      "contextText": "工坊要把18枚齿轮和42枚螺母分别分成若干组，每组数量相同且尽可能多。",
+      "prompt": "18和42的最大公因数是多少？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          6
+        ]
+      },
+      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
+      "explanation": "18的因数和42的因数中最大的公因数是6。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp05-variant-2",
+      "objectiveId": "ma5-u12-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-gcd-v2",
+      "contextText": "仓库有24块木板和36根金属条，要分成若干套完全相同的材料包且不剩余。",
+      "prompt": "最多可以分成多少套相同材料包？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          12
+        ]
+      },
+      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
+      "explanation": "24和36的最大公因数是12，因此最多分成12套。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp06-variant-2",
+      "objectiveId": "ma5-u12-kp06",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-simplify-fraction-v2",
+      "contextText": "把18/30约分成最简分数。",
+      "prompt": "约分后的结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3/5"
+        },
+        {
+          "id": "b",
+          "label": "6/10"
+        },
+        {
+          "id": "c",
+          "label": "9/15"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "找分子和分母的最大公因数，再同时除以它。",
+      "explanation": "18和30的最大公因数是6，18/30=3/5。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp06-variant-2",
+      "objectiveId": "ma5-u12-kp06",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-simplify-fraction-v2",
+      "contextText": "把28/42约分成最简分数。",
+      "prompt": "约分后的结果是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4/6"
+        },
+        {
+          "id": "b",
+          "label": "2/3"
+        },
+        {
+          "id": "c",
+          "label": "7/14"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "找分子和分母的最大公因数，再同时除以它。",
+      "explanation": "28和42的最大公因数是14，28/42=2/3。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp07-variant-2",
+      "objectiveId": "ma5-u12-kp07",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-lcm-v2",
+      "contextText": "两盏信号灯分别每8秒和12秒闪烁一次，现在同时闪烁。",
+      "prompt": "多少秒后它们会再次同时闪烁？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          24
+        ]
+      },
+      "hint": "列出倍数，找出两个数共同的最小正倍数。",
+      "explanation": "8和12的最小公倍数是24，因此24秒后再次同时闪烁。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp07-variant-2",
+      "objectiveId": "ma5-u12-kp07",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-lcm-v2",
+      "contextText": "两台设备分别每9分钟和15分钟完成一次校准，现在同时开始。",
+      "prompt": "多少分钟后它们会再次同时完成校准？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          45
+        ]
+      },
+      "hint": "列出倍数，找出两个数共同的最小正倍数。",
+      "explanation": "9和15的最小公倍数是45，因此45分钟后再次同时完成校准。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp08-variant-2",
+      "objectiveId": "ma5-u12-kp08",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-compare-fraction-v2",
+      "contextText": "两条路线分别完成了全程的5/6和7/9。",
+      "prompt": "哪条路线完成的比例更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5/6"
+        },
+        {
+          "id": "b",
+          "label": "7/9"
+        },
+        {
+          "id": "c",
+          "label": "两者相等"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先通分成同分母分数，再比较分子。",
+      "explanation": "通分得5/6=15/18，7/9=14/18，所以5/6更大。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp08-variant-2",
+      "objectiveId": "ma5-u12-kp08",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-compare-fraction-v2",
+      "contextText": "两组修复队分别完成了计划的7/8和11/12。",
+      "prompt": "哪组完成比例更大？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7/8"
+        },
+        {
+          "id": "b",
+          "label": "11/12"
+        },
+        {
+          "id": "c",
+          "label": "两者相等"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "先通分成同分母分数，再比较分子。",
+      "explanation": "通分得7/8=21/24，11/12=22/24，所以11/12更大。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-basic-ma5-u12-kp09-variant-2",
+      "objectiveId": "ma5-u12-kp09",
+      "subject": "math",
+      "phase": "apply",
+      "context": "ch7-workshop-basic-decimal-fraction-v2",
+      "contextText": "测量记录中的小数0.75需要写成最简分数。",
+      "prompt": "0.75化成最简分数是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "3/4"
+        },
+        {
+          "id": "b",
+          "label": "7/5"
+        },
+        {
+          "id": "c",
+          "label": "75/10"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先写成分母为10、100或1000的分数，再约分。",
+      "explanation": "0.75=75/100=3/4。",
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch7-boss"
+    },
+    {
+      "id": "ch7-boss-advanced-ma5-u12-kp09-variant-2",
+      "objectiveId": "ma5-u12-kp09",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch7-workshop-advanced-decimal-fraction-v2",
+      "contextText": "设备读数0.875需要写成最简分数。",
+      "prompt": "0.875化成最简分数是多少？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "7/8"
+        },
+        {
+          "id": "b",
+          "label": "8/7"
+        },
+        {
+          "id": "c",
+          "label": "5/8"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先写成分母为10、100或1000的分数，再约分。",
+      "explanation": "0.875=875/1000=7/8。",
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch7-boss"
     }
   ]
 }
