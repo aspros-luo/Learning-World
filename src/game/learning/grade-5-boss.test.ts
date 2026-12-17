@@ -344,7 +344,7 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
 
   it("keeps English answer feedback consistent with the assessment's location prompt", () => {
     const exercise = exercises.find((item) => item.id === "ch4-boss-basic-en5-sentence-building")!;
-    expect(exercise.prompt).toContain("stone bridge");
+    expect(exercise.contextText).toContain("stone bridge");
     expect(exercise.answer).toMatchObject({
       kind: "text",
       accepted: ["The caravan is beside the stone bridge.", "The caravan is by the stone bridge."],
@@ -361,7 +361,7 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
         .filter((exercise) => exercise.objectiveId === assessment.objectiveId)
         .map((exercise) => exercise.context);
       expect(mainlineContexts).not.toContain(assessment.context);
-      expect(assessment.contextText).toContain("回响守护者");
+      expect(assessment.context).toMatch(/^echo-keeper-(basic|advanced)-/);
     }
   });
 });
@@ -427,8 +427,12 @@ describe("Second-semester chapter Boss assessments", () => {
         expect(ids).toHaveLength(chapterObjectives.length);
         const pool = resolveBossAssessmentPool(boss, ids, starterPack.exercises as Exercise[], exercises);
         expect(pool.usesDedicatedPool).toBe(true);
-        expect(pool.exercises).toHaveLength(chapterObjectives.length);
-      }
+        expect(pool.exercises).toHaveLength(chapterObjectives.length * 2);
+        const selected = pool.exercises.filter((exercise) =>
+          exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase,
+        );
+        expect(selected).toHaveLength(chapterObjectives.length);
+        expect(new Set(selected.map((exercise) => exercise.objectiveId))).toEqual(new Set(chapterObjectives));
     }
   });
 });
