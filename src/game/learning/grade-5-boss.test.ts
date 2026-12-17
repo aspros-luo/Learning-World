@@ -135,7 +135,7 @@ describe("Chapter 1 Boss assessment content", () => {
 
   it("keeps assessment-only variants separate from the regular learning handbook", () => {
     expect(exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"))).toHaveLength(48);
-    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(626);
+    expect(new Set(exercises.map((exercise) => exercise.id)).size).toBe(670);
     expect(exercises.every((exercise) => exercise.assessmentDifficulty === "basic" || exercise.assessmentDifficulty === "advanced")).toBe(true);
   });
 
@@ -359,7 +359,7 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
       for (const difficulty of ["basic", "advanced"] as const) {
         const family = variants.filter((exercise) => exercise.assessmentDifficulty === difficulty);
         expect(new Set(family.map((exercise) => exercise.context)).size).toBe(2);
-        expect(new Set(family.map((exercise) => exercise.prompt)).toBe(2);
+        expect(new Set(family.map((exercise) => exercise.prompt)).size).toBe(2);
         expect(new Set(family.map((exercise) => exercise.templateId ?? exercise.id)).size).toBe(1);
       }
       expect(variants.every((exercise) => exercise.context.startsWith("echo-keeper-"))).toBe(true);
