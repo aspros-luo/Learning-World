@@ -137,7 +137,7 @@ describe("Chapter 1 Boss assessment content", () => {
   it("gives paired basic and advanced assessments distinct prompts and evidence contexts", () => {
     const pairs = new Map<string, Exercise[]>();
     for (const exercise of exercises) {
-      const key = `${exercise.id.replace(/-variant-\\d+$/, "").replace(/-(basic|advanced)-/, "-variant-")}|${exercise.objectiveId}`;
+      const key = `${exercise.id.replace(/-variant-\d+$/, "").replace(/-(basic|advanced)-/, "-variant-")}|${exercise.objectiveId}`;
       const group = pairs.get(key) ?? [];
       group.push(exercise);
       pairs.set(key, group);
@@ -146,11 +146,14 @@ describe("Chapter 1 Boss assessment content", () => {
       prompt.replace(/^(守卫者要求你应用本章方法：|守卫者改变了条件，请独立迁移方法：|全年综合挑战：|终极迁移挑战：)/, "").trim();
 
     for (const group of pairs.values()) {
-      const basic = group.find((exercise) => exercise.assessmentDifficulty === "basic");
-      const advanced = group.find((exercise) => exercise.assessmentDifficulty === "advanced");
-      if (!basic || !advanced) continue;
-      expect(advanced.contextText, advanced.id).not.toBe(basic.contextText);
-      expect(normalizePrompt(advanced.prompt), advanced.id).not.toBe(normalizePrompt(basic.prompt));
+      const basic = group.filter((exercise) => exercise.assessmentDifficulty === "basic");
+      const advanced = group.filter((exercise) => exercise.assessmentDifficulty === "advanced");
+      if (basic.length === 0 || advanced.length === 0) continue;
+      expect(new Set([...basic, ...advanced].map((exercise) => exercise.context)).size).toBe(group.length);
+      for (const basicVariant of basic) {
+        expect(advanced.some((advancedVariant) => advancedVariant.contextText !== basicVariant.contextText)).toBe(true);
+      }
+      expect(new Set(group.map((exercise) => normalizePrompt(exercise.prompt))).size).toBe(group.length);
     }
   });
 
