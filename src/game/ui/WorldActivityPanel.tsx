@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
-import { WORLD_ACTIVITY_DEFINITIONS } from "../content/campaigns/world-activities";
+import { WORLD_ACTIVITY_CONTENT_BY_QUEST } from "../content/campaigns/world-activities";
 import { playGameSfx } from "../audio/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
@@ -14,7 +14,8 @@ export function WorldActivityPanel() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState("");
 
-  const activity = activityId ? WORLD_ACTIVITY_DEFINITIONS[activityId] : null;
+  const activeQuestId = profile?.campaignProgress.activeQuestId ?? null;
+  const activity = activeQuestId ? WORLD_ACTIVITY_CONTENT_BY_QUEST[activeQuestId] : null;
   const quest = useMemo(() => {
     if (!profile?.campaignProgress.activeQuestId) return undefined;
     return getCampaignQuestsForChapter(profile.campaignProgress.activeChapterId)
@@ -26,7 +27,7 @@ export function WorldActivityPanel() {
     setFeedback("");
   }, [activityId]);
 
-  if (!activity || !activityId) return null;
+  if (!activity || !activityId || activity.stationId !== activityId) return null;
 
   const totalCost = selectedIds.reduce((sum, id) => sum + (activity.cards.find((card) => card.id === id)?.cost ?? 0), 0);
   const isComplete = activity.mode === "sequence"
