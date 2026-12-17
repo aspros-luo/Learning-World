@@ -21017,16 +21017,29 @@
       "contextText": "社团有40名成员，其中26人选择周末参加户外活动。",
       "prompt": "分数26/40在这里表示什么？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          0.65
-        ],
-        "tolerance": 0.001
+          "a"
+        ]
       },
       "hint": "把部分与整体关系表示为分数。",
-      "explanation": "26/40表示选择户外活动的人数占社团总人数的比例，26÷40=0.65，也就是65%。",
+      "explanation": "26/40表示选择步行上学的26名学生占全班40名学生的比例，约分后是13/20，也就是65%。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-u8-kp01"
+      "templateId": "ch4-boss-basic-ma5-u8-kp01",
+      "choices": [
+        {
+          "id": "a",
+          "label": "步行上学的人数占全班人数的比例"
+        },
+        {
+          "id": "b",
+          "label": "全班学生的平均身高"
+        },
+        {
+          "id": "c",
+          "label": "每天步行的总距离"
+        }
+      ]
     },
     {
       "id": "ch4-boss-advanced-ma5-u8-kp01-v2",
