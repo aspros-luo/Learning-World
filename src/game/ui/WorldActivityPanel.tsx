@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCampaignQuestsForChapter } from "../content/campaigns/runtime";
-import { getWorldActivityCardOrder, WORLD_ACTIVITY_CONTENT_BY_QUEST } from "../content/campaigns/world-activities";
+import { getWorldActivityCardOrder, getWorldActivityTotalCost, isWorldActivityComplete, WORLD_ACTIVITY_CONTENT_BY_QUEST } from "../content/campaigns/world-activities";
 import { playGameSfx } from "../audio/engine";
 import { useProfiles } from "../learning/profiles";
 import { useGame } from "../store";
@@ -30,14 +30,8 @@ export function WorldActivityPanel() {
 
   if (!activity || !activityId || activity.stationId !== activityId) return null;
 
-  const totalCost = selectedIds.reduce((sum, id) => sum + (activity.cards.find((card) => card.id === id)?.cost ?? 0), 0);
-  const isComplete = activity.mode === "sequence"
-    ? selectedIds.length === (activity.solution?.length ?? 0)
-      && selectedIds.every((id, index) => id === activity.solution?.[index])
-    : !!activity.requiredCardIds
-      && selectedIds.length === activity.requiredCardIds.length
-      && activity.requiredCardIds.every((id) => selectedIds.includes(id))
-      && totalCost <= (activity.budget ?? 0);
+  const totalCost = getWorldActivityTotalCost(activity!, selectedIds);
+  const isComplete = isWorldActivityComplete(activity!, selectedIds);
 
   const selectSequenceCard = (id: string) => {
     const expected = activity.solution?.[selectedIds.length];
@@ -55,7 +49,7 @@ export function WorldActivityPanel() {
   const toggleBudgetCard = (id: string) => {
     const next = selectedIds.includes(id) ? selectedIds.filter((item) => item !== id) : [...selectedIds, id];
     setSelectedIds(next);
-    const total = next.reduce((sum, item) => sum + (activity.cards.find((card) => card.id === item)?.cost ?? 0), 0);
+    const total = getWorldActivityTotalCost(activity, next);
     setFeedback(`已选 ${next.length} 项，合计 ${total} 枚银币。预算上限 ${activity.budget} 枚。`);
     if (next.length > (activity.requiredCardIds?.length ?? 0) || total > (activity.budget ?? 0)) playGameSfx("wrong");
     else playGameSfx("click");
