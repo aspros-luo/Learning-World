@@ -10,7 +10,7 @@ interface BossBattleStageProps {
   shieldCharges: number;
   playerName: string;
   bossName: string;
-  animation: "player-attack" | "boss-attack" | null;
+  animation: "player-attack" | "boss-attack" | "shield-activate" | null;
   animationKey: number;
 }
 
