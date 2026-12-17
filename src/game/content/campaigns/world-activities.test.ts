@@ -19,6 +19,7 @@ describe("chapter one world activities", () => {
       const stationId = getWorldActivityForQuest(quest.id);
       expect(stationId, quest.id).toBeTruthy();
       expect(WORLD_ACTIVITY_QUESTS[stationId!]).toContain(quest.id);
+      expect(WORLD_ACTIVITY_CONTENT_BY_QUEST[quest.id]?.stationId).toBe(stationId);
     }
   });
 
@@ -29,8 +30,12 @@ describe("chapter one world activities", () => {
     }
   });
 
-  it("keeps every sequence solution complete and every budget activity internally consistent", () => {
-    for (const activity of Object.values(WORLD_ACTIVITY_CONTENT_BY_QUEST)) {
+  it("authors unique activity content for every quest and validates each interaction", () => {
+    const activities = Object.values(WORLD_ACTIVITY_CONTENT_BY_QUEST);
+    expect(activities).toHaveLength(10);
+    expect(new Set(activities.map((activity) => activity.title)).size).toBe(10);
+    for (const activity of activities) {
+      expect(activity.questId).toBeTruthy();
       const cardIds = activity.cards.map((card) => card.id);
       expect(new Set(cardIds).size).toBe(cardIds.length);
       if (activity.mode === "sequence") {
