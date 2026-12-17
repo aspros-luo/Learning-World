@@ -22,15 +22,15 @@ describe("Grade 5 starter-pack integrity", () => {
       byObjective.set(exercise.objectiveId, group);
     }
 
-    expect(exercises).toHaveLength(600);
+    expect(exercises).toHaveLength(621);
     expect(byObjective.size).toBe(150);
 
     for (const [objectiveId, group] of byObjective) {
-      expect(group, objectiveId).toHaveLength(4);
+      expect(group, objectiveId).toHaveLength(4 + group.filter((exercise) => exercise.id.includes('-quest2')).length);
       expect(new Set(group.map((exercise) => exercise.phase)), objectiveId).toEqual(new Set(requiredPhases));
-      expect(new Set(group.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+      expect(new Set(group.map((exercise) => exercise.context)).size, objectiveId).toBe(group.length);
       expect(new Set(group.map((exercise) => exercise.contextText)).size, objectiveId)
-        .toBe(delayedRecallObjectives.has(objectiveId) ? 3 : 4);
+        .toBe(group.length - (delayedRecallObjectives.has(objectiveId) ? 1 : 0));
     }
   });
 
@@ -61,7 +61,7 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("requires a real response and a complete task-specific reflection rubric for every open task", () => {
     const open = exercises.filter((exercise) => exercise.responseRubric);
-    expect(open).toHaveLength(148);
+    expect(open).toHaveLength(149);
     for (const exercise of open) {
       const rubric = exercise.responseRubric!;
       expect(exercise.answer.kind, exercise.id).toBe("text");
@@ -170,7 +170,7 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("gives English learners task-specific hints instead of one generic hint", () => {
     const english = exercises.filter((exercise) => exercise.subject === "english");
-    expect(english).toHaveLength(24);
+    expect(english).toHaveLength(30);
     expect(english.every((exercise) => exercise.hint.trim().length > 0)).toBe(true);
     expect(english.some((exercise) =>
       exercise.hint === "先看懂情境，再找关键词和句子中的关系。"
