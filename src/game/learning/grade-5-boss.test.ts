@@ -366,6 +366,16 @@ describe("Chapter 4 Echo Keeper assessment content", () => {
     }
   });
 
+  it("balances correct answer positions across the alternate Chapter 4 choice questions", () => {
+    const variants = exercises.filter((exercise) =>
+      exercise.id.startsWith("ch4-boss-") && exercise.id.endsWith("-v2") && exercise.answer.kind === "choice",
+    );
+    const counts = ["a", "b", "c"].map((choiceId) =>
+      variants.filter((exercise) => exercise.answer.kind === "choice" && exercise.answer.accepted.includes(choiceId)).length,
+    );
+    expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+  });
+
   it("keeps corrected heritage explanations aligned with their actual task evidence", () => {
     const expectedExplanationFragments: Record<string, string> = {
       "ch4-boss-basic-zh5-u4-kp01": "遗民对故国的牵挂",
