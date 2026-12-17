@@ -25,7 +25,7 @@ export function WorldActivityPanel() {
   useEffect(() => {
     setSelectedIds([]);
     setFeedback("");
-  }, [activityId]);
+  }, [activityId, activeQuestId]);
 
   if (!activity || !activityId || activity.stationId !== activityId) return null;
 
