@@ -1,0 +1,50 @@
+/* Arcade-style Boss duel stage */
+.boss-arcade-stage {
+  margin-top: 1rem;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(125, 190, 255, .35);
+  border-radius: 1.15rem;
+  color: #eff7ff;
+  background:
+    radial-gradient(ellipse at 50% 65%, rgba(80, 103, 171, .42), transparent 55%),
+    linear-gradient(145deg, #101c3a, #1c2850 52%, #281a46);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 14px 36px rgba(9,18,42,.2);
+}
+.boss-arcade-topline,.boss-arcade-health-label,.boss-arcade-status,.boss-arcade-timer-label {
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+}
+.boss-arcade-topline {font-size:.62rem;font-weight:900;letter-spacing:.13em;color:#a9c8ef}
+.boss-arcade-fighters {position:relative;display:flex;align-items:center;justify-content:space-between;min-height:148px;padding:.4rem 1rem .1rem}
+.boss-arcade-fighter {position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-width:0;filter:drop-shadow(0 8px 9px rgba(0,0,0,.35))}
+.boss-arcade-sprite {width:clamp(76px,18vw,116px);height:clamp(92px,23vw,140px);overflow:visible;animation:boss-fighter-idle 2.4s ease-in-out infinite}
+.boss-arcade-enemy .boss-arcade-sprite {animation-delay:-1.2s}
+.boss-arcade-fighter-name {max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem;font-weight:900;color:#fff}
+.boss-arcade-fighter-tag {font-size:.55rem;font-weight:900;letter-spacing:.16em;color:#a8c8ef}
+.boss-arcade-vs {position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(1.5rem,5vw,2.6rem);font-weight:1000;font-style:italic;color:#ffe08b;text-shadow:0 0 12px rgba(255,188,79,.65),3px 3px 0 #763d75}
+.boss-arcade-player.is-attacking {animation:boss-player-lunge .48s cubic-bezier(.2,.8,.3,1)}
+.boss-arcade-enemy.is-attacking {animation:boss-enemy-lunge .48s cubic-bezier(.2,.8,.3,1)}
+.boss-arcade-health-grid {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.35rem}
+.boss-arcade-health-label {font-size:.7rem;font-weight:800;color:#dceaff}
+.boss-arcade-health-track,.boss-arcade-timer-track {height:9px;margin-top:.35rem;overflow:hidden;border-radius:99px;background:rgba(4,10,27,.75);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.boss-arcade-health-fill {height:100%;border-radius:inherit;background:linear-gradient(90deg,#5de1a1,#a6f18c);box-shadow:0 0 9px rgba(93,225,161,.45);transition:width .25s ease}
+.boss-arcade-health-boss .boss-arcade-health-fill {background:linear-gradient(90deg,#ff8b76,#f4c06d);box-shadow:0 0 9px rgba(255,139,118,.45)}
+.boss-arcade-status {justify-content:center;flex-wrap:wrap;margin-top:.75rem;font-size:.7rem;color:#c5d7f4}
+.boss-arcade-status strong {color:#ffe08b;font-size:.82rem}
+.boss-arcade-timer {margin-top:.7rem}
+.boss-arcade-timer-label {font-size:.7rem;font-weight:800;color:#dceaff}
+.boss-arcade-timer-label strong {font-size:1rem;color:#ffe08b;font-variant-numeric:tabular-nums}
+.boss-arcade-timer-label strong.is-critical {color:#ff817b;animation:boss-timer-pulse .5s ease-in-out infinite alternate}
+.boss-arcade-timer-track>div {height:100%;border-radius:inherit;background:linear-gradient(90deg,#55d8dc,#ffe08b);transition:width .15s linear}
+.boss-arcade-timer-track>div.is-critical {background:linear-gradient(90deg,#ffb05c,#ff5e76)}
+.boss-battle-panel {width:min(920px,calc(100vw - 1.5rem));max-width:920px}
+.boss-question-console {border-color:rgba(125,190,255,.45);background:linear-gradient(180deg,rgba(27,42,78,.08),rgba(27,42,78,.02))}
+@keyframes boss-fighter-idle {0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes boss-player-lunge {0%{transform:translateX(0)}45%{transform:translateX(28px) rotate(-7deg)}100%{transform:translateX(0)}}
+@keyframes boss-enemy-lunge {0%{transform:translateX(0)}45%{transform:translateX(-28px) rotate(7deg)}100%{transform:translateX(0)}}
+@keyframes boss-timer-pulse {from{opacity:1;transform:scale(1)}to{opacity:.65;transform:scale(1.08)}}
+@media (max-width:540px) {
+  .boss-arcade-stage{padding:.75rem}
+  .boss-arcade-fighters{min-height:128px;padding:.25rem .25rem}
+  .boss-arcade-health-grid{gap:.55rem}
+}
