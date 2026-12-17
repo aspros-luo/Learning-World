@@ -14,7 +14,7 @@ export interface ResponseRubric {
 }
 
 export interface Exercise {
- id:string; objectiveId:string; subject:Subject; phase:LearningPhase;
+ id:string; templateId?:string; objectiveId:string; subject:Subject; phase:LearningPhase;
  context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
  assessmentDifficulty?:AssessmentDifficulty;
  responseRubric?: ResponseRubric;
