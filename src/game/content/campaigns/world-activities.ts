@@ -164,3 +164,21 @@ export function getWorldActivityCardOrder(activity: WorldActivityDefinition): Wo
   if (activity.solution && cards.map((card) => card.id).join("|") === activity.solution.join("|")) cards.reverse();
   return cards;
 }
+
+export function getWorldActivityTotalCost(activity: WorldActivityDefinition, selectedIds: readonly string[]): number {
+  return selectedIds.reduce((sum, id) => sum + (activity.cards.find((card) => card.id === id)?.cost ?? 0), 0);
+}
+
+export function isWorldActivityComplete(activity: WorldActivityDefinition, selectedIds: readonly string[]): boolean {
+  if (activity.mode === "sequence") {
+    const solution = activity.solution ?? [];
+    return solution.length > 0
+      && selectedIds.length === solution.length
+      && solution.every((id, index) => selectedIds[index] === id);
+  }
+  const required = activity.requiredCardIds ?? [];
+  return required.length > 0
+    && selectedIds.length === required.length
+    && required.every((id) => selectedIds.includes(id))
+    && getWorldActivityTotalCost(activity, selectedIds) <= (activity.budget ?? 0);
+}
