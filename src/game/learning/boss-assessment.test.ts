@@ -65,6 +65,15 @@ describe("Boss assessment selection", () => {
   });
 
 
+  it("rotates city assessment variants on a later Boss attempt", () => {
+    const order = ["zh5-u5-kp01"];
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch3-boss", assessmentObjectiveOrder: order };
+    const first = getNextBossAssessmentExercise(config, chapter3Objectives, [], courseExercises, assessmentExercises, 0);
+    const retry = getNextBossAssessmentExercise(config, chapter3Objectives, [], courseExercises, assessmentExercises, 1);
+    expect(first?.id).toBe("ch3-boss-basic-zh5-u5-kp01");
+    expect(retry?.id).toBe("ch3-boss-basic-zh5-u5-kp01-variant-2");
+  });
+
   it("uses the dedicated city colossus pool and interleaves all three subjects", () => {
     const order = ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"];
     const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: order };
