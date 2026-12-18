@@ -38,7 +38,28 @@ describe("Boss assessment selection", () => {
       expect(pool.usesDedicatedPool, boss.id).toBe(true);
       expect(pool.missingObjectiveIds, boss.id).toEqual([]);
       expect(pool.exercises.length, boss.id).toBeGreaterThan(0);
+      for (const objectiveId of objectiveIds) {
+        expect(
+          pool.exercises.filter((exercise) =>
+            exercise.objectiveId === objectiveId
+            && exercise.assessmentDifficulty === boss.difficulty
+            && exercise.phase === boss.requiredPhase,
+          ).length,
+          `${boss.id}: ${objectiveId}`,
+        ).toBeGreaterThanOrEqual(2);
+      }
     }
+  });
+
+  it("rotates the same Boss objective to a different authored question on retry", () => {
+    const boss = BOSS_CATALOG.find((item) => item.id === "ch1-bridge-guardian")!;
+    const objectiveIds = getBossObjectiveIds(boss.id);
+    const first = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 0);
+    const retry = getNextBossAssessmentExercise(boss, objectiveIds, [], courseExercises, assessmentExercises, 1);
+    expect(first?.objectiveId).toBe("ma5-u2-kp01");
+    expect(retry?.objectiveId).toBe(first?.objectiveId);
+    expect(retry?.id).not.toBe(first?.id);
+    expect(retry?.id).toContain("variant-2");
   });
 
   it("advances through the declared interleaved objective order for each difficulty", () => {
