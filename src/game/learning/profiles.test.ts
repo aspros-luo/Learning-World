@@ -557,6 +557,7 @@ describe("learner profile progress", () => {
           activeChapterId: "ch2",
           crossedBridge: true,
           completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id),
+          bossClearedChapterIds: ["ch1"],
         },
         battleProgress: {
           ...initialBattleProgress,
