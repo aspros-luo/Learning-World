@@ -189,7 +189,7 @@ describe("chapter Boss assessment", () => {
     const sharedEvidence = {
       ...started,
       completedObjectiveIds: ["ma5-u2-kp01", "ma5-u2-kp05", "zh5-u1-kp01", "zh5-u1-kp03", "en5-vocabulary-in-context", "en5-dialogue", "zh5-u1-kp05"],
-      coveredSubjects: ["math", "chinese", "english"] as const,
+      coveredSubjects: ["math", "chinese", "english"] as ("math" | "chinese" | "english")[],
       combo: 0,
       energy: 50,
     };
@@ -215,7 +215,7 @@ describe("chapter Boss assessment", () => {
     expect(duplicate.progress.earnedCoins).toBe(35);
   });
 
-  it("uses longer timers for open responses and slightly shorter timers for advanced battles", () => {
+  it("keeps equal answer time limits across basic and advanced battles", () => {
     expect(getBossQuestionTimeLimit("basic", "choice")).toBe(20);
     expect(getBossQuestionTimeLimit("basic", "number")).toBe(30);
     expect(getBossQuestionTimeLimit("basic", "text")).toBe(90);
