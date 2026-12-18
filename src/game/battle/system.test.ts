@@ -184,6 +184,33 @@ describe("chapter Boss assessment", () => {
     expect(startBoss(progress, "ch1-bridge-guardian", CH1_QUESTS).activeBossId).toBe("ch1-bridge-guardian");
   });
 
+  it("settles answer-based and skill-based victories with the same one-time rewards", () => {
+    const started = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
+    const sharedEvidence = {
+      ...started,
+      completedObjectiveIds: ["ma5-u2-kp01", "ma5-u2-kp05", "zh5-u1-kp01", "zh5-u1-kp03", "en5-vocabulary-in-context", "en5-dialogue", "zh5-u1-kp05"],
+      coveredSubjects: ["math", "chinese", "english"] as const,
+      combo: 0,
+      energy: 50,
+    };
+    const answerVictory = recordCorrectBattleAnswer({ ...sharedEvidence, bossHealth: 8 }, "zh5-u1-kp02", "chinese", "apply").progress;
+    const skillVictory = useBattleSkill({ ...sharedEvidence, bossHealth: 48 }, "finalBurst").progress;
+    for (const result of [answerVictory, skillVictory]) {
+      expect(result).toMatchObject({
+        activeBossId: null,
+        lastBossId: "ch1-bridge-guardian",
+        lastOutcome: "victory",
+        earnedXp: 80,
+        earnedCoins: 35,
+      });
+      expect(result.defeatedBossIds).toContain("ch1-bridge-guardian");
+    }
+    const duplicate = useBattleSkill(answerVictory, "finalBurst");
+    expect(duplicate.used).toBe(false);
+    expect(duplicate.progress.earnedXp).toBe(80);
+    expect(duplicate.progress.earnedCoins).toBe(35);
+  });
+
   it("uses longer timers for open responses and slightly shorter timers for advanced battles", () => {
     expect(getBossQuestionTimeLimit("basic", "choice")).toBe(20);
     expect(getBossQuestionTimeLimit("basic", "number")).toBe(30);
