@@ -529,7 +529,7 @@ export function LearningStudio() {
     const shieldWasActive = (before?.shieldCharges ?? 0) > 0;
     setBattleAnimation(shieldWasActive ? "shield-activate" : "boss-attack");
     setBattleAnimationKey((key) => key + 1);
-    recordIncorrectBattleAnswer();
+    recordIncorrectBattleAnswer(activeId);
     const after = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
     if (shieldWasActive) {
       playGameSfx("shield");
@@ -549,7 +549,7 @@ export function LearningStudio() {
   }, [activeId, recordIncorrectBattleAnswer]);
 
   useEffect(() => {
-    if (!open || !activeBossId || !activeBoss || !exercise || !battleProgress) {
+    if (!open || !activeBossId || !activeBoss || !exercise || !battleProgress || useProfiles.getState().activeProfileId !== activeId) {
       setBattleTimeLeft(0);
       return;
     }
@@ -557,7 +557,7 @@ export function LearningStudio() {
       ? battleProgress.battleQuestionDeadlineAt
       : null;
     const deadlineAt = savedDeadline ?? Date.now() + questionTimeLimit * 1000;
-    if (savedDeadline === null) setBattleQuestionTimer(exercise.id, deadlineAt);
+    if (savedDeadline === null) setBattleQuestionTimer(exercise.id, deadlineAt, activeId);
 
     const timeoutKey = `${activeId}:${exercise.id}:${profile?.record.attempts.length ?? 0}`;
     const tick = () => {
@@ -566,7 +566,7 @@ export function LearningStudio() {
       if (remaining !== 0 || timeoutHandledRef.current === timeoutKey) return;
       timeoutHandledRef.current = timeoutKey;
       const latest = useProfiles.getState().profiles.find((item) => item.id === activeId);
-      if (!latest?.battleProgress.activeBossId
+      if (useProfiles.getState().activeProfileId !== activeId || !latest?.battleProgress.activeBossId
         || latest.battleProgress.battleQuestionId !== exercise.id
         || latest.battleProgress.battleQuestionDeadlineAt !== deadlineAt) return;
       submit(exercise, "", activeQuest?.id, true);
@@ -608,7 +608,7 @@ export function LearningStudio() {
   };
 
   const handleSubmit = () => {
-    if (!exercise || !answer.trim()) return;
+    if (!exercise || !answer.trim() || useProfiles.getState().activeProfileId !== activeId) return;
     const isOpenResponse = !!exercise.responseRubric;
     const correct = submit(exercise, answer, activeQuest?.id);
     setFeedback(correct ? "correct" : "wrong");
@@ -620,7 +620,7 @@ export function LearningStudio() {
         if (activeBoss) playGameSfx("bossHit");
         setBattleAnimation("player-attack");
         setBattleAnimationKey((key) => key + 1);
-        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
+        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase, activeId);
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
           isOpenResponse
@@ -656,7 +656,7 @@ export function LearningStudio() {
   };
 
   const close = () => {
-    if (activeBossId) abandonBoss();
+    if (activeBossId) abandonBoss(activeId);
     if (recommendedExercise) setSelected(recommendedExercise.id);
     setOpen(false);
     setLearningOpen(false);
@@ -861,7 +861,7 @@ export function LearningStudio() {
                             title={skill.title + "：" + skill.description + "；消耗 " + skill.cost + " 能量"}
                             disabled={battleProgress.energy < skill.cost || (battleProgress.bossHealth <= skill.damage && !battleCoverageReady)}
                             onClick={() => {
-                              const result = useBattleSkill(id);
+                              const result = useBattleSkill(id, activeId);
                               if (result.used) {
                                 playGameSfx(id === "knowledgeShield" ? "shield" : "bossHit");
                                 setBattleAnimation(id === "knowledgeShield" ? "shield-activate" : "player-attack");
