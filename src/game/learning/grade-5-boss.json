@@ -16222,18 +16222,36 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u15-kp01",
       "contextText": "【终章·信号趋势判读】观测站记录四天信号强度依次为2、5、9、7。值班员要找出峰值，以决定哪一天安排设备复检。",
-      "prompt": "哪一天信号强度达到最大？最大值是多少？",
+      "prompt": "哪一天的信号强度达到最大？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          9
+          "c"
         ]
       },
-      "hint": "依次比较四天的数据，最大值所在的位置就是需要复检的日期。",
-      "explanation": "四天数据中9最大，出现在第三天。",
+      "hint": "沿着时间顺序比较四天的强度，找出最高值及其对应日期。",
+      "explanation": "四天强度依次为2、5、9、7，最大值9出现在第三天。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "从按时间排列的数据中提取最大值，并把数值对应回实际日期。"
+      "transferEvidence": "从按时间排列的数据中提取最大值，并把数值对应回实际日期。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "第一天，强度为2"
+        },
+        {
+          "id": "b",
+          "label": "第二天，强度为5"
+        },
+        {
+          "id": "c",
+          "label": "第三天，强度为9"
+        },
+        {
+          "id": "d",
+          "label": "第四天，强度为7"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u15-kp02",
