@@ -330,6 +330,36 @@ describe("learner profile progress", () => {
       .toBe("ch1-math-number-tools");
   });
 
+  it("recovers from malformed campaign save fields without throwing or inventing progress", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "missing-chapter",
+          activeQuestId: 42,
+          collectedClueIds: "not-an-array",
+          completedQuestIds: "not-an-array",
+          bossClearedChapterIds: 17,
+          crossedBridge: "false",
+          lighthouseBriefed: 1,
+          finalTrialCompleted: "true",
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]!.campaignProgress).toMatchObject({
+      activeChapterId: "ch1",
+      activeQuestId: null,
+      collectedClueIds: [],
+      completedQuestIds: [],
+      bossClearedChapterIds: [],
+      crossedBridge: false,
+      lighthouseBriefed: false,
+      finalTrialCompleted: false,
+    });
+  });
+
   it("clears a stale active Boss reference without losing cumulative rewards or attempt history", () => {
     const migrated = migrateProfileState({
       profiles: [{
