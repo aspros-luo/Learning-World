@@ -97,6 +97,14 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const activeBoss = requestedBoss && !defeatedBossIds.includes(requestedBoss.id) ? requestedBoss : undefined;
   const finiteInt = (input: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
     Number.isFinite(input) ? Math.min(max, Math.max(0, Math.floor(input as number))) : fallback;
+  const bossAttemptCount = finiteInt(saved.bossAttemptCount, 0);
+  const bossAttemptCounts = Object.fromEntries(
+    Object.entries(saved.bossAttemptCounts && typeof saved.bossAttemptCounts === "object" ? saved.bossAttemptCounts : {})
+      .filter(([bossId, count]) => !!getBoss(bossId) && Number.isFinite(count))
+      .map(([bossId, count]) => [bossId, finiteInt(count, 0)]),
+  );
+  // Legacy saves have no per-Boss counter; preserve a stable first variant for an active encounter.
+  if (activeBoss && !bossAttemptCounts[activeBoss.id]) bossAttemptCounts[activeBoss.id] = 1;
   const objectiveScope = activeBoss ? new Set(getBossObjectiveIds(activeBoss.id)) : null;
   const completedObjectiveIds = [...new Set((Array.isArray(saved.completedObjectiveIds) ? saved.completedObjectiveIds : [])
     .filter((id): id is string => typeof id === "string" && id.trim().length > 0
@@ -118,6 +126,8 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
     coveredSubjects,
     totalCorrectHits: finiteInt(saved.totalCorrectHits, 0),
     totalSkillsUsed: finiteInt(saved.totalSkillsUsed, 0),
+    bossAttemptCount,
+    bossAttemptCounts,
     earnedXp: finiteInt(saved.earnedXp, 0),
     earnedCoins: finiteInt(saved.earnedCoins, 0),
   };
