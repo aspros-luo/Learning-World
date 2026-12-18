@@ -107,7 +107,7 @@ function normalizeBattleProgress(value: unknown, campaignProgress: CampaignProgr
     earnedXp: safeCounter(saved.earnedXp),
     earnedCoins: safeCounter(saved.earnedCoins),
   };
-  if (!encounterIsRestorable || !activeBoss) return base;
+  if (!activeBoss || !encounterIsRestorable || typeof rawHealth !== "number") return base;
 
   const objectiveSubjects = new Map<string, Subject>();
   for (const chapterId of activeBoss.assessmentChapterIds ?? [activeBoss.chapterId]) {
