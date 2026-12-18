@@ -1,4 +1,5 @@
 import { getNextCampaignQuest, isChapterComplete, type CampaignProgress } from "../content/campaigns/runtime";
+import { getWorldActivityForQuest, WORLD_STATION_LABELS } from "../content/campaigns/world-activities";
 
 // Pure quest rules: no React, no three.js.
 export type QuestStage = "none" | "accepted" | "clue" | "solved";
