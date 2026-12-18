@@ -414,6 +414,33 @@ describe("learner profile progress", () => {
     expect(makeState("ch2-forest-warden", [], ["ch2"]).activeBossId).toBeNull();
   });
 
+  it("does not allow the final trial to be completed without a final Boss victory", () => {
+    const completedQuestIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]
+      .flatMap((chapterId) => getCampaignQuestsForChapter(chapterId).map((quest) => quest.id));
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch8",
+          completedQuestIds,
+          bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"],
+        },
+      })),
+    }));
+    useProfiles.getState().completeFinalTrial();
+    expect(useProfiles.getState().profiles[0]!.campaignProgress.finalTrialCompleted).toBe(false);
+
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        battleProgress: { ...profile.battleProgress, defeatedBossIds: ["grade5-final-guardian"] },
+      })),
+    }));
+    useProfiles.getState().completeFinalTrial();
+    expect(useProfiles.getState().profiles[0]!.campaignProgress.finalTrialCompleted).toBe(true);
+  });
+
   it("does not start a second difficulty after the chapter Boss has already been cleared", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
