@@ -574,6 +574,21 @@ export function recordIncorrectBattleAnswer(progress: BattleProgress, damage = g
 }
 
 /** Correct learning evidence becomes a visible hit; speed is deliberately not rewarded. */
+/** Applies the one authoritative victory settlement for every way a Boss can be defeated. */
+function settleBossVictory(progress: BattleProgress, boss: BossDefinition, defeated: boolean): Partial<BattleProgress> {
+  if (!defeated) return {};
+  return {
+    earnedXp: progress.earnedXp + boss.rewardXp,
+    earnedCoins: progress.earnedCoins + boss.rewardCoins,
+    activeBossId: null,
+    lastBossId: boss.id,
+    lastOutcome: "victory",
+    defeatedBossIds: progress.defeatedBossIds.includes(boss.id)
+      ? progress.defeatedBossIds
+      : [...progress.defeatedBossIds, boss.id],
+  };
+}
+
 export function recordCorrectBattleAnswer(
   progress: BattleProgress,
   objectiveId: string,
@@ -621,14 +636,7 @@ export function recordCorrectBattleAnswer(
     completedObjectiveIds,
     coveredSubjects,
     totalCorrectHits: progress.totalCorrectHits + 1,
-    earnedXp: progress.earnedXp + (defeated ? boss.rewardXp : 0),
-    earnedCoins: progress.earnedCoins + (defeated ? boss.rewardCoins : 0),
-    activeBossId: defeated ? null : progress.activeBossId,
-    lastBossId: defeated ? boss.id : progress.lastBossId,
-    lastOutcome: defeated ? "victory" : progress.lastOutcome,
-    defeatedBossIds: defeated && !progress.defeatedBossIds.includes(boss.id)
-      ? [...progress.defeatedBossIds, boss.id]
-      : progress.defeatedBossIds,
+    ...settleBossVictory(progress, boss, defeated),
   };
   return {
     progress: next,
@@ -667,14 +675,7 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
       battleQuestionId: defeated ? null : progress.battleQuestionId,
       battleQuestionDeadlineAt: defeated ? null : progress.battleQuestionDeadlineAt,
       totalSkillsUsed: progress.totalSkillsUsed + 1,
-      earnedXp: progress.earnedXp + (defeated ? boss.rewardXp : 0),
-      earnedCoins: progress.earnedCoins + (defeated ? boss.rewardCoins : 0),
-      activeBossId: defeated ? null : activeBossId,
-      lastBossId: defeated ? activeBossId : progress.lastBossId,
-      lastOutcome: defeated ? "victory" : progress.lastOutcome,
-      defeatedBossIds: defeated && !progress.defeatedBossIds.includes(activeBossId)
-        ? [...progress.defeatedBossIds, activeBossId]
-        : progress.defeatedBossIds,
+      ...settleBossVictory(progress, boss, defeated),
     },
     damage: skill.damage,
     used: true,
