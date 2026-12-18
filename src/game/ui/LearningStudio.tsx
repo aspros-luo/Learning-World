@@ -354,7 +354,8 @@ export function LearningStudio() {
     ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, exercises, bossExercises)
     : null;
   const hasDedicatedBossPool = activeBossPool?.usesDedicatedPool ?? false;
-  const activeBossExercises = activeBossPool?.exercises ?? exercises;
+  const missingBossAssessmentObjectives = activeBossPool?.missingObjectiveIds ?? [];
+  const activeBossExercises = activeBossPool?.exercises ?? [];
   const nextBossAssessmentExercise = activeBoss
     ? getNextBossAssessmentExercise(
       activeBoss,
@@ -657,6 +658,12 @@ export function LearningStudio() {
             {!completedQuestTitle && waitingForReview && (
               <p className="mt-3 rounded-xl bg-muted p-3 text-sm text-muted-foreground" role="status">
                 今天的练习已经完成。你仍可以在左侧查阅已学知识卡，等到复习时间再回来巩固。
+              </p>
+            )}
+
+            {!completedQuestTitle && activeBoss && missingBossAssessmentObjectives.length > 0 && (
+              <p className="mt-3 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm" role="alert">
+                Boss 专属评估题库缺少 {missingBossAssessmentObjectives.length} 个知识目标。本场挑战已暂停，不会用普通练习题替代；修复对应题库后再继续。
               </p>
             )}
 
