@@ -210,4 +210,23 @@ describe("chapter Boss assessment", () => {
     expect(getBossObjectiveIds("grade5-final-guardian")).toHaveLength(150);
     expect(getBossObjectiveIds("grade5-final-guardian-advanced")).toHaveLength(150);
   });
+
+  it("rotates retry counts per Boss instead of sharing one chapter-wide counter", () => {
+    const first = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
+    expect(first.bossAttemptCount).toBe(1);
+    expect(first.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(1);
+
+    const second = startBoss(abandonBoss(first), "ch1-bridge-guardian", CH1_QUESTS);
+    expect(second.bossAttemptCount).toBe(2);
+    expect(second.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(2);
+
+    const chapter2Quests = getCampaignQuestsForChapter("ch2").map((quest) => quest.id);
+    const third = startBoss(abandonBoss(second), "ch2-forest-warden", chapter2Quests);
+    expect(third.bossAttemptCount).toBe(3);
+    expect(third.bossAttemptCounts).toMatchObject({
+      "ch1-bridge-guardian": 2,
+      "ch2-forest-warden": 1,
+    });
+  });
+
 });
