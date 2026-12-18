@@ -47,15 +47,22 @@ export function getNextBossAssessmentExercise(
   completedObjectiveIds: string[],
   courseExercises: Exercise[],
   assessmentExercises: Exercise[],
+  variantIndex = 0,
 ): Exercise | undefined {
   const pool = resolveBossAssessmentPool(boss, objectiveIds, courseExercises, assessmentExercises);
+  if (pool.missingObjectiveIds.length > 0) return undefined;
   const orderedObjectiveIds = (boss.assessmentObjectiveOrder ?? objectiveIds)
     .filter((objectiveId) => objectiveIds.includes(objectiveId));
   const nextObjectiveId = orderedObjectiveIds.find((objectiveId) => !completedObjectiveIds.includes(objectiveId));
   if (!nextObjectiveId) return undefined;
-  return pool.exercises.find((exercise) =>
-    exercise.objectiveId === nextObjectiveId
-    && (!pool.usesDedicatedPool || exercise.assessmentDifficulty === boss.difficulty)
-    && exercise.phase === boss.requiredPhase,
-  );
+  const variants = pool.exercises
+    .filter((exercise) =>
+      exercise.objectiveId === nextObjectiveId
+      && exercise.assessmentDifficulty === boss.difficulty
+      && exercise.phase === boss.requiredPhase,
+    )
+    .sort((left, right) => left.id.localeCompare(right.id));
+  if (variants.length === 0) return undefined;
+  const normalizedIndex = ((Math.floor(variantIndex) % variants.length) + variants.length) % variants.length;
+  return variants[normalizedIndex];
 }
