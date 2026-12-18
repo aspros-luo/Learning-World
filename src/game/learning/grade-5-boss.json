@@ -11355,20 +11355,34 @@
       "objectiveId": "ma5-u12-kp07",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch7-guardian-advanced-ma5-u12-kp07",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n10和15的最小公倍数是多少？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：10和15的最小公倍数是多少？",
+      "context": "workshop-transfer-lighthouse-cycles",
+      "contextText": "两座信号塔分别每14秒和21秒闪亮一次，启动瞬间同时闪亮。值守员要在下一次同时闪亮时拍照，并记录两座塔在此之前各自闪亮的次数（不计启动瞬间）。",
+      "prompt": "哪份巡检记录同时写对了下一次共同闪亮的时间和两座塔各自的闪亮次数？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          30
+          "b"
         ]
       },
-      "hint": "列出倍数，找出两个数共同的最小正倍数。",
-      "explanation": "10和15的最小公倍数是30。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "先判断两个周期要找共同倍数，再用共同时间分别除以两个周期。",
+      "explanation": "14和21的最小公倍数是42。42÷14=3，42÷21=2，因此42秒后同时闪亮，期间两座塔分别闪亮3次和2次。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp07"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp07",
+      "choices": [
+        {
+          "id": "a",
+          "label": "35秒；第一座2次、第二座1次"
+        },
+        {
+          "id": "b",
+          "label": "42秒；第一座3次、第二座2次"
+        },
+        {
+          "id": "c",
+          "label": "84秒；第一座6次、第二座4次"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp08",
@@ -11409,31 +11423,31 @@
       "objectiveId": "ma5-u12-kp08",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch7-guardian-advanced-ma5-u12-kp08",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n比较2/3和3/5，哪一个分数较大？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：比较2/3和3/5，哪一个分数较大？",
+      "context": "workshop-transfer-water-reserve",
+      "contextText": "两只容量完全相同的储水罐，甲罐已经用去3/4，乙罐已经用去4/5。维修队要优先给剩余水量更少的储水罐补水。",
+      "prompt": "应该先给哪一只储水罐补水？请根据已用比例判断剩余量。",
       "choices": [
         {
           "id": "a",
-          "label": "2/3"
+          "label": "甲罐，因为3/4更大"
         },
         {
           "id": "b",
-          "label": "3/5"
+          "label": "乙罐，因为4/5更大"
         },
         {
           "id": "c",
-          "label": "两个分数一样大"
+          "label": "两只罐剩余量相同"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
-      "hint": "先通分成同分母分数，再比较分子。",
-      "explanation": "通分后较大的分数是2/3。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "容量相同，已用比例越大，剩余比例就越小。先通分比较3/4和4/5。",
+      "explanation": "3/4=15/20，4/5=16/20。乙罐已用比例更大，因此乙罐剩余量更少，应先补乙罐。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp08"
@@ -11477,31 +11491,31 @@
       "objectiveId": "ma5-u12-kp09",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch7-guardian-advanced-ma5-u12-kp09",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n小数0.625化成最简分数，结果是哪一个？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：小数0.625化成最简分数，结果是哪一个？",
+      "context": "workshop-transfer-cable-cutting",
+      "contextText": "维修队领到0.875米信号线，每个接头需要一段长度为0.125米的线缆。线缆不能拼接，也不能重复使用。",
+      "prompt": "把两个小数都化成最简分数后，这段线缆最多能制作多少个接头？",
       "choices": [
         {
           "id": "a",
-          "label": "75/100"
+          "label": "6个"
         },
         {
           "id": "b",
-          "label": "4/10"
+          "label": "7个"
         },
         {
           "id": "c",
-          "label": "5/8"
+          "label": "8个"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
-      "hint": "先写成分母为10、100或1000的分数，再约分。",
-      "explanation": "0.625化成最简分数是5/8。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "先把0.875和0.125分别化成最简分数，再计算总长度中包含多少个0.125米。",
+      "explanation": "0.875=7/8，0.125=1/8。7/8÷1/8=7，因此最多制作7个接头。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp09"
@@ -13742,19 +13756,33 @@
       "objectiveId": "ma5-u12-kp07",
       "subject": "math",
       "phase": "transfer",
-      "context": "year-guardian-advanced-ma5-u12-kp07",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n10和15的最小公倍数是多少？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：10和15的最小公倍数是多少？",
+      "context": "final-transfer-waterwheel-alignment",
+      "contextText": "遗迹中的两组水轮分别每18分钟和24分钟转回起始刻度一次。校准开始时两组刻度重合，工程师需要确定下一次刻度再次重合的时刻，并记录两组各自转回起始刻度的次数。",
+      "prompt": "哪份校准记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          30
+          "b"
         ]
       },
-      "hint": "列出倍数，找出两个数共同的最小正倍数。",
-      "explanation": "10和15的最小公倍数是30。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "先求18和24的最小公倍数，再分别除以18和24。",
+      "explanation": "18和24的最小公倍数是72。72÷18=4，72÷24=3，因此72分钟后两组刻度再次重合。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "choices": [
+        {
+          "id": "a",
+          "label": "42分钟；两组分别4次和3次"
+        },
+        {
+          "id": "b",
+          "label": "72分钟；第一组4次、第二组3次"
+        },
+        {
+          "id": "c",
+          "label": "72分钟；第一组3次、第二组4次"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp08",
@@ -13794,21 +13822,21 @@
       "objectiveId": "ma5-u12-kp08",
       "subject": "math",
       "phase": "transfer",
-      "context": "year-guardian-advanced-ma5-u12-kp08",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n比较2/3和3/5，哪一个分数较大？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：比较2/3和3/5，哪一个分数较大？",
+      "context": "final-transfer-reservoir-choice",
+      "contextText": "两座容量相同的应急水池，甲池当前有5/8，乙池当前有2/3。救援队要选择当前储水更多的一座作为优先供水池。",
+      "prompt": "哪座水池当前储水更多？",
       "choices": [
         {
           "id": "a",
-          "label": "3/5"
+          "label": "甲池，因为5/8大于2/3"
         },
         {
           "id": "b",
-          "label": "2/3"
+          "label": "乙池，因为2/3大于5/8"
         },
         {
           "id": "c",
-          "label": "两个分数一样大"
+          "label": "两座水池储水一样多"
         }
       ],
       "answer": {
@@ -13817,8 +13845,8 @@
           "b"
         ]
       },
-      "hint": "先通分成同分母分数，再比较分子。",
-      "explanation": "通分后较大的分数是2/3。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "通分成相同分母，再比较分子。",
+      "explanation": "5/8=15/24，2/3=16/24。乙池储水比例更大，因此当前储水更多。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss"
     },
@@ -13860,31 +13888,31 @@
       "objectiveId": "ma5-u12-kp09",
       "subject": "math",
       "phase": "transfer",
-      "context": "year-guardian-advanced-ma5-u12-kp09",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n小数0.625化成最简分数，结果是哪一个？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：小数0.625化成最简分数，结果是哪一个？",
+      "context": "final-transfer-emergency-rations",
+      "contextText": "星辰远征队有0.75千克应急营养粉，每份需要0.125千克。补给官必须确认可以分成多少份完整补给，并避免把不足一份的余量算成完整份数。",
+      "prompt": "把总量和每份用量都化成最简分数后，可以分成多少份完整补给？",
       "choices": [
         {
           "id": "a",
-          "label": "4/10"
+          "label": "5份"
         },
         {
           "id": "b",
-          "label": "75/100"
+          "label": "6份"
         },
         {
           "id": "c",
-          "label": "5/8"
+          "label": "7份"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
-      "hint": "先写成分母为10、100或1000的分数，再约分。",
-      "explanation": "0.625化成最简分数是5/8。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "先把0.75和0.125化成分数，再求总量里包含多少个1/8。",
+      "explanation": "0.75=3/4=6/8，0.125=1/8。6/8÷1/8=6，因此可以分成6份完整补给。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss"
     },
@@ -24245,21 +24273,34 @@
       "objectiveId": "ma5-u12-kp07",
       "subject": "math",
       "phase": "transfer",
-      "context": "workshop-core-advanced-v2-ma5-u12-kp07",
-      "contextText": "两盏信号灯分别每14秒和每21秒闪亮一次，开始时同时闪亮。",
-      "prompt": "它们下一次同时闪亮至少要等多少秒？",
+      "context": "workshop-transfer-maintenance-schedule",
+      "contextText": "两组巡检分别每8天和12天进行一次，今天两组同时完成巡检。管理员要安排下一次同日联合检查，并提前准备各组的巡检记录。",
+      "prompt": "下一次联合检查至少在多少天后？到那天为止，两组分别完成了几轮巡检？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          42
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
-      "hint": "列出倍数，找出两个数共同的最小正倍数。",
-      "explanation": "14和21的最小公倍数是42，因此42秒后再次同时闪亮。",
+      "hint": "联合检查要找两个周期的最小公倍数，再计算各自经过的周期数。",
+      "explanation": "8和12的最小公倍数是24。24÷8=3，24÷12=2，所以24天后再次同日检查。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp07"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp07",
+      "choices": [
+        {
+          "id": "a",
+          "label": "24天；第一组3轮、第二组2轮"
+        },
+        {
+          "id": "b",
+          "label": "20天；第一组2轮、第二组1轮"
+        },
+        {
+          "id": "c",
+          "label": "48天；第一组6轮、第二组4轮"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp08-v2",
@@ -24300,31 +24341,31 @@
       "objectiveId": "ma5-u12-kp08",
       "subject": "math",
       "phase": "transfer",
-      "context": "workshop-core-advanced-v2-ma5-u12-kp08",
-      "contextText": "比较3/4和4/5的大小。",
-      "prompt": "哪一个分数更大？",
+      "context": "workshop-transfer-recipe-stock",
+      "contextText": "两份同规格的食谱原料包容量相同。第一份已经使用5/6，第二份已经使用7/9。厨房要先补充剩余原料更少的那一份。",
+      "prompt": "应该先补充哪一份？",
       "choices": [
         {
           "id": "a",
-          "label": "3/4"
+          "label": "第一份，因为5/6更大，剩余更少"
         },
         {
           "id": "b",
-          "label": "4/5"
+          "label": "第二份，因为7/9更大，剩余更少"
         },
         {
           "id": "c",
-          "label": "两个分数相等"
+          "label": "两份剩余量相同"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
-      "hint": "先通分成同分母分数，再比较分子。",
-      "explanation": "通分为15/20和16/20，16/20大于15/20，所以4/5更大。",
+      "hint": "先通分比较已使用的比例，再利用总量相同这一条件判断剩余量。",
+      "explanation": "5/6=15/18，7/9=14/18。第一份已使用比例更大，所以剩余原料更少。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp08"
@@ -24368,31 +24409,31 @@
       "objectiveId": "ma5-u12-kp09",
       "subject": "math",
       "phase": "transfer",
-      "context": "workshop-core-advanced-v2-ma5-u12-kp09",
-      "contextText": "把小数0.875化成最简分数。",
-      "prompt": "结果是哪一个？",
+      "context": "workshop-transfer-material-packets",
+      "contextText": "工坊有0.625千克特殊粉末，每个校准包需要0.125千克。管理员要先判断现有粉末能否组成完整校准包，并计算最多能装几包。",
+      "prompt": "将两个小数化成最简分数后，最多可以装成多少个完整校准包？",
       "choices": [
         {
           "id": "a",
-          "label": "7/8"
+          "label": "4包"
         },
         {
           "id": "b",
-          "label": "8/5"
+          "label": "5包"
         },
         {
           "id": "c",
-          "label": "875/100"
+          "label": "6包"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
-      "hint": "先写成分母为10、100或1000的分数，再约分。",
-      "explanation": "0.875=875/1000，分子分母同时除以125，得到7/8。",
+      "hint": "把0.625和0.125分别化成分数，再用总量除以每包用量。",
+      "explanation": "0.625=5/8，0.125=1/8。5/8÷1/8=5，因此最多装成5包。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp09"
