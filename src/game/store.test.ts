@@ -134,12 +134,12 @@ describe("village campaign flow", () => {
     expect(useGame.getState().dialog).toBeNull();
   });
 
-  it("starts only the next village lesson and opens the shared learning studio", () => {
+  it("starts only the next village commission without skipping its station activity", () => {
     useProfiles.getState().markCampaignBridgeCrossed();
     useGame.getState().startCampaignQuest("ch1-chinese-observation");
     expect(useGame.getState().learningOpen).toBe(false);
     useGame.getState().startCampaignQuest("ch1-math-number-tools");
-    expect(useGame.getState().learningOpen).toBe(true);
+    expect(useGame.getState().learningOpen).toBe(false);
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBe("ch1-math-number-tools");
   });
 
