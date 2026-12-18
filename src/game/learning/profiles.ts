@@ -53,7 +53,7 @@ interface ProfileState {
   startBoss: (bossId: string) => void;
   abandonBoss: (profileId: string) => void;
   setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null, profileId: string) => void;
-  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase, profileId: string) => BattleFeedback | null;
+  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, profileId: string, phase?: LearningPhase) => BattleFeedback | null;
   recordIncorrectBattleAnswer: (profileId: string) => void;
   useBattleSkill: (skillId: BattleSkillId, profileId: string) => { damage: number; used: boolean };
 }
