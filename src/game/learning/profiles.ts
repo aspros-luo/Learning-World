@@ -318,6 +318,8 @@ export const useProfiles = create<ProfileState>()(
         return {
           profiles: state.profiles.map((profile) => {
             if (profile.id !== state.activeProfileId
+              || profile.battleProgress.activeBossId
+              || profile.campaignProgress.activeQuestId !== questId
               || !isQuestActivityComplete(quest, profile.campaignProgress.questEvidence)) return profile;
             return { ...profile, campaignProgress: completeQuest(profile.campaignProgress, questId) };
           }),
@@ -325,6 +327,7 @@ export const useProfiles = create<ProfileState>()(
       }),
       completeFinalTrial: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          && !profile.battleProgress.activeBossId
           && profile.battleProgress.defeatedBossIds.some((bossId) => getBoss(bossId)?.tier === "final")
           ? { ...profile, campaignProgress: markFinalTrialComplete(profile.campaignProgress) }
           : profile),
