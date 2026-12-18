@@ -119,6 +119,7 @@ describe("Boss assessment selection", () => {
         }
         const answer = exercise.answer;
         if (answer.kind === "choice") {
+          expect(exercise.choices?.length).toBeGreaterThanOrEqual(3);
           expect(exercise.choices?.some((choice) => answer.accepted.includes(choice.id))).toBe(true);
         } else {
           expect(answer.accepted.length).toBeGreaterThan(0);
