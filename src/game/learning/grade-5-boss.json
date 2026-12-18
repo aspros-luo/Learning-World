@@ -12864,7 +12864,7 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u10-kp05",
-      "contextText": "【物资登记·熟悉应用】第一队登记了9枚红色徽章，第二队登记了13枚蓝色徽章。",
+      "contextText": "【物资登记·熟悉应用】第一队登记了9枚红色徽章，第二队登记了6枚蓝色徽章。",
       "prompt": "两队把徽章合并登记后，总数一定是奇数还是偶数？",
       "choices": [
         {
@@ -12883,11 +12883,11 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先判断两组数量各自是奇数还是偶数，再判断总数的奇偶性。",
-      "explanation": "9+13=22，所以合并后的总数是偶数。",
+      "explanation": "9+6=15，所以合并后的总数是奇数。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "grade5-final-boss",
       "applicationEvidence": "将奇偶数加法规则应用于两组实际物品数量，并识别奇偶组合规律。"
