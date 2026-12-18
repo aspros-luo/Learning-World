@@ -578,9 +578,10 @@ export function recordIncorrectBattleAnswer(progress: BattleProgress, damage = g
 /** Applies the one authoritative victory settlement for every way a Boss can be defeated. */
 function settleBossVictory(progress: BattleProgress, boss: BossDefinition, defeated: boolean): Partial<BattleProgress> {
   if (!defeated) return {};
+  const alreadySettled = progress.defeatedBossIds.includes(boss.id);
   return {
-    earnedXp: progress.earnedXp + boss.rewardXp,
-    earnedCoins: progress.earnedCoins + boss.rewardCoins,
+    earnedXp: alreadySettled ? progress.earnedXp : progress.earnedXp + boss.rewardXp,
+    earnedCoins: alreadySettled ? progress.earnedCoins : progress.earnedCoins + boss.rewardCoins,
     activeBossId: null,
     lastBossId: boss.id,
     lastOutcome: "victory",
