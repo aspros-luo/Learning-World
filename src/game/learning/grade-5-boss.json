@@ -680,7 +680,7 @@
       "assessmentDifficulty": "basic",
       "context": "storm-rescue-basic-greeting",
       "contextText": "You meet the caravan leader at the village gate. He says: “Hello! How are you?”",
-      "prompt": "Choose the most natural reply.",
+      "prompt": "How should you answer the caravan leader's greeting?",
       "choices": [
         {
           "id": "a",
@@ -10231,7 +10231,7 @@
       "choices": [
         {
           "id": "a",
-          "label": "不能：末位是2，能被2整除但不能被5整除"
+          "label": "不能：个位是2，能被2整除但不能被5整除"
         },
         {
           "id": "b",
@@ -13637,7 +13637,7 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp05",
-      "contextText": "【终章·仪器单位统一】测量仪给出1.5立方分米的读数，实验记录系统只接受立方厘米。",
+      "contextText": "【终章·仪器单位统一】测量仪给出1.5立方分米的读数，实验记录系统只接受立方厘米，必须提交换算后的完整数据。",
       "prompt": "哪份单位换算记录正确？",
       "answer": {
         "kind": "choice",
@@ -14222,7 +14222,7 @@
       "objectiveId": "ma5-u12-kp07",
       "subject": "math",
       "phase": "transfer",
-      "context": "final-transfer-waterwheel-alignment",
+      "context": "year-guardian-advanced-waterwheel-alignment",
       "contextText": "遗迹中的两组水轮分别每18分钟和24分钟转回起始刻度一次。校准开始时两组刻度重合，工程师需要确定下一次刻度再次重合的时刻，并记录两组各自转回起始刻度的次数。",
       "prompt": "哪份校准记录正确？",
       "answer": {
@@ -14288,7 +14288,7 @@
       "objectiveId": "ma5-u12-kp08",
       "subject": "math",
       "phase": "transfer",
-      "context": "final-transfer-reservoir-choice",
+      "context": "year-guardian-advanced-reservoir-choice",
       "contextText": "两座容量相同的应急水池，甲池当前有5/8，乙池当前有2/3。救援队要选择当前储水更多的一座作为优先供水池。",
       "prompt": "哪座水池当前储水更多？",
       "choices": [
@@ -14354,7 +14354,7 @@
       "objectiveId": "ma5-u12-kp09",
       "subject": "math",
       "phase": "transfer",
-      "context": "final-transfer-emergency-rations",
+      "context": "year-guardian-advanced-emergency-rations",
       "contextText": "星辰远征队有0.75千克应急营养粉，每份需要0.125千克。补给官必须确认可以分成多少份完整补给，并避免把不足一份的余量算成完整份数。",
       "prompt": "把总量和每份用量都化成最简分数后，可以分成多少份完整补给？",
       "choices": [
@@ -16694,10 +16694,6 @@
         {
           "id": "c",
           "label": "第三天，强度为9"
-        },
-        {
-          "id": "d",
-          "label": "第四天，强度为7"
         }
       ]
     },
@@ -17155,7 +17151,7 @@
       "objectiveId": "zh5-u8-kp04",
       "subject": "chinese",
       "phase": "apply",
-      "context": "ch5-guardian-basic-zh5-u8-kp04",
+      "context": "signal-sentinel-basic-zh5-u8-kp04",
       "contextText": "【信号中继站守卫者试炼】\n读书会推荐一本书，哪种顺序清楚？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：读书会推荐一本书，哪种顺序清楚？",
       "choices": [
@@ -17189,7 +17185,7 @@
       "objectiveId": "zh5-u8-kp04",
       "subject": "chinese",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-zh5-u8-kp04",
+      "context": "signal-sentinel-advanced-zh5-u8-kp04",
       "contextText": "【信号中继站守卫者试炼】\n向喜欢科学的同学推荐自然观察书，重点介绍什么？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：向喜欢科学的同学推荐自然观察书，重点介绍什么？",
       "choices": [
@@ -17223,7 +17219,7 @@
       "objectiveId": "ma5-u3-kp01",
       "subject": "math",
       "phase": "apply",
-      "context": "ch5-guardian-basic-ma5-u3-kp01",
+      "context": "signal-sentinel-basic-ma5-u3-kp01",
       "contextText": "【信号中继站守卫者试炼】\n一根绳长9.6米，平均分成4段，每段多长？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：一根绳长9.6米，平均分成4段，每段多长？",
       "choices": [
@@ -17257,7 +17253,7 @@
       "objectiveId": "ma5-u3-kp01",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-ma5-u3-kp01",
+      "context": "signal-sentinel-advanced-ma5-u3-kp01",
       "contextText": "【信号中继站守卫者试炼】\n6.3升果汁平均分给3个小组，每组多少升？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：6.3升果汁平均分给3个小组，每组多少升？",
       "choices": [
@@ -17291,7 +17287,7 @@
       "objectiveId": "ma5-u3-kp02",
       "subject": "math",
       "phase": "apply",
-      "context": "ch5-guardian-basic-ma5-u3-kp02",
+      "context": "signal-sentinel-basic-ma5-u3-kp02",
       "contextText": "【信号中继站守卫者试炼】\n一卷彩带4.2米，每段0.7米，可以剪几段？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：一卷彩带4.2米，每段0.7米，可以剪几段？",
       "choices": [
@@ -17325,7 +17321,7 @@
       "objectiveId": "ma5-u3-kp02",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-ma5-u3-kp02",
+      "context": "signal-sentinel-advanced-ma5-u3-kp02",
       "contextText": "【信号中继站守卫者试炼】\n每桶油漆可涂0.8平方米，现有6.4平方米需要多少桶？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：每桶油漆可涂0.8平方米，现有6.4平方米需要多少桶？",
       "choices": [
@@ -17359,7 +17355,7 @@
       "objectiveId": "ma5-u3-kp03",
       "subject": "math",
       "phase": "apply",
-      "context": "ch5-guardian-basic-ma5-u3-kp03",
+      "context": "signal-sentinel-basic-ma5-u3-kp03",
       "contextText": "【信号中继站守卫者试炼】\n3千克水果共10元，平均每千克约多少元（保留一位小数）？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：3千克水果共10元，平均每千克约多少元（保留一位小数）？",
       "choices": [
@@ -17393,7 +17389,7 @@
       "objectiveId": "ma5-u3-kp03",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-ma5-u3-kp03",
+      "context": "signal-sentinel-advanced-ma5-u3-kp03",
       "contextText": "【信号中继站守卫者试炼】\n一块木板长7米，平均切成6段，每段约多少米（保留两位小数）？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：一块木板长7米，平均切成6段，每段约多少米（保留两位小数）？",
       "choices": [
@@ -17427,7 +17423,7 @@
       "objectiveId": "ma5-u3-kp04",
       "subject": "math",
       "phase": "apply",
-      "context": "ch5-guardian-basic-ma5-u3-kp04",
+      "context": "signal-sentinel-basic-ma5-u3-kp04",
       "contextText": "【信号中继站守卫者试炼】\n下面哪个是循环小数？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：下面哪个是循环小数？",
       "choices": [
@@ -17461,7 +17457,7 @@
       "objectiveId": "ma5-u3-kp04",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-ma5-u3-kp04",
+      "context": "signal-sentinel-advanced-ma5-u3-kp04",
       "contextText": "【信号中继站守卫者试炼】\n把2÷11写成小数，商会出现重复数字。应怎样描述？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：把2÷11写成小数，商会出现重复数字。应怎样描述？",
       "choices": [
@@ -17495,7 +17491,7 @@
       "objectiveId": "ma5-u3-kp05",
       "subject": "math",
       "phase": "apply",
-      "context": "ch5-guardian-basic-ma5-u3-kp05",
+      "context": "signal-sentinel-basic-ma5-u3-kp05",
       "contextText": "【信号中继站守卫者试炼】\n计算1÷11、2÷11、3÷11，怎样记录发现？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：计算1÷11、2÷11、3÷11，怎样记录发现？",
       "choices": [
@@ -17529,7 +17525,7 @@
       "objectiveId": "ma5-u3-kp05",
       "subject": "math",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-ma5-u3-kp05",
+      "context": "signal-sentinel-advanced-ma5-u3-kp05",
       "contextText": "【信号中继站守卫者试炼】\n计算器发现4÷9=0.444…，5÷9=0.555…。怎样解释规律？\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：计算器发现4÷9=0.444…，5÷9=0.555…。怎样解释规律？",
       "choices": [
@@ -17563,7 +17559,7 @@
       "objectiveId": "en5-expression",
       "subject": "english",
       "phase": "apply",
-      "context": "ch5-guardian-basic-en5-expression",
+      "context": "signal-sentinel-basic-en5-expression",
       "contextText": "【信号中继站守卫者试炼】\n你介绍明天的计划。\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者要求你应用本章方法：哪句话表达“明天我将去森林”？",
       "choices": [
@@ -17597,7 +17593,7 @@
       "objectiveId": "en5-expression",
       "subject": "english",
       "phase": "transfer",
-      "context": "ch5-guardian-advanced-en5-expression",
+      "context": "signal-sentinel-advanced-en5-expression",
       "contextText": "【信号中继站守卫者试炼】\n你介绍自己喜欢的地方。\n这是一份独立评估记录，请根据当前材料作答。",
       "prompt": "守卫者改变了条件，请独立迁移方法：哪句话表达“我喜欢图书馆，因为那里很安静”？",
       "choices": [
@@ -18304,7 +18300,7 @@
       "assessmentDifficulty": "basic",
       "context": "storm-rescue-basic-water-offer-v2",
       "contextText": "A helper asks: “Would you like some water?”",
-      "prompt": "Choose the most natural reply.",
+      "prompt": "What is a polite way to accept the helper's offer?",
       "choices": [
         {
           "id": "a",
@@ -20004,7 +20000,7 @@
       "assessmentDifficulty": "basic",
       "context": "city-colossus-basic-zh5-u5-kp03-variant-2",
       "contextText": "检测记录显示：喷泉最高约有5米，水池直径约8米。",
-      "prompt": "哪种表达最准确？",
+      "prompt": "面对这份喷泉测量记录，哪句话既准确又不过度夸大？",
       "choices": [
         {
           "id": "a",
@@ -23388,17 +23384,17 @@
         },
         {
           "id": "b",
-          "label": "记录方块的颜色数量"
+          "label": "从上方拍摄的俯视图"
         },
         {
           "id": "c",
-          "label": "从上方拍摄的俯视图"
+          "label": "记录方块的颜色数量"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "正面和左面告诉你高度轮廓，上面视图告诉你底层占位。",
@@ -23452,11 +23448,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "前左2层、前右1层、后右1层"
+          "label": "前左1层、前右2层、后右1层"
         },
         {
           "id": "b",
-          "label": "前左1层、前右2层、后右1层"
+          "label": "前左2层、前右1层、后右1层"
         },
         {
           "id": "c",
@@ -23466,7 +23462,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "先读上面视图确定底面位置，再用正面高度决定每列叠几层。",
@@ -23520,21 +23516,21 @@
       "choices": [
         {
           "id": "a",
-          "label": "从上方观察并记录每格占位"
-        },
-        {
-          "id": "b",
           "label": "只记录总方块数量"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "重新绘制相同的正面视图"
+        },
+        {
+          "id": "c",
+          "label": "从上方观察并记录每格占位"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "相同的侧面轮廓不一定意味着内部摆法相同。",
@@ -23550,7 +23546,7 @@
       "phase": "apply",
       "context": "archive-sentinel-basic-v2-ma5-u10-kp01",
       "contextText": "【数字门锁·熟悉应用】维修队收到24块相同的石板，要把它们排成完整矩形，每行数量相同，不能留空。",
-      "prompt": "可以选择多少种不同的行数？请按从少到多列出。",
+      "prompt": "根据这次木料排布图，工匠最多可以采用多少种不同的行数？请按从少到多列出。",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23572,7 +23568,7 @@
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp01",
       "contextText": "【古籍修复室·排版校验】修复员要把20张相同大小的符文卡排成完整矩形，每行和每列都必须放满。",
-      "prompt": "哪份排版审核记录正确？",
+      "prompt": "审核员应依据哪份排布清单确认方案可行？",
       "answer": {
         "kind": "choice",
         "accepted": [
@@ -23641,25 +23637,25 @@
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp02",
       "contextText": "【远征补给室·双重门禁】补给箱编号必须同时满足能被2整除和能被5整除两条规则。候选编号为472。",
-      "prompt": "检查员应该如何判定编号472能否通过双重门禁？",
+      "prompt": "对编号472逐条应用两条门禁规则，哪项审核结论正确？",
       "choices": [
         {
           "id": "a",
-          "label": "不能：末位是2，能被2整除但不能被5整除"
-        },
-        {
-          "id": "b",
           "label": "能：只要末位是偶数就能同时被2和5整除"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "能：各位数字和是13"
+        },
+        {
+          "id": "c",
+          "label": "不能：末位是2，能被2整除但不能被5整除"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "分别检查2和5的整除规则，再看同一个末位能否同时满足。",
@@ -23711,15 +23707,15 @@
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp03",
       "contextText": "【观测站·校验码审核】观测站只接收能被3整除的校验码。新码352的数位和记录为10，值班员必须用数位特征快速判断。",
-      "prompt": "哪份校验码审核结论正确？",
+      "prompt": "依据校验码的整除条件，哪份结论可以通过复核？",
       "choices": [
         {
           "id": "a",
-          "label": "拒绝：3+5+2=10，10不能被3整除"
+          "label": "批准：只看个位数字即可判断能否被3整除"
         },
         {
           "id": "b",
-          "label": "批准：只看个位数字即可判断能否被3整除"
+          "label": "拒绝：3+5+2=10，10不能被3整除"
         },
         {
           "id": "c",
@@ -23729,7 +23725,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
@@ -23754,17 +23750,17 @@
         },
         {
           "id": "b",
-          "label": "不可以，因为能分成3组，每组17枚"
+          "label": "可以，因为它只有1和自身两个因数"
         },
         {
           "id": "c",
-          "label": "可以，因为它只有1和自身两个因数"
+          "label": "不可以，因为能分成3组，每组17枚"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "如果能平均分成3组，说明3也是它的正因数。",
@@ -23781,15 +23777,15 @@
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp04",
       "contextText": "【探险队·质数编号筛选】探险队要挑选一个只有两种正因数的密钥编号。候选编号41是奇数，但奇数本身不能证明它是质数。",
-      "prompt": "哪项审核结论真正证明41符合质数密钥要求？",
+      "prompt": "判断41是否满足质数密钥要求，哪项论证完整且正确？",
       "choices": [
         {
           "id": "a",
-          "label": "它是质数，因为它是奇数"
+          "label": "它只有1和41两个正因数，因此是质数"
         },
         {
           "id": "b",
-          "label": "它只有1和41两个正因数，因此是质数"
+          "label": "它是质数，因为它是奇数"
         },
         {
           "id": "c",
@@ -23799,7 +23795,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "质数必须恰好有两个正因数；不能只凭奇数或偶数作结论。",
@@ -23816,7 +23812,7 @@
       "phase": "apply",
       "context": "archive-sentinel-basic-v2-ma5-u10-kp05",
       "contextText": "【物资登记·熟悉应用】第一队登记了9枚红色徽章，第二队登记了13枚蓝色徽章。",
-      "prompt": "两队把徽章合并登记后，总数一定是奇数还是偶数？",
+      "prompt": "把两队徽章数量合并登记后，结果应归为奇数还是偶数？",
       "choices": [
         {
           "id": "a",
@@ -23855,21 +23851,21 @@
       "choices": [
         {
           "id": "a",
-          "label": "奇数"
-        },
-        {
-          "id": "b",
           "label": "偶数"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "无法确定"
+        },
+        {
+          "id": "c",
+          "label": "奇数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "用几个奇数和偶数举例，观察个位变化。",
@@ -24213,15 +24209,15 @@
       "phase": "apply",
       "context": "workshop-core-basic-v2-ma5-u11-kp01",
       "contextText": "【地下立体工坊·熟悉应用】工匠要给一个长方体模型的每个面贴标签、每条棱装护条、每个顶点装护帽。",
-      "prompt": "采购清单应准备多少张面标签、多少条护条和多少个护帽？",
+      "prompt": "按这批包装组件的尺寸，采购清单应列出多少面标签、护条和护帽？",
       "choices": [
         {
           "id": "a",
-          "label": "8张标签、12条护条、6个护帽"
+          "label": "6张标签、12条护条、8个护帽"
         },
         {
           "id": "b",
-          "label": "6张标签、12条护条、8个护帽"
+          "label": "8张标签、12条护条、6个护帽"
         },
         {
           "id": "c",
@@ -24231,7 +24227,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "想象一个长方体盒子：面是平整的表面，棱是面与面相交的边，顶点是棱相交的位置。",
@@ -24252,11 +24248,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "8个连接件、12条金属条"
+          "label": "12个连接件、8条金属条"
         },
         {
           "id": "b",
-          "label": "12个连接件、8条金属条"
+          "label": "8个连接件、12条金属条"
         },
         {
           "id": "c",
@@ -24266,7 +24262,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
@@ -24303,11 +24299,11 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp02",
       "contextText": "【纸艺工坊·包装核算】工坊要给一个长6厘米、宽2厘米、高1厘米的封闭长方体礼盒贴满六个外表面，接缝不计。",
-      "prompt": "哪份包装预算计算正确？",
+      "prompt": "比较三份包装预算，哪份同时正确计入材料数量和单价？",
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "列出长×宽、长×高、宽×高三种面积，再考虑每种都有相对的另一面。",
@@ -24319,15 +24315,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "40平方厘米：三种不同面的面积相加后乘2"
-        },
-        {
-          "id": "b",
           "label": "20平方厘米：只计算三种不同面的各一个"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "12立方厘米：把长、宽、高相乘"
+        },
+        {
+          "id": "c",
+          "label": "40平方厘米：三种不同面的面积相加后乘2"
         }
       ]
     },
@@ -24359,7 +24355,7 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp03",
       "contextText": "【机器人仓库·货架填充】仓库要用棱长1厘米的小正方体模块填满长3格、宽3格、高2格的货架，不能留空也不能重叠。",
-      "prompt": "哪份货架填充计划正确？",
+      "prompt": "考虑货架每层的容量限制，哪项填充方案完全符合条件？",
       "answer": {
         "kind": "choice",
         "accepted": [
@@ -24415,11 +24411,11 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp04",
       "contextText": "【营地水站·容量换算】储水箱内部长6分米、宽2分米、高2分米。水站按1立方分米等于1升登记储水量。",
-      "prompt": "哪份容量验收记录正确？",
+      "prompt": "根据容器的实际尺寸和标注单位，哪份容量验收记录正确？",
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先求箱内体积，再利用1立方分米等于1升换算。",
@@ -24431,11 +24427,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "24升：6×2×2=24立方分米，且1立方分米=1升"
+          "label": "10升：把长、宽、高相加"
         },
         {
           "id": "b",
-          "label": "10升：把长、宽、高相加"
+          "label": "24升：6×2×2=24立方分米，且1立方分米=1升"
         },
         {
           "id": "c",
@@ -24450,7 +24446,7 @@
       "phase": "apply",
       "context": "workshop-core-basic-v2-ma5-u11-kp05",
       "contextText": "【地下立体工坊·熟悉应用】测量员记录一个储物容器的容积为2.4立方分米，设备登记表统一使用立方厘米。",
-      "prompt": "登记表应填写多少立方厘米？",
+      "prompt": "按测量仪显示的长、宽、高，登记表应填写多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -24471,11 +24467,11 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp05",
       "contextText": "【实验室·刻度校准】校准器显示一个容器体积为1.5立方分米，但仪器说明要求统一用立方厘米记录。",
-      "prompt": "哪份单位换算记录正确？",
+      "prompt": "把读数换算为统一单位后，哪份记录可以通过复核？",
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "1分米=10厘米，但立方单位进率是10×10×10。",
@@ -24487,15 +24483,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "1500立方厘米：1.5×1000"
-        },
-        {
-          "id": "b",
           "label": "150立方厘米：1.5×100"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "15立方厘米：1.5×10"
+        },
+        {
+          "id": "c",
+          "label": "1500立方厘米：1.5×1000"
         }
       ]
     },
@@ -24548,17 +24544,17 @@
         },
         {
           "id": "b",
-          "label": "85升"
+          "label": "0.85升"
         },
         {
           "id": "c",
-          "label": "0.85升"
+          "label": "85升"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
       "hint": "体积描述物体占空间的大小，容积描述容器内部可容纳物体的空间。",
@@ -24595,11 +24591,11 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp07",
       "contextText": "【矿物鉴定室·排水实验】量筒原有250毫升水。将一块完全浸没且不吸水的矿石放入后，刻度升到310毫升。",
-      "prompt": "哪份矿石体积测量记录正确？",
+      "prompt": "根据水位变化和物体浸入前后的读数，哪份体积测量记录正确？",
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "物体排开的水量等于物体体积；1毫升=1立方厘米。",
@@ -24611,15 +24607,15 @@
       "choices": [
         {
           "id": "a",
-          "label": "60立方厘米：310−250=60毫升，且1毫升=1立方厘米"
-        },
-        {
-          "id": "b",
           "label": "310立方厘米：直接把浸入后的读数当作矿石体积"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "250立方厘米：把实验前的水量当作矿石体积"
+        },
+        {
+          "id": "c",
+          "label": "60立方厘米：310−250=60毫升，且1毫升=1立方厘米"
         }
       ]
     },
@@ -24651,7 +24647,7 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp08",
       "contextText": "【建筑模型室·立方体装箱】模型师要用棱长1厘米的小立方体，拼成棱长4厘米的实心大立方体，内部也必须填满。",
-      "prompt": "哪份立方晶格复制计划正确？",
+      "prompt": "复制立方晶格时，哪份方案同时满足行、列和层数的要求？",
       "answer": {
         "kind": "choice",
         "accepted": [
@@ -24707,11 +24703,11 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp01",
       "contextText": "【救援物资站·按比例分配】仓库有28枚能量徽章，必须按计划把总数的3/4交给前线小队，剩余部分留作备用。",
-      "prompt": "哪份前线配额计算正确？",
+      "prompt": "按前线各小队的实际需求，哪份物资配额计算正确？",
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "先把28平均分成4份，再取其中3份。",
@@ -24723,11 +24719,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "21枚：28÷4×3，先平均分成4份再取3份"
+          "label": "7枚：只计算28÷4的一份"
         },
         {
           "id": "b",
-          "label": "7枚：只计算28÷4的一份"
+          "label": "21枚：28÷4×3，先平均分成4份再取3份"
         },
         {
           "id": "c",
@@ -24776,15 +24772,15 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp02",
       "contextText": "【远征食堂·份额记录】9个大小相同的能量饼要平均分给12名队员，每名队员得到的份额用“饼”为单位记录。",
-      "prompt": "哪份补给分配记录正确？",
+      "prompt": "哪份补给记录既满足分配比例，也没有超出库存？",
       "choices": [
         {
           "id": "a",
-          "label": "21/12个：把人数放在分子"
+          "label": "9/12个：9个整体平均分成12份，每份是9/12"
         },
         {
           "id": "b",
-          "label": "9/12个：9个整体平均分成12份，每份是9/12"
+          "label": "21/12个：把人数放在分子"
         },
         {
           "id": "c",
@@ -24794,7 +24790,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "9个整体平均分成12份，每人得到其中1份。",
@@ -24815,11 +24811,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "真分数，表示不足一个整体"
+          "label": "假分数，表示超过或等于一个整体"
         },
         {
           "id": "b",
-          "label": "假分数，表示超过或等于一个整体"
+          "label": "真分数，表示不足一个整体"
         },
         {
           "id": "c",
@@ -24829,7 +24825,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "已完成部分少于全部时，分子小于分母。",
@@ -24846,25 +24842,25 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp03",
       "contextText": "【地图测绘室·比例合法性】地图上的一段路线标记为全程的5/8。审核员需要判断这个比例是否小于完整全程。",
-      "prompt": "哪项判断准确描述了5/8？",
+      "prompt": "把5/8换成同分母形式后，哪项判断准确？",
       "choices": [
         {
           "id": "a",
-          "label": "真分数：分子小于分母，表示不足一个整体"
-        },
-        {
-          "id": "b",
           "label": "假分数：因为分母比分子大"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "整数：因为分子是5"
+        },
+        {
+          "id": "c",
+          "label": "真分数：分子小于分母，表示不足一个整体"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "分子小于分母是真分数，表示不足一个整体。",
@@ -24902,7 +24898,7 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp04",
       "contextText": "【信号旗编码·等值改写】信号旗有效区域占整面旗的4/7。设计师要把分母改写成35，以便与其他图案统一比较。",
-      "prompt": "哪份等值编码改写正确？",
+      "prompt": "对照编码表，哪份等值分数改写没有改变原值？",
       "answer": {
         "kind": "choice",
         "accepted": [
@@ -24958,11 +24954,11 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp05",
       "contextText": "【地砖铺设·最大规格】工坊有16块红砖和24块蓝砖，要把两种砖分别分成数量相同且尽可能大的若干组，每组只放一种颜色，每组数量必须相同。",
-      "prompt": "哪份分箱方案满足数量相同且每箱尽可能多？",
+      "prompt": "哪份分箱计划能保证各箱数量相同，并让每箱尽可能多？",
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "组内数量必须同时整除16和24，并且尽可能大。",
@@ -24974,11 +24970,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "每箱8个：8同时整除16和24，且是最大的共同因数"
+          "label": "每箱4个：虽然能整除两种数量，但不是最大值"
         },
         {
           "id": "b",
-          "label": "每箱4个：虽然能整除两种数量，但不是最大值"
+          "label": "每箱8个：8同时整除16和24，且是最大的共同因数"
         },
         {
           "id": "c",
@@ -24997,21 +24993,21 @@
       "choices": [
         {
           "id": "a",
-          "label": "3/5"
-        },
-        {
-          "id": "b",
           "label": "6/10"
         },
         {
-          "id": "c",
+          "id": "b",
           "label": "9/15"
+        },
+        {
+          "id": "c",
+          "label": "3/5"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "找分子和分母的最大公因数，再同时除以它。",
@@ -25027,15 +25023,15 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp06",
       "contextText": "【路线图复核·比例约简】旧地图把一段路线记为21/28。新地图要求使用最简分数，且不能改变实际路线比例。",
-      "prompt": "哪份航图约分结果正确且已经是最简分数？",
+      "prompt": "核对航图中的分数，哪份约分结果正确且已经最简？",
       "choices": [
         {
           "id": "a",
-          "label": "7/14：仍然可以继续约分"
+          "label": "3/4：21和28同时除以最大公因数7"
         },
         {
           "id": "b",
-          "label": "3/4：21和28同时除以最大公因数7"
+          "label": "7/14：仍然可以继续约分"
         },
         {
           "id": "c",
@@ -25045,7 +25041,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "21和28的最大公因数是7，分子分母要同时除以7。",
@@ -25087,7 +25083,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "联合检查要找两个周期的最小公倍数，再计算各自经过的周期数。",
@@ -25098,11 +25094,11 @@
       "choices": [
         {
           "id": "a",
-          "label": "24天；第一组3轮、第二组2轮"
+          "label": "20天；第一组2轮、第二组1轮"
         },
         {
           "id": "b",
-          "label": "20天；第一组2轮、第二组1轮"
+          "label": "24天；第一组3轮、第二组2轮"
         },
         {
           "id": "c",
@@ -25227,17 +25223,17 @@
         },
         {
           "id": "b",
-          "label": "5包"
+          "label": "6包"
         },
         {
           "id": "c",
-          "label": "6包"
+          "label": "5包"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "把0.625和0.125分别化成分数，再用总量除以每包用量。",
