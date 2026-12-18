@@ -31,6 +31,15 @@ describe("chapter Boss assessment", () => {
     const abandoned = abandonBoss(first);
     const second = startBoss(abandoned, boss.id, CH1_QUESTS);
     expect(second.bossAttemptCount).toBe(2);
+    expect(second.bossAttemptCounts?.[boss.id]).toBe(2);
+
+    const nextChapterQuests = getCampaignQuestsForChapter("ch2").map((quest) => quest.id);
+    const third = startBoss(abandonBoss(second), "ch2-forest-warden", nextChapterQuests);
+    expect(third.bossAttemptCount).toBe(3);
+    expect(third.bossAttemptCounts).toMatchObject({
+      "ch1-bridge-guardian": 2,
+      "ch2-forest-warden": 1,
+    });
   });
 
   it("does not expose a Chapter 1 Boss until every mainline lesson is complete", () => {
