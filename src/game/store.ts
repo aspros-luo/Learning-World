@@ -149,7 +149,7 @@ export const useGame = create<GameState>()(
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
         if (!profile || profile.campaignProgress.activeQuestId) return;
         if (!isWithinChapterBossArenaReach(get().pos, profile.campaignProgress.activeChapterId)) return;
-        profileState.startBoss(bossId);
+        profileState.startBoss(bossId, profile.id);
         const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
         if (updated?.battleProgress.activeBossId === bossId) set({ learningOpen: true });
       },
