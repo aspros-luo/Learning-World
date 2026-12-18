@@ -3,7 +3,7 @@ import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import starterPack from "./grade-5-starter.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "./boss-assessment";
-import { BOSS_CATALOG } from "../battle/system";
+import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
 import type { Exercise } from "./types";
 
 const chapter1 = campaign.chapters.find((chapter) => chapter.id === "ch1")!;
@@ -17,11 +17,28 @@ const assessmentExercises = bossPack.exercises as unknown as Exercise[];
 const interleavedOrder = ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context"];
 
 describe("Boss assessment selection", () => {
-  it("uses the dedicated pool only when it covers the entire chapter scope", () => {
-    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const };
-    expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, assessmentExercises).usesDedicatedPool).toBe(true);
+  it("fails closed when any objective is missing from the dedicated assessment pool", () => {
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch1-boss" };
+    const complete = resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, assessmentExercises);
+    expect(complete.usesDedicatedPool).toBe(true);
+    expect(complete.missingObjectiveIds).toEqual([]);
+
     const incompletePool = assessmentExercises.filter((exercise) => exercise.objectiveId !== chapter1Objectives[0]);
-    expect(resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, incompletePool).usesDedicatedPool).toBe(false);
+    const incomplete = resolveBossAssessmentPool(config, chapter1Objectives, courseExercises, incompletePool);
+    expect(incomplete.usesDedicatedPool).toBe(true);
+    expect(incomplete.exercises).toEqual([]);
+    expect(incomplete.missingObjectiveIds).toContain(chapter1Objectives[0]);
+    expect(getNextBossAssessmentExercise(config, chapter1Objectives, [], courseExercises, incompletePool)).toBeUndefined();
+  });
+
+  it("provides complete dedicated assessment coverage for every configured Boss", () => {
+    for (const boss of BOSS_CATALOG) {
+      const objectiveIds = getBossObjectiveIds(boss.id);
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, courseExercises, assessmentExercises);
+      expect(pool.usesDedicatedPool, boss.id).toBe(true);
+      expect(pool.missingObjectiveIds, boss.id).toEqual([]);
+      expect(pool.exercises.length, boss.id).toBeGreaterThan(0);
+    }
   });
 
   it("advances through the declared interleaved objective order for each difficulty", () => {
