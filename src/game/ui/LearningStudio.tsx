@@ -323,6 +323,29 @@ export function LearningStudio() {
   const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
   const recordIncorrectBattleAnswer = useProfiles((s) => s.recordIncorrectBattleAnswer);
   const useBattleSkill = useProfiles((s) => s.useBattleSkill);
+  useEffect(() => {
+    const reconcileBossRewards = () => {
+      if (!useGame.persist.hasHydrated() || !useProfiles.persist.hasHydrated()) return;
+      const learners = useProfiles.getState().profiles;
+      for (const learner of learners) {
+        for (const bossId of learner.battleProgress.defeatedBossIds) {
+          if (learner.battleProgress.claimedRewardBossIds.includes(bossId)) continue;
+          const boss = getBoss(bossId);
+          if (!boss) continue;
+          useGame.getState().claimBossReward(learner.id, boss.id, boss.rewardXp, boss.rewardCoins);
+          useProfiles.getState().acknowledgeBossReward(learner.id, boss.id);
+        }
+      }
+    };
+    reconcileBossRewards();
+    const stopProfilesHydration = useProfiles.persist.onFinishHydration(reconcileBossRewards);
+    const stopGameHydration = useGame.persist.onFinishHydration(reconcileBossRewards);
+    return () => {
+      stopProfilesHydration();
+      stopGameHydration();
+    };
+  }, [profiles]);
+
   const profile = profiles.find((p) => p.id === activeId) ?? profiles[0];
   const campaignProgress = profile?.campaignProgress ?? initialCampaignProgress;
   const campaignQuests = getCampaignQuestsForChapter(campaignProgress.activeChapterId);
@@ -526,8 +549,8 @@ export function LearningStudio() {
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
           isOpenResponse
-            ? "🎉 守护者已被击败！这道开放表达已提交并计入剧情挑战（非自动评分）；系统没有自动评判全文质量，知识掌握仍单独记录。"
-            : "🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。",
+            ? "🎉 守护者已被击败！开放表达已计入剧情挑战（非自动评分），知识掌握仍单独记录。奖励 +" + (activeBoss?.rewardXp ?? 0) + " XP、+" + (activeBoss?.rewardCoins ?? 0) + " 金币。"
+            : "🎉 " + (activeBoss?.title ?? "守护者") + "被击败！连击 " + hit.combo + "，本次造成 " + hit.damage + " 点伤害。奖励 +" + (activeBoss?.rewardXp ?? 0) + " XP、+" + (activeBoss?.rewardCoins ?? 0) + " 金币。",
         );
         else if (hit) setBattleFeedback(
           isOpenResponse
@@ -749,6 +772,7 @@ export function LearningStudio() {
                                 : "✨ " + skill.title + "造成 " + result.damage + " 点伤害！");
                               const latest = useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress;
                               if (latest && !latest.activeBossId && latest.defeatedBossIds.includes(activeBoss.id)) {
+                                setBattleFeedback("🎉 击败守护者！奖励 +" + activeBoss.rewardXp + " XP、+" + activeBoss.rewardCoins + " 金币。");
                                 setCompletedQuestTitle("击败守护者！战斗胜利");
                               }
                             }}
