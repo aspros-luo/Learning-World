@@ -116,7 +116,7 @@ describe("learner profile progress", () => {
       }],
       activeProfileId: baseProfile.id,
     });
-    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().startBoss("ch1-bridge-guardian", baseProfile.id);
     const ownerId = baseProfile.id;
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
@@ -173,7 +173,7 @@ describe("learner profile progress", () => {
 
   it("persists the active Boss question deadline in the learner profile", () => {
     useProfiles.setState({ profiles: [{ ...baseProfile, campaignProgress: { ...initialCampaignProgress, completedQuestIds: CH1_QUEST_IDS } }], activeProfileId: baseProfile.id });
-    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().startBoss("ch1-bridge-guardian", baseProfile.id);
     const deadline = Date.now() + 12_000;
     useProfiles.getState().setBattleQuestionTimer("question-1", deadline, baseProfile.id);
     expect(useProfiles.getState().profiles[0]?.battleProgress).toMatchObject({
@@ -466,7 +466,7 @@ describe("learner profile progress", () => {
         campaignProgress: { ...profile.campaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
       })),
     }));
-    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().startBoss("ch1-bridge-guardian", baseProfile.id);
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
     for (const [id, subject] of [
       ["ma5-u2-kp01", "math"], ["ma5-u2-kp05", "math"], ["zh5-u1-kp01", "chinese"],
@@ -485,14 +485,14 @@ describe("learner profile progress", () => {
       })),
     }));
     const recordBefore = useProfiles.getState().profiles[0]!.record;
-    useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
+    useProfiles.getState().startBoss("ch1-storm-guardian-advanced", baseProfile.id);
     useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", baseProfile.id, "transfer");
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-storm-guardian-advanced");
     useProfiles.getState().abandonBoss(baseProfile.id);
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
     expect(useProfiles.getState().profiles[0]?.battleProgress.defeatedBossIds).toEqual([]);
     expect(useProfiles.getState().profiles[0]?.record).toEqual(recordBefore);
-    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().startBoss("ch1-bridge-guardian", baseProfile.id);
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
   });
 
@@ -520,7 +520,7 @@ describe("learner profile progress", () => {
         },
       })),
     }));
-    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    useProfiles.getState().startBoss("ch1-bridge-guardian", baseProfile.id);
     useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", baseProfile.id, "apply");
     const firstProgress = useProfiles.getState().profiles[0]!.battleProgress;
     expect(firstProgress.activeBossId).toBe("ch1-bridge-guardian");
