@@ -44,6 +44,13 @@ describe("village campaign flow", () => {
     });
   });
 
+  it("moves finite but out-of-world saved coordinates back to a safe spawn", () => {
+    const migrated = migrateGameSave({
+      pos: { x: 999, z: -999, rot: 0 },
+    }, 3);
+    expect(migrated.pos).toEqual({ x: SPAWN.x, z: SPAWN.z, rot: 0 });
+  });
+
   it("migrates the old device save into the active learner's bridge tutorial state", () => {
     const migrated = migrateGameSave({
       stage: "solved",
