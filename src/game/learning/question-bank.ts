@@ -66,7 +66,7 @@ export function createQuestionBankHistory(
   const recentTemplates = limit <= 0 ? [] : attempts.slice(-Math.floor(limit)).reverse();
   return {
     // Never repeat an exact question while an unseen alternative exists, even across chapters.
-    recentExerciseIds: [...new Set(attempts.map((attempt) => attempt.exerciseId))],
+    recentExerciseIds: [...new Set([...attempts].reverse().map((attempt) => attempt.exerciseId))],
     // Template-family recency is bounded so related variants can re-enter the pool later.
     recentTemplateIds: [...new Set(recentTemplates.flatMap((attempt) => attempt.templateId ? [attempt.templateId] : []))],
   };
