@@ -593,6 +593,13 @@ export function recordCorrectBattleAnswer(
 export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId): { progress: BattleProgress; damage: number; used: boolean } {
   const skill = BATTLE_SKILLS[skillId];
   if (!progress.activeBossId || progress.energy < skill.cost) return { progress, damage: 0, used: false };
+  const boss = getBoss(progress.activeBossId);
+  if (!boss || progress.bossHealth <= 0) return { progress, damage: 0, used: false };
+  const hasRequiredCoverage = progress.completedObjectiveIds.length >= boss.minimumUniqueObjectives
+    && boss.requiredSubjects.every((required) => progress.coveredSubjects.includes(required));
+  if (skillId !== "knowledgeShield" && progress.bossHealth <= skill.damage && !hasRequiredCoverage) {
+    return { progress, damage: 0, used: false };
+  }
   if (skillId === "knowledgeShield") {
     return {
       progress: {
@@ -605,11 +612,7 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
       used: true,
     };
   }
-  const boss = getBoss(progress.activeBossId);
-  if (!boss) return { progress, damage: 0, used: false };
   const rawHealth = Math.max(0, progress.bossHealth - skill.damage);
-  const hasRequiredCoverage = progress.completedObjectiveIds.length >= boss.minimumUniqueObjectives
-    && boss.requiredSubjects.every((required) => progress.coveredSubjects.includes(required));
   const defeated = rawHealth === 0 && hasRequiredCoverage;
   const bossHealth = rawHealth === 0 && !hasRequiredCoverage ? 1 : rawHealth;
   const activeBossId = progress.activeBossId;
