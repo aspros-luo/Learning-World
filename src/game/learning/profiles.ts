@@ -203,6 +203,15 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         && isQuestActivityComplete(activeQuest, normalizedProgress.questEvidence)
         ? completeQuest(normalizedProgress, activeQuest.id)
         : normalizedProgress;
+      const activeBoss = getBoss(battleProgress.activeBossId);
+      const battleConflictsWithCampaign = !!activeBoss && (
+        activeBoss.chapterId !== recoveredCampaignProgress.activeChapterId
+        || !!recoveredCampaignProgress.activeQuestId
+        || recoveredCampaignProgress.bossClearedChapterIds.includes(activeBoss.chapterId)
+      );
+      const recoveredBattleProgress = battleConflictsWithCampaign
+        ? abandonActiveBoss(battleProgress)
+        : battleProgress;
       const record = profile.record ?? emptyLearningRecord;
       const normalizedRecord: LearningRecord = {
         ...record,
@@ -222,7 +231,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         createdAt: Number.isFinite(profile.createdAt) ? profile.createdAt : 0,
         record: normalizedRecord,
         campaignProgress: recoveredCampaignProgress,
-        battleProgress,
+        battleProgress: recoveredBattleProgress,
         ...(tutorialProgress ? { tutorialProgress } : {}),
       };
     });
