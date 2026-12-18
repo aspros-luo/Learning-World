@@ -134,7 +134,7 @@ function normalizeBattleProgress(value: unknown, campaignProgress: CampaignProgr
   return {
     ...base,
     activeBossId: activeBoss.id,
-    bossHealth: Math.min(activeBoss.maxHealth, rawHealth),
+    bossHealth: Math.max(1, Math.min(activeBoss.maxHealth, Math.floor(rawHealth))),
     combo: safeCounter(saved.combo, 999),
     energy: safeCounter(saved.energy, 100),
     shieldCharges: safeCounter(saved.shieldCharges, 99),
