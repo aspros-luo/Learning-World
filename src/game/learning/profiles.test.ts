@@ -108,6 +108,40 @@ describe("learner profile progress", () => {
     });
   });
 
+  it("routes delayed battle commands to the learner who owns the encounter after switching profiles", () => {
+    useProfiles.setState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: { ...initialCampaignProgress, completedQuestIds: CH1_QUEST_IDS },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    const ownerId = baseProfile.id;
+    useProfiles.getState().addProfile("第二位学习者");
+    const secondId = useProfiles.getState().activeProfileId;
+    expect(secondId).not.toBe(ownerId);
+    const secondBefore = useProfiles.getState().profiles.find((item) => item.id === secondId)!.battleProgress;
+
+    useProfiles.getState().setBattleQuestionTimer("owned-question", 123456, ownerId);
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((item) => item.id === ownerId
+        ? { ...item, battleProgress: { ...item.battleProgress, energy: 30 } }
+        : item),
+    }));
+    const skill = useProfiles.getState().useBattleSkill("knowledgeShield", ownerId);
+    expect(skill.used).toBe(true);
+    const owner = useProfiles.getState().profiles.find((item) => item.id === ownerId)!;
+    const second = useProfiles.getState().profiles.find((item) => item.id === secondId)!;
+    expect(owner.battleProgress).toMatchObject({
+      activeBossId: "ch1-bridge-guardian",
+      battleQuestionId: "owned-question",
+      battleQuestionDeadlineAt: 123456,
+      shieldCharges: 1,
+    });
+    expect(second.battleProgress).toEqual(secondBefore);
+  });
+
   it("persists the active Boss question deadline in the learner profile", () => {
     useProfiles.setState({ profiles: [{ ...baseProfile, campaignProgress: { ...initialCampaignProgress, completedQuestIds: CH1_QUEST_IDS } }], activeProfileId: baseProfile.id });
     useProfiles.getState().startBoss("ch1-bridge-guardian");
