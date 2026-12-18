@@ -394,10 +394,10 @@ describe("learner profile progress", () => {
   });
 
   it("rejects a restored Boss from another chapter and a Boss already marked defeated", () => {
-    const makeState = (activeBossId: string, defeatedBossIds: string[]) => migrateProfileState({
+    const makeState = (activeBossId: string, defeatedBossIds: string[], bossClearedChapterIds: string[] = []) => migrateProfileState({
       profiles: [{
         ...baseProfile,
-        campaignProgress: { ...initialCampaignProgress, activeChapterId: "ch2", completedQuestIds: [...CH1_QUEST_IDS, ...getCampaignQuestsForChapter("ch2").map((quest) => quest.id)] },
+        campaignProgress: { ...initialCampaignProgress, activeChapterId: "ch2", completedQuestIds: [...CH1_QUEST_IDS, ...getCampaignQuestsForChapter("ch2").map((quest) => quest.id)], bossClearedChapterIds },
         battleProgress: {
           ...initialBattleProgress,
           activeBossId,
@@ -411,6 +411,23 @@ describe("learner profile progress", () => {
 
     expect(makeState("ch1-bridge-guardian", []).activeBossId).toBeNull();
     expect(makeState("ch2-forest-warden", ["ch2-forest-warden"]).activeBossId).toBeNull();
+    expect(makeState("ch2-forest-warden", [], ["ch2"]).activeBossId).toBeNull();
+  });
+
+  it("does not start a second difficulty after the chapter Boss has already been cleared", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          completedQuestIds: CH1_QUEST_IDS,
+          bossClearedChapterIds: ["ch1"],
+        },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
+    expect(useProfiles.getState().profiles[0]!.battleProgress.activeBossId).toBeNull();
   });
 
   it("clamps corrupt restored Boss values and rebuilds subject coverage from valid objectives", () => {
