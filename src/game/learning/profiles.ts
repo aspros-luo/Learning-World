@@ -177,8 +177,8 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         ? legacyProgress.collectedClueIds.filter((id): id is string => typeof id === "string") : [];
       const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds)
         ? legacyProgress.completedQuestIds.filter((id): id is string => typeof id === "string") : [];
-      const activeQuestId = typeof legacyProgress.activeQuestId === "string" ? legacyProgress.activeQuestId : null;
-      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!activeQuestId;
+      const savedActiveQuestId = typeof legacyProgress.activeQuestId === "string" ? legacyProgress.activeQuestId : null;
+      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!savedActiveQuestId;
       const savedBattleProgress = profile.battleProgress && typeof profile.battleProgress === "object"
         ? profile.battleProgress : initialBattleProgress;
       const requestedChapterId = legacyProgress.activeChapterId;
@@ -212,7 +212,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         completedQuestIds: migratedCompletedQuestIds,
         collectedClueIds,
         activeChapterId,
-        activeQuestId,
+        activeQuestId: savedActiveQuestId,
         finalTrialCompleted: legacyProgress.finalTrialCompleted === true,
         bossClearedChapterIds: [...bossClearedChapterIds],
       };
