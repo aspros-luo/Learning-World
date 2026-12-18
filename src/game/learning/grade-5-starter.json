@@ -66,7 +66,8 @@
         ]
       },
       "hint": "想一想小数乘整数表示什么。",
-      "explanation": "0.8×9=7.2（米）。换了数量和用途，仍然可以用小数乘整数解决。"
+      "explanation": "0.8×9=7.2（米）。换了数量和用途，仍然可以用小数乘整数解决。",
+      "templateId": "ma5-decimal-multiply-transfer"
     },
     {
       "id": "zh5-observation-understand",
