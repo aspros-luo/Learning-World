@@ -10,31 +10,34 @@ export interface BossAssessmentConfig {
 export interface BossAssessmentPool {
   exercises: Exercise[];
   usesDedicatedPool: boolean;
+  missingObjectiveIds: string[];
 }
 
 /**
- * Prefer assessment-only variants when the entire Boss scope is covered.
- * Until a chapter has a complete dedicated pool, use its phase-specific course exercises.
+ * Boss encounters are summative assessments, not another lesson-practice screen.
+ * If any objective lacks a dedicated item, fail closed instead of replaying course exercises.
  */
 export function resolveBossAssessmentPool(
   boss: BossAssessmentConfig,
   objectiveIds: string[],
-  courseExercises: Exercise[],
+  _courseExercises: Exercise[],
   assessmentExercises: Exercise[],
 ): BossAssessmentPool {
   const dedicatedCandidates = boss.assessmentPoolId
     ? assessmentExercises.filter((exercise) => exercise.id.startsWith(`${boss.assessmentPoolId}-`))
     : assessmentExercises;
-  const hasCompleteDedicatedPool = objectiveIds.length > 0 && objectiveIds.every((objectiveId) =>
-    dedicatedCandidates.some((exercise) =>
+  const missingObjectiveIds = objectiveIds.filter((objectiveId) =>
+    !dedicatedCandidates.some((exercise) =>
       exercise.objectiveId === objectiveId
       && exercise.assessmentDifficulty === boss.difficulty
       && exercise.phase === boss.requiredPhase,
     ),
   );
+  const complete = objectiveIds.length > 0 && missingObjectiveIds.length === 0;
   return {
-    exercises: hasCompleteDedicatedPool ? dedicatedCandidates : courseExercises,
-    usesDedicatedPool: hasCompleteDedicatedPool,
+    exercises: complete ? dedicatedCandidates : [],
+    usesDedicatedPool: true,
+    missingObjectiveIds,
   };
 }
 
