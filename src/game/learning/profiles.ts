@@ -101,7 +101,7 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const bossAttemptCounts = Object.fromEntries(
     Object.entries(saved.bossAttemptCounts && typeof saved.bossAttemptCounts === "object" ? saved.bossAttemptCounts : {})
       .filter(([bossId, count]) => !!getBoss(bossId) && Number.isFinite(count))
-      .map(([bossId, count]) => [bossId, finiteInt(count, 0)]),
+      .map(([bossId, count]) => [bossId, finiteInt(count, 0)] as const),
   );
   // Legacy saves have no per-Boss counter; preserve a stable first variant for an active encounter.
   if (activeBoss && !bossAttemptCounts[activeBoss.id]) bossAttemptCounts[activeBoss.id] = 1;
