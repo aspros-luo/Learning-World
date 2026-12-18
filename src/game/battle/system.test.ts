@@ -183,6 +183,19 @@ describe("chapter Boss assessment", () => {
     expect(recordIncorrectBattleAnswer(shield.progress)).toMatchObject({ shieldCharges: 0, combo: 2 });
   });
 
+  it("blocks a lethal skill before learning coverage is complete even when called outside the UI", () => {
+    const started = {
+      ...startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS),
+      bossHealth: 1,
+      energy: 100,
+    };
+    expect(useBattleSkill(started, "finalBurst")).toEqual({
+      progress: started,
+      damage: 0,
+      used: false,
+    });
+  });
+
   it("provides exactly one freely selectable basic and advanced Boss for every chapter", () => {
     for (const chapterId of ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"]) {
       const quests = getCampaignQuestsForChapter(chapterId).map((quest) => quest.id).sort();
