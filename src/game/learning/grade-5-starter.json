@@ -160,7 +160,8 @@
         ]
       },
       "hint": "记录能被别人观察和核对的位置、形状与参照物。",
-      "explanation": "具体位置和明显参照物能帮助别人辨认路线。"
+      "explanation": "具体位置和明显参照物能帮助别人辨认路线。",
+      "templateId": "zh5-observation-transfer"
     },
     {
       "id": "zh5-observation-review",
@@ -301,7 +302,8 @@
         ]
       },
       "hint": "先找到 but 后面的内容，注意它表达的是转折后的需求。",
-      "explanation": "We have water, but we need food. 表示“我们有水，但是我们需要食物”。"
+      "explanation": "We have water, but we need food. 表示“我们有水，但是我们需要食物”。",
+      "templateId": "en5-vocabulary-in-context-transfer"
     },
     {
       "id": "en5-vocabulary-in-context-review",
@@ -363,7 +365,8 @@
         ]
       },
       "hint": "把指令拆成数量、颜色、物品和地点：three、blue stones、old tree。",
-      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。"
+      "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。",
+      "templateId": "en5-instruction-comprehension-understand"
     },
     {
       "id": "en5-instruction-comprehension-apply",
@@ -394,7 +397,8 @@
         ]
       },
       "hint": "按 then 前后的顺序执行路线指令。",
-      "explanation": "先经过高大的松树，再在溪边左转，顺序和方向都要理解准确。"
+      "explanation": "先经过高大的松树，再在溪边左转，顺序和方向都要理解准确。",
+      "templateId": "en5-instruction-comprehension-apply"
     },
     {
       "id": "en5-instruction-comprehension-transfer",
@@ -425,7 +429,8 @@
         ]
       },
       "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
-      "explanation": "straight 是直走，right 是右边。"
+      "explanation": "straight 是直走，right 是右边。",
+      "templateId": "en5-instruction-comprehension-transfer"
     },
     {
       "id": "en5-instruction-comprehension-review",
@@ -487,7 +492,8 @@
         ]
       },
       "hint": "描述位置可用主语 + is + near + 地点。",
-      "explanation": "The caravan is near the old tree. 表示商队在古树附近。"
+      "explanation": "The caravan is near the old tree. 表示商队在古树附近。",
+      "templateId": "en5-sentence-building-understand"
     },
     {
       "id": "en5-sentence-building-apply",
@@ -505,7 +511,8 @@
         ]
       },
       "hint": "用 The caravan is near... 开头，再补上地点。",
-      "explanation": "The caravan is near the old tree. 使用了主语 The caravan、be 动词 is 和地点短语 near the old tree。"
+      "explanation": "The caravan is near the old tree. 使用了主语 The caravan、be 动词 is 和地点短语 near the old tree。",
+      "templateId": "en5-sentence-building-apply"
     },
     {
       "id": "en5-sentence-building-transfer",
@@ -536,7 +543,8 @@
         ]
       },
       "hint": "礼貌表达想要某物可以用 I'd like 加名词；apple 前还要留意冠词。",
-      "explanation": "I'd like… 是礼貌表达需求的句型。"
+      "explanation": "I'd like… 是礼貌表达需求的句型。",
+      "templateId": "en5-sentence-building-transfer"
     },
     {
       "id": "en5-sentence-building-review",
@@ -660,7 +668,8 @@
         ]
       },
       "hint": "Nice to meet you. 通常可以用相似句式回应，too 表示“也”。",
-      "explanation": "Nice to meet you, too. 表示“我也很高兴认识你”。"
+      "explanation": "Nice to meet you, too. 表示“我也很高兴认识你”。",
+      "templateId": "en5-dialogue-transfer"
     },
     {
       "id": "en5-dialogue-review",
@@ -6333,7 +6342,8 @@
         ]
       },
       "hint": "理由要具体并帮助听众了解书。",
-      "explanation": "内容特点和片段比空泛评价有说服力。"
+      "explanation": "内容特点和片段比空泛评价有说服力。",
+      "templateId": "ch4-zh5-u8-kp04-understand"
     },
     {
       "id": "ch4-zh5-u8-kp04-apply",
@@ -6371,7 +6381,8 @@
           }
         ],
         "exemplar": "我推荐《昆虫记》。它记录了昆虫的生活习性和有趣行为，适合喜欢观察自然的同学。我最喜欢作者细致观察蝉的部分，因为它让我发现熟悉的小动物也有很多值得研究的地方。"
-      }
+      },
+      "templateId": "ch4-zh5-u8-kp04-apply"
     },
     {
       "id": "ch4-zh5-u8-kp04-transfer",
@@ -6402,7 +6413,8 @@
         ]
       },
       "hint": "根据听众兴趣选择相关内容。",
-      "explanation": "突出科学观察内容回应听众兴趣。"
+      "explanation": "突出科学观察内容回应听众兴趣。",
+      "templateId": "ch4-zh5-u8-kp04-transfer"
     },
     {
       "id": "ch4-zh5-u8-kp04-review",
@@ -7394,7 +7406,8 @@
         ]
       },
       "hint": "先写物品特点，再联系它承载的经历与感情。",
-      "explanation": "具体物品与共同经历相连，情感表达就有了真实依托。"
+      "explanation": "具体物品与共同经历相连，情感表达就有了真实依托。",
+      "templateId": "ch5-zh5-u1-kp02-transfer"
     },
     {
       "id": "ch5-zh5-u1-kp02-review",
@@ -7518,7 +7531,8 @@
         ]
       },
       "hint": "用典型行动和对照突出不同做法及其作用。",
-      "explanation": "具体行动与适度对比能让人物和团队特点更鲜明。"
+      "explanation": "具体行动与适度对比能让人物和团队特点更鲜明。",
+      "templateId": "ch5-zh5-u1-kp03-transfer"
     },
     {
       "id": "ch5-zh5-u1-kp03-review",
@@ -7649,7 +7663,8 @@
         ]
       },
       "hint": "挑选能具体说明互助和重建的典型事例。",
-      "explanation": "这些事例直接体现村民互相帮助，能有力支持报告中心。"
+      "explanation": "这些事例直接体现村民互相帮助，能有力支持报告中心。",
+      "templateId": "ch5-zh5-u1-kp04-transfer"
     },
     {
       "id": "ch5-zh5-u1-kp04-review",
@@ -7780,7 +7795,8 @@
         ]
       },
       "hint": "约定要写清目标、分工和先后顺序。",
-      "explanation": "清楚的分工与时间安排能帮助团队协作完成庆典准备。"
+      "explanation": "清楚的分工与时间安排能帮助团队协作完成庆典准备。",
+      "templateId": "ch5-zh5-u1-kp05-transfer"
     },
     {
       "id": "ch5-zh5-u1-kp05-review",
@@ -7904,7 +7920,8 @@
         ]
       },
       "hint": "用长乘宽，先估算结果应接近4×2.5。",
-      "explanation": "3.6×2.5=9（平方米）。换了材料和用途，仍然用小数乘法计算面积。"
+      "explanation": "3.6×2.5=9（平方米）。换了材料和用途，仍然用小数乘法计算面积。",
+      "templateId": "ch5-ma5-u2-kp02-transfer"
     },
     {
       "id": "ch5-ma5-u2-kp02-review",
@@ -8028,7 +8045,8 @@
         ]
       },
       "hint": "把17.8看成18估算，再计算准确结果。",
-      "explanation": "18×6=108，估算值接近110；准确计算17.8×6=106.8元，小于110元。"
+      "explanation": "18×6=108，估算值接近110；准确计算17.8×6=106.8元，小于110元。",
+      "templateId": "ch5-ma5-u2-kp03-transfer"
     },
     {
       "id": "ch5-ma5-u2-kp03-review",
@@ -8152,7 +8170,8 @@
         ]
       },
       "hint": "两部分的组数相同，可以把相同的因数3提出来。",
-      "explanation": "3×2.8+3×1.2=3×(2.8+1.2)=3×4=12（米）。"
+      "explanation": "3×2.8+3×1.2=3×(2.8+1.2)=3×4=12（米）。",
+      "templateId": "ch5-ma5-u2-kp04-transfer"
     },
     {
       "id": "ch5-ma5-u2-kp04-review",
