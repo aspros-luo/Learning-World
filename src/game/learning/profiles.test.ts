@@ -523,6 +523,41 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().profiles[0]?.battleProgress.bossAttemptCount).toBe(2);
   });
 
+  it("restores a valid full-year Boss encounter and derives coverage across all eight chapters", () => {
+    const chapterIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"];
+    const completedQuestIds = chapterIds.flatMap((chapterId) =>
+      getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+    );
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch8",
+          completedQuestIds,
+          bossClearedChapterIds: chapterIds.slice(0, -1),
+        },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "grade5-final-guardian-advanced",
+          bossHealth: 280,
+          bossAttemptCount: 8,
+          bossAttemptCounts: { "grade5-final-guardian-advanced": 2 },
+          completedObjectiveIds: ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context"],
+          coveredSubjects: ["math"],
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]!.battleProgress).toMatchObject({
+      activeBossId: "grade5-final-guardian-advanced",
+      bossHealth: 280,
+      completedObjectiveIds: ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context"],
+      coveredSubjects: ["math", "chinese", "english"],
+      bossAttemptCounts: { "grade5-final-guardian-advanced": 2 },
+    });
+  });
+
   it("preserves the legacy global retry index for an interrupted Boss save", () => {
     const migrated = migrateProfileState({
       profiles: [{
