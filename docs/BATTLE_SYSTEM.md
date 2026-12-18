@@ -55,7 +55,7 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 - Basic and advanced assessments now require the same number of distinct objectives for each Boss pair. Advanced no longer claims stronger measurement merely by sampling more objectives.
 - Per-question time allowance is identical across tiers. A shorter timer would measure speed and pressure tolerance, not transfer.
 - The remaining distinction must come from the task itself: basic asks learners to apply a taught method in a practical situation; advanced must require learners to identify which knowledge applies in a genuinely new context, choose a strategy, work through constraints or multiple steps, and verify or explain the result.
-- A content audit of the current 760-question pack found 36 of 195 paired objective/pool groups whose basic and advanced prompts retain the same question skeleton after numeric substitutions and boilerplate are removed. Examples include factor counting, divisibility tests, prime checks, cuboid surface area, volume, cube counts, volume conversion, displacement, common multiples, fraction comparison, and decimal-to-fraction conversion. This is a conservative structural flag, not a complete pedagogical quality score. Nine advanced variants across three Chapter 7 objectives have since been rewritten as contextual strategy-selection tasks; the remaining flagged groups still need redesign.
+- A content audit of the current 760-question pack initially flagged 36 of 195 paired objective/pool groups whose basic and advanced prompts retain the same question skeleton after numeric substitutions and boilerplate are removed. Examples include factor counting, divisibility tests, prime checks, cuboid surface area, volume, cube counts, volume conversion, displacement, common multiples, fraction comparison, and decimal-to-fraction conversion. This is a conservative structural flag, not a complete pedagogical quality score. All 36 flagged advanced variants have now been rewritten with a concrete decision context and an explicit transfer-evidence rationale. These edits remove the identical prompt skeletons, but they do not by themselves prove transfer mastery: classroom observation and response-process review are still required.
 - Therefore, the current transfer phase tag is not sufficient evidence that an item measures transfer. These flagged pairs require content redesign and human review before the advanced Boss can be described as a validated transfer assessment.
 
 ### Content acceptance rubric
@@ -65,6 +65,7 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 3. Changing only values, units, names, or story decoration does not create a transfer item.
 4. The advanced item must assess the same target knowledge as its basic counterpart; it may change the reasoning demand, not silently introduce untaught prerequisite content.
 5. Every open-response transfer item must show its self-assessment rubric and must not be represented as automatically machine-scored.
+6. The 36 rewritten variants carry `transferEvidence` metadata describing the reasoning move being assessed. This is an authoring/review aid, not a substitute for observing the learner's reasoning; answer-only auto-scoring cannot prove the full transfer process.
 ## Unlock and battle invariants
 
 1. Boss必须完成其 `requiredQuestIds` 中的全部主线委托后才可挑战。
