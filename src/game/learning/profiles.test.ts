@@ -142,6 +142,33 @@ describe("learner profile progress", () => {
     expect(second.battleProgress).toEqual(secondBefore);
   });
 
+  it("restores independent interrupted Boss encounters for multiple learners after reload", () => {
+    const learnerOneBattle = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian", bossHealth: 54,
+      battleQuestionId: "question-one", battleQuestionDeadlineAt: 111111,
+    });
+    const learnerTwoBattle = normalizeBattleProgress({
+      activeBossId: "ch2-forest-warden", bossHealth: 72,
+      battleQuestionId: "question-two", battleQuestionDeadlineAt: 222222,
+    });
+    const restored = migrateProfileState({
+      profiles: [
+        { ...baseProfile, id: "learner-one", battleProgress: learnerOneBattle },
+        { ...baseProfile, id: "learner-two", name: "第二位学习者", battleProgress: learnerTwoBattle },
+      ],
+      activeProfileId: "learner-two",
+    });
+    expect(restored.activeProfileId).toBe("learner-two");
+    expect(restored.profiles.find((item) => item.id === "learner-one")?.battleProgress).toMatchObject({
+      activeBossId: "ch1-bridge-guardian", bossHealth: 54,
+      battleQuestionId: "question-one", battleQuestionDeadlineAt: 111111,
+    });
+    expect(restored.profiles.find((item) => item.id === "learner-two")?.battleProgress).toMatchObject({
+      activeBossId: "ch2-forest-warden", bossHealth: 72,
+      battleQuestionId: "question-two", battleQuestionDeadlineAt: 222222,
+    });
+  });
+
   it("persists the active Boss question deadline in the learner profile", () => {
     useProfiles.setState({ profiles: [{ ...baseProfile, campaignProgress: { ...initialCampaignProgress, completedQuestIds: CH1_QUEST_IDS } }], activeProfileId: baseProfile.id });
     useProfiles.getState().startBoss("ch1-bridge-guardian");
