@@ -701,4 +701,73 @@ describe("learner profile progress", () => {
     expect(legacy.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(1);
   });
 
+
+  it("clears restored Boss encounters that conflict with the active campaign state", () => {
+    const chapter1QuestIds = getCampaignQuestsForChapter("ch1").map((quest) => quest.id);
+    const scenarios = [
+      {
+        activeChapterId: "ch2",
+        activeQuestId: null,
+        completedQuestIds: chapter1QuestIds,
+        bossClearedChapterIds: ["ch1"],
+        activeBossId: "ch1-bridge-guardian",
+      },
+      {
+        activeChapterId: "ch2",
+        activeQuestId: "ch2-archive-search",
+        completedQuestIds: chapter1QuestIds,
+        bossClearedChapterIds: ["ch1"],
+        activeBossId: "ch2-forest-warden",
+      },
+      {
+        activeChapterId: "ch1",
+        activeQuestId: null,
+        completedQuestIds: CH1_QUEST_IDS,
+        bossClearedChapterIds: ["ch1"],
+        activeBossId: "ch1-bridge-guardian",
+      },
+    ] as const;
+
+    for (const scenario of scenarios) {
+      const migrated = migrateProfileState({
+        profiles: [{
+          ...baseProfile,
+          campaignProgress: {
+            ...initialCampaignProgress,
+            activeChapterId: scenario.activeChapterId,
+            activeQuestId: scenario.activeQuestId,
+            completedQuestIds: [...scenario.completedQuestIds],
+            bossClearedChapterIds: [...scenario.bossClearedChapterIds],
+          },
+          battleProgress: {
+            ...initialBattleProgress,
+            activeBossId: scenario.activeBossId,
+            bossHealth: 40,
+          },
+        }],
+        activeProfileId: baseProfile.id,
+      });
+      expect(migrated.profiles[0]?.battleProgress.activeBossId).toBeNull();
+    }
+
+    const validEncounter = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          crossedBridge: true,
+          completedQuestIds: CH1_QUEST_IDS,
+        },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: 40,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(validEncounter.profiles[0]?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
+    expect(validEncounter.profiles[0]?.battleProgress.bossHealth).toBe(40);
+  });
+
 });
