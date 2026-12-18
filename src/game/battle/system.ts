@@ -667,7 +667,6 @@ export function useBattleSkill(progress: BattleProgress, skillId: BattleSkillId)
     && boss.requiredSubjects.every((required) => progress.coveredSubjects.includes(required));
   const defeated = rawHealth === 0 && hasRequiredCoverage;
   const bossHealth = rawHealth === 0 && !hasRequiredCoverage ? 1 : rawHealth;
-  const activeBossId = progress.activeBossId;
   return {
     progress: {
       ...progress,
