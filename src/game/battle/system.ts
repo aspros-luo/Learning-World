@@ -41,6 +41,10 @@ export interface BattleProgress {
   coveredSubjects: Subject[];
   totalCorrectHits: number;
   totalSkillsUsed: number;
+  /** Total number of Boss encounters started by this learner. */
+  bossAttemptCount: number;
+  /** Per-Boss counts keep retry variants isolated between encounters. */
+  bossAttemptCounts?: Record<string, number>;
   earnedXp: number;
   earnedCoins: number;
 }
@@ -444,6 +448,8 @@ export const initialBattleProgress: BattleProgress = {
   coveredSubjects: [],
   totalCorrectHits: 0,
   totalSkillsUsed: 0,
+  bossAttemptCount: 0,
+  bossAttemptCounts: {},
   earnedXp: 0,
   earnedCoins: 0,
 };
@@ -487,9 +493,14 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
   const boss = getBoss(bossId);
   if (!boss || progress.activeBossId || progress.defeatedBossIds.includes(bossId)
     || !boss.requiredQuestIds.every((questId) => completedQuestIds.includes(questId))) return progress;
+  const previousBossAttempts = progress.bossAttemptCounts?.[bossId] ?? 0;
+  const nextBossAttempts = (Number.isFinite(previousBossAttempts) ? Math.max(0, Math.floor(previousBossAttempts)) : 0) + 1;
+  const totalAttempts = (Number.isFinite(progress.bossAttemptCount) ? Math.max(0, Math.floor(progress.bossAttemptCount)) : 0) + 1;
   return {
     ...progress,
     activeBossId: boss.id,
+    bossAttemptCount: totalAttempts,
+    bossAttemptCounts: { ...(progress.bossAttemptCounts ?? {}), [bossId]: nextBossAttempts },
     bossHealth: boss.maxHealth,
     combo: 0,
     energy: 0,
