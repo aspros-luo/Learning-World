@@ -363,7 +363,7 @@ export function LearningStudio() {
       profile?.battleProgress.completedObjectiveIds ?? [],
       exercises,
       bossExercises,
-      profile?.battleProgress.bossAttemptCounts?.[activeBoss.id] ?? 0,
+      Math.max(0, (profile?.battleProgress.bossAttemptCounts?.[activeBoss.id] ?? 1) - 1),
     )
     : undefined;
   const activeBossNextObjectiveId = nextBossAssessmentExercise?.objectiveId;
