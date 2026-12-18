@@ -702,6 +702,11 @@ describe("learner profile progress", () => {
     expect(legacy.bossAttemptCount).toBe(0);
     expect(legacy.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(1);
     expect(legacy.claimedRewardBossIds).toEqual(["ch2-forest-warden"]);
+
+    const preLedgerSave = normalizeBattleProgress({
+      defeatedBossIds: ["ch1-bridge-guardian"],
+    });
+    expect(preLedgerSave.claimedRewardBossIds).toEqual([]);
   });
 
 
