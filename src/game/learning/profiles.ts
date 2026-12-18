@@ -126,7 +126,7 @@ function normalizeBattleProgress(value: unknown, campaignProgress: CampaignProgr
   const allowedObjectives = new Set(getBossObjectiveIds(activeBoss.id));
   const completedObjectiveIds = [...new Set((Array.isArray(saved.completedObjectiveIds) ? saved.completedObjectiveIds : [])
     .filter((id): id is string => typeof id === "string" && allowedObjectives.has(id) && objectiveSubjects.has(id)))];
-  bossAttemptCounts[activeBoss.id] = Math.max(1, bossAttemptCounts[activeBoss.id] ?? 0);
+  bossAttemptCounts[activeBoss.id] = Math.max(1, bossAttemptCounts[activeBoss.id] ?? safeCounter(saved.bossAttemptCount));
   const coveredSubjects = [...new Set(completedObjectiveIds
     .map((id) => objectiveSubjects.get(id)!)
     .filter((subject) => activeBoss.requiredSubjects.includes(subject)))];
