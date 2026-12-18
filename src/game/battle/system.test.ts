@@ -94,7 +94,7 @@ describe("chapter Boss assessment", () => {
     expect(valid.progress.completedObjectiveIds).toEqual(["ma5-u2-kp01"]);
   });
 
-  it("makes the advanced Boss require all twelve Chapter 1 objectives", () => {
+  it("requires equal objective coverage for both Chapter 1 difficulties", () => {
     expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(8);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
     expect(getBoss("ch1-storm-guardian-advanced")?.requiredPhase).toBe("transfer");
