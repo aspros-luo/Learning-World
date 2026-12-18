@@ -493,4 +493,126 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().submit(makeExercise("review", "d"), "2")).toBe(false);
     expect(useProfiles.getState().profiles[0]?.record.attempts).toHaveLength(3);
   });
+
+  it("keeps Boss assessment results out of ordinary learning and mastery records", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          completedQuestIds: CH1_QUEST_IDS,
+        },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
+    const exercise: Exercise = {
+      id: "ch1-boss-basic-ma5-u2-kp01",
+      objectiveId: "ma5-u2-kp01",
+      subject: "math",
+      phase: "apply",
+      context: "boss-supply-audit",
+      prompt: "救援队准备了多少份补给？",
+      answer: { kind: "number", accepted: [12] },
+      hint: "检查数量关系。",
+      explanation: "根据题目中的数量关系计算。",
+      assessmentDifficulty: "basic",
+    };
+    const before = useProfiles.getState().profiles[0]!.record;
+
+    expect(useProfiles.getState().submitBossAssessment(exercise, "12")).toBe(true);
+    expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
+    expect(useProfiles.getState().profiles[0]!.battleProgress.completedObjectiveIds).toEqual([]);
+
+    expect(useProfiles.getState().submitBossAssessment(exercise, "11")).toBe(false);
+    expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
+    expect(useProfiles.getState().submitBossAssessment({ ...exercise, objectiveId: "en5-reading" }, "12")).toBe(false);
+    expect(useProfiles.getState().submitBossAssessment({ ...exercise, phase: "transfer" }, "12")).toBe(false);
+    expect(useProfiles.getState().submitBossAssessment({ ...exercise, assessmentDifficulty: "advanced" }, "12")).toBe(false);
+    expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
+  });
+
+  it("does not allow starting a Boss after its chapter has already been cleared", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          completedQuestIds: CH1_QUEST_IDS,
+          bossClearedChapterIds: ["ch1"],
+        },
+      })),
+    }));
+    useProfiles.getState().startBoss("ch1-storm-guardian-advanced");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+  });
+
+  it("prevents campaign quest and chapter transitions while a Boss is active", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch2",
+          crossedBridge: true,
+          completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id),
+        },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "ch2-forest-warden",
+          bossHealth: getBoss("ch2-forest-warden")!.maxHealth,
+        },
+      })),
+    }));
+    useProfiles.getState().startCampaignQuest("ch2-archive-search");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch1",
+          completedQuestIds: CH1_QUEST_IDS,
+          bossClearedChapterIds: ["ch1"],
+        },
+        battleProgress: {
+          ...profile.battleProgress,
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: getBoss("ch1-bridge-guardian")!.maxHealth,
+        },
+      })),
+    }));
+    useProfiles.getState().activateCampaignChapter("ch2");
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
+  });
+
+  it("requires a defeated final-tier Boss before completing the final trial", () => {
+    const allQuestIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]
+      .flatMap((chapterId) => getCampaignQuestsForChapter(chapterId).map((quest) => quest.id));
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch8",
+          completedQuestIds: allQuestIds,
+          bossClearedChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"],
+        },
+      })),
+    }));
+    useProfiles.getState().completeFinalTrial();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(false);
+
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        battleProgress: { ...profile.battleProgress, defeatedBossIds: ["grade5-final-guardian"] },
+      })),
+    }));
+    useProfiles.getState().completeFinalTrial();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(true);
+  });
+
 });
