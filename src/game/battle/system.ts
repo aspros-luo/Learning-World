@@ -41,7 +41,7 @@ export interface BattleProgress {
   coveredSubjects: Subject[];
   totalCorrectHits: number;
   totalSkillsUsed: number;
-  /** Persisted encounter counter used to rotate authored assessment variants across retries. */
+  /** Total number of Boss encounters started by this learner. */
   bossAttemptCount: number;
   /** Per-Boss counts prevent one chapter's retries from changing another Boss's question variant. */
   bossAttemptCounts?: Record<string, number>;
