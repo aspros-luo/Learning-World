@@ -4,7 +4,7 @@ import {
   checkAnswer, completeChallenge, initialProgress,
   type AnswerResult, type DialogAction, type NpcId, type Progress,
 } from "./sim/quest";
-import { BRIDGE_FAR_BANK_X, CAMPAIGN_SPAWNS, SPAWN } from "./sim/world";
+import { BOUNDS, BRIDGE_FAR_BANK_X, CAMPAIGN_SPAWNS, SPAWN } from "./sim/world";
 import { getProfileWorldProgress, initialLearnerTutorialProgress, useProfiles } from "./learning/profiles";
 import { getNextCampaignChapterId, getNextCampaignQuest, isChapterComplete, isQuestAvailable } from "./content/campaigns/runtime";
 import { isWithinChapterBossArenaReach } from "./sim/navigation";
@@ -59,7 +59,7 @@ const savedDefaults = (): Saved => ({
 });
 
 function safeSavedCount(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+  return typeof value === "number" && Number.isFinite(value) ? Math.min(Number.MAX_SAFE_INTEGER, Math.max(0, Math.floor(value))) : 0;
 }
 
 export function migrateGameSave(persistedState: unknown, version: number): Saved {
@@ -88,8 +88,8 @@ export function migrateGameSave(persistedState: unknown, version: number): Saved
     rewardClaimed: saved.rewardClaimed === true,
     crossedBridge: saved.crossedBridge === true,
     pos: {
-      x: typeof savedPosition.x === "number" && Number.isFinite(savedPosition.x) ? savedPosition.x : defaults.pos.x,
-      z: typeof savedPosition.z === "number" && Number.isFinite(savedPosition.z) ? savedPosition.z : defaults.pos.z,
+      x: typeof savedPosition.x === "number" && Number.isFinite(savedPosition.x) && Math.abs(savedPosition.x) < BOUNDS ? savedPosition.x : defaults.pos.x,
+      z: typeof savedPosition.z === "number" && Number.isFinite(savedPosition.z) && Math.abs(savedPosition.z) < BOUNDS ? savedPosition.z : defaults.pos.z,
       rot: typeof savedPosition.rot === "number" && Number.isFinite(savedPosition.rot) ? savedPosition.rot : defaults.pos.rot,
     },
     wrongAttempts: safeSavedCount(saved.wrongAttempts),
