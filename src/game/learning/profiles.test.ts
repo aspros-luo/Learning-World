@@ -367,7 +367,7 @@ describe("learner profile progress", () => {
     const makeState = (activeBossId: string, defeatedBossIds: string[]) => migrateProfileState({
       profiles: [{
         ...baseProfile,
-        campaignProgress: { ...initialCampaignProgress, activeChapterId: "ch2", completedQuestIds: CH1_QUEST_IDS },
+        campaignProgress: { ...initialCampaignProgress, activeChapterId: "ch2", completedQuestIds: [...CH1_QUEST_IDS, ...getCampaignQuestsForChapter("ch2").map((quest) => quest.id)] },
         battleProgress: {
           ...initialBattleProgress,
           activeBossId,
@@ -440,6 +440,7 @@ describe("learner profile progress", () => {
       completedObjectiveIds: before.completedObjectiveIds,
       coveredSubjects: before.coveredSubjects,
       bossAttemptCount: 1,
+      bossAttemptCounts: { "ch1-bridge-guardian": 1 },
     });
 
     useProfiles.setState({ profiles: restored.profiles, activeProfileId: restored.activeProfileId });
