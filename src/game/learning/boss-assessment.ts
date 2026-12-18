@@ -126,8 +126,8 @@ export function getNextBossAssessmentExercise(
   return selectQuestionVariant(pool.exercises, {
     objectiveId: nextObjectiveId,
     phase: boss.requiredPhase,
-    difficulty: pool.usesDedicatedPool ? boss.difficulty : undefined,
-    history,
+    ...(pool.usesDedicatedPool ? { difficulty: boss.difficulty } : {}),
+    ...(history ? { history } : {}),
     seed,
   });
 }
