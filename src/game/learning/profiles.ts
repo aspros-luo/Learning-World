@@ -100,6 +100,7 @@ function normalizeBattleProgress(value: unknown, campaignProgress: CampaignProgr
   const encounterIsRestorable = !!activeBoss
     && activeBoss.chapterId === campaignProgress.activeChapterId
     && !campaignProgress.activeQuestId
+    && !campaignProgress.bossClearedChapterIds.includes(activeBoss.chapterId)
     && !defeatedBossIds.includes(activeBoss.id)
     && activeBoss.requiredQuestIds.every((questId) => campaignProgress.completedQuestIds.includes(questId))
     && typeof rawHealth === "number" && Number.isFinite(rawHealth) && rawHealth > 0;
@@ -295,7 +296,7 @@ export const useProfiles = create<ProfileState>()(
         return attempt.correct;
       },
       activateCampaignChapter: (chapterId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId && !profile.battleProgress.activeBossId
           ? { ...profile, campaignProgress: activateChapter(profile.campaignProgress, chapterId) }
           : profile),
       })),
@@ -377,7 +378,7 @@ export const useProfiles = create<ProfileState>()(
       })),
       startBoss: (bossId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? profile.campaignProgress.activeQuestId || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
+          ? profile.campaignProgress.activeQuestId || profile.campaignProgress.bossClearedChapterIds.includes(profile.campaignProgress.activeChapterId) || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
             ? profile
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),
