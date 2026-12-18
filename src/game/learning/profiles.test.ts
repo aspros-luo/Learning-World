@@ -123,6 +123,8 @@ describe("learner profile progress", () => {
     expect(secondId).not.toBe(ownerId);
     const secondBefore = useProfiles.getState().profiles.find((item) => item.id === secondId)!.battleProgress;
 
+    const answer = useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "apply", ownerId);
+    expect(answer?.objectiveCount).toBe(1);
     useProfiles.getState().setBattleQuestionTimer("owned-question", 123456, ownerId);
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((item) => item.id === ownerId
