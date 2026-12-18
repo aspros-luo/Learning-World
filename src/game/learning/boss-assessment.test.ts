@@ -96,26 +96,37 @@ describe("Boss assessment selection", () => {
         "ma5-u14-kp04", "ma5-u14-kp05", "ma5-u15-kp01", "ma5-u16-kp03",
       ].map((objectiveId): [string, string] => ["grade5-final-boss", objectiveId]),
     ];
+    const normalizePrompt = (value: string) => value.toLowerCase()
+      .replace(/守卫者要求你应用本章方法：|守卫者改变了条件，请独立迁移方法：|终极迁移挑战：|全年综合挑战：|新情境：|独立迁移挑战：/g, "")
+      .replace(/\d+(?:\.\d+)?/g, "#")
+      .replace(/[，。！？：；、,.!?;:（）()【】\s]/g, "");
     for (const [poolId, objectiveId] of flaggedObjectives) {
-      const exercise = assessmentExercises.find((item) =>
+      const advancedVariants = assessmentExercises.filter((item) =>
         item.assessmentPoolId === poolId && item.objectiveId === objectiveId
         && item.assessmentDifficulty === "advanced" && item.phase === "transfer",
       );
-      expect(exercise, `${poolId}/${objectiveId}`).toBeDefined();
-      const selectedExercise = exercise!;
-      expect(selectedExercise.transferEvidence?.length).toBeGreaterThan(20);
-      expect(selectedExercise.contextText?.length).toBeGreaterThan(45);
-      expect(selectedExercise.prompt).not.toMatch(/守卫者改变了条件|终极迁移挑战：/);
-      const answer = selectedExercise.answer;
-      if (answer.kind === "choice") {
-        expect(selectedExercise.choices?.some((choice) => answer.accepted.includes(choice.id))).toBe(true);
-      } else {
-        expect(answer.accepted.length).toBeGreaterThan(0);
+      expect(advancedVariants.length, poolId + "/" + objectiveId).toBeGreaterThan(0);
+      const basicVariants = assessmentExercises.filter((item) =>
+        item.assessmentPoolId === poolId && item.objectiveId === objectiveId
+        && item.assessmentDifficulty === "basic" && item.phase === "apply",
+      );
+      for (const exercise of advancedVariants) {
+        expect(exercise.transferEvidence?.length).toBeGreaterThan(20);
+        expect(exercise.contextText?.length).toBeGreaterThan(45);
+        expect(exercise.prompt).not.toMatch(/守卫者改变了条件|终极迁移挑战：/);
+        for (const basic of basicVariants) {
+          expect(normalizePrompt(exercise.prompt)).not.toBe(normalizePrompt(basic.prompt));
+        }
+        const answer = exercise.answer;
+        if (answer.kind === "choice") {
+          expect(exercise.choices?.some((choice) => answer.accepted.includes(choice.id))).toBe(true);
+        } else {
+          expect(answer.accepted.length).toBeGreaterThan(0);
+        }
       }
     }
     expect(flaggedObjectives).toHaveLength(36);
   });
-
   it("uses contextual strategy-selection tasks for advanced Chapter 7 transfer objectives", () => {
     for (const objectiveId of ["ma5-u12-kp07", "ma5-u12-kp08", "ma5-u12-kp09"]) {
       const advancedVariants = assessmentExercises.filter((exercise) =>
