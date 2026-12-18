@@ -95,7 +95,7 @@ describe("chapter Boss assessment", () => {
   });
 
   it("makes the advanced Boss require all twelve Chapter 1 objectives", () => {
-    expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(12);
+    expect(getBoss("ch1-storm-guardian-advanced")?.minimumUniqueObjectives).toBe(8);
     expect(getBoss("ch1-bridge-guardian")?.minimumUniqueObjectives).toBe(8);
     expect(getBoss("ch1-storm-guardian-advanced")?.requiredPhase).toBe("transfer");
     expect(getBoss("ch1-bridge-guardian")?.requiredPhase).toBe("apply");
@@ -219,9 +219,9 @@ describe("chapter Boss assessment", () => {
     expect(getBossQuestionTimeLimit("basic", "choice")).toBe(20);
     expect(getBossQuestionTimeLimit("basic", "number")).toBe(30);
     expect(getBossQuestionTimeLimit("basic", "text")).toBe(90);
-    expect(getBossQuestionTimeLimit("advanced", "choice")).toBe(15);
-    expect(getBossQuestionTimeLimit("advanced", "number")).toBe(25);
-    expect(getBossQuestionTimeLimit("advanced", "text")).toBe(85);
+    expect(getBossQuestionTimeLimit("advanced", "choice")).toBe(20);
+    expect(getBossQuestionTimeLimit("advanced", "number")).toBe(30);
+    expect(getBossQuestionTimeLimit("advanced", "text")).toBe(90);
   });
 
   it("lets the knowledge shield protect one mistake without losing a combo", () => {
@@ -252,7 +252,7 @@ describe("chapter Boss assessment", () => {
       expect(boss.assessmentPoolId).toBe("grade5-final-boss");
     }
     expect(finalBosses.find((boss) => boss.difficulty === "basic")?.minimumUniqueObjectives).toBe(75);
-    expect(finalBosses.find((boss) => boss.difficulty === "advanced")?.minimumUniqueObjectives).toBe(120);
+    expect(finalBosses.find((boss) => boss.difficulty === "advanced")?.minimumUniqueObjectives).toBe(75);
     const oneQuestMissing = finalQuests.slice(1);
     const availableWithoutOneFinalQuest = getAvailableBosses(initialBattleProgress, oneQuestMissing);
     expect(availableWithoutOneFinalQuest.some((boss) => boss.tier === "final")).toBe(false);
@@ -262,6 +262,13 @@ describe("chapter Boss assessment", () => {
   it("assigns application to every basic Boss and independent transfer to every advanced Boss", () => {
     for (const boss of BOSS_CATALOG) {
       expect(boss.requiredPhase).toBe(boss.difficulty === "advanced" ? "transfer" : "apply");
+    }
+  });
+
+  it("keeps assessment breadth equal across difficulty so the distinction is cognitive demand", () => {
+    for (const basic of BOSS_CATALOG.filter((boss) => boss.difficulty === "basic")) {
+      const advanced = BOSS_CATALOG.find((boss) => boss.chapterId === basic.chapterId && boss.tier === basic.tier && boss.difficulty === "advanced");
+      if (advanced) expect(advanced.minimumUniqueObjectives).toBe(basic.minimumUniqueObjectives);
     }
   });
 
