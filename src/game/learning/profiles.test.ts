@@ -726,6 +726,13 @@ describe("learner profile progress", () => {
         bossClearedChapterIds: ["ch1"],
         activeBossId: "ch1-bridge-guardian",
       },
+      {
+        activeChapterId: "ch1",
+        activeQuestId: null,
+        completedQuestIds: CH1_QUEST_IDS.slice(0, -1),
+        bossClearedChapterIds: [],
+        activeBossId: "ch1-bridge-guardian",
+      },
     ] as const;
 
     for (const scenario of scenarios) {
