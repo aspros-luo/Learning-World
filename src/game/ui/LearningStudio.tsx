@@ -627,7 +627,7 @@ export function LearningStudio() {
                 </div>
               ) : battleActive && activeBoss ? (
                 <div className="mt-2 text-sm text-muted-foreground">
-                  <p>正在挑战「{activeBoss.title}」。本次答题会同时推进 Boss 战斗与知识复习。</p>
+                  <p>正在挑战「{activeBoss.title}」。本次答题只计入 Boss 评估，不会替代日常学习阶段或改变知识掌握度。</p>
                   {activeBoss.scenarioTitle && <p className="mt-1 font-semibold text-foreground">{activeBoss.scenarioTitle}</p>}
                   {activeBoss.scenarioDescription && <p className="mt-1">{activeBoss.scenarioDescription}</p>}
                   {activeBoss.requiredPhase === "transfer" && <p className="mt-1 font-semibold">进阶挑战只接受独立迁移题。</p>}
