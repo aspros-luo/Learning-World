@@ -43,6 +43,8 @@ export interface BattleProgress {
   totalSkillsUsed: number;
   /** Persisted encounter counter used to rotate authored assessment variants across retries. */
   bossAttemptCount: number;
+  /** Per-Boss counts prevent one chapter's retries from changing another Boss's question variant. */
+  bossAttemptCounts?: Record<string, number>;
   earnedXp: number;
   earnedCoins: number;
 }
@@ -447,6 +449,7 @@ export const initialBattleProgress: BattleProgress = {
   totalCorrectHits: 0,
   totalSkillsUsed: 0,
   bossAttemptCount: 0,
+  bossAttemptCounts: {},
   earnedXp: 0,
   earnedCoins: 0,
 };
@@ -490,10 +493,13 @@ export function startBoss(progress: BattleProgress, bossId: string, completedQue
   const boss = getBoss(bossId);
   if (!boss || progress.activeBossId || progress.defeatedBossIds.includes(bossId)
     || !boss.requiredQuestIds.every((questId) => completedQuestIds.includes(questId))) return progress;
+  const previousBossAttempts = progress.bossAttemptCounts?.[bossId] ?? 0;
+  const nextBossAttempts = (Number.isFinite(previousBossAttempts) ? Math.max(0, Math.floor(previousBossAttempts)) : 0) + 1;
   return {
     ...progress,
     activeBossId: boss.id,
-    bossAttemptCount: (progress.bossAttemptCount ?? 0) + 1,
+    bossAttemptCount: (Number.isFinite(progress.bossAttemptCount) ? Math.max(0, Math.floor(progress.bossAttemptCount)) : 0) + 1,
+    bossAttemptCounts: { ...(progress.bossAttemptCounts ?? {}), [bossId]: nextBossAttempts },
     bossHealth: boss.maxHealth,
     combo: 0,
     energy: 0,
