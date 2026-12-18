@@ -51,11 +51,11 @@ interface ProfileState {
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
-  abandonBoss: () => void;
-  setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null) => void;
-  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase) => BattleFeedback | null;
-  recordIncorrectBattleAnswer: () => void;
-  useBattleSkill: (skillId: BattleSkillId) => { damage: number; used: boolean };
+  abandonBoss: (profileId?: string) => void;
+  setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null, profileId?: string) => void;
+  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase, profileId?: string) => BattleFeedback | null;
+  recordIncorrectBattleAnswer: (profileId?: string) => void;
+  useBattleSkill: (skillId: BattleSkillId, profileId?: string) => { damage: number; used: boolean };
 }
 
 const defaultProfile: LearnerProfile = {
@@ -68,6 +68,21 @@ const defaultProfile: LearnerProfile = {
 };
 
 type PersistedProfiles = Pick<ProfileState, "profiles" | "activeProfileId">;
+
+/** Commits battle and chapter progression together for either answer- or skill-based victories. */
+function applyBattleSettlement(profile: LearnerProfile, battleProgress: BattleProgress): LearnerProfile {
+  const newlyDefeatedBossId = battleProgress.defeatedBossIds.find((bossId) =>
+    !profile.battleProgress.defeatedBossIds.includes(bossId),
+  );
+  const chapterId = newlyDefeatedBossId ? getBoss(newlyDefeatedBossId)?.chapterId : undefined;
+  return {
+    ...profile,
+    battleProgress,
+    campaignProgress: chapterId
+      ? markCampaignBossDefeated(profile.campaignProgress, chapterId)
+      : profile.campaignProgress,
+  };
+}
 
 function normalizeTutorialProgress(value: unknown, crossedBridgeFallback = false): LearnerTutorialProgress {
   const saved = value && typeof value === "object" ? value as Partial<LearnerTutorialProgress> : {};
@@ -364,45 +379,41 @@ export const useProfiles = create<ProfileState>()(
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),
       })),
-      setBattleQuestionTimer: (questionId, deadlineAt) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId && profile.battleProgress.activeBossId
+      setBattleQuestionTimer: (questionId, deadlineAt, profileId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === (profileId ?? state.activeProfileId) && profile.battleProgress.activeBossId
           ? { ...profile, battleProgress: { ...profile.battleProgress, battleQuestionId: questionId, battleQuestionDeadlineAt: deadlineAt } }
           : profile),
       })),
-      abandonBoss: () => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+      abandonBoss: (profileId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === (profileId ?? state.activeProfileId)
           ? { ...profile, battleProgress: abandonActiveBoss(profile.battleProgress) }
           : profile),
       })),
-      recordCorrectBattleAnswer: (objectiveId, subject, phase) => {
+      recordCorrectBattleAnswer: (objectiveId, subject, phase, profileId) => {
         let feedback: BattleFeedback | null = null;
         set((state) => ({
           profiles: state.profiles.map((profile) => {
-            if (profile.id !== state.activeProfileId) return profile;
+            if (profile.id !== (profileId ?? state.activeProfileId)) return profile;
             const result = applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject, phase);
             feedback = result.feedback;
-            const chapterId = result.feedback?.defeated ? getBoss(profile.battleProgress.activeBossId)?.chapterId : undefined;
-            return { ...profile, battleProgress: result.progress, campaignProgress: chapterId ? markCampaignBossDefeated(profile.campaignProgress, chapterId) : profile.campaignProgress };
+            return result.feedback ? applyBattleSettlement(profile, result.progress) : profile;
           }),
         }));
         return feedback;
       },
-      recordIncorrectBattleAnswer: () => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+      recordIncorrectBattleAnswer: (profileId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === (profileId ?? state.activeProfileId)
           ? { ...profile, battleProgress: applyIncorrectBattleAnswer(profile.battleProgress) }
           : profile),
       })),
-      useBattleSkill: (skillId) => {
+      useBattleSkill: (skillId, profileId) => {
         let result: { damage: number; used: boolean } = { damage: 0, used: false };
         set((state) => ({
           profiles: state.profiles.map((profile) => {
-            if (profile.id !== state.activeProfileId) return profile;
+            if (profile.id !== (profileId ?? state.activeProfileId)) return profile;
             const applied = applyBattleSkill(profile.battleProgress, skillId);
             result = { damage: applied.damage, used: applied.used };
-            const activeBossId = profile.battleProgress.activeBossId;
-            const chapterId = activeBossId && applied.progress.defeatedBossIds.includes(activeBossId) && !profile.battleProgress.defeatedBossIds.includes(activeBossId)
-              ? getBoss(activeBossId)?.chapterId : undefined;
-            return { ...profile, battleProgress: applied.progress, campaignProgress: chapterId ? markCampaignBossDefeated(profile.campaignProgress, chapterId) : profile.campaignProgress };
+            return applied.used ? applyBattleSettlement(profile, applied.progress) : profile;
           }),
         }));
         return result;
