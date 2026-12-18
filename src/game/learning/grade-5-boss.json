@@ -10249,7 +10249,7 @@
         ]
       },
       "hint": "分别检查2和5的整除规则，再看同一个末位能否同时满足。",
-      "explanation": "472末位是2，能被2整除但不能被5整除，因此不能通过双重门禁。",
+      "explanation": "472末位是2，能被2整除但不能被5整除，因此不能同时被2和5整除，也就不能通过双重门禁。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-advanced-ma5-u10-kp02",
