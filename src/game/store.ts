@@ -14,6 +14,7 @@ export const SAVE_KEY = "learning-world-save-v1";
 interface Saved extends Progress {
   pos: { x: number; z: number; rot: number };
   wrongAttempts: number;
+  claimedBossRewardKeys: string[];
 }
 
 interface GameState extends Saved {
@@ -34,6 +35,7 @@ interface GameState extends Saved {
   enterChapterExpedition: (chapterId: string) => void;
   advanceToNextChapter: () => void;
   completeCampaignQuest: (questId: string) => void;
+  claimBossReward: (profileId: string, bossId: string, rewardXp: number, rewardCoins: number) => void;
   collectCampaignClue: (clueId: string) => void;
   resetNonce: number;
   start: () => void;
@@ -56,6 +58,7 @@ const savedDefaults = (): Saved => ({
   ...initialProgress,
   pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   wrongAttempts: 0,
+  claimedBossRewardKeys: [],
 });
 
 export function migrateGameSave(persistedState: unknown, version: number): Saved {
@@ -89,6 +92,8 @@ export function migrateGameSave(persistedState: unknown, version: number): Saved
     rewardClaimed: typeof saved.rewardClaimed === "boolean" ? saved.rewardClaimed : defaults.rewardClaimed,
     crossedBridge: typeof saved.crossedBridge === "boolean" ? saved.crossedBridge : defaults.crossedBridge,
     wrongAttempts: finiteCounter(saved.wrongAttempts, defaults.wrongAttempts, 10_000),
+    claimedBossRewardKeys: [...new Set((Array.isArray(saved.claimedBossRewardKeys) ? saved.claimedBossRewardKeys : [])
+      .filter((key): key is string => typeof key === "string" && key.includes(":")))],
     pos: {
       x: finiteCoordinate(rawPosition.x, defaults.pos.x),
       z: finiteCoordinate(rawPosition.z, defaults.pos.z),
@@ -158,6 +163,20 @@ export const useGame = create<GameState>()(
       },
       completeCampaignQuest: (questId) => {
         useProfiles.getState().completeCampaignQuest(questId);
+      },
+      claimBossReward: (profileId, bossId, rewardXp, rewardCoins) => {
+        if (!profileId.trim() || !bossId.trim()) return;
+        const rewardKey = `${profileId}:${bossId}`;
+        set((state) => {
+          if (state.claimedBossRewardKeys.includes(rewardKey)) return {};
+          const safeXp = Number.isFinite(rewardXp) ? Math.max(0, Math.floor(rewardXp)) : 0;
+          const safeCoins = Number.isFinite(rewardCoins) ? Math.max(0, Math.floor(rewardCoins)) : 0;
+          return {
+            xp: state.xp + safeXp,
+            coins: state.coins + safeCoins,
+            claimedBossRewardKeys: [...state.claimedBossRewardKeys, rewardKey],
+          };
+        });
       },
       collectCampaignClue: (clueId) => {
         const profileState = useProfiles.getState();
@@ -254,7 +273,7 @@ export const useGame = create<GameState>()(
     }),
     {
       name: SAVE_KEY,
-      version: 4,
+      version: 5,
       migrate: migrateGameSave,
       merge: (persistedState, currentState) => ({
         ...currentState,
@@ -263,6 +282,7 @@ export const useGame = create<GameState>()(
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
         crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,
+        claimedBossRewardKeys: s.claimedBossRewardKeys,
       }),
     },
   ),
