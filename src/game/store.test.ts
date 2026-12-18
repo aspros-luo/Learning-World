@@ -134,8 +134,31 @@ describe("village campaign flow", () => {
       })),
     }));
     useGame.getState().startCampaignQuest("ch1-math-number-tools");
+    useProfiles.getState().startCampaignQuest("ch1-math-number-tools");
     expect(useGame.getState().learningOpen).toBe(false);
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeQuestId).toBeNull();
+  });
+
+  it("does not travel to the next chapter while a stale active Boss remains", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          crossedBridge: true,
+          activeChapterId: "ch1",
+          completedQuestIds: CH1_QUEST_IDS,
+          bossClearedChapterIds: ["ch1"],
+        },
+        battleProgress: {
+          ...profile.battleProgress,
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: 50,
+        },
+      })),
+    }));
+    useGame.getState().enterChapterExpedition("ch2");
+    expect(useProfiles.getState().profiles[0]!.campaignProgress.activeChapterId).toBe("ch1");
   });
 
   it("advances to the next chapter only after all lessons and a Boss victory", () => {
