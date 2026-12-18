@@ -284,7 +284,7 @@ function BattlePanel() {
                 <span className="text-xs font-bold text-primary">{boss.difficulty === "advanced" ? "进阶难度" : boss.difficulty === "basic" ? "基础难度" : "遭遇战"}</span>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{boss.subtitle} · {boss.requiredPhase === "transfer" ? "独立迁移挑战" : "情境应用挑战"}</p>
-              <button className="btn-primary mt-2 w-full" disabled={!atBossArena} onClick={() => { startBoss(boss.id); openLearning(true); }}>开始挑战</button>
+              <button className="btn-primary mt-2 w-full" disabled={!atBossArena} onClick={() => { if (profile) startBoss(boss.id, profile.id); openLearning(true); }}>开始挑战</button>
               {!atBossArena && <p className="mt-2 text-xs text-muted-foreground">{BOSS_ARENA_GUIDANCE[activeChapterId] ?? "先走到本章守护者所在场地，再开始挑战。"}</p>}
             </div>
           ))}
