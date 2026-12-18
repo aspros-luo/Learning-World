@@ -10016,19 +10016,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch6-guardian-advanced-ma5-u10-kp01",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n20的正因数一共有多少个？请有序列举后再计数。\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：20的正因数一共有多少个？请有序列举后再计数。",
+      "contextText": "【古籍修复室·排版校验】修复员要把20张相同大小的符文卡排成完整矩形，每行和每列都必须放满。",
+      "prompt": "可以选择多少种不同的行数来完成矩形排版？请把所有可能的行数有序列出后计数。",
       "answer": {
         "kind": "number",
         "accepted": [
           6
         ]
       },
-      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
-      "explanation": "20的正因数去重后共有6个。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "行数必须是20的正因数；1行和20行是不同的行数记录。",
+      "explanation": "20的正因数为1、2、4、5、10、20，共6种行数。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp01"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp01",
+      "transferEvidence": "把阵列行列数转化为20的因数，并区分行数与旋转等价的排法。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp02",
@@ -10070,8 +10071,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch6-guardian-advanced-ma5-u10-kp02",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n仓库编号472需要快速判断能否同时被2和5整除。哪种判断正确？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：仓库编号472需要快速判断能否同时被2和5整除。哪种判断正确？",
+      "contextText": "【远征补给室·双重门禁】补给箱编号必须同时满足能被2整除和能被5整除两条规则。候选编号为472。",
+      "prompt": "检查员应该如何判定472能否通过双重门禁？",
       "choices": [
         {
           "id": "a",
@@ -10092,11 +10093,12 @@
           "a"
         ]
       },
-      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
-      "explanation": "472的个位是2，所以能被2整除，但不能被5整除，因此不能同时被2和5整除。",
+      "hint": "分别检查2和5的整除规则，再看同一个末位能否同时满足。",
+      "explanation": "472末位是2，能被2整除但不能被5整除，因此不能通过双重门禁。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp02"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp02",
+      "transferEvidence": "从两个独立整除条件提取末位约束，并判断条件交集。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp03",
@@ -10138,8 +10140,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch6-guardian-advanced-ma5-u10-kp03",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n352各数位上的数字和是10。它能被3整除吗？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：352各数位上的数字和是10。它能被3整除吗？",
+      "contextText": "【观测站·校验码审核】观测站只接收能被3整除的校验码。新码352的数位和记录为10，值班员必须用数位特征快速判断。",
+      "prompt": "值班员应批准还是拒绝校验码352？依据是什么？",
       "choices": [
         {
           "id": "a",
@@ -10161,10 +10163,11 @@
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
-      "explanation": "352的数位和为10，不能被3整除，因此原数不能被3整除。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "explanation": "3+5+2=10，10不能被3整除，所以352不能被3整除，应拒绝。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp03"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp03",
+      "transferEvidence": "识别数位和规则，并将规则应用于新的编码审核情境。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp04",
@@ -10206,8 +10209,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch6-guardian-advanced-ma5-u10-kp04",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n41除了1和它本身以外还有其他正因数吗？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：41除了1和它本身以外还有其他正因数吗？",
+      "contextText": "【探险队·质数编号筛选】探险队要挑选一个只有两种正因数的密钥编号。候选编号41是奇数，但奇数本身不能证明它是质数。",
+      "prompt": "哪条审核结论足以证明41符合密钥要求？",
       "choices": [
         {
           "id": "a",
@@ -10228,11 +10231,12 @@
           "b"
         ]
       },
-      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
-      "explanation": "41只有1和它本身两个正因数，是质数。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "质数必须恰好有两个正因数；不能只凭奇数或偶数作结论。",
+      "explanation": "41不能被2、3、5整除，且小于其平方根的质数因数已排查完毕，因此只有1和41两个正因数，是质数。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp04"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp04",
+      "transferEvidence": "依据质数定义检查除1和自身外是否存在因数，不以奇偶性作为充分条件。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp05",
@@ -10724,19 +10728,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp02",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n一个长方体纸盒长6厘米、宽2厘米、高1厘米。完整纸盒的表面积是多少平方厘米？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：一个长方体纸盒长6厘米、宽2厘米、高1厘米。完整纸盒的表面积是多少平方厘米？",
+      "contextText": "【纸艺工坊·包装核算】工坊要给一个长6厘米、宽2厘米、高1厘米的封闭长方体礼盒贴满六个外表面，接缝不计。",
+      "prompt": "至少需要多少平方厘米的包装纸才能覆盖礼盒全部外表面？",
       "answer": {
         "kind": "number",
         "accepted": [
           40
         ]
       },
-      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
-      "explanation": "2×(6×2+6×1+2×1)=40平方厘米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "列出长×宽、长×高、宽×高三种面积，再考虑每种都有相对的另一面。",
+      "explanation": "2×(6×2+6×1+2×1)=40平方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp02"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp02",
+      "transferEvidence": "从包装需求识别六个面，并整合三种不同面的面积后乘2。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp03",
@@ -10764,19 +10769,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp03",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n用棱长1厘米的小正方体摆成一个长3格、宽3格、高2格的长方体，一共需要多少个小正方体？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：用棱长1厘米的小正方体摆成一个长3格、宽3格、高2格的长方体，一共需要多少个小正方体？",
+      "contextText": "【机器人仓库·货架填充】仓库要用棱长1厘米的小正方体模块填满长3格、宽3格、高2格的货架，不能留空也不能重叠。",
+      "prompt": "需要准备多少个立方体模块才能恰好填满货架？",
       "answer": {
         "kind": "number",
         "accepted": [
           18
         ]
       },
-      "hint": "每层有长×宽个小正方体，再乘层数。",
-      "explanation": "3×3×2=18个。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "先求一层有多少个模块，再乘货架层数。",
+      "explanation": "每层3×3=9个，共2层，9×2=18个模块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp03"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp03",
+      "transferEvidence": "把空间填充转化为每层数量乘层数，而非把表面积误当体积。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp04",
@@ -10804,19 +10810,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp04",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n储水箱内部长6分米、宽2分米、高2分米，体积是多少立方分米？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：储水箱内部长6分米、宽2分米、高2分米，体积是多少立方分米？",
+      "contextText": "【营地水站·容量换算】储水箱内部长6分米、宽2分米、高2分米。水站按1立方分米等于1升登记储水量。",
+      "prompt": "水箱装满时，登记表应填写多少升？",
       "answer": {
         "kind": "number",
         "accepted": [
           24
         ]
       },
-      "hint": "长方体体积=长×宽×高。",
-      "explanation": "6×2×2=24立方分米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "先求箱内体积，再利用1立方分米等于1升换算。",
+      "explanation": "6×2×2=24立方分米，等于24升。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp04"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp04",
+      "transferEvidence": "识别长方体容积模型，并把立方分米与升的关系用于容量表达。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp05",
@@ -10844,19 +10851,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp05",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n1.5立方分米等于多少立方厘米？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：1.5立方分米等于多少立方厘米？",
+      "contextText": "【实验室·刻度校准】校准器显示一个容器体积为1.5立方分米，但仪器说明要求统一用立方厘米记录。",
+      "prompt": "应在校准记录中填写多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
           1500
         ]
       },
-      "hint": "1立方分米=1000立方厘米。",
-      "explanation": "1.5×1000=1500立方厘米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "1分米=10厘米，但立方单位进率是10×10×10。",
+      "explanation": "1立方分米=1000立方厘米，1.5×1000=1500立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp05"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp05",
+      "transferEvidence": "意识到体积单位按长度单位的三次方变化，正确使用立方单位进率。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp06",
@@ -10952,19 +10960,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp07",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n量筒原有水250毫升，放入一块完全浸没的矿石后水面升到310毫升。矿石体积是多少立方厘米？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：量筒原有水250毫升，放入一块完全浸没的矿石后水面升到310毫升。矿石体积是多少立方厘米？",
+      "contextText": "【矿物鉴定室·排水实验】量筒原有250毫升水。将一块完全浸没且不吸水的矿石放入后，刻度升到310毫升。",
+      "prompt": "矿石的体积是多少立方厘米？请根据实验前后的读数判断。",
       "answer": {
         "kind": "number",
         "accepted": [
           60
         ]
       },
-      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
-      "explanation": "310-250=60毫升，也就是60立方厘米。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "物体排开的水量等于物体体积；1毫升=1立方厘米。",
+      "explanation": "310−250=60毫升，即60立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp07"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp07",
+      "transferEvidence": "选择排水法而非直接测量不规则物体边长，并利用毫升与立方厘米的等值关系。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp08",
@@ -10992,19 +11001,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp08",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n用棱长1厘米的小正方体摆成棱长4厘米的大正方体，需要多少个小正方体？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：用棱长1厘米的小正方体摆成棱长4厘米的大正方体，需要多少个小正方体？",
+      "contextText": "【建筑模型室·立方体装箱】模型师要用棱长1厘米的小立方体，拼成棱长4厘米的实心大立方体，内部也必须填满。",
+      "prompt": "总共需要多少个小立方体？",
       "answer": {
         "kind": "number",
         "accepted": [
           64
         ]
       },
-      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
-      "explanation": "4×4×4=64个。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "每一条棱都能排4个；三个方向都要相乘。",
+      "explanation": "4×4×4=64个小立方体。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp08"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp08",
+      "transferEvidence": "把立方体的三维等长结构识别为三个方向相同数量的乘积。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp01",
@@ -11032,19 +11042,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp01",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n把28枚徽章看作单位“1”，其中3/4是多少枚？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：把28枚徽章看作单位“1”，其中3/4是多少枚？",
+      "contextText": "【救援物资站·按比例分配】仓库有28枚能量徽章，必须按计划把总数的3/4交给前线小队，剩余部分留作备用。",
+      "prompt": "前线小队应领取多少枚徽章？",
       "answer": {
         "kind": "number",
         "accepted": [
           21
         ]
       },
-      "hint": "先把总数平均分成分母那么多份，再取分子份。",
-      "explanation": "28÷4×3=21枚。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "先把28平均分成4份，再取其中3份。",
+      "explanation": "28÷4×3=21枚。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp01"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp01",
+      "transferEvidence": "从总量的几分之几识别分数乘数量模型，并正确先平均分再取份数。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp02",
@@ -11086,8 +11097,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp02",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n把9个同样大小的饼平均分给12个人，每人分得多少个饼？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：把9个同样大小的饼平均分给12个人，每人分得多少个饼？",
+      "contextText": "【远征食堂·份额记录】9个大小相同的能量饼要平均分给12名队员，每名队员得到的份额用“饼”为单位记录。",
+      "prompt": "每名队员得到多少个饼？请选择正确的分数表达。",
       "choices": [
         {
           "id": "a",
@@ -11108,11 +11119,12 @@
           "b"
         ]
       },
-      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
-      "explanation": "9÷12=9/12。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "9个整体平均分成12份，每人得到其中1份。",
+      "explanation": "每人得到9÷12=9/12个饼。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp02"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp02",
+      "transferEvidence": "把平均分问题转化为被分物总份数除以人数，正确确定分子与分母。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp03",
@@ -11154,8 +11166,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp03",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n分数5/8属于哪一类？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：分数5/8属于哪一类？",
+      "contextText": "【地图测绘室·比例合法性】地图上的一段路线标记为全程的5/8。审核员需要判断这个比例是否小于完整全程。",
+      "prompt": "5/8属于哪一类分数？这说明路线长度与全程是什么关系？",
       "choices": [
         {
           "id": "a",
@@ -11176,11 +11188,12 @@
           "a"
         ]
       },
-      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
-      "explanation": "5/8是真分数并且小于1。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "分子小于分母是真分数，表示不足一个整体。",
+      "explanation": "5小于8，因此5/8是真分数并且小于1，表示路线长度不足全程。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp03"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp03",
+      "transferEvidence": "用分子与分母大小关系分类，并解释其数量意义。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp04",
@@ -11208,19 +11221,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp04",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n把4/7的分母扩大到35，根据分数基本性质，分子应变成多少？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：把4/7的分母扩大到35，根据分数基本性质，分子应变成多少？",
+      "contextText": "【信号旗编码·等值改写】信号旗有效区域占整面旗的4/7。设计师要把分母改写成35，以便与其他图案统一比较。",
+      "prompt": "保持图案所占比例不变时，分子应改成多少？",
       "answer": {
         "kind": "number",
         "accepted": [
           20
         ]
       },
-      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
-      "explanation": "35÷7=5，4×5=20。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "7变成35扩大了5倍，分子也必须扩大5倍。",
+      "explanation": "35÷7=5，4×5=20，所以等值分数为20/35。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp04"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp04",
+      "transferEvidence": "识别等值分数要求分子分母同时乘相同倍数，而不是只改变分母。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp05",
@@ -11248,19 +11262,20 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp05",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n16和24的最大公因数是多少？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：16和24的最大公因数是多少？",
+      "contextText": "【地砖铺设·最大规格】工坊有16块红砖和24块蓝砖，要把两种砖分别分成数量相同且尽可能大的若干组，每组只放一种颜色，每组数量必须相同。",
+      "prompt": "每组最多放多少块砖？",
       "answer": {
         "kind": "number",
         "accepted": [
           8
         ]
       },
-      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
-      "explanation": "16和24的最大公因数是8。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "组内数量必须同时整除16和24，并且尽可能大。",
+      "explanation": "16和24的最大公因数是8，因此每组最多8块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp05"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp05",
+      "transferEvidence": "从等量分组约束识别最大公因数，而不是寻找最小公倍数。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp06",
@@ -11302,8 +11317,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp06",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n把21/28约分成最简分数，结果是哪一个？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者改变了条件，请独立迁移方法：把21/28约分成最简分数，结果是哪一个？",
+      "contextText": "【路线图复核·比例约简】旧地图把一段路线记为21/28。新地图要求使用最简分数，且不能改变实际路线比例。",
+      "prompt": "新地图应把21/28写成哪个最简分数？",
       "choices": [
         {
           "id": "a",
@@ -11324,11 +11339,12 @@
           "b"
         ]
       },
-      "hint": "找分子和分母的最大公因数，再同时除以它。",
-      "explanation": "21/28约分后是3/4。\n本题属于章节迁移评估，请说明关键步骤或引用材料依据。",
+      "hint": "21和28的最大公因数是7，分子分母要同时除以7。",
+      "explanation": "21÷7=3，28÷7=4，所以最简分数是3/4。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp06"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp06",
+      "transferEvidence": "使用最大公因数同时约去分子和分母，并检查结果不可再约分。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp07",
@@ -12463,18 +12479,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u10-kp01",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n20的正因数一共有多少个？请有序列举后再计数。\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：20的正因数一共有多少个？请有序列举后再计数。",
+      "contextText": "【终章·遗迹阵列复原】遗迹发现20枚相同能量晶片。工程师要列出所有能把晶片排成完整矩形的行列方案，旋转后的行列互换也分别记录。",
+      "prompt": "所有可能的行数一共有多少种？",
       "answer": {
         "kind": "number",
         "accepted": [
           6
         ]
       },
-      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
-      "explanation": "20的正因数去重后共有6个。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "行数必须是20的正因数；题目要求分别记录行数。",
+      "explanation": "20的正因数为1、2、4、5、10、20，共6种行数。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "将实际阵列方案抽象为因数，并区分行数与旋转等价的排法。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u10-kp02",
@@ -12515,8 +12532,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u10-kp02",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n仓库编号472需要快速判断能否同时被2和5整除。哪种判断正确？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：仓库编号472需要快速判断能否同时被2和5整除。哪种判断正确？",
+      "contextText": "【终章·双条件通行证】遗迹闸门只接受同时满足能被2整除和能被5整除的通行证编号。编号472已经通过偶数检查，但还没有通过第二项检查。",
+      "prompt": "最终审核应给出什么结论？哪条末位规则能一次满足两项要求？",
       "choices": [
         {
           "id": "a",
@@ -12537,10 +12554,11 @@
           "c"
         ]
       },
-      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
-      "explanation": "同时被2和5整除的整数，个位必须是0。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "被2整除末位要是偶数；被5整除末位要是0或5。",
+      "explanation": "472末位是2，不能被5整除。一个数同时被2和5整除，末位必须是0。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "综合两个整除条件，推导它们的交集必须满足末位为0。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u10-kp03",
@@ -12581,8 +12599,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u10-kp03",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n352各数位上的数字和是10。它能被3整除吗？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：352各数位上的数字和是10。它能被3整除吗？",
+      "contextText": "【终章·能源码审核】能源站只允许被3整除的编号启动。编号352的三位数字分别是3、5、2，控制台没有除法工具。",
+      "prompt": "只使用数位特征，判断编号352是否能启动，并说明应检查什么量。",
       "choices": [
         {
           "id": "a",
@@ -12603,10 +12621,11 @@
           "a"
         ]
       },
-      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
-      "explanation": "352的数位和为10，不能被3整除，因此原数不能被3整除。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "把三个数位相加，检查所得数能否被3整除。",
+      "explanation": "3+5+2=10，10不能被3整除，因此352不能被3整除，不能启动。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "选择数位和判定法并解释为什么数位和能代表整除性。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u10-kp04",
@@ -12647,8 +12666,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u10-kp04",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n41除了1和它本身以外还有其他正因数吗？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：41除了1和它本身以外还有其他正因数吗？",
+      "contextText": "【终章·密钥可靠性审查】系统需要一个只有两种正因数的密钥编号。候选编号41是奇数，审查员必须避免把奇数误当成质数的充分理由。",
+      "prompt": "哪项数学结论能真正证明41是合格的质数编号？",
       "choices": [
         {
           "id": "a",
@@ -12669,10 +12688,11 @@
           "a"
         ]
       },
-      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
-      "explanation": "41只有1和它本身两个正因数，是质数。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "验证小于或等于平方根的质数因数即可排查是否有其他因数。",
+      "explanation": "41不能被2、3、5整除，且√41小于7，已检查所有可能的质数因数，因此只有1和41两个正因数，是质数。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "依据质数定义排除除1和自身以外的因数，不以奇偶性作为充分条件。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u10-kp05",
@@ -13151,18 +13171,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp02",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n一个长方体纸盒长6厘米、宽2厘米、高1厘米。完整纸盒的表面积是多少平方厘米？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：一个长方体纸盒长6厘米、宽2厘米、高1厘米。完整纸盒的表面积是多少平方厘米？",
+      "contextText": "【终章·防水封装预算】封闭长方体设备箱尺寸为长6厘米、宽2厘米、高1厘米。封装材料要覆盖六个外表面，不能漏面。",
+      "prompt": "设备箱全部外表面需要多少平方厘米的防护材料？",
       "answer": {
         "kind": "number",
         "accepted": [
           40
         ]
       },
-      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
-      "explanation": "2×(6×2+6×1+2×1)=40平方厘米。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "三种不同面的面积各有两个，最后把三组面积相加。",
+      "explanation": "2×(6×2+6×1+2×1)=40平方厘米。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "识别封闭立体的六个面，并用相对面成对计算表面积。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp03",
@@ -13189,18 +13210,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp03",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n用棱长1厘米的小正方体摆成一个长3格、宽3格、高2格的长方体，一共需要多少个小正方体？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：用棱长1厘米的小正方体摆成一个长3格、宽3格、高2格的长方体，一共需要多少个小正方体？",
+      "contextText": "【终章·空间载荷规划】运输舱要用棱长1厘米的标准立方体填满长3格、宽3格、高2格的货舱，不能留空。",
+      "prompt": "需要准备多少个标准立方体模块？",
       "answer": {
         "kind": "number",
         "accepted": [
           18
         ]
       },
-      "hint": "每层有长×宽个小正方体，再乘层数。",
-      "explanation": "3×3×2=18个。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "每层3×3个，再乘2层。",
+      "explanation": "3×3×2=18个模块。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "把三维空间分层，结合每层阵列数量与层数求总体积。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp04",
@@ -13227,18 +13249,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp04",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n储水箱内部长6分米、宽2分米、高2分米，体积是多少立方分米？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：储水箱内部长6分米、宽2分米、高2分米，体积是多少立方分米？",
+      "contextText": "【终章·储水量验收】营地水箱内部尺寸为6分米、2分米、2分米。验收单要求以升填写最大储水量。",
+      "prompt": "水箱装满时应记录多少升？",
       "answer": {
         "kind": "number",
         "accepted": [
           24
         ]
       },
-      "hint": "长方体体积=长×宽×高。",
-      "explanation": "6×2×2=24立方分米。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "先计算立方分米，再使用1立方分米=1升。",
+      "explanation": "6×2×2=24立方分米，等于24升。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "把长方体容积计算与立方分米到升的单位对应关系组合应用。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp05",
@@ -13265,18 +13288,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp05",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n1.5立方分米等于多少立方厘米？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：1.5立方分米等于多少立方厘米？",
+      "contextText": "【终章·仪器单位统一】测量仪给出1.5立方分米的读数，实验记录系统只接受立方厘米。",
+      "prompt": "应输入多少立方厘米？请注意立方单位的换算进率。",
       "answer": {
         "kind": "number",
         "accepted": [
           1500
         ]
       },
-      "hint": "1立方分米=1000立方厘米。",
-      "explanation": "1.5×1000=1500立方厘米。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "1分米是10厘米，所以1立方分米要乘10×10×10。",
+      "explanation": "1立方分米=1000立方厘米，1.5立方分米=1500立方厘米。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "区分长度进率与体积进率，应用立方单位的1000倍换算。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp06",
@@ -13369,18 +13393,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp07",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n量筒原有水250毫升，放入一块完全浸没的矿石后水面升到310毫升。矿石体积是多少立方厘米？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：量筒原有水250毫升，放入一块完全浸没的矿石后水面升到310毫升。矿石体积是多少立方厘米？",
+      "contextText": "【终章·不规则遗物测量】一个形状不规则的遗物完全浸没在量筒中，水面从250毫升上升到310毫升。遗物没有吸水，也没有溶解。",
+      "prompt": "应如何利用读数求遗物体积？结果是多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
           60
         ]
       },
-      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
-      "explanation": "310-250=60毫升，也就是60立方厘米。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "用浸入后的读数减去原读数；1毫升等于1立方厘米。",
+      "explanation": "310−250=60毫升，即60立方厘米。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "选择排水法处理不规则物体，并结合体积差与单位等值关系。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp08",
@@ -13407,18 +13432,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp08",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n用棱长1厘米的小正方体摆成棱长4厘米的大正方体，需要多少个小正方体？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：用棱长1厘米的小正方体摆成棱长4厘米的大正方体，需要多少个小正方体？",
+      "contextText": "【终章·立方晶格复制】复制机要用棱长1厘米的小立方体，拼成棱长4厘米的实心立方晶体。每条棱都要排满，内部不能空缺。",
+      "prompt": "复制机需要输出多少个小立方体？",
       "answer": {
         "kind": "number",
         "accepted": [
           64
         ]
       },
-      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
-      "explanation": "4×4×4=64个。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "每个方向各排4个，不能只算一个面上的数量。",
+      "explanation": "4×4×4=64个小立方体。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "将立方体边长转化为三个相同方向的单位层数，求三维总数。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp01",
@@ -13445,18 +13471,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp01",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n把28枚徽章看作单位“1”，其中3/4是多少枚？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：把28枚徽章看作单位“1”，其中3/4是多少枚？",
+      "contextText": "【终章·救援物资配额】救援队收到28枚信标，指挥官要求把总数的3/4发给前线，其余留作备用。",
+      "prompt": "前线应得到多少枚信标？",
       "answer": {
         "kind": "number",
         "accepted": [
           21
         ]
       },
-      "hint": "先把总数平均分成分母那么多份，再取分子份。",
-      "explanation": "28÷4×3=21枚。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "28先平均分成4份，再取3份。",
+      "explanation": "28÷4×3=21枚。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "从配额语言识别分数乘整体数量，并确定先平均分后取份数。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp02",
@@ -13497,8 +13524,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp02",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n把9个同样大小的饼平均分给12个人，每人分得多少个饼？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：把9个同样大小的饼平均分给12个人，每人分得多少个饼？",
+      "contextText": "【终章·公平分配协议】9个相同补给包要平均分给12个小队，每队得到的补给量以包为单位表示，允许用小于1的分数表示。",
+      "prompt": "每队获得多少个补给包？",
       "choices": [
         {
           "id": "a",
@@ -13519,10 +13546,11 @@
           "b"
         ]
       },
-      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
-      "explanation": "9÷12=9/12。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "9个整体分成12份，每份是9/12个整体。",
+      "explanation": "9÷12=9/12个补给包。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "把平均分情境转化为分数除法意义，确定总份数与分配人数。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp03",
@@ -13563,8 +13591,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp03",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n分数5/8属于哪一类？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：分数5/8属于哪一类？",
+      "contextText": "【终章·地图比例审核】一条秘密通道占整张地图所表示路线的5/8。审核员要判断它是否超过完整路线。",
+      "prompt": "5/8属于哪类分数？它表示通道长度与全程相比是什么关系？",
       "choices": [
         {
           "id": "a",
@@ -13585,10 +13613,11 @@
           "a"
         ]
       },
-      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
-      "explanation": "5/8是真分数并且小于1。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "分子小于分母时，分数小于1。",
+      "explanation": "5小于8，5/8是真分数，表示通道长度不足全程。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "依据分子与分母的大小判断真分数，并解释相对整体的意义。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp04",
@@ -13615,18 +13644,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp04",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n把4/7的分母扩大到35，根据分数基本性质，分子应变成多少？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：把4/7的分母扩大到35，根据分数基本性质，分子应变成多少？",
+      "contextText": "【终章·等值信号编码】一段信号图案占整张图的4/7。系统要求把分母改写为35，但图案实际占比不能改变。",
+      "prompt": "等值改写后，分子应该是多少？",
       "answer": {
         "kind": "number",
         "accepted": [
           20
         ]
       },
-      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
-      "explanation": "35÷7=5，4×5=20。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "分母扩大了5倍，分子也必须扩大5倍。",
+      "explanation": "35÷7=5，4×5=20，因此为20/35。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "在保持比例不变的约束下同时扩大分子与分母。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp05",
@@ -13653,18 +13683,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp05",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n16和24的最大公因数是多少？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：16和24的最大公因数是多少？",
+      "contextText": "【终章·应急物资分箱】有16个红色组件和24个蓝色组件。要把红、蓝组件分别装箱，每箱数量相同且尽可能多，不能混色也不能剩余。",
+      "prompt": "每箱最多装多少个组件？",
       "answer": {
         "kind": "number",
         "accepted": [
           8
         ]
       },
-      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
-      "explanation": "16和24的最大公因数是8。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "箱内数量必须同时是16和24的因数，并且取最大的。",
+      "explanation": "16和24的最大公因数是8，因此每箱最多8个组件。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "根据两种数量都能被箱内数量整除的约束，选择最大公因数。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp06",
@@ -13705,8 +13736,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp06",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n把21/28约分成最简分数，结果是哪一个？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：把21/28约分成最简分数，结果是哪一个？",
+      "contextText": "【终章·航线比例压缩】旧航图把一段路线记为21/28。新航图要用最简分数表达同一条路线，不能改变路线占比。",
+      "prompt": "新航图应采用哪个最简分数？",
       "choices": [
         {
           "id": "a",
@@ -13727,10 +13758,11 @@
           "a"
         ]
       },
-      "hint": "找分子和分母的最大公因数，再同时除以它。",
-      "explanation": "21/28约分后是3/4。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "21和28都能除以7。",
+      "explanation": "21÷7=3，28÷7=4，得到最简分数3/4。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "使用最大公因数同时约分，并验证所得分子分母互质。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp07",
@@ -16097,8 +16129,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u14-kp04",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【能源调度台】\n一桶水原有7/8桶，用去3/8桶，还剩多少桶？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：一桶水原有7/8桶，用去3/8桶，还剩多少桶？",
+      "contextText": "【终章·能源储备核算】应急水桶原有7/8桶水，设备测试用掉3/8桶。补给官需要知道剩余水量。",
+      "prompt": "水桶中还剩多少桶水？",
       "choices": [
         {
           "id": "a",
@@ -16119,10 +16151,11 @@
           "c"
         ]
       },
-      "hint": "剩余量=原有量-用去量，先通分再相减。",
-      "explanation": "7/8-3/8=1/2桶。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "剩余量=原有量−用去量，分母不变，分子相减。",
+      "explanation": "7/8−3/8=4/8=1/2桶。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "识别同分母分数减法表达剩余量，并解释结果的单位整体。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u14-kp05",
@@ -16149,18 +16182,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u14-kp05",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【能源调度台】\n通知网络中共有32个人（包括最先知道消息的人）。每一轮，每个已知消息的人都能通知1位新伙伴。至少几轮能让所有人知道？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：通知网络中共有32个人（包括最先知道消息的人）。每一轮，每个已知消息的人都能通知1位新伙伴。至少几轮能让所有人知道？",
+      "contextText": "【终章·通讯网络扩容】通讯系统从1名先知者开始，每一轮每位已知者都能通知1名从未收到消息的新成员。总人数为32人，包含最初的先知者。",
+      "prompt": "如果每轮都能完成通知，至少需要多少轮才能让32人全部知道？",
       "answer": {
         "kind": "number",
         "accepted": [
           5
         ]
       },
-      "hint": "每一轮人数最多翻倍：1、2、4、8……，直到达到总人数。",
-      "explanation": "第5轮后最多有32人知道，因此至少需要5轮。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "人数依次最多为1、2、4、8、16、32；从1到32经历几次翻倍？",
+      "explanation": "1→2→4→8→16→32，共经历5轮，因此至少需要5轮。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "建立逐轮倍增模型，并根据总人数判断达到目标所需轮数。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u15-kp01",
@@ -16187,18 +16221,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u15-kp01",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【信号观测站】\n折线图记录四天的信号强度：2、5、9、7。最大值是多少？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：折线图记录四天的信号强度：2、5、9、7。最大值是多少？",
+      "contextText": "【终章·信号趋势判读】观测站记录四天信号强度依次为2、5、9、7。值班员要找出峰值，以决定哪一天安排设备复检。",
+      "prompt": "哪一天信号强度达到最大？最大值是多少？",
       "answer": {
         "kind": "number",
         "accepted": [
           9
         ]
       },
-      "hint": "沿着折线找到最高的点，再读取纵轴刻度。",
-      "explanation": "四个数据中最大的是9。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "依次比较四天的数据，最大值所在的位置就是需要复检的日期。",
+      "explanation": "四天数据中9最大，出现在第三天。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "从按时间排列的数据中提取最大值，并把数值对应回实际日期。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u15-kp02",
@@ -16555,18 +16590,19 @@
       "subject": "math",
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u16-kp03",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【次品晶石实验室】\n81枚晶石中恰有1枚偏重，每次把候选物品尽量三等分。最少需要几次称量才能保证找出偏重晶石？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "终极迁移挑战：81枚晶石中恰有1枚偏重，每次把候选物品尽量三等分。最少需要几次称量才能保证找出偏重晶石？",
+      "contextText": "【终章·三路称量定位】81枚外观相同的晶石中恰有1枚偏重。天平每次可以把候选晶石尽量平均分成三组，通过比较重量确定偏重晶石所在的一组。",
+      "prompt": "在每次称量都能把候选范围缩小到三分之一的前提下，最少需要几次称量才能保证找出偏重晶石？",
       "answer": {
         "kind": "number",
         "accepted": [
           4
         ]
       },
-      "hint": "每次称量把候选范围缩小到原来的三分之一，直到只剩一枚。",
-      "explanation": "因为3的4次方等于81，三等分4次可缩小到1枚。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "每次后候选数约变为原来的三分之一；求最小次数n，使3的n次方不小于81。",
+      "explanation": "3×3×3×3=81，因此经过4次三等分称量，最多只剩1枚候选晶石。",
       "assessmentDifficulty": "advanced",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "transferEvidence": "将重复三等分过程建模为三次幂增长，并反推达到81所需的轮数。"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u16-kp04",
@@ -22914,8 +22950,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp01",
-      "contextText": "档案编号28需要统计它的全部正因数。",
-      "prompt": "28一共有多少个正因数？",
+      "contextText": "【古籍修复室·排版校验】修复员要把20张相同大小的符文卡排成完整矩形，每行和每列都必须放满。",
+      "prompt": "可以选择多少种不同的行数来完成矩形排版？请把所有可能的行数有序列出后计数。",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -22923,11 +22959,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
-      "explanation": "28的正因数有1、2、4、7、14、28，共6个。",
+      "hint": "行数必须是20的正因数；1行和20行是不同的行数记录。",
+      "explanation": "20的正因数为1、2、4、5、10、20，共6种行数。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp01"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp01",
+      "transferEvidence": "把阵列行列数转化为20的因数，并区分行数与旋转等价的排法。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp02-v2",
@@ -22969,8 +23006,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp02",
-      "contextText": "编号738需要同时满足被2和5整除。",
-      "prompt": "它是否满足条件？为什么？",
+      "contextText": "【远征补给室·双重门禁】补给箱编号必须同时满足能被2整除和能被5整除两条规则。候选编号为472。",
+      "prompt": "检查员应该如何判定472能否通过双重门禁？",
       "choices": [
         {
           "id": "a",
@@ -22991,11 +23028,12 @@
           "a"
         ]
       },
-      "hint": "2看末位是否为偶数，5看末位是否为0或5；同时满足时末位只能是0。",
-      "explanation": "同时被2和5整除的整数个位必须是0；738个位是8，因此不满足。",
+      "hint": "分别检查2和5的整除规则，再看同一个末位能否同时满足。",
+      "explanation": "472末位是2，能被2整除但不能被5整除，因此不能通过双重门禁。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp02"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp02",
+      "transferEvidence": "从两个独立整除条件提取末位约束，并判断条件交集。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp03-v2",
@@ -23037,8 +23075,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp03",
-      "contextText": "编号524的各位数字之和为5+2+4=11。",
-      "prompt": "524能被3整除吗？",
+      "contextText": "【观测站·校验码审核】观测站只接收能被3整除的校验码。新码352的数位和记录为10，值班员必须用数位特征快速判断。",
+      "prompt": "值班员应批准还是拒绝校验码352？依据是什么？",
       "choices": [
         {
           "id": "a",
@@ -23060,10 +23098,11 @@
         ]
       },
       "hint": "把各数位数字相加，再判断这个和能否被3整除。",
-      "explanation": "各位数字之和11不能被3整除，所以524不能被3整除。",
+      "explanation": "3+5+2=10，10不能被3整除，所以352不能被3整除，应拒绝。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp03"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp03",
+      "transferEvidence": "识别数位和规则，并将规则应用于新的编码审核情境。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp04-v2",
@@ -23105,8 +23144,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp04",
-      "contextText": "数字53只能被1和53整除，没有其他正因数。",
-      "prompt": "53属于哪一类数？",
+      "contextText": "【探险队·质数编号筛选】探险队要挑选一个只有两种正因数的密钥编号。候选编号41是奇数，但奇数本身不能证明它是质数。",
+      "prompt": "哪条审核结论足以证明41符合密钥要求？",
       "choices": [
         {
           "id": "a",
@@ -23127,11 +23166,12 @@
           "b"
         ]
       },
-      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
-      "explanation": "53只有1和53两个正因数，因此是质数。",
+      "hint": "质数必须恰好有两个正因数；不能只凭奇数或偶数作结论。",
+      "explanation": "41不能被2、3、5整除，且小于其平方根的质数因数已排查完毕，因此只有1和41两个正因数，是质数。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-advanced-ma5-u10-kp04"
+      "templateId": "ch6-boss-advanced-ma5-u10-kp04",
+      "transferEvidence": "依据质数定义检查除1和自身外是否存在因数，不以奇偶性作为充分条件。"
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp05-v2",
@@ -23624,8 +23664,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp02",
-      "contextText": "一个长方体展示箱长4分米、宽3分米、高2分米，需要计算六个面的总面积。",
-      "prompt": "展示箱的表面积是多少平方分米？",
+      "contextText": "【纸艺工坊·包装核算】工坊要给一个长6厘米、宽2厘米、高1厘米的封闭长方体礼盒贴满六个外表面，接缝不计。",
+      "prompt": "至少需要多少平方厘米的包装纸才能覆盖礼盒全部外表面？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23633,11 +23673,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "表面积=2×(长×宽+长×高+宽×高)。",
-      "explanation": "2×(4×3+4×2+3×2)=2×(12+8+6)=52（平方分米）。",
+      "hint": "列出长×宽、长×高、宽×高三种面积，再考虑每种都有相对的另一面。",
+      "explanation": "2×(6×2+6×1+2×1)=40平方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp02"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp02",
+      "transferEvidence": "从包装需求识别六个面，并整合三种不同面的面积后乘2。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp03-v2",
@@ -23666,8 +23707,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp03",
-      "contextText": "工坊用单位小方块搭建长4格、宽4格、高2格的长方体模型。",
-      "prompt": "搭建这个模型需要多少个小方块？",
+      "contextText": "【机器人仓库·货架填充】仓库要用棱长1厘米的小正方体模块填满长3格、宽3格、高2格的货架，不能留空也不能重叠。",
+      "prompt": "需要准备多少个立方体模块才能恰好填满货架？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23675,11 +23716,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "每层有长×宽个小正方体，再乘层数。",
-      "explanation": "4×4×2=32（个），所以需要32个小方块。",
+      "hint": "先求一层有多少个模块，再乘货架层数。",
+      "explanation": "每层3×3=9个，共2层，9×2=18个模块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp03"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp03",
+      "transferEvidence": "把空间填充转化为每层数量乘层数，而非把表面积误当体积。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp04-v2",
@@ -23708,8 +23750,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp04",
-      "contextText": "一个长方体收纳箱内部长5分米、宽3分米、高2分米。",
-      "prompt": "收纳箱的容积是多少立方分米？",
+      "contextText": "【营地水站·容量换算】储水箱内部长6分米、宽2分米、高2分米。水站按1立方分米等于1升登记储水量。",
+      "prompt": "水箱装满时，登记表应填写多少升？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23717,11 +23759,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "长方体体积=长×宽×高。",
-      "explanation": "5×3×2=30（立方分米），所以容积是30立方分米。",
+      "hint": "先求箱内体积，再利用1立方分米等于1升换算。",
+      "explanation": "6×2×2=24立方分米，等于24升。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp04"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp04",
+      "transferEvidence": "识别长方体容积模型，并把立方分米与升的关系用于容量表达。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp05-v2",
@@ -23750,8 +23793,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp05",
-      "contextText": "一块材料的体积是0.75立方分米，需要用立方厘米表示。",
-      "prompt": "0.75立方分米等于多少立方厘米？",
+      "contextText": "【实验室·刻度校准】校准器显示一个容器体积为1.5立方分米，但仪器说明要求统一用立方厘米记录。",
+      "prompt": "应在校准记录中填写多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23759,11 +23802,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "1立方分米=1000立方厘米。",
-      "explanation": "1立方分米=1000立方厘米，0.75×1000=750（立方厘米）。",
+      "hint": "1分米=10厘米，但立方单位进率是10×10×10。",
+      "explanation": "1立方分米=1000立方厘米，1.5×1000=1500立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp05"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp05",
+      "transferEvidence": "意识到体积单位按长度单位的三次方变化，正确使用立方单位进率。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp06-v2",
@@ -23860,8 +23904,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp07",
-      "contextText": "量筒中原有水350毫升，放入完全浸没的金属块后水面升到410毫升。",
-      "prompt": "金属块的体积是多少立方厘米？",
+      "contextText": "【矿物鉴定室·排水实验】量筒原有250毫升水。将一块完全浸没且不吸水的矿石放入后，刻度升到310毫升。",
+      "prompt": "矿石的体积是多少立方厘米？请根据实验前后的读数判断。",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23869,11 +23913,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "排水体积差就是物体体积，1毫升=1立方厘米。",
-      "explanation": "410−350=60（毫升），也就是60立方厘米。",
+      "hint": "物体排开的水量等于物体体积；1毫升=1立方厘米。",
+      "explanation": "310−250=60毫升，即60立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp07"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp07",
+      "transferEvidence": "选择排水法而非直接测量不规则物体边长，并利用毫升与立方厘米的等值关系。"
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp08-v2",
@@ -23902,8 +23947,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp08",
-      "contextText": "用棱长1厘米的小正方体摆成棱长6厘米的大正方体。",
-      "prompt": "需要多少个小正方体？",
+      "contextText": "【建筑模型室·立方体装箱】模型师要用棱长1厘米的小立方体，拼成棱长4厘米的实心大立方体，内部也必须填满。",
+      "prompt": "总共需要多少个小立方体？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23911,11 +23956,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "每条棱摆相同数量，长、宽、高三个方向都要相乘。",
-      "explanation": "6×6×6=216（个），所以需要216个小正方体。",
+      "hint": "每一条棱都能排4个；三个方向都要相乘。",
+      "explanation": "4×4×4=64个小立方体。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u11-kp08"
+      "templateId": "ch7-boss-advanced-ma5-u11-kp08",
+      "transferEvidence": "把立方体的三维等长结构识别为三个方向相同数量的乘积。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp01-v2",
@@ -23944,8 +23990,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp01",
-      "contextText": "把36张贴纸看作单位“1”，其中5/6送给了朋友。",
-      "prompt": "送给朋友的贴纸有多少张？",
+      "contextText": "【救援物资站·按比例分配】仓库有28枚能量徽章，必须按计划把总数的3/4交给前线小队，剩余部分留作备用。",
+      "prompt": "前线小队应领取多少枚徽章？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23953,11 +23999,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "先把总数平均分成分母那么多份，再取分子份。",
-      "explanation": "36÷6×5=30（张），先求每一份，再取5份。",
+      "hint": "先把28平均分成4份，再取其中3份。",
+      "explanation": "28÷4×3=21枚。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp01"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp01",
+      "transferEvidence": "从总量的几分之几识别分数乘数量模型，并正确先平均分再取份数。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp02-v2",
@@ -23999,8 +24046,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp02",
-      "contextText": "13升果汁平均装入10个相同的大瓶，每瓶装多少升？",
-      "prompt": "用分数表示每瓶果汁的容量。",
+      "contextText": "【远征食堂·份额记录】9个大小相同的能量饼要平均分给12名队员，每名队员得到的份额用“饼”为单位记录。",
+      "prompt": "每名队员得到多少个饼？请选择正确的分数表达。",
       "choices": [
         {
           "id": "a",
@@ -24021,11 +24068,12 @@
           "b"
         ]
       },
-      "hint": "平均分时，分得的份数作分母，每人得到的份数作分子。",
-      "explanation": "13÷10=13/10（升），总量平均分成10份，每份是13/10升。",
+      "hint": "9个整体平均分成12份，每人得到其中1份。",
+      "explanation": "每人得到9÷12=9/12个饼。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp02"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp02",
+      "transferEvidence": "把平均分问题转化为被分物总份数除以人数，正确确定分子与分母。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp03-v2",
@@ -24067,8 +24115,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp03",
-      "contextText": "分数4/7表示把单位“1”平均分成7份，取其中4份。",
-      "prompt": "4/7是真分数还是假分数？",
+      "contextText": "【地图测绘室·比例合法性】地图上的一段路线标记为全程的5/8。审核员需要判断这个比例是否小于完整全程。",
+      "prompt": "5/8属于哪一类分数？这说明路线长度与全程是什么关系？",
       "choices": [
         {
           "id": "a",
@@ -24089,11 +24137,12 @@
           "a"
         ]
       },
-      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
-      "explanation": "4小于7，因此4/7是真分数，真分数的值小于1。",
+      "hint": "分子小于分母是真分数，表示不足一个整体。",
+      "explanation": "5小于8，因此5/8是真分数并且小于1，表示路线长度不足全程。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp03"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp03",
+      "transferEvidence": "用分子与分母大小关系分类，并解释其数量意义。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp04-v2",
@@ -24122,8 +24171,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp04",
-      "contextText": "把5/8的分母扩大到40，保持分数大小不变。",
-      "prompt": "新的分子应是多少？",
+      "contextText": "【信号旗编码·等值改写】信号旗有效区域占整面旗的4/7。设计师要把分母改写成35，以便与其他图案统一比较。",
+      "prompt": "保持图案所占比例不变时，分子应改成多少？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -24131,11 +24180,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "分母扩大几倍，分子也要扩大相同倍数。",
-      "explanation": "40÷8=5，分母扩大5倍，分子也扩大5倍：5×5=25。",
+      "hint": "7变成35扩大了5倍，分子也必须扩大5倍。",
+      "explanation": "35÷7=5，4×5=20，所以等值分数为20/35。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp04"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp04",
+      "transferEvidence": "识别等值分数要求分子分母同时乘相同倍数，而不是只改变分母。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp05-v2",
@@ -24164,8 +24214,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp05",
-      "contextText": "两种彩带分别长42厘米和56厘米，要剪成同样长且没有剩余的小段。",
-      "prompt": "每段最长可以是多少厘米？",
+      "contextText": "【地砖铺设·最大规格】工坊有16块红砖和24块蓝砖，要把两种砖分别分成数量相同且尽可能大的若干组，每组只放一种颜色，每组数量必须相同。",
+      "prompt": "每组最多放多少块砖？",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -24173,11 +24223,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "列出两个数的因数，找出共同因数中最大的一个。",
-      "explanation": "42和56的最大公因数是14，因此每段最长14厘米且没有剩余。",
+      "hint": "组内数量必须同时整除16和24，并且尽可能大。",
+      "explanation": "16和24的最大公因数是8，因此每组最多8块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp05"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp05",
+      "transferEvidence": "从等量分组约束识别最大公因数，而不是寻找最小公倍数。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp06-v2",
@@ -24219,8 +24270,8 @@
       "subject": "math",
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp06",
-      "contextText": "把24/36约分成最简分数。",
-      "prompt": "约分后的结果是哪一个？",
+      "contextText": "【路线图复核·比例约简】旧地图把一段路线记为21/28。新地图要求使用最简分数，且不能改变实际路线比例。",
+      "prompt": "新地图应把21/28写成哪个最简分数？",
       "choices": [
         {
           "id": "a",
@@ -24241,11 +24292,12 @@
           "c"
         ]
       },
-      "hint": "找分子和分母的最大公因数，再同时除以它。",
-      "explanation": "24和36的最大公因数是12，24/36约分为2/3。",
+      "hint": "21和28的最大公因数是7，分子分母要同时除以7。",
+      "explanation": "21÷7=3，28÷7=4，所以最简分数是3/4。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-advanced-ma5-u12-kp06"
+      "templateId": "ch7-boss-advanced-ma5-u12-kp06",
+      "transferEvidence": "使用最大公因数同时约去分子和分母，并检查结果不可再约分。"
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp07-v2",
