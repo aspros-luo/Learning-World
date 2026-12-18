@@ -147,6 +147,9 @@ describe("chapter Boss assessment", () => {
     expect(feedback?.defeated).toBe(true);
     expect(progress.activeBossId).toBeNull();
     expect(progress.defeatedBossIds).toContain("ch1-bridge-guardian");
+    expect(progress.earnedXp).toBe(getBoss("ch1-bridge-guardian")!.rewardXp);
+    expect(progress.earnedCoins).toBe(getBoss("ch1-bridge-guardian")!.rewardCoins);
+    expect(progress.claimedRewardBossIds).toEqual([]);
   });
 
   it("lets learners recover from mistakes without losing health or energy", () => {
