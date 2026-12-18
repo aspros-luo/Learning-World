@@ -20,7 +20,8 @@
       },
       "hint": "用每根木条的长度乘以根数。",
       "explanation": "0.8×8=6.4（米）。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp01"
+      "templateId": "ch1-boss-basic-ma5-u2-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp01",
@@ -40,7 +41,8 @@
       },
       "hint": "这是小数乘整数，先按整数乘法计算，再确定小数点位置。",
       "explanation": "1.35×8=10.8（米）。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp01"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp05",
@@ -60,7 +62,8 @@
       },
       "hint": "把每份用量乘以份数。",
       "explanation": "1.25×4=5（升）。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp05"
+      "templateId": "ch1-boss-basic-ma5-u2-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp05",
@@ -80,7 +83,8 @@
       },
       "hint": "把每小时抽水量乘以运行时间。",
       "explanation": "62.5×1.6=100（升）。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp05"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp02",
@@ -100,7 +104,8 @@
       },
       "hint": "长方形面积等于长乘宽。",
       "explanation": "2.4×1.5=3.6（平方米）。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp02"
+      "templateId": "ch1-boss-basic-ma5-u2-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp02",
@@ -120,7 +125,8 @@
       },
       "hint": "列出小数乘小数的算式，再检查积的小数位数。",
       "explanation": "3.6×2.5=9.0（平方米），也就是9平方米。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp02"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp03",
@@ -153,7 +159,8 @@
       },
       "hint": "把18.6看成接近的整数，再乘以5。",
       "explanation": "18.6接近20，20×5=100；精确结果是93元，所以100元够。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp03"
+      "templateId": "ch1-boss-basic-ma5-u2-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp03",
@@ -186,7 +193,8 @@
       },
       "hint": "先把17.8看成18估算，再核对精确结果。",
       "explanation": "18×6=108，估算值低于110；精确计算17.8×6=106.8元，也低于110元。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp03"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp04",
@@ -219,7 +227,8 @@
       },
       "hint": "想想哪个数乘4后更容易得到整数。",
       "explanation": "2.5×4=(2+0.5)×4=8+2=10，也可以直接记住2.5×4=10。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp04"
+      "templateId": "ch1-boss-basic-ma5-u2-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp04",
@@ -252,7 +261,8 @@
       },
       "hint": "两项都含有相同的因数2.8，可以运用乘法分配律。",
       "explanation": "2.8×1.5+2.8×0.5=2.8×(1.5+0.5)=2.8×2=5.6。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp04"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp01",
@@ -285,7 +295,8 @@
       },
       "hint": "选择能说明位置、样子和变化的具体细节。",
       "explanation": "具体位置、裂缝长度和水位刻痕都是可观察的证据，能帮助别人准确判断。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp01"
+      "templateId": "ch1-boss-basic-zh5-u1-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp01",
@@ -318,7 +329,8 @@
       },
       "hint": "既要写清位置和形态，也要保留能判断风险的现场证据。",
       "explanation": "这条记录包含巡查位置、裂缝长度、方向、状态和水位变化，细节具体且有判断价值。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp01"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp03",
@@ -351,7 +363,8 @@
       },
       "hint": "比较两种事物的不同特点，让描写更鲜明。",
       "explanation": "通过细节描写和白鹭、乌鸦的对照，能突出白鹭轻巧的特点。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp03"
+      "templateId": "ch1-boss-basic-zh5-u1-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp03",
@@ -384,7 +397,8 @@
       },
       "hint": "用动作和姿态作证据，再用对比突出核心特点。",
       "explanation": "这段描写选取静立和起飞两个典型动作，并与乌鸦形成对照，特点鲜明而不堆砌词语。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp03"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp05",
@@ -417,7 +431,8 @@
       },
       "hint": "先倾听，再寻找共同目标和可执行的办法。",
       "explanation": "协商需要倾听不同意见，围绕共同目标比较理由，最后形成可执行的约定。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp05"
+      "templateId": "ch1-boss-basic-zh5-u1-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp05",
@@ -450,7 +465,8 @@
       },
       "hint": "公平不是机械平均，而是把共同目标、风险和资源一起考虑。",
       "explanation": "先明确目标、充分倾听，再按风险和紧急程度分配有限人手，并约定复查，方案才公平可执行。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp05"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp02",
@@ -483,7 +499,8 @@
       },
       "hint": "不只写物品外形，还要联系它承载的经历和感情。",
       "explanation": "把木牌与共同修桥的经历联系起来，就能借物表达感激和守望的情感。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp02"
+      "templateId": "ch1-boss-basic-zh5-u1-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp02",
@@ -516,7 +533,8 @@
       },
       "hint": "让物品的特点成为情感的寄托，并联系共同经历。",
       "explanation": "这段文字从斑驳字迹联想到村民互助的经历，借木牌表达守望和感恩。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp02"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp04",
@@ -549,7 +567,8 @@
       },
       "hint": "选择能突出中心、帮助读者理解经历的典型细节。",
       "explanation": "典型细节与报告中心有关，能说明损坏、修复和共同努力的过程。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp04"
+      "templateId": "ch1-boss-basic-zh5-u1-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp04",
@@ -582,7 +601,8 @@
       },
       "hint": "围绕中心组织材料：问题、证据、变化和意义。",
       "explanation": "先提出问题，再用典型细节证明，最后写结果与意义，层次清楚且中心突出。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp04"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-en5-vocabulary-in-context",
@@ -615,7 +635,8 @@
       },
       "hint": "Look at the two things the caravan needs.",
       "explanation": "Food means 食物. The caravan needs food and water.",
-      "templateId": "ch1-boss-basic-en5-vocabulary-in-context"
+      "templateId": "ch1-boss-basic-en5-vocabulary-in-context",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-en5-vocabulary-in-context",
@@ -648,7 +669,8 @@
       },
       "hint": "Use the contrast with “safe” and the situation of the road.",
       "explanation": "Blocked means the road is stopped or cannot be passed. The message says the bridge is safe, but the road is blocked.",
-      "templateId": "ch1-boss-advanced-en5-vocabulary-in-context"
+      "templateId": "ch1-boss-advanced-en5-vocabulary-in-context",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-en5-dialogue",
@@ -681,7 +703,8 @@
       },
       "hint": "Answer the greeting politely.",
       "explanation": "“I'm fine, thank you.” is a natural response to “How are you?”",
-      "templateId": "ch1-boss-basic-en5-dialogue"
+      "templateId": "ch1-boss-basic-en5-dialogue",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-en5-dialogue",
@@ -714,7 +737,8 @@
       },
       "hint": "A good reply should answer the question and give clear directions.",
       "explanation": "The first reply gives two clear steps and directly answers the request for a safe route.",
-      "templateId": "ch1-boss-advanced-en5-dialogue"
+      "templateId": "ch1-boss-advanced-en5-dialogue",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp01",
@@ -747,7 +771,8 @@
       },
       "hint": "先确定要找的信息，再选择最可能包含它的栏目。",
       "explanation": "人物索引和时间记录最贴近查找目的，定位后再精读能减少无关阅读。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp01"
+      "templateId": "ch2-boss-basic-zh5-u2-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp01",
@@ -780,7 +805,8 @@
       },
       "hint": "阅读目的决定材料和方法；要找生长环境，就查习性。",
       "explanation": "选择与问题直接相关的栏目，再核对具体说明，才是有目的的阅读。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp01"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp02",
@@ -813,7 +839,8 @@
       },
       "hint": "先明确问题，再把词语连成意思完整的语组。",
       "explanation": "带着问题阅读并按意群理解，可以保持注意力和句意连贯。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp02"
+      "templateId": "ch2-boss-basic-zh5-u2-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp02",
@@ -846,7 +873,8 @@
       },
       "hint": "关键词能帮助定位，但要读完整句确认信息。",
       "explanation": "先定位关键词，再结合上下文确认，避免只凭单词误判。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp02"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp03",
@@ -879,7 +907,8 @@
       },
       "hint": "留意“先、接着、后来”等时间词。",
       "explanation": "按时间线索整理，事件顺序是降雨、涨水、改道。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp03"
+      "templateId": "ch2-boss-basic-zh5-u2-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp03",
@@ -912,7 +941,8 @@
       },
       "hint": "“所以”前后常连接原因和结果。",
       "explanation": "树桥断裂造成危险，因此守林人先撤离，再在安全后修桥。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp03"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp04",
@@ -945,7 +975,8 @@
       },
       "hint": "从人物实际做了什么来判断，不要只看外表。",
       "explanation": "停下来等候并分享饮水，体现了关心他人和责任感。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp04"
+      "templateId": "ch2-boss-basic-zh5-u2-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp04",
@@ -978,7 +1009,8 @@
       },
       "hint": "用人物在关键事件中的选择作为判断依据。",
       "explanation": "主动承认错误并修正路线，说明他诚实且有责任心。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp04"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp05",
@@ -1011,7 +1043,8 @@
       },
       "hint": "选择能表现品质的典型行动，而不是直接贴标签。",
       "explanation": "返回危险处救助小鹿的行动具体表现了勇敢。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp05"
+      "templateId": "ch2-boss-basic-zh5-u2-kp05",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp05",
@@ -1044,7 +1077,8 @@
       },
       "hint": "典型事例应直接支撑要表现的品质。",
       "explanation": "听取意见、核对证据并承担决策责任，能具体表现担当。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp05"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp05",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp01",
@@ -1077,7 +1111,8 @@
       },
       "hint": "抓住推动故事发展的关键事件。",
       "explanation": "关键情节构成故事主线，枝节描写不应取代主要事件。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp01"
+      "templateId": "ch2-boss-basic-zh5-u3-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp01",
@@ -1110,7 +1145,8 @@
       },
       "hint": "同时关注人物选择和关键事件。",
       "explanation": "石匠拒绝独占报酬并帮助村民，体现诚实与互助精神。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp01"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp02",
@@ -1143,7 +1179,8 @@
       },
       "hint": "复述要有清楚的情节顺序。",
       "explanation": "按起因、经过、结果复述，听众更容易理解故事发展。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp02"
+      "templateId": "ch2-boss-basic-zh5-u3-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp02",
@@ -1176,7 +1213,8 @@
       },
       "hint": "照顾听众的理解顺序，并用少量关键细节增强画面感。",
       "explanation": "完整结构加上有代表性的语言动作，能让复述清楚又生动。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp02"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp03",
@@ -1209,7 +1247,8 @@
       },
       "hint": "留意故事中超出日常现实的想象。",
       "explanation": "古树发光并指路是超常想象，也是民间故事常见表达方式。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp03"
+      "templateId": "ch2-boss-basic-zh5-u3-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp03",
@@ -1242,7 +1281,8 @@
       },
       "hint": "从故事中的共同活动理解它承载的价值观。",
       "explanation": "共同修渠和分享水源体现团结互助、珍惜自然资源的观念。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp03"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp04",
@@ -1275,7 +1315,8 @@
       },
       "hint": "缩写不是随意删句，要保留故事主线。",
       "explanation": "保留关键情节和因果，压缩重复枝节，才能保持故事完整。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp04"
+      "templateId": "ch2-boss-basic-zh5-u3-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp04",
@@ -1308,7 +1349,8 @@
       },
       "hint": "检查缩写后，读者是否还能理解事情为何发生、如何发展和结果。",
       "explanation": "保留主线事件并压缩重复描写，能让短文简洁且连贯。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp04"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp01",
@@ -1341,7 +1383,8 @@
       },
       "hint": "对折后两边完全重合的直线就是对称轴。",
       "explanation": "图形沿这条直线对折后完全重合，因此它是对称轴。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp01"
+      "templateId": "ch2-boss-basic-ma5-u4-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp01",
@@ -1374,7 +1417,8 @@
       },
       "hint": "判断关键是对应部分能否沿直线对折重合。",
       "explanation": "对称轴把图形分成可以完全重合的两部分。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp01"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp02",
@@ -1407,7 +1451,8 @@
       },
       "hint": "分别记录水平方向和竖直方向。",
       "explanation": "移动方向与格数分别是向右4格、向上2格。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp02"
+      "templateId": "ch2-boss-basic-ma5-u4-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp02",
@@ -1440,7 +1485,8 @@
       },
       "hint": "横坐标增加表示向右移动。",
       "explanation": "横坐标从2变成7，增加5，因此向右平移5格。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp02"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp03",
@@ -1473,7 +1519,8 @@
       },
       "hint": "旋转时保持不动的固定点是旋转中心。",
       "explanation": "图形围绕中央固定钉转动，因此固定钉所在点是旋转中心。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp03"
+      "templateId": "ch2-boss-basic-ma5-u4-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp03",
@@ -1506,7 +1553,8 @@
       },
       "hint": "从正上方顺时针到正右方是四分之一圈。",
       "explanation": "一周是360°，四分之一圈是90°。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp03"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp04",
@@ -1539,7 +1587,8 @@
       },
       "hint": "留意题目中连续出现的两种运动。",
       "explanation": "先平移再旋转，属于组合图形运动。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp04"
+      "templateId": "ch2-boss-basic-ma5-u4-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp04",
@@ -1572,7 +1621,8 @@
       },
       "hint": "分别识别局部旋转和整体移动。",
       "explanation": "图形先旋转再平移，使用了两种运动方式。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp04"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp01",
@@ -1605,7 +1655,8 @@
       },
       "hint": "每盏4块，x盏就是4个x相加。",
       "explanation": "4+4+…（x个4）可以写成4x。",
-      "templateId": "ch2-boss-basic-ma5-u5-kp01"
+      "templateId": "ch2-boss-basic-ma5-u5-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp01",
@@ -1638,7 +1689,8 @@
       },
       "hint": "先表示6个箱子的总量，再加备用数量。",
       "explanation": "6个箱子共6a包，再加3包备用，总量是6a+3。",
-      "templateId": "ch2-boss-advanced-ma5-u5-kp01"
+      "templateId": "ch2-boss-advanced-ma5-u5-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp02",
@@ -1671,7 +1723,8 @@
       },
       "hint": "第1项是3，之后每项增加2。",
       "explanation": "第n项为3+2(n-1)=2n+1。",
-      "templateId": "ch2-boss-basic-ma5-u5-kp02"
+      "templateId": "ch2-boss-basic-ma5-u5-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp02",
@@ -1704,7 +1757,8 @@
       },
       "hint": "首项5，之后增加n-1次，每次3颗。",
       "explanation": "第n层是5+3(n-1)，也可化简为3n+2。",
-      "templateId": "ch2-boss-advanced-ma5-u5-kp02"
+      "templateId": "ch2-boss-advanced-ma5-u5-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp03",
@@ -1737,7 +1791,8 @@
       },
       "hint": "先算探测器所需电池，再加备用电池。",
       "explanation": "探测器需要2x节，再加5节备用，总数为2x+5。",
-      "templateId": "ch2-boss-basic-ma5-u5-kp03"
+      "templateId": "ch2-boss-basic-ma5-u5-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp03",
@@ -1770,7 +1825,8 @@
       },
       "hint": "数量乘单价，再加固定费用。",
       "explanation": "4张地图共4m元，加6元运输费，总费用为4m+6。",
-      "templateId": "ch2-boss-advanced-ma5-u5-kp03"
+      "templateId": "ch2-boss-advanced-ma5-u5-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp01",
@@ -1803,7 +1859,8 @@
       },
       "hint": "袋中只有蓝色石子，结果没有其他可能。",
       "explanation": "无论怎样取，都会取到蓝色石子，因此是确定事件。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp01"
+      "templateId": "ch2-boss-basic-ma5-u7-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp01",
@@ -1836,7 +1893,8 @@
       },
       "hint": "结果可能是红色，也可能是绿色。",
       "explanation": "有两种可能结果，事先无法确定具体取到哪种，因此是不确定事件。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp01"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp02",
@@ -1869,7 +1927,8 @@
       },
       "hint": "比较蓝色晶石数量，两个袋子的总数相同。",
       "explanation": "袋甲有6颗蓝色，袋乙有3颗蓝色，总数相同，袋甲可能性更大。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp02"
+      "templateId": "ch2-boss-basic-ma5-u7-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp02",
@@ -1902,7 +1961,8 @@
       },
       "hint": "比较相同大小区域中绿色所占份数。",
       "explanation": "甲有3/4是绿色，乙有1/4是绿色，所以甲更容易停在绿色。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp02"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp03",
@@ -1935,7 +1995,8 @@
       },
       "hint": "试验数据记录已经发生的结果，不保证未来。",
       "explanation": "4次是本次试验中6点出现的实际频数。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp03"
+      "templateId": "ch2-boss-basic-ma5-u7-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp03",
@@ -1968,7 +2029,8 @@
       },
       "hint": "区分本次频数与下一次的确定结果。",
       "explanation": "本次试验红球18次多于蓝球12次，但随机试验的下一次结果仍不确定。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp03"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp04",
@@ -2001,7 +2063,8 @@
       },
       "hint": "公平要比较双方获得有利结果的机会。",
       "explanation": "甲乙中奖卡数量不同，中奖机会不相同，因此规则不公平。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp04"
+      "templateId": "ch2-boss-basic-ma5-u7-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp04",
@@ -2034,7 +2097,8 @@
       },
       "hint": "比较红卡占总数的比例，不只比较红卡数量。",
       "explanation": "甲盒红卡比例为2/4=1/2，乙盒为3/6=1/2，两盒机会相同。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp04"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-en5-instruction-comprehension",
@@ -2067,7 +2131,8 @@
       },
       "hint": "把指令拆成数量、颜色、物品和地点。",
       "explanation": "three 是三，blue stones 是蓝色石头，to the old tree 表示送到老树旁。",
-      "templateId": "ch2-boss-basic-en5-instruction-comprehension"
+      "templateId": "ch2-boss-basic-en5-instruction-comprehension",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-en5-instruction-comprehension",
@@ -2100,7 +2165,8 @@
       },
       "hint": "按 then 前后的顺序执行路线指令。",
       "explanation": "先经过高松树，再在溪边左转，顺序和方向都要理解准确。",
-      "templateId": "ch2-boss-advanced-en5-instruction-comprehension"
+      "templateId": "ch2-boss-advanced-en5-instruction-comprehension",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-en5-sentence-building",
@@ -2133,7 +2199,8 @@
       },
       "hint": "描述位置可用主语 + is + near + 地点。",
       "explanation": "The caravan is near the old tree. 表示商队在古树附近。",
-      "templateId": "ch2-boss-basic-en5-sentence-building"
+      "templateId": "ch2-boss-basic-en5-sentence-building",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-en5-sentence-building",
@@ -2166,7 +2233,8 @@
       },
       "hint": "We 后用 need；two 后面的可数名词用复数。",
       "explanation": "We need two maps. 语序、主谓搭配和名词复数都正确。",
-      "templateId": "ch2-boss-advanced-en5-sentence-building"
+      "templateId": "ch2-boss-advanced-en5-sentence-building",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp01",
@@ -2199,7 +2267,8 @@
       },
       "hint": "优先选择能说明结构、功能和工作条件的信息。",
       "explanation": "浮球开关如何触发水泵，直接说明了设备的工作原理。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp01"
+      "templateId": "ch3-boss-basic-zh5-u5-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp01",
@@ -2232,7 +2301,8 @@
       },
       "hint": "关键特征要能解释系统做什么，以及各部分怎样共同工作。",
       "explanation": "收集、过滤、储存和再利用构成系统的核心功能，外观和人气不是关键特征。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp01"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp02",
@@ -2265,7 +2335,8 @@
       },
       "hint": "找出具体数字，再看是否把新塔和旧塔放在一起比较。",
       "explanation": "18米和6米是列数字；与旧塔比较高度是作比较。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp02"
+      "templateId": "ch3-boss-basic-zh5-u5-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp02",
@@ -2298,7 +2369,8 @@
       },
       "hint": "比喻帮助读者形成形象认识，但不能代替准确数据。",
       "explanation": "把穹顶比作倒扣的伞，让读者更容易理解它的形状和覆盖方式。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp02"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp03",
@@ -2331,7 +2403,8 @@
       },
       "hint": "测量结果带有估测性质时，保留“约”等限制词。",
       "explanation": "“约7米”“约4米”准确表达估测范围，没有把局部测量夸大成绝对结论。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp03"
+      "templateId": "ch3-boss-basic-zh5-u5-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp03",
@@ -2364,7 +2437,8 @@
       },
       "hint": "准确说明既要讲清作用，也要保留条件和边界。",
       "explanation": "资料明确说明“部分雨水”和影响条件，不能把效果夸大为完全不积水。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp03"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp04",
@@ -2397,7 +2471,8 @@
       },
       "hint": "按照设备实际工作的先后顺序组织内容。",
       "explanation": "按能量收集、控制和使用的顺序说明，读者容易理解系统如何工作。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp04"
+      "templateId": "ch3-boss-basic-zh5-u5-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp04",
@@ -2430,7 +2505,8 @@
       },
       "hint": "抓住系统的因果链，按信息产生到行动执行的顺序组织。",
       "explanation": "检测、判断、执行构成完整工作流程，能准确呈现各部件之间的关系。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp04"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp01",
@@ -2463,7 +2539,8 @@
       },
       "hint": "从人物做了什么、为什么做这些事来体会情感。",
       "explanation": "分类材料和留下提醒都是具体行动，体现了对孩子准备情况的关心。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp01"
+      "templateId": "ch3-boss-basic-zh5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp01",
@@ -2496,7 +2573,8 @@
       },
       "hint": "情感有时藏在动作和物品安排中，不一定直接说出来。",
       "explanation": "雨衣和热水都是照顾孙女的具体行动，表现出含蓄而细致的关心。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp01"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp02",
@@ -2529,7 +2607,8 @@
       },
       "hint": "不要只看表达形式，要联系行动背后的用意。",
       "explanation": "陪伴和默默准备都可能表达关爱，方式不同不代表情感有高低。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp02"
+      "templateId": "ch3-boss-basic-zh5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp02",
@@ -2562,7 +2641,8 @@
       },
       "hint": "结合具体行动理解情感，不要用单一标准判断。",
       "explanation": "语言鼓励和陪伴复盘都能支持成长，不能只用是否说出口来衡量关爱。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp02"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp03",
@@ -2595,7 +2675,8 @@
       },
       "hint": "比较文本时，关注表达方式和共同情感，而不只是外在形式。",
       "explanation": "这条笔记指出了两篇文章的表达差异，也概括了共同主题。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp03"
+      "templateId": "ch3-boss-basic-zh5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp03",
@@ -2628,7 +2709,8 @@
       },
       "hint": "先分清材料属于谁，再归纳相同点和不同点。",
       "explanation": "分别概括能避免混淆人物经历，之后再比较才能有依据地总结。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp03"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp04",
@@ -2661,7 +2743,8 @@
       },
       "hint": "先说清观点，再给出尊重孩子想法和考虑实际情况的理由。",
       "explanation": "这段话提出孩子先表达想法、家长共同商量的办法，并说明了尊重与安全两方面的理由。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp04"
+      "templateId": "ch3-boss-basic-zh5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp04",
@@ -2694,7 +2777,8 @@
       },
       "hint": "先回应家长真正担心的问题，再提出具体计划并邀请继续讨论。",
       "explanation": "这段话先理解对方的担忧，再用路线确认和联系约定支持自己的想法，也为协商留出空间。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp04"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp01",
@@ -2714,7 +2798,8 @@
       },
       "hint": "平行四边形面积等于底乘对应的高。",
       "explanation": "13.5×4=54（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp01"
+      "templateId": "ch3-boss-basic-ma5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp01",
@@ -2734,7 +2819,8 @@
       },
       "hint": "不要把斜边长度当作高，使用底边对应的垂直高度。",
       "explanation": "8.4×3.5=29.4（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp01"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp02",
@@ -2754,7 +2840,8 @@
       },
       "hint": "三角形面积等于底乘高再除以2。",
       "explanation": "9.6×5÷2=24（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp02"
+      "templateId": "ch3-boss-basic-ma5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp02",
@@ -2774,7 +2861,8 @@
       },
       "hint": "先求同底同高平行四边形的面积，再取一半。",
       "explanation": "12.8×4.5÷2=28.8（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp02"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp03",
@@ -2794,7 +2882,8 @@
       },
       "hint": "梯形面积等于上底加下底的和乘高再除以2。",
       "explanation": "(6+9)×4÷2=30（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp03"
+      "templateId": "ch3-boss-basic-ma5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp03",
@@ -2814,7 +2903,8 @@
       },
       "hint": "先把两条平行边相加，再乘高的一半。",
       "explanation": "(5.2+8.8)×4.5÷2=31.5（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp03"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp04",
@@ -2834,7 +2924,8 @@
       },
       "hint": "分别计算两部分面积，再相加。",
       "explanation": "9×6+4×3÷2=54+6=60（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp04"
+      "templateId": "ch3-boss-basic-ma5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp04",
@@ -2854,7 +2945,8 @@
       },
       "hint": "先算长方形总面积，再减去花池面积。",
       "explanation": "14×9−6×5÷2=126−15=111（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp04"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp05",
@@ -2874,7 +2966,8 @@
       },
       "hint": "先求一个方格的面积，再乘方格数量。",
       "explanation": "0.5×0.5×36=9（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp05"
+      "templateId": "ch3-boss-basic-ma5-u6-kp05",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp05",
@@ -2894,7 +2987,8 @@
       },
       "hint": "每个方格面积是边长乘边长，不能把边长直接乘格数。",
       "explanation": "0.4×0.4×28=4.48（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp05"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp05",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-en5-reading",
@@ -2927,7 +3021,8 @@
       },
       "hint": "Check the meeting place and time first, then compare them with the museum's opening hours.",
       "explanation": "The group must meet at the East Gate at 8:50 a.m.; the museum opens at 9:00 a.m., so this plan follows the schedule.",
-      "templateId": "ch3-boss-basic-en5-reading"
+      "templateId": "ch3-boss-basic-en5-reading",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-en5-reading",
@@ -2960,7 +3055,8 @@
       },
       "hint": "Check all four constraints: where and when to meet, which bus to take, when the museum closes, and when the show begins.",
       "explanation": "The group meets at 9:10, takes Bus 2 at 9:20, visits the museum before its 11:30 closing time, and attends the 1:00 p.m. show. The garden is not an option on Monday.",
-      "templateId": "ch3-boss-advanced-en5-reading"
+      "templateId": "ch3-boss-advanced-en5-reading",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp01",
@@ -2992,7 +3088,8 @@
       },
       "hint": "联系反问句和历史背景。",
       "explanation": "“遗民”指故国沦陷后仍留在原地的人，“王师”指朝廷军队。诗句表达了遗民对故国的牵挂，以及盼望朝廷收复失地的心情。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp01",
@@ -3024,7 +3121,8 @@
       },
       "hint": "注释是理解诗句的工具。",
       "explanation": "词义必须放回诗句整体理解。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp02",
@@ -3056,7 +3154,8 @@
       },
       "hint": "比较表面景象与诗句态度。",
       "explanation": "繁华街市与远处烽烟并置，形成强烈对照，突出表面繁华之下战事未平的忧虑。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp02",
@@ -3088,7 +3187,8 @@
       },
       "hint": "从表达方式和情境变化推断情感。",
       "explanation": "景物与语气共同服务于诗歌情感。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp03",
@@ -3120,7 +3220,8 @@
       },
       "hint": "历史资料需要核对来源。",
       "explanation": "交叉核对能减少错误信息。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp03",
@@ -3152,7 +3253,8 @@
       },
       "hint": "比较来源可靠性并保留出处。",
       "explanation": "可靠资料和现场证据相互印证。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp04",
@@ -3184,7 +3286,8 @@
       },
       "hint": "选择可查证材料。",
       "explanation": "家书中的牵挂、档案记录的历史和志愿者持续维护纪念地的行动，分别提供情感、历史和现实行动的具体证据。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp04",
@@ -3216,7 +3319,8 @@
       },
       "hint": "先描述事实，再提出可执行建议。",
       "explanation": "事实和行动建议有助于解决问题。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp05",
@@ -3248,7 +3352,8 @@
       },
       "hint": "用具体场景代替空泛评价。",
       "explanation": "具体设施和情境让变化可信。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp05",
@@ -3280,7 +3385,8 @@
       },
       "hint": "用时间顺序组织场景。",
       "explanation": "按一天经历展开，读者容易跟随。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp01",
@@ -3312,7 +3418,8 @@
       },
       "hint": "联系“城外寒山寺”和“到客船”。",
       "explanation": "诗句描绘石阶旁的一盏孤灯、晚风吹过竹门的画面，抓住灯光、石阶和晚风等意象，可以在脑海中形成安静的夜景。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp01",
@@ -3344,7 +3451,8 @@
       },
       "hint": "把关键词转化成可见可闻的线索。",
       "explanation": "感官线索帮助建立诗歌意境。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp02",
@@ -3376,7 +3484,8 @@
       },
       "hint": "根据观察路线组织空间顺序。",
       "explanation": "按路线介绍，读者容易形成地图。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp02",
@@ -3408,7 +3517,8 @@
       },
       "hint": "尽量控制观察条件。",
       "explanation": "固定条件让记录具有可比性。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp03",
@@ -3440,7 +3550,8 @@
       },
       "hint": "找表示动作或变化的词。",
       "explanation": "“追着”“绕过”“漂去”写出落叶随溪水移动的连续动作，使画面具有动态感。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp03",
@@ -3472,7 +3583,8 @@
       },
       "hint": "比较静态背景与动态事件。",
       "explanation": "动静结合让画面既稳定又有变化。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp04",
@@ -3504,7 +3616,8 @@
       },
       "hint": "抓住不同时间点的可观察特征。",
       "explanation": "按时间记录细节能表现变化过程。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp04",
@@ -3536,7 +3649,8 @@
       },
       "hint": "选择随时间改变的光线和声音。",
       "explanation": "多个感官细节共同表现清晨变化。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp01",
@@ -3568,7 +3682,8 @@
       },
       "hint": "把上下文推测和工具查证结合。",
       "explanation": "“心到”强调专心思考，“眼到”强调认真观察文字，“口到”强调出声诵读；三者结合有助于理解和记忆。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp01",
@@ -3600,7 +3715,8 @@
       },
       "hint": "理解作者依据，再形成判断。",
       "explanation": "先专心理解内容，再指读关键词，最后朗读并记录疑问，分别落实了心到、眼到、口到，也把阅读和主动思考结合起来。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp02",
@@ -3632,7 +3748,8 @@
       },
       "hint": "关注经历前后的变化。",
       "explanation": "从兴趣到主动查资料体现阅读方式发展。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp02",
@@ -3664,7 +3781,8 @@
       },
       "hint": "尊重表达并按主题整理。",
       "explanation": "有序整理能保留经历脉络。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp03",
@@ -3696,7 +3814,8 @@
       },
       "hint": "把大目标拆成小任务。",
       "explanation": "合理分配并留回顾时间更现实。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp03",
@@ -3728,7 +3847,8 @@
       },
       "hint": "遇到困难时调整策略。",
       "explanation": "标记、查证和分段阅读能降低难度。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp04",
@@ -3760,7 +3880,8 @@
       },
       "hint": "按听众需要的信息组织。",
       "explanation": "完整推荐包含书名、内容、读者和理由。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp04",
@@ -3792,7 +3913,8 @@
       },
       "hint": "根据听众兴趣选择相关内容。",
       "explanation": "突出科学观察内容回应听众兴趣。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u1-kp01",
@@ -3824,7 +3946,8 @@
       },
       "hint": "俯视图相当于从正上方观察。",
       "explanation": "俯视图能看出平面位置和排列。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u1-kp01",
@@ -3856,7 +3979,8 @@
       },
       "hint": "固定在左侧观察方向。",
       "explanation": "左视图展示左侧可见轮廓和层次。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u1-kp02",
@@ -3888,7 +4012,8 @@
       },
       "hint": "先满足高度，再检查占地。",
       "explanation": "左列3层、右列1层，且两列底面都有方块，与正视图和俯视图的信息相符。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u1-kp02",
@@ -3920,7 +4045,8 @@
       },
       "hint": "先确定占地，再确定高度。",
       "explanation": "交叉核对能减少遗漏。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u1-kp03",
@@ -3952,7 +4078,8 @@
       },
       "hint": "投影视图不一定唯一确定立体。",
       "explanation": "不同结构可能产生相同外部视图。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u1-kp03",
@@ -3984,7 +4111,8 @@
       },
       "hint": "需要更多约束信息。",
       "explanation": "增加额外视图或尺寸能减少可能模型。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u8-kp01",
@@ -4016,7 +4144,8 @@
       },
       "hint": "把部分与整体关系表示为分数。",
       "explanation": "18/30表示选择步行上学的18名学生占全班30名学生的比例，约分后是3/5。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u8-kp01",
@@ -4035,7 +4164,8 @@
       },
       "hint": "用总长度乘以已修比例2/5，也可以先除以5再乘2。",
       "explanation": "120×2/5=48（米）。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u8-kp02",
@@ -4054,7 +4184,8 @@
       },
       "hint": "先算长方形面积，再算三角形面积，最后相加。",
       "explanation": "8×5+6×4÷2=40+12=52（平方米）。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u8-kp02",
@@ -4086,7 +4217,8 @@
       },
       "hint": "推理需要过程和检查证据。",
       "explanation": "步骤与检验说明结果是否合理。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-practice-kp01",
@@ -4118,7 +4250,8 @@
       },
       "hint": "检查顶点周围的角能否拼满一周。",
       "explanation": "拼接角度和边缘必须严密衔接。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-practice-kp01",
@@ -4150,7 +4283,8 @@
       },
       "hint": "重复单元和顶点拼接是重点。",
       "explanation": "重复单元能连续衔接才能覆盖平面。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-practice-kp02",
@@ -4182,7 +4316,8 @@
       },
       "hint": "间隔数加1。",
       "explanation": "10个等长间隔有11个端点位置，起点和终点都种树，因此一共需要10+1=11棵树。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-practice-kp02",
@@ -4214,7 +4349,8 @@
       },
       "hint": "把灯看作间隔端点，两端都计入。",
       "explanation": "15个等距间隔有15+1=16个端点位置，两个端点都安装灯，因此一共需要16盏灯。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-en5-instruction-comprehension",
@@ -4246,7 +4382,8 @@
       },
       "hint": "按 then 前后的顺序执行路线指令。",
       "explanation": "past the old bridge 表示经过旧桥，turn right at the market 表示在集市处右转，执行时要保持这个先后顺序。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-en5-instruction-comprehension",
@@ -4278,7 +4415,8 @@
       },
       "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
       "explanation": "Turn left at the fountain 表示在喷泉处左转；go straight to the library 表示直走到图书馆。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-en5-sentence-building",
@@ -4297,7 +4435,8 @@
       },
       "hint": "用 The caravan is beside... 开头，再补上地点。",
       "explanation": "The caravan is beside the stone bridge. 使用了主语 The caravan、be 动词 is 和地点短语 beside the stone bridge。by the stone bridge 也可以表达相近的地点关系。",
-      "assessmentDifficulty": "basic"
+      "assessmentDifficulty": "basic",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-en5-sentence-building",
@@ -4329,7 +4468,8 @@
       },
       "hint": "礼貌表达想要某物可以用 I'd like 加名词；apple 前还要留意冠词。",
       "explanation": "I'd like… 是礼貌表达需求的句型。",
-      "assessmentDifficulty": "advanced"
+      "assessmentDifficulty": "advanced",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "grade5-final-boss-basic-ma5-u2-kp01",
@@ -17504,7 +17644,8 @@
       },
       "hint": "把每个木箱的用量乘以木箱数量。",
       "explanation": "1.2×6=7.2（米）。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp01"
+      "templateId": "ch1-boss-basic-ma5-u2-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp01-v2",
@@ -17524,7 +17665,8 @@
       },
       "hint": "先算3段电缆的总长，再增加总长的一半。",
       "explanation": "2.4×3=7.2米，检修余量为7.2×0.5=3.6米，合计7.2+3.6=10.8米。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp01"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp05-v2",
@@ -17544,7 +17686,8 @@
       },
       "hint": "用每盏灯的燃料量乘以灯的数量。",
       "explanation": "0.75×8=6（升）。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp05"
+      "templateId": "ch1-boss-basic-ma5-u2-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp05-v2",
@@ -17564,7 +17707,8 @@
       },
       "hint": "把每小时消耗量乘以工作时间。",
       "explanation": "48.6×1.5=72.9（升）。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp05"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp02-v2",
@@ -17584,7 +17728,8 @@
       },
       "hint": "长方形面积等于长乘宽。",
       "explanation": "3.2×1.25=4（平方米）。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp02"
+      "templateId": "ch1-boss-basic-ma5-u2-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp02-v2",
@@ -17604,7 +17749,8 @@
       },
       "hint": "用长乘宽计算长方形面积。",
       "explanation": "4.8×3.5=16.8（平方米）。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp02"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp03-v2",
@@ -17637,7 +17783,8 @@
       },
       "hint": "把19.7看成接近的整十数，再用精确结果检查。",
       "explanation": "19.7接近20，20×4=80；精确计算19.7×4=78.8元，小于80元，所以够。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp03"
+      "templateId": "ch1-boss-basic-ma5-u2-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp03-v2",
@@ -17670,7 +17817,8 @@
       },
       "hint": "先把23.6看成24估算，再核对实际总价。",
       "explanation": "24×6=144元，估算值不超过145元；精确结果23.6×6=141.6元，因此预算充足。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp03"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-ma5-u2-kp04-v2",
@@ -17703,7 +17851,8 @@
       },
       "hint": "两项有相同因数，可以先把另两个数相加。",
       "explanation": "3.6×(2.5+1.5)=3.6×4=14.4千克。",
-      "templateId": "ch1-boss-basic-ma5-u2-kp04"
+      "templateId": "ch1-boss-basic-ma5-u2-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-ma5-u2-kp04-v2",
@@ -17736,7 +17885,8 @@
       },
       "hint": "观察两个乘积中相同的因数。",
       "explanation": "4.2×(1.25+0.75)=4.2×2=8.4吨。",
-      "templateId": "ch1-boss-advanced-ma5-u2-kp04"
+      "templateId": "ch1-boss-advanced-ma5-u2-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp01-v2",
@@ -17769,7 +17919,8 @@
       },
       "hint": "选择包含具体位置、数量或可观察变化的记录。",
       "explanation": "记录写清了方位、具体位置和损坏程度，别人可以据此复查。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp01"
+      "templateId": "ch1-boss-basic-zh5-u1-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp01-v2",
@@ -17802,7 +17953,8 @@
       },
       "hint": "用明确参照物定位，并记录能核对的变化和迹象。",
       "explanation": "记录给出了参照物、距离、裂缝方向与长度，以及湿痕等现场证据，便于接班队员定位和判断。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp01"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp01",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp03-v2",
@@ -17835,7 +17987,8 @@
       },
       "hint": "抓住动作或姿态等典型细节，再通过对照突出特点。",
       "explanation": "细长的腿、轻点水面和起飞姿态是典型细节，与乌鸦的姿态对照后更能突出白鹭的轻盈。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp03"
+      "templateId": "ch1-boss-basic-zh5-u1-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp03-v2",
@@ -17868,7 +18021,8 @@
       },
       "hint": "用连续动作呈现特点，并选择合适对象形成对照。",
       "explanation": "贴檐掠过、转身穿窗是具体动作，与麻雀停在地上的姿态形成对照，突出燕子的轻捷。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp03"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp03",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp05-v2",
@@ -17901,7 +18055,8 @@
       },
       "hint": "先倾听不同需要，再围绕共同目标比较理由并形成约定。",
       "explanation": "协商要让各方表达理由，围绕共同目标作出安排，并形成能执行的约定。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp05"
+      "templateId": "ch1-boss-basic-zh5-u1-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp05-v2",
@@ -17934,7 +18089,8 @@
       },
       "hint": "公平分配要考虑真实需要、风险和可执行的后续安排。",
       "explanation": "先依据风险和实际人数了解需求，再说明分配理由并约定后续补给，方案才兼顾公平与执行。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp05"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp05",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp02-v2",
@@ -17967,7 +18123,8 @@
       },
       "hint": "把物品特点与共同经历联系起来，让物品承载情感。",
       "explanation": "指南针不仅是物品，还联系着村民共同脱险的经历，借物表达感激与怀念。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp02"
+      "templateId": "ch1-boss-basic-zh5-u1-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp02-v2",
@@ -18000,7 +18157,8 @@
       },
       "hint": "让物品的声音或形态成为情感寄托，并联系真实经历。",
       "explanation": "文字由钟声联想到雨夜互助的经历，再点出守望相助的意义，借物表达情感。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp02"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp02",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-zh5-u1-kp04-v2",
@@ -18033,7 +18191,8 @@
       },
       "hint": "选取与中心直接相关、能表现过程和结果的典型材料。",
       "explanation": "破损位置、分工场景和修复结果共同支撑中心，能说明村民如何合作完成任务。",
-      "templateId": "ch1-boss-basic-zh5-u1-kp04"
+      "templateId": "ch1-boss-basic-zh5-u1-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-zh5-u1-kp04-v2",
@@ -18066,7 +18225,8 @@
       },
       "hint": "围绕中心组织材料，让问题、行动证据和结果形成清楚的逻辑。",
       "explanation": "先交代问题与目标，再用典型行动支撑，最后呈现结果和意义，层次清晰且中心突出。",
-      "templateId": "ch1-boss-advanced-zh5-u1-kp04"
+      "templateId": "ch1-boss-advanced-zh5-u1-kp04",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-en5-vocabulary-in-context-v2",
@@ -18099,7 +18259,8 @@
       },
       "hint": "Look at the list of things people use to keep warm.",
       "explanation": "Blankets means 毯子. People use blankets to keep warm.",
-      "templateId": "ch1-boss-basic-en5-vocabulary-in-context"
+      "templateId": "ch1-boss-basic-en5-vocabulary-in-context",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-en5-vocabulary-in-context-v2",
@@ -18132,7 +18293,8 @@
       },
       "hint": "Think about what you should do when the stones are wet.",
       "explanation": "Careful means 小心的. Wet stones can be slippery, so people should be careful.",
-      "templateId": "ch1-boss-advanced-en5-vocabulary-in-context"
+      "templateId": "ch1-boss-advanced-en5-vocabulary-in-context",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-basic-en5-dialogue-v2",
@@ -18165,7 +18327,8 @@
       },
       "hint": "Accept the offer politely.",
       "explanation": "“Yes, please. Thank you.” is a polite and natural reply to an offer.",
-      "templateId": "ch1-boss-basic-en5-dialogue"
+      "templateId": "ch1-boss-basic-en5-dialogue",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch1-boss-advanced-en5-dialogue-v2",
@@ -18198,7 +18361,8 @@
       },
       "hint": "Respond politely and repeat the route in clear steps.",
       "explanation": "“Of course” is polite, and the two route steps repeat the information clearly.",
-      "templateId": "ch1-boss-advanced-en5-dialogue"
+      "templateId": "ch1-boss-advanced-en5-dialogue",
+      "assessmentPoolId": "ch1-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp01-v2",
@@ -18231,7 +18395,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "要找巡护人员和日期，应先查巡护日志的人员、日期索引，再核对记录。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp01"
+      "templateId": "ch2-boss-basic-zh5-u2-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp01-v2",
@@ -18264,7 +18429,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "问题关注冬季变化，应先定位季节记录中的冬季条目，再核对相关描述。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp01"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp02-v2",
@@ -18297,7 +18463,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "明确问题后按意群阅读，找到“树枝落在小路上”这一原因。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp02"
+      "templateId": "ch2-boss-basic-zh5-u2-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp02-v2",
@@ -18330,7 +18497,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "结合语境可知，“它”指前句中的补给箱，不能只凭距离或词频判断。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp02"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp03-v2",
@@ -18363,7 +18531,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "按“先、随后、最后”的时间线索排列事件。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp03"
+      "templateId": "ch2-boss-basic-zh5-u2-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp03-v2",
@@ -18396,7 +18565,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "结冰造成安全风险，所以暂停运送；清理并确认安全后才重新出发。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp03"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp04-v2",
@@ -18429,7 +18599,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "主动分享食物并帮助整理物品，体现了关心同伴和体贴。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp04"
+      "templateId": "ch2-boss-basic-zh5-u2-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp04-v2",
@@ -18462,7 +18633,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "及时报告问题并调整安排，体现诚实、负责和解决问题的态度。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp04"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u2-kp05-v2",
@@ -18495,7 +18667,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "发现细微变化并记录、核查，能用具体行动表现细心。",
-      "templateId": "ch2-boss-basic-zh5-u2-kp05"
+      "templateId": "ch2-boss-basic-zh5-u2-kp05",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u2-kp05-v2",
@@ -18528,7 +18701,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "倾听意见、核对证据后作决定，具体体现了倾听和判断能力。",
-      "templateId": "ch2-boss-advanced-zh5-u2-kp05"
+      "templateId": "ch2-boss-advanced-zh5-u2-kp05",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp01-v2",
@@ -18561,7 +18735,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "迷路、获得帮助、找到回家路线构成故事主要情节。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp01"
+      "templateId": "ch2-boss-basic-zh5-u3-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp01-v2",
@@ -18594,7 +18769,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "共同修护和轮流维护是主要事件，也体现合作共享的主题。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp01"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp02-v2",
@@ -18627,7 +18803,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "按事件发展顺序讲述，听众容易理解事情怎样发生和解决。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp02"
+      "templateId": "ch2-boss-basic-zh5-u3-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp02-v2",
@@ -18660,7 +18837,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "交代背景、关键行动和结果，再用有代表性的语言补充细节，复述会更清楚生动。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp02"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp03-v2",
@@ -18693,7 +18871,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "石头预知天气并发光是超常想象，属于民间故事常见特点。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp03"
+      "templateId": "ch2-boss-basic-zh5-u3-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp03-v2",
@@ -18726,7 +18905,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "修渠并留水给路人，体现互助、分享和关照他人的价值观。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp03"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-zh5-u3-kp04-v2",
@@ -18759,7 +18939,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "保留推动故事发展的关键事件，压缩重复描写，故事才完整简洁。",
-      "templateId": "ch2-boss-basic-zh5-u3-kp04"
+      "templateId": "ch2-boss-basic-zh5-u3-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-zh5-u3-kp04-v2",
@@ -18792,7 +18973,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "公告要让读者知道原因和后续条件，因此应保留与封路直接相关的信息。",
-      "templateId": "ch2-boss-advanced-zh5-u3-kp04"
+      "templateId": "ch2-boss-advanced-zh5-u3-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp01-v2",
@@ -18825,7 +19007,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "沿直线对折后两边完全重合，这条直线就是对称轴。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp01"
+      "templateId": "ch2-boss-basic-ma5-u4-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp01-v2",
@@ -18858,7 +19041,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "轴对称要求沿对称轴对折后两部分完全重合。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp01"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp02-v2",
@@ -18891,7 +19075,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "横坐标增加4，纵坐标增加2，所以向右4格、向上2格。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp02"
+      "templateId": "ch2-boss-basic-ma5-u4-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp02-v2",
@@ -18924,7 +19109,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "横坐标减少4，纵坐标增加3，因此向左4格、向上3格。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp02"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp03-v2",
@@ -18957,7 +19143,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "图形绕固定轴转动，轴所在的位置就是旋转中心。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp03"
+      "templateId": "ch2-boss-basic-ma5-u4-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp03-v2",
@@ -18990,7 +19177,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "从正下方顺时针转到正左方是四分之一圈，即90°。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp03"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u4-kp04-v2",
@@ -19023,7 +19211,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "先转动再整体移动，分别使用了旋转和平移。",
-      "templateId": "ch2-boss-basic-ma5-u4-kp04"
+      "templateId": "ch2-boss-basic-ma5-u4-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u4-kp04-v2",
@@ -19056,7 +19245,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "题目明确先旋转后向下移动，因此是旋转与平移的组合。",
-      "templateId": "ch2-boss-advanced-ma5-u4-kp04"
+      "templateId": "ch2-boss-advanced-ma5-u4-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp01-v2",
@@ -19089,7 +19279,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "n个工具包，每个7枚，合计7×n，也就是7n。",
-      "templateId": "ch2-boss-basic-ma5-u5-kp01"
+      "templateId": "ch2-boss-basic-ma5-u5-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp01-v2",
@@ -19122,7 +19313,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "5辆车共运送5x箱，再加8箱备用物资，总数是5x+8。",
-      "templateId": "ch2-boss-advanced-ma5-u5-kp01"
+      "templateId": "ch2-boss-advanced-ma5-u5-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp02-v2",
@@ -19155,7 +19347,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "第n排比第一排多增加n-1次，每次3颗，所以4+3(n-1)=3n+1。",
-      "templateId": "ch2-boss-basic-ma5-u5-kp02"
+      "templateId": "ch2-boss-basic-ma5-u5-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp02-v2",
@@ -19188,7 +19381,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "第n层是8+2(n-1)=2n+6。",
-      "templateId": "ch2-boss-advanced-ma5-u5-kp02"
+      "templateId": "ch2-boss-advanced-ma5-u5-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u5-kp03-v2",
@@ -19221,7 +19415,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "三本记录册共3p元，再加4元包装费，总费用为3p+4。",
-      "templateId": "ch2-boss-basic-ma5-u5-kp03"
+      "templateId": "ch2-boss-basic-ma5-u5-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u5-kp03-v2",
@@ -19254,7 +19449,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "队员需要8m枚，再加指挥员的5枚，总数是8m+5。",
-      "templateId": "ch2-boss-advanced-ma5-u5-kp03"
+      "templateId": "ch2-boss-advanced-ma5-u5-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp01-v2",
@@ -19287,7 +19483,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "盒子里只有黄色圆片，因此无论摸到哪一片都是黄色，属于确定事件。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp01"
+      "templateId": "ch2-boss-basic-ma5-u7-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp01-v2",
@@ -19320,7 +19517,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "袋中不存在圆形卡片，所以摸到圆形卡片是不可能事件。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp01"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp01",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp02-v2",
@@ -19353,7 +19551,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "两袋总数相同，甲袋红珠更多，所以摸到红珠的可能性更大。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp02"
+      "templateId": "ch2-boss-basic-ma5-u7-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp02-v2",
@@ -19386,7 +19585,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "甲的星形比例是3/8，乙是3/6，乙的比例更大。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp02"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp02",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp03-v2",
@@ -19419,7 +19619,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "5次是本轮15次试验中数字2实际出现的频数，不能保证下一轮相同。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp03"
+      "templateId": "ch2-boss-basic-ma5-u7-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp03-v2",
@@ -19452,7 +19653,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "频数描述本轮实际结果，不能保证下一次或未来每轮都相同。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp03"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp03",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-ma5-u7-kp04-v2",
@@ -19485,7 +19687,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "总数相同但中奖卡数量不同，中奖可能性就不同。",
-      "templateId": "ch2-boss-basic-ma5-u7-kp04"
+      "templateId": "ch2-boss-basic-ma5-u7-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-ma5-u7-kp04-v2",
@@ -19518,7 +19721,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "甲盒蓝卡比例2/5，乙盒4/10，二者都等于2/5，机会相同。",
-      "templateId": "ch2-boss-advanced-ma5-u7-kp04"
+      "templateId": "ch2-boss-advanced-ma5-u7-kp04",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-en5-instruction-comprehension-v2",
@@ -19551,7 +19755,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "two 是两个，green bags 是绿色袋子，beside the small tent 是放在小帐篷旁。",
-      "templateId": "ch2-boss-basic-en5-instruction-comprehension"
+      "templateId": "ch2-boss-basic-en5-instruction-comprehension",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-en5-instruction-comprehension-v2",
@@ -19584,7 +19789,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "across the bridge 表示走过桥；then 表示然后；behind the stone gate 表示石门后面。",
-      "templateId": "ch2-boss-advanced-en5-instruction-comprehension"
+      "templateId": "ch2-boss-advanced-en5-instruction-comprehension",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-basic-en5-sentence-building-v2",
@@ -19617,7 +19823,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "The map is on the table. 语序正确，单数主语使用is，地点前使用on。",
-      "templateId": "ch2-boss-basic-en5-sentence-building"
+      "templateId": "ch2-boss-basic-en5-sentence-building",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch2-boss-advanced-en5-sentence-building-v2",
@@ -19650,7 +19857,8 @@
       },
       "hint": "先找出题目要求，再结合情境中的关键线索判断；不要只凭熟悉的词语作答。",
       "explanation": "主语She是第三人称单数，一般现在时动词用reads，two后接复数books。",
-      "templateId": "ch2-boss-advanced-en5-sentence-building"
+      "templateId": "ch2-boss-advanced-en5-sentence-building",
+      "assessmentPoolId": "ch2-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp01-v2",
@@ -19683,7 +19891,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "感应、传递信号和执行开门构成工作过程，直接说明了自动门如何运行。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp01"
+      "templateId": "ch3-boss-basic-zh5-u5-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp01-v2",
@@ -19716,7 +19925,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "识别、判断和分拣构成系统核心功能链，能解释设备怎样完成分类。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp01"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp02-v2",
@@ -19749,7 +19959,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "36米和12米是列数字；新旧桥长度对照是作比较。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp02"
+      "templateId": "ch3-boss-basic-zh5-u5-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp02-v2",
@@ -19782,7 +19993,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "把通道比作地下走廊，帮助读者形成形象认识；它不能代替具体测量数据。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp02"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp03-v2",
@@ -19815,7 +20027,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "使用“约”表达测量估值，避免把数据说成绝对不变的事实。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp03"
+      "templateId": "ch3-boss-basic-zh5-u5-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp03-v2",
@@ -19848,7 +20061,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "报告说明的是减少部分噪声，并指出影响条件，不能夸大成完全隔音。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp03"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u5-kp04-v2",
@@ -19881,7 +20095,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "按水流经过设备的先后顺序介绍，能清楚呈现工作过程。",
-      "templateId": "ch3-boss-basic-zh5-u5-kp04"
+      "templateId": "ch3-boss-basic-zh5-u5-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u5-kp04-v2",
@@ -19914,7 +20129,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "检测、判断、执行依次发生，按这一流程说明最准确。",
-      "templateId": "ch3-boss-advanced-zh5-u5-kp04"
+      "templateId": "ch3-boss-advanced-zh5-u5-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp01-v2",
@@ -19947,7 +20163,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "按大小分类并贴标签，说明师傅做事有条理，也替使用者着想。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp01"
+      "templateId": "ch3-boss-basic-zh5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp01-v2",
@@ -19980,7 +20197,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "准备谱架、倾听练习并帮助分析难点，体现了耐心陪伴和支持。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp01"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp02-v2",
@@ -20013,7 +20231,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "陪伴聊天和修理自行车都可能是关心的表达方式。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp02"
+      "templateId": "ch3-boss-basic-zh5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp02-v2",
@@ -20046,7 +20265,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "比较要依据具体细节，看到语言鼓励和行动陪伴都能表达支持。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp02"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp03-v2",
@@ -20079,7 +20299,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "两条笔记比较了具体行动及其表达的关心方式，而不是无关的外在信息。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp03"
+      "templateId": "ch3-boss-basic-zh5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp03-v2",
@@ -20112,7 +20333,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "先分清人物经历，再归纳共同点和差异，结论才有依据。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp03"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-zh5-u6-kp04-v2",
@@ -20145,7 +20367,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "表达愿望的同时回应家长担忧，并提出可商量的办法和理由。",
-      "templateId": "ch3-boss-basic-zh5-u6-kp04"
+      "templateId": "ch3-boss-basic-zh5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-zh5-u6-kp04-v2",
@@ -20178,7 +20401,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "先理解担忧，再提出路线确认和联系约定，体现了有依据的协商。",
-      "templateId": "ch3-boss-advanced-zh5-u6-kp04"
+      "templateId": "ch3-boss-advanced-zh5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp01-v2",
@@ -20198,7 +20422,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "7.8×6=46.8（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp01"
+      "templateId": "ch3-boss-basic-ma5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp01-v2",
@@ -20218,7 +20443,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "9.6×2.5=24（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp01"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp01",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp02-v2",
@@ -20238,7 +20464,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "7.2×5÷2=18（平方分米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp02"
+      "templateId": "ch3-boss-basic-ma5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp02-v2",
@@ -20258,7 +20485,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "15.6×3.2÷2=24.96（平方厘米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp02"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp02",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp03-v2",
@@ -20278,7 +20506,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "(4.5+7.5)×3÷2=18（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp03"
+      "templateId": "ch3-boss-basic-ma5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp03-v2",
@@ -20298,7 +20527,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "(6.4+10.6)×5÷2=42.5（平方分米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp03"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp03",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp04-v2",
@@ -20318,7 +20548,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "12×7+5×4÷2=84+10=94（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp04"
+      "templateId": "ch3-boss-basic-ma5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp04-v2",
@@ -20338,7 +20569,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "16×8−8×3÷2=128−12=116（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp04"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp04",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-ma5-u6-kp05-v2",
@@ -20358,7 +20590,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "0.2×0.2×45=1.8（平方米）。",
-      "templateId": "ch3-boss-basic-ma5-u6-kp05"
+      "templateId": "ch3-boss-basic-ma5-u6-kp05",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-ma5-u6-kp05-v2",
@@ -20378,7 +20611,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "0.5×0.5×32=8（平方米）。",
-      "templateId": "ch3-boss-advanced-ma5-u6-kp05"
+      "templateId": "ch3-boss-advanced-ma5-u6-kp05",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-basic-en5-reading-v2",
@@ -20411,7 +20645,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "The notice says to meet at 9:45 a.m. and the story room starts at 10:00 a.m., so the first plan follows the schedule.",
-      "templateId": "ch3-boss-basic-en5-reading"
+      "templateId": "ch3-boss-basic-en5-reading",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch3-boss-advanced-en5-reading-v2",
@@ -20444,7 +20679,8 @@
       },
       "hint": "先确认题目要解决的问题，再从情境中提取关键线索；计算题要写清数量关系并检查单位。",
       "explanation": "The plan follows the meeting and bus times, visits the Art Center before closing, and attends the 1:30 p.m. show. The garden is closed on Tuesday.",
-      "templateId": "ch3-boss-advanced-en5-reading"
+      "templateId": "ch3-boss-advanced-en5-reading",
+      "assessmentPoolId": "ch3-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp01-v2",
@@ -20477,7 +20713,8 @@
       "hint": "联系反问句和历史背景。",
       "explanation": "“消息断”和“夜夜梦归舟”写出与故乡失去联系、反复盼望归去的心情。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u4-kp01"
+      "templateId": "ch4-boss-basic-zh5-u4-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp01-v2",
@@ -20510,7 +20747,8 @@
       "hint": "注释是理解诗句的工具。",
       "explanation": "“守北关”和“不教烽火入家山”表明诗人希望守住边防，让战火不侵扰家园。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u4-kp01"
+      "templateId": "ch4-boss-advanced-zh5-u4-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp02-v2",
@@ -20543,7 +20781,8 @@
       "hint": "比较表面景象与诗句态度。",
       "explanation": "酒旗招客显得安逸，孤城急报暗示危机，两种景象对照使忧思更突出。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u4-kp02"
+      "templateId": "ch4-boss-basic-zh5-u4-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp02-v2",
@@ -20576,7 +20815,8 @@
       "hint": "从表达方式和情境变化推断情感。",
       "explanation": "把庭院花香与远山烽火联系起来，才能理解安宁生活背后的战乱压力。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u4-kp02"
+      "templateId": "ch4-boss-advanced-zh5-u4-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp03-v2",
@@ -20609,7 +20849,8 @@
       "hint": "历史资料需要核对来源。",
       "explanation": "追溯原始来源并用多种证据互相核对，才能避免把未经证实的说法写成史实。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u4-kp03"
+      "templateId": "ch4-boss-basic-zh5-u4-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp03-v2",
@@ -20642,7 +20883,8 @@
       "hint": "比较来源可靠性并保留出处。",
       "explanation": "判断史料要看来源、形成时间和证据链，不能凭喜好或简单折中。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u4-kp03"
+      "templateId": "ch4-boss-advanced-zh5-u4-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp04-v2",
@@ -20675,7 +20917,8 @@
       "hint": "选择可查证材料。",
       "explanation": "照片、口述和真实行动分别提供可观察的历史细节、个人记忆和现实责任，使情感表达有依据。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u4-kp04"
+      "templateId": "ch4-boss-basic-zh5-u4-kp04",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp04-v2",
@@ -20708,7 +20951,8 @@
       "hint": "先描述事实，再提出可执行建议。",
       "explanation": "查证、更新和持续维护既保护实物，也让历史信息能够被后来者理解。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u4-kp04"
+      "templateId": "ch4-boss-advanced-zh5-u4-kp04",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u4-kp05-v2",
@@ -20741,7 +20985,8 @@
       "hint": "用具体场景代替空泛评价。",
       "explanation": "把设施放进人物真实使用的场景，能让未来变化具体、可想象。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u4-kp05"
+      "templateId": "ch4-boss-basic-zh5-u4-kp05",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u4-kp05-v2",
@@ -20774,7 +21019,8 @@
       "hint": "用时间顺序组织场景。",
       "explanation": "按一天的时间顺序展开，听众容易跟随人物经历理解学校生活。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u4-kp05"
+      "templateId": "ch4-boss-advanced-zh5-u4-kp05",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp01-v2",
@@ -20807,7 +21053,8 @@
       "hint": "联系“城外寒山寺”和“到客船”。",
       "explanation": "“渔火”“江心”“远钟”“雾”共同构成朦胧、宁静的江上夜景。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u7-kp01"
+      "templateId": "ch4-boss-basic-zh5-u7-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp01-v2",
@@ -20840,7 +21087,8 @@
       "hint": "把关键词转化成可见可闻的线索。",
       "explanation": "抓住白帆追随落日、归鸟飞入低云的动作关系，才能形成连贯画面。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u7-kp01"
+      "templateId": "ch4-boss-advanced-zh5-u7-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp02-v2",
@@ -20873,7 +21121,8 @@
       "hint": "根据观察路线组织空间顺序。",
       "explanation": "按参观路线依次说明，听众更容易建立空间顺序和位置关系。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u7-kp02"
+      "templateId": "ch4-boss-basic-zh5-u7-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp02-v2",
@@ -20906,7 +21155,8 @@
       "hint": "尽量控制观察条件。",
       "explanation": "尽量控制观察对象和测量方法，记录时间，才能比较影子随时间的变化。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u7-kp02"
+      "templateId": "ch4-boss-advanced-zh5-u7-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp03-v2",
@@ -20939,7 +21189,8 @@
       "hint": "找表示动作或变化的词。",
       "explanation": "“敲”“连成”“流向”写出雨点落下、水线汇聚和流动的过程，使画面有动态感。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u7-kp03"
+      "templateId": "ch4-boss-basic-zh5-u7-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp03-v2",
@@ -20972,7 +21223,8 @@
       "hint": "比较静态背景与动态事件。",
       "explanation": "古树提供稳定背景，松鼠的动作带来变化，两者结合让场景更生动。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u7-kp03"
+      "templateId": "ch4-boss-advanced-zh5-u7-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u7-kp04-v2",
@@ -21005,7 +21257,8 @@
       "hint": "抓住不同时间点的可观察特征。",
       "explanation": "按时间顺序记录羽化、展翅、试飞等阶段，能清楚表现事物变化过程。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u7-kp04"
+      "templateId": "ch4-boss-basic-zh5-u7-kp04",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u7-kp04-v2",
@@ -21038,7 +21291,8 @@
       "hint": "选择随时间改变的光线和声音。",
       "explanation": "灯光亮起、船只靠岸和汽笛响起等细节共同呈现时间变化和港口活动。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u7-kp04"
+      "templateId": "ch4-boss-advanced-zh5-u7-kp04",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp01-v2",
@@ -21071,7 +21325,8 @@
       "hint": "把上下文推测和工具查证结合。",
       "explanation": "圈画关键词体现眼到，思考段落关系体现心到，朗读难句体现口到，三者配合能加深理解。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u8-kp01"
+      "templateId": "ch4-boss-basic-zh5-u8-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp01-v2",
@@ -21104,7 +21359,8 @@
       "hint": "理解作者依据，再形成判断。",
       "explanation": "先思考诗意、再观察注释关键词、最后朗读，分别落实心到、眼到、口到。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u8-kp01"
+      "templateId": "ch4-boss-advanced-zh5-u8-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp02-v2",
@@ -21137,7 +21393,8 @@
       "hint": "关注经历前后的变化。",
       "explanation": "阅读引发观察、查证和记录，说明兴趣进一步发展为主动探究。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u8-kp02"
+      "templateId": "ch4-boss-basic-zh5-u8-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp02-v2",
@@ -21170,7 +21427,8 @@
       "hint": "尊重表达并按主题整理。",
       "explanation": "分类整理能呈现共同点和差异，保留理由又能说明选择背后的原因。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u8-kp02"
+      "templateId": "ch4-boss-advanced-zh5-u8-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp03-v2",
@@ -21203,7 +21461,8 @@
       "hint": "把大目标拆成小任务。",
       "explanation": "96÷6=16，前六天按计划阅读，第七天专门整理问题和笔记，安排清楚可执行。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u8-kp03"
+      "templateId": "ch4-boss-basic-zh5-u8-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp03-v2",
@@ -21236,7 +21495,8 @@
       "hint": "遇到困难时调整策略。",
       "explanation": "先标记疑问，再分段查证并联系上下文，可以逐步解决障碍而不打断整体阅读。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u8-kp03"
+      "templateId": "ch4-boss-advanced-zh5-u8-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-zh5-u8-kp04-v2",
@@ -21269,7 +21529,8 @@
       "hint": "按听众需要的信息组织。",
       "explanation": "介绍内容、读者对象和具体吸引点，能帮助对方判断是否适合自己。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-zh5-u8-kp04"
+      "templateId": "ch4-boss-basic-zh5-u8-kp04",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-zh5-u8-kp04-v2",
@@ -21302,7 +21563,8 @@
       "hint": "根据听众兴趣选择相关内容。",
       "explanation": "实验内容、材料和可观察现象直接回应读者的动手兴趣，推荐理由更具体。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-zh5-u8-kp04"
+      "templateId": "ch4-boss-advanced-zh5-u8-kp04",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u1-kp01-v2",
@@ -21335,7 +21597,8 @@
       "hint": "俯视图相当于从正上方观察。",
       "explanation": "正视图呈现从正面看到的外轮廓及各列高度，不能直接显示重量或背面颜色。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-u1-kp01"
+      "templateId": "ch4-boss-basic-ma5-u1-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u1-kp01-v2",
@@ -21368,7 +21631,8 @@
       "hint": "固定在左侧观察方向。",
       "explanation": "右视图反映从右侧观察到的形状轮廓和层次关系。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-u1-kp01"
+      "templateId": "ch4-boss-advanced-ma5-u1-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u1-kp02-v2",
@@ -21401,7 +21665,8 @@
       "hint": "先满足高度，再检查占地。",
       "explanation": "俯视图确定两排底面位置，正视图确定前排2层、后排3层的高度。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-u1-kp02"
+      "templateId": "ch4-boss-basic-ma5-u1-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u1-kp02-v2",
@@ -21434,7 +21699,8 @@
       "hint": "先确定占地，再确定高度。",
       "explanation": "俯视图提供平面位置，左视图补充侧面高度和层次，结合使用更可靠。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-u1-kp02"
+      "templateId": "ch4-boss-advanced-ma5-u1-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u1-kp03-v2",
@@ -21467,7 +21733,8 @@
       "hint": "投影视图不一定唯一确定立体。",
       "explanation": "不同的立体组合可能有相同正视图，俯视图补充了底面位置差异。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-u1-kp03"
+      "templateId": "ch4-boss-basic-ma5-u1-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u1-kp03-v2",
@@ -21500,7 +21767,8 @@
       "hint": "需要更多约束信息。",
       "explanation": "侧视图或剖面能提供更多内部和侧面信息，减少符合现有视图的可能模型。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-u1-kp03"
+      "templateId": "ch4-boss-advanced-ma5-u1-kp03",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u8-kp01-v2",
@@ -21533,7 +21801,8 @@
           "id": "c",
           "label": "每天步行的总距离"
         }
-      ]
+      ],
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u8-kp01-v2",
@@ -21553,7 +21822,8 @@
       "hint": "用总长度乘以已修比例2/5，也可以先除以5再乘2。",
       "explanation": "150×3/5=90（米），所以已经修好90米。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-u8-kp01"
+      "templateId": "ch4-boss-advanced-ma5-u8-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-u8-kp02-v2",
@@ -21573,7 +21843,8 @@
       "hint": "先算长方形面积，再算三角形面积，最后相加。",
       "explanation": "9×4+6×3÷2=36+9=45（平方米）。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-u8-kp02"
+      "templateId": "ch4-boss-basic-ma5-u8-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-u8-kp02-v2",
@@ -21593,7 +21864,8 @@
       "hint": "推理需要过程和检查证据。",
       "explanation": "12×5+4×3÷2=60+6=66（平方分米）。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-u8-kp02"
+      "templateId": "ch4-boss-advanced-ma5-u8-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-practice-kp01-v2",
@@ -21626,7 +21898,8 @@
       "hint": "检查顶点周围的角能否拼满一周。",
       "explanation": "密铺要求图形能重复覆盖平面，顶点周围角度拼成360°，边缘也要无缝且不重叠。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-practice-kp01"
+      "templateId": "ch4-boss-basic-ma5-practice-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-practice-kp01-v2",
@@ -21659,7 +21932,8 @@
       "hint": "重复单元和顶点拼接是重点。",
       "explanation": "把重复单元实际拼接，检查边缘和顶点是否无缝，是判断能否密铺的直接方法。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-practice-kp01"
+      "templateId": "ch4-boss-advanced-ma5-practice-kp01",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-ma5-practice-kp02-v2",
@@ -21692,7 +21966,8 @@
       "hint": "间隔数加1。",
       "explanation": "18个间隔对应19个端点位置，包含起点和终点，因此需要18+1=19盏路灯。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-ma5-practice-kp02"
+      "templateId": "ch4-boss-basic-ma5-practice-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-ma5-practice-kp02-v2",
@@ -21725,7 +22000,8 @@
       "hint": "把灯看作间隔端点，两端都计入。",
       "explanation": "24个间隔有24+1=25个端点位置，首尾两端都计入，所以需要25根立柱。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-ma5-practice-kp02"
+      "templateId": "ch4-boss-advanced-ma5-practice-kp02",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-en5-instruction-comprehension-v2",
@@ -21758,7 +22034,8 @@
       "hint": "按 then 前后的顺序执行路线指令。",
       "explanation": "Walk along the river 表示沿河边走；turn left at the bookshop 表示在书店左转，顺序不能颠倒。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-en5-instruction-comprehension"
+      "templateId": "ch4-boss-basic-en5-instruction-comprehension",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-en5-instruction-comprehension-v2",
@@ -21791,7 +22068,8 @@
       "hint": "按指令顺序执行两个动作：先 go straight，再 turn right。",
       "explanation": "Cross the small square 表示穿过小广场，stop in front of the museum 表示在博物馆前停下。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-en5-instruction-comprehension"
+      "templateId": "ch4-boss-advanced-en5-instruction-comprehension",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-basic-en5-sentence-building-v2",
@@ -21810,7 +22088,8 @@
       "hint": "用 The caravan is beside... 开头，再补上地点。",
       "explanation": "The first-aid tent is behind the blue gate. 句子包含主语、be动词和地点介词短语 behind the blue gate。",
       "assessmentDifficulty": "basic",
-      "templateId": "ch4-boss-basic-en5-sentence-building"
+      "templateId": "ch4-boss-basic-en5-sentence-building",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch4-boss-advanced-en5-sentence-building-v2",
@@ -21843,7 +22122,8 @@
       "hint": "礼貌表达想要某物可以用 I'd like 加名词；apple 前还要留意冠词。",
       "explanation": "I'd like… 是礼貌表达需求的句型，some water 表示一些水。",
       "assessmentDifficulty": "advanced",
-      "templateId": "ch4-boss-advanced-en5-sentence-building"
+      "templateId": "ch4-boss-advanced-en5-sentence-building",
+      "assessmentPoolId": "ch4-boss"
     },
     {
       "id": "ch5-boss-advanced-en5-expression-v2",
