@@ -79,7 +79,7 @@ describe("Boss assessment selection", () => {
   });
 
   it("requires explicit transfer evidence and contextual tasks for all 36 flagged advanced objectives", () => {
-    const flaggedObjectives = [
+    const flaggedObjectives: [string, string][] = [
       ["ch6-boss", "ma5-u10-kp01"], ["ch6-boss", "ma5-u10-kp02"],
       ["ch6-boss", "ma5-u10-kp03"], ["ch6-boss", "ma5-u10-kp04"],
       ["ch7-boss", "ma5-u11-kp02"], ["ch7-boss", "ma5-u11-kp03"],
@@ -94,7 +94,7 @@ describe("Boss assessment selection", () => {
         "ma5-u11-kp07", "ma5-u11-kp08", "ma5-u12-kp01", "ma5-u12-kp02",
         "ma5-u12-kp03", "ma5-u12-kp04", "ma5-u12-kp05", "ma5-u12-kp06",
         "ma5-u14-kp04", "ma5-u14-kp05", "ma5-u15-kp01", "ma5-u16-kp03",
-      ].map((objectiveId) => ["grade5-final-boss", objectiveId]),
+      ].map((objectiveId): [string, string] => ["grade5-final-boss", objectiveId]),
     ];
     for (const [poolId, objectiveId] of flaggedObjectives) {
       const exercise = assessmentExercises.find((item) =>
@@ -102,13 +102,15 @@ describe("Boss assessment selection", () => {
         && item.assessmentDifficulty === "advanced" && item.phase === "transfer",
       );
       expect(exercise, `${poolId}/${objectiveId}`).toBeDefined();
-      expect(exercise!.transferEvidence?.length).toBeGreaterThan(20);
-      expect(exercise!.contextText?.length).toBeGreaterThan(45);
-      expect(exercise!.prompt).not.toMatch(/守卫者改变了条件|终极迁移挑战：/);
-      if (exercise!.answer.kind === "choice") {
-        expect(exercise!.choices?.some((choice) => exercise!.answer.kind === "choice" && exercise!.answer.accepted.includes(choice.id))).toBe(true);
+      const selectedExercise = exercise!;
+      expect(selectedExercise.transferEvidence?.length).toBeGreaterThan(20);
+      expect(selectedExercise.contextText?.length).toBeGreaterThan(45);
+      expect(selectedExercise.prompt).not.toMatch(/守卫者改变了条件|终极迁移挑战：/);
+      const answer = selectedExercise.answer;
+      if (answer.kind === "choice") {
+        expect(selectedExercise.choices?.some((choice) => answer.accepted.includes(choice.id))).toBe(true);
       } else {
-        expect(exercise!.answer.accepted.length).toBeGreaterThan(0);
+        expect(answer.accepted.length).toBeGreaterThan(0);
       }
     }
     expect(flaggedObjectives).toHaveLength(36);
