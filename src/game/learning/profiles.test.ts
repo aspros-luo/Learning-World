@@ -696,11 +696,34 @@ describe("learner profile progress", () => {
     const legacy = normalizeBattleProgress({
       activeBossId: "ch1-bridge-guardian",
       bossHealth: 42,
+      defeatedBossIds: ["ch2-forest-warden"],
+      claimedRewardBossIds: ["ch2-forest-warden", "unknown-boss"],
     });
     expect(legacy.bossAttemptCount).toBe(0);
     expect(legacy.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(1);
+    expect(legacy.claimedRewardBossIds).toEqual(["ch2-forest-warden"]);
   });
 
+
+  it("acknowledges a defeated Boss reward once for its learner", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        battleProgress: {
+          ...profile.battleProgress,
+          defeatedBossIds: ["ch1-bridge-guardian"],
+          claimedRewardBossIds: [],
+        },
+      })),
+    }));
+    useProfiles.getState().acknowledgeBossReward(baseProfile.id, "ch1-bridge-guardian");
+    useProfiles.getState().acknowledgeBossReward(baseProfile.id, "ch1-bridge-guardian");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.claimedRewardBossIds)
+      .toEqual(["ch1-bridge-guardian"]);
+    useProfiles.getState().acknowledgeBossReward(baseProfile.id, "ch2-forest-warden");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.claimedRewardBossIds)
+      .toEqual(["ch1-bridge-guardian"]);
+  });
 
   it("clears restored Boss encounters that conflict with the active campaign state", () => {
     const chapter1QuestIds = getCampaignQuestsForChapter("ch1").map((quest) => quest.id);
