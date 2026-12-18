@@ -87,7 +87,7 @@ export function validateQuestionBank(bank: Exercise[]): QuestionBankIssue[] {
 
   for (const [templateId, family] of families) {
     const first = family[0];
-    if (family.some((exercise) =>
+    if (first && family.some((exercise) =>
       exercise.objectiveId !== first.objectiveId
       || exercise.subject !== first.subject
       || exercise.phase !== first.phase
