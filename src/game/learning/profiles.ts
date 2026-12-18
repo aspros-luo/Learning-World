@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { abandonBoss as abandonActiveBoss, getBoss, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
+import { abandonBoss as abandonActiveBoss, getBoss, getBossObjectiveIds, initialBattleProgress, recordCorrectBattleAnswer as applyCorrectBattleAnswer, recordIncorrectBattleAnswer as applyIncorrectBattleAnswer, startBoss as beginBoss, useBattleSkill as applyBattleSkill, type BattleFeedback, type BattleProgress, type BattleSkillId } from "../battle/system";
 import { persist } from "zustand/middleware";
 import type { QuestStage } from "../sim/quest";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
@@ -79,6 +79,61 @@ function normalizeTutorialProgress(value: unknown, crossedBridgeFallback = false
   };
 }
 
+function safeCounter(value: unknown, maximum = Number.MAX_SAFE_INTEGER): number {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.min(maximum, Math.max(0, Math.floor(value)))
+    : 0;
+}
+
+/** Restores only encounters that still belong to the active chapter and a known, unfinished Boss. */
+function normalizeBattleProgress(value: unknown, campaignProgress: CampaignProgress): BattleProgress {
+  const saved = value && typeof value === "object" ? value as Partial<BattleProgress> : {};
+  const defeatedBossIds = [...new Set((Array.isArray(saved.defeatedBossIds) ? saved.defeatedBossIds : [])
+    .filter((id): id is string => typeof id === "string" && !!id.trim()))];
+  const activeBoss = typeof saved.activeBossId === "string" ? getBoss(saved.activeBossId) : undefined;
+  const rawHealth = saved.bossHealth;
+  const encounterIsRestorable = !!activeBoss
+    && activeBoss.chapterId === campaignProgress.activeChapterId
+    && !defeatedBossIds.includes(activeBoss.id)
+    && activeBoss.requiredQuestIds.every((questId) => campaignProgress.completedQuestIds.includes(questId))
+    && typeof rawHealth === "number" && Number.isFinite(rawHealth) && rawHealth > 0;
+
+  const base: BattleProgress = {
+    ...initialBattleProgress,
+    defeatedBossIds,
+    totalCorrectHits: safeCounter(saved.totalCorrectHits),
+    totalSkillsUsed: safeCounter(saved.totalSkillsUsed),
+    bossAttemptCount: safeCounter(saved.bossAttemptCount),
+    earnedXp: safeCounter(saved.earnedXp),
+    earnedCoins: safeCounter(saved.earnedCoins),
+  };
+  if (!encounterIsRestorable || !activeBoss) return base;
+
+  const objectiveSubjects = new Map<string, Subject>();
+  for (const chapterId of activeBoss.assessmentChapterIds ?? [activeBoss.chapterId]) {
+    for (const quest of getCampaignQuestsForChapter(chapterId)) {
+      for (const objectiveId of getQuestSourceObjectiveIds(quest)) objectiveSubjects.set(objectiveId, quest.subject);
+    }
+  }
+  const allowedObjectives = new Set(getBossObjectiveIds(activeBoss.id));
+  const completedObjectiveIds = [...new Set((Array.isArray(saved.completedObjectiveIds) ? saved.completedObjectiveIds : [])
+    .filter((id): id is string => typeof id === "string" && allowedObjectives.has(id) && objectiveSubjects.has(id)))];
+  const coveredSubjects = [...new Set(completedObjectiveIds
+    .map((id) => objectiveSubjects.get(id)!)
+    .filter((subject) => activeBoss.requiredSubjects.includes(subject)))];
+
+  return {
+    ...base,
+    activeBossId: activeBoss.id,
+    bossHealth: Math.min(activeBoss.maxHealth, rawHealth),
+    combo: safeCounter(saved.combo, 999),
+    energy: safeCounter(saved.energy, 100),
+    shieldCharges: safeCounter(saved.shieldCharges, 99),
+    completedObjectiveIds,
+    coveredSubjects,
+  };
+}
+
 /** Returns the active learner's persisted village tutorial state, with a safe legacy fallback. */
 export function getProfileWorldProgress(
   profile: Pick<LearnerProfile, "campaignProgress" | "tutorialProgress"> | undefined,
@@ -112,24 +167,15 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds) ? legacyProgress.collectedClueIds : [];
       const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds) ? legacyProgress.completedQuestIds : [];
       const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
-      const battleProgress: BattleProgress = {
-        ...initialBattleProgress,
-        ...(profile.battleProgress ?? {}),
-        completedObjectiveIds: Array.isArray(profile.battleProgress?.completedObjectiveIds) ? profile.battleProgress.completedObjectiveIds : [],
-        coveredSubjects: Array.isArray(profile.battleProgress?.coveredSubjects) ? profile.battleProgress.coveredSubjects : [],
-        defeatedBossIds: Array.isArray(profile.battleProgress?.defeatedBossIds) ? profile.battleProgress.defeatedBossIds : [],
-        shieldCharges: profile.battleProgress?.shieldCharges ?? 0,
-        bossAttemptCount: Number.isFinite(profile.battleProgress?.bossAttemptCount)
-          ? Math.max(0, Math.floor(profile.battleProgress!.bossAttemptCount))
-          : 0,
-      };
+      const savedBattleProgress = profile.battleProgress && typeof profile.battleProgress === "object"
+        ? profile.battleProgress : initialBattleProgress;
       const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
       const chapterOrder = getCampaignChapterIds();
       const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
       const bossClearedChapterIds = new Set<string>(legacyProgress.bossClearedChapterIds ?? []);
       // Preserve chapter handoffs already earned by legacy saves.
       for (const chapterId of chapterOrder.slice(0, activeIndex)) bossClearedChapterIds.add(chapterId);
-      for (const bossId of battleProgress.defeatedBossIds) {
+      for (const bossId of (Array.isArray(savedBattleProgress.defeatedBossIds) ? savedBattleProgress.defeatedBossIds : [])) {
         const chapterId = getBoss(bossId)?.chapterId;
         if (chapterId) bossClearedChapterIds.add(chapterId);
       }
@@ -160,6 +206,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const normalizedProgress = activeQuestId && !isQuestAvailable({ ...safeCampaignProgress, activeQuestId: null }, activeQuestId)
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
+      const battleProgress = normalizeBattleProgress(savedBattleProgress, normalizedProgress);
       const record = profile.record ?? emptyLearningRecord;
       const normalizedRecord: LearningRecord = {
         ...record,
