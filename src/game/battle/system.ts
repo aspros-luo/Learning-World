@@ -37,6 +37,8 @@ export interface BattleProgress {
   energy: number;
   shieldCharges: number;
   defeatedBossIds: string[];
+  /** Boss rewards acknowledged by the shared device economy. */
+  claimedRewardBossIds: string[];
   completedObjectiveIds: string[];
   coveredSubjects: Subject[];
   totalCorrectHits: number;
@@ -444,6 +446,7 @@ export const initialBattleProgress: BattleProgress = {
   energy: 0,
   shieldCharges: 0,
   defeatedBossIds: [],
+  claimedRewardBossIds: [],
   completedObjectiveIds: [],
   coveredSubjects: [],
   totalCorrectHits: 0,
