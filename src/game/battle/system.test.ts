@@ -213,6 +213,18 @@ describe("chapter Boss assessment", () => {
     expect(duplicate.used).toBe(false);
     expect(duplicate.progress.earnedXp).toBe(80);
     expect(duplicate.progress.earnedCoins).toBe(35);
+
+    const staleEncounterReplay = recordCorrectBattleAnswer({
+      ...answerVictory,
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: 8,
+    }, "zh5-u1-kp04", "chinese", "apply").progress;
+    expect(staleEncounterReplay).toMatchObject({
+      activeBossId: null,
+      earnedXp: 80,
+      earnedCoins: 35,
+      defeatedBossIds: ["ch1-bridge-guardian"],
+    });
   });
 
   it("keeps equal answer time limits across basic and advanced battles", () => {
