@@ -620,7 +620,7 @@ export function LearningStudio() {
         if (activeBoss) playGameSfx("bossHit");
         setBattleAnimation("player-attack");
         setBattleAnimationKey((key) => key + 1);
-        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase, activeId);
+        const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, activeId, exercise.phase);
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
           isOpenResponse
