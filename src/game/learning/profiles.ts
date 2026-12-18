@@ -53,6 +53,7 @@ interface ProfileState {
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
   abandonBoss: () => void;
+  acknowledgeBossReward: (profileId: string, bossId: string) => void;
   recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase) => BattleFeedback | null;
   recordIncorrectBattleAnswer: () => void;
   useBattleSkill: (skillId: BattleSkillId) => { damage: number; used: boolean };
@@ -407,6 +408,20 @@ export const useProfiles = create<ProfileState>()(
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
           ? { ...profile, battleProgress: abandonActiveBoss(profile.battleProgress) }
           : profile),
+      })),
+      acknowledgeBossReward: (profileId, bossId) => set((state) => ({
+        profiles: state.profiles.map((profile) => {
+          if (profile.id !== profileId
+            || !profile.battleProgress.defeatedBossIds.includes(bossId)
+            || profile.battleProgress.claimedRewardBossIds.includes(bossId)) return profile;
+          return {
+            ...profile,
+            battleProgress: {
+              ...profile.battleProgress,
+              claimedRewardBossIds: [...profile.battleProgress.claimedRewardBossIds, bossId],
+            },
+          };
+        }),
       })),
       recordCorrectBattleAnswer: (objectiveId, subject, phase) => {
         let feedback: BattleFeedback | null = null;
