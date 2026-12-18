@@ -616,6 +616,38 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
   });
 
+  it("does not complete a campaign quest while a Boss encounter is active", () => {
+    const quest = getCampaignQuestsForChapter("ch2").find((item) => item.id === "ch2-archive-search")!;
+    const questEvidence = {
+      [quest.id]: Object.fromEntries(getQuestObjectiveIds(quest).map((objectiveId) => [
+        objectiveId,
+        quest.requiredActivityPhases,
+      ])),
+    };
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch2",
+          activeQuestId: quest.id,
+          completedQuestIds: getCampaignQuestsForChapter("ch1").map((item) => item.id),
+          bossClearedChapterIds: ["ch1"],
+          questEvidence,
+        },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "ch2-forest-warden",
+          bossHealth: getBoss("ch2-forest-warden")!.maxHealth,
+        },
+      })),
+    }));
+    useProfiles.getState().completeCampaignQuest(quest.id);
+    const progress = useProfiles.getState().profiles[0]!.campaignProgress;
+    expect(progress.activeQuestId).toBe(quest.id);
+    expect(progress.completedQuestIds).not.toContain(quest.id);
+  });
+
   it("requires a defeated final-tier Boss before completing the final trial", () => {
     const allQuestIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"]
       .flatMap((chapterId) => getCampaignQuestsForChapter(chapterId).map((quest) => quest.id));
