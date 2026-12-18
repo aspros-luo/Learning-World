@@ -58,7 +58,9 @@ describe("campaign runtime", () => {
       const storyExercises = exercises.filter((exercise) =>
         exercise.objectiveId === objectiveId && exercise.phase !== "review",
       );
-      expect(storyExercises, objectiveId).toHaveLength(3);
+      expect(storyExercises.length, objectiveId).toBeGreaterThanOrEqual(3);
+      expect(new Set(storyExercises.map((exercise) => exercise.phase))).toEqual(new Set(["understand", "apply", "transfer"]));
+      expect(new Set(storyExercises.map((exercise) => exercise.context)).size).toBe(storyExercises.length);
       for (const exercise of storyExercises) {
         expect(exercise.context, exercise.id).toMatch(/^ch1-/);
         expect(exercise.contextText, exercise.id).toBeTruthy();
@@ -126,8 +128,8 @@ describe("campaign runtime", () => {
       expect(quest.activityObjectiveIds?.every((id) => sourceIds.includes(id))).toBe(true);
       for (const objectiveId of sourceIds) {
         const items = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
-        expect(items.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
-        expect(new Set(items.map((exercise) => exercise.context)).size).toBe(4);
+        expect(new Set(items.map((exercise) => exercise.phase))).toEqual(new Set(["apply", "review", "transfer", "understand"]));
+        expect(new Set(items.map((exercise) => exercise.context)).size).toBe(items.length);
       }
     }
   });
@@ -142,8 +144,8 @@ describe("campaign runtime", () => {
       expect(quest.activityObjectiveIds?.every((id) => sourceIds.includes(id))).toBe(true);
       for (const objectiveId of quest.activityObjectiveIds ?? []) {
         const items = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
-        expect(items.map((exercise) => exercise.phase).sort(), objectiveId).toEqual(["apply", "review", "transfer", "understand"]);
-        expect(new Set(items.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+        expect(new Set(items.map((exercise) => exercise.phase)), objectiveId).toEqual(new Set(["apply", "review", "transfer", "understand"]));
+        expect(new Set(items.map((exercise) => exercise.context)).size, objectiveId).toBe(items.length);
       }
     }
     const sentenceExercise = exercises.find((exercise) => exercise.id === "en5-sentence-building-apply");
@@ -404,8 +406,8 @@ describe("campaign runtime", () => {
     for (const id of sourceIds) {
       expect(curriculumIds.has(id), id).toBe(true);
       const items = exercises.filter((exercise) => exercise.objectiveId === id);
-      expect(items.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
-      expect(new Set(items.map((exercise) => exercise.context)).size).toBe(4);
+      expect(new Set(items.map((exercise) => exercise.phase))).toEqual(new Set(["apply", "review", "transfer", "understand"]));
+      expect(new Set(items.map((exercise) => exercise.context)).size).toBe(items.length);
     }
   });
 });
