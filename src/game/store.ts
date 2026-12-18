@@ -118,7 +118,7 @@ export const useGame = create<GameState>()(
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
         const currentChapterId = profile?.campaignProgress.activeChapterId;
-        if (!profile || profile.campaignProgress.activeQuestId
+        if (!profile || profile.campaignProgress.activeQuestId || profile.battleProgress.activeBossId
           || getNextCampaignChapterId(currentChapterId ?? "") !== chapterId
           || !isChapterComplete(profile.campaignProgress, currentChapterId ?? "")) return;
         profileState.activateCampaignChapter(chapterId);
