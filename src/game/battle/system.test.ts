@@ -194,7 +194,11 @@ describe("chapter Boss assessment", () => {
       energy: 50,
     };
     const answerVictory = recordCorrectBattleAnswer({ ...sharedEvidence, bossHealth: 8 }, "zh5-u1-kp02", "chinese", "apply").progress;
-    const skillVictory = useBattleSkill({ ...sharedEvidence, bossHealth: 48 }, "finalBurst").progress;
+    const skillEvidence = {
+      ...sharedEvidence,
+      completedObjectiveIds: [...sharedEvidence.completedObjectiveIds, "zh5-u1-kp02"],
+    };
+    const skillVictory = useBattleSkill({ ...skillEvidence, bossHealth: 48 }, "finalBurst").progress;
     for (const result of [answerVictory, skillVictory]) {
       expect(result).toMatchObject({
         activeBossId: null,
