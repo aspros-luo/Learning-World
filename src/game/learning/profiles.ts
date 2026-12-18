@@ -51,11 +51,11 @@ interface ProfileState {
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
   startBoss: (bossId: string) => void;
-  abandonBoss: (profileId?: string) => void;
-  setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null, profileId?: string) => void;
-  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase, profileId?: string) => BattleFeedback | null;
-  recordIncorrectBattleAnswer: (profileId?: string) => void;
-  useBattleSkill: (skillId: BattleSkillId, profileId?: string) => { damage: number; used: boolean };
+  abandonBoss: (profileId: string) => void;
+  setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null, profileId: string) => void;
+  recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, phase?: LearningPhase, profileId: string) => BattleFeedback | null;
+  recordIncorrectBattleAnswer: (profileId: string) => void;
+  useBattleSkill: (skillId: BattleSkillId, profileId: string) => { damage: number; used: boolean };
 }
 
 const defaultProfile: LearnerProfile = {
@@ -380,20 +380,20 @@ export const useProfiles = create<ProfileState>()(
           : profile),
       })),
       setBattleQuestionTimer: (questionId, deadlineAt, profileId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === (profileId ?? state.activeProfileId) && profile.battleProgress.activeBossId
+        profiles: state.profiles.map((profile) => profile.id === (profileId) && profile.battleProgress.activeBossId
           ? { ...profile, battleProgress: { ...profile.battleProgress, battleQuestionId: questionId, battleQuestionDeadlineAt: deadlineAt } }
           : profile),
       })),
       abandonBoss: (profileId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === (profileId ?? state.activeProfileId)
+        profiles: state.profiles.map((profile) => profile.id === (profileId)
           ? { ...profile, battleProgress: abandonActiveBoss(profile.battleProgress) }
           : profile),
       })),
-      recordCorrectBattleAnswer: (objectiveId, subject, phase, profileId) => {
+      recordCorrectBattleAnswer: (objectiveId, subject, profileId, phase) => {
         let feedback: BattleFeedback | null = null;
         set((state) => ({
           profiles: state.profiles.map((profile) => {
-            if (profile.id !== (profileId ?? state.activeProfileId)) return profile;
+            if (profile.id !== (profileId)) return profile;
             const result = applyCorrectBattleAnswer(profile.battleProgress, objectiveId, subject, phase);
             feedback = result.feedback;
             return result.feedback ? applyBattleSettlement(profile, result.progress) : profile;
@@ -402,7 +402,7 @@ export const useProfiles = create<ProfileState>()(
         return feedback;
       },
       recordIncorrectBattleAnswer: (profileId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === (profileId ?? state.activeProfileId)
+        profiles: state.profiles.map((profile) => profile.id === (profileId)
           ? { ...profile, battleProgress: applyIncorrectBattleAnswer(profile.battleProgress) }
           : profile),
       })),
@@ -410,7 +410,7 @@ export const useProfiles = create<ProfileState>()(
         let result: { damage: number; used: boolean } = { damage: 0, used: false };
         set((state) => ({
           profiles: state.profiles.map((profile) => {
-            if (profile.id !== (profileId ?? state.activeProfileId)) return profile;
+            if (profile.id !== (profileId)) return profile;
             const applied = applyBattleSkill(profile.battleProgress, skillId);
             result = { damage: applied.damage, used: applied.used };
             return applied.used ? applyBattleSettlement(profile, applied.progress) : profile;
