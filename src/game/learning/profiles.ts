@@ -278,7 +278,7 @@ export const useProfiles = create<ProfileState>()(
       submit: (exercise, answer, questId, timedOut = false) => {
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
-        if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
+        if (!profile || (!timedOut && !canAttemptExercise(exercise, profile.record))) return false;
         if (!timedOut && exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
         if (questId && profile.campaignProgress.activeQuestId !== questId) return false;
         const attempt = createAttempt(exercise, answer, Date.now(), timedOut ? false : exercise.responseRubric ? true : undefined);
