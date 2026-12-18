@@ -330,6 +330,90 @@ describe("learner profile progress", () => {
       .toBe("ch1-math-number-tools");
   });
 
+  it("clears a stale active Boss reference without losing cumulative rewards or attempt history", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "removed-boss-from-an-older-release",
+          bossHealth: 40,
+          combo: 3,
+          energy: 45,
+          completedObjectiveIds: ["ma5-u2-kp01"],
+          bossAttemptCount: 4,
+          earnedXp: 180,
+          earnedCoins: 75,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    const battle = migrated.profiles[0]!.battleProgress;
+    expect(battle).toMatchObject({
+      activeBossId: null,
+      bossHealth: 0,
+      combo: 0,
+      energy: 0,
+      shieldCharges: 0,
+      completedObjectiveIds: [],
+      coveredSubjects: [],
+      bossAttemptCount: 4,
+      earnedXp: 180,
+      earnedCoins: 75,
+    });
+  });
+
+  it("rejects a restored Boss from another chapter and a Boss already marked defeated", () => {
+    const makeState = (activeBossId: string, defeatedBossIds: string[]) => migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: { ...initialCampaignProgress, activeChapterId: "ch2", completedQuestIds: CH1_QUEST_IDS },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId,
+          bossHealth: 60,
+          defeatedBossIds,
+          bossAttemptCount: 2,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    }).profiles[0]!.battleProgress;
+
+    expect(makeState("ch1-bridge-guardian", []).activeBossId).toBeNull();
+    expect(makeState("ch2-forest-warden", ["ch2-forest-warden"]).activeBossId).toBeNull();
+  });
+
+  it("clamps corrupt restored Boss values and rebuilds subject coverage from valid objectives", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: { ...initialCampaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: 999,
+          combo: -8,
+          energy: 999,
+          shieldCharges: -2,
+          completedObjectiveIds: ["ma5-u2-kp01", "unknown-objective", "ma5-u2-kp01"],
+          coveredSubjects: ["chinese", "math", "english"],
+          bossAttemptCount: 2.9,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]!.battleProgress).toMatchObject({
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: 110,
+      combo: 0,
+      energy: 100,
+      shieldCharges: 0,
+      completedObjectiveIds: ["ma5-u2-kp01"],
+      coveredSubjects: ["math"],
+      bossAttemptCount: 2,
+    });
+  });
+
   it("restores an interrupted Boss encounter without resetting its attempt or battle progress", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
