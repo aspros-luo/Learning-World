@@ -23,6 +23,27 @@ afterEach(() => {
 });
 
 describe("village campaign flow", () => {
+  it("normalizes malformed device-save fields instead of restoring invalid world state", () => {
+    const migrated = migrateGameSave({
+      stage: "unknown-stage",
+      xp: -12,
+      coins: "many",
+      rewardClaimed: "false",
+      crossedBridge: "false",
+      pos: { x: Number.NaN, z: "north", rot: Number.POSITIVE_INFINITY },
+      wrongAttempts: -4.7,
+    }, 3);
+    expect(migrated).toEqual({
+      stage: "none",
+      xp: 0,
+      coins: 0,
+      rewardClaimed: false,
+      crossedBridge: false,
+      pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
+      wrongAttempts: 0,
+    });
+  });
+
   it("migrates the old device save into the active learner's bridge tutorial state", () => {
     const migrated = migrateGameSave({
       stage: "solved",
