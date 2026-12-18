@@ -15,14 +15,14 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 
 | Chapter | Basic Boss | Advanced Boss | Mainline unlock | Assessment scope |
 |---|---|---|---:|---:|
-| ch1 晨光村 | 暴雨守卫 | 暴雨守卫·风暴形态 | 10项委托 | 12个目标，最低8/12或12/12 |
-| ch2 知识森林 | 迷雾树灵 | 迷雾树灵·远古形态 | 9项委托 | 22个目标，最低11/22或18/22 |
-| ch3 智慧之城 | 齿轮巨像 | 齿轮巨像·核心形态 | 7项委托 | 14个目标，最低7/14或12/14 |
-| ch4 诗与文明 | 回响守护者 | 回响守护者·共鸣形态 | 11项委托 | 22个目标，最低11/22或18/22 |
-| ch5 信号试炼 | 中继站守卫 | 中继站守卫·核心形态 | 5项委托 | 7个目标，最低5/7或6/7 |
-| ch6 记忆之门 | 档案守门人 | 档案守门人·记忆试炼 | 4项委托 | 17个目标，最低12/17或12/17 |
-| ch7 地下工坊 | 工坊核心 | 工坊核心·精密试炼 | 3项委托 | 21个目标，最低15/21或15/21 |
-| ch8 全年终章 | 星辰知识守护者 | 星辰知识守护者·终极形态 | 全年58项委托 | 全年150个目标，最低75/150或120/150 |
+| ch1 晨光村 | 暴雨守卫 | 暴雨守卫·风暴形态 | 10项委托 | 12个目标，基础/进阶均最低8/12 |
+| ch2 知识森林 | 迷雾树灵 | 迷雾树灵·远古形态 | 9项委托 | 22个目标，基础/进阶均最低11/22 |
+| ch3 智慧之城 | 齿轮巨像 | 齿轮巨像·核心形态 | 7项委托 | 14个目标，基础/进阶均最低7/14 |
+| ch4 诗与文明 | 回响守护者 | 回响守护者·共鸣形态 | 11项委托 | 22个目标，基础/进阶均最低11/22 |
+| ch5 信号试炼 | 中继站守卫 | 中继站守卫·核心形态 | 5项委托 | 7个目标，基础/进阶均最低5/7 |
+| ch6 记忆之门 | 档案守门人 | 档案守门人·记忆试炼 | 4项委托 | 17个目标，基础/进阶均最低12/17 |
+| ch7 地下工坊 | 工坊核心 | 工坊核心·精密试炼 | 3项委托 | 21个目标，基础/进阶均最低15/21 |
+| ch8 全年终章 | 星辰知识守护者 | 星辰知识守护者·终极形态 | 全年58项委托 | 全年150个目标，基础/进阶均最低75/150 |
 
 第一至第七章各有基础/进阶两种章节Boss。第八章只有全年最终Boss，不再额外设置同章章节Boss。每种难度均可自由选择，击败任意一个版本即可推进剧情；进阶版不是基础版的强制前置。
 
@@ -40,6 +40,30 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 - `minimumUniqueObjectives` 是通关所需的不同目标数量门槛，不等于题库总目标数。基础/进阶两种难度分别要求不同覆盖量，但都必须满足配置的学科覆盖。
 - Boss目标顺序按学习者ID与本场挑战次数生成稳定随机序列，并按学科分组交错；不同学习者或重开挑战会得到不同目标子集，同时尽早覆盖必需学科。
 
+## 2026-12-18 reliability and assessment audit
+
+### Settlement and learner isolation
+
+- Answer hits and damaging skills now share one authoritative victory-settlement function for XP, coins, outcome, and defeated-Boss idempotency.
+- Profile-level battle actions accept the encounter owner's profile ID; delayed timers and UI callbacks pass the captured learner ID instead of resolving whichever learner is currently selected.
+- The profile store applies battle and chapter progression through one shared settlement helper, so both victory paths commit the same learner-scoped state transition.
+- Regression tests cover answer-vs-skill reward parity, duplicate reward prevention, profile switching during an encounter, and restoration of two learners' independent active encounters.
+
+### Difficulty validity
+
+- Basic and advanced assessments now require the same number of distinct objectives for each Boss pair. Advanced no longer claims stronger measurement merely by sampling more objectives.
+- Per-question time allowance is identical across tiers. A shorter timer would measure speed and pressure tolerance, not transfer.
+- The remaining distinction must come from the task itself: basic asks learners to apply a taught method in a practical situation; advanced must require learners to identify which knowledge applies in a genuinely new context, choose a strategy, work through constraints or multiple steps, and verify or explain the result.
+- A content audit of the current 760-question pack found at least 42 of 195 paired objective/pool groups whose basic and advanced prompts retain the same question skeleton after numeric substitutions and boilerplate are removed. Examples include factor counting, divisibility tests, prime checks, cuboid surface area, volume, cube counts, volume conversion, displacement, common multiples, fraction comparison, and decimal-to-fraction conversion. This is a conservative structural flag, not a complete pedagogical quality score.
+- Therefore, the current transfer phase tag is not sufficient evidence that an item measures transfer. These flagged pairs require content redesign and human review before the advanced Boss can be described as a validated transfer assessment.
+
+### Content acceptance rubric
+
+1. Basic / application: a learner must interpret a practical situation, select relevant information, and apply a taught concept; raw recall or an isolated arithmetic drill is insufficient.
+2. Advanced / transfer: the surface context must be meaningfully unfamiliar, and the learner must decide which concept or strategy applies. Prefer at least one of: competing strategies, a changed constraint, linked steps, incomplete/noisy information, or a result that must be checked against a real-world condition.
+3. Changing only values, units, names, or story decoration does not create a transfer item.
+4. The advanced item must assess the same target knowledge as its basic counterpart; it may change the reasoning demand, not silently introduce untaught prerequisite content.
+5. Every open-response transfer item must show its self-assessment rubric and must not be represented as automatically machine-scored.
 ## Unlock and battle invariants
 
 1. Boss必须完成其 `requiredQuestIds` 中的全部主线委托后才可挑战。
