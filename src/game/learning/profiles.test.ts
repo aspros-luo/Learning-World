@@ -123,7 +123,7 @@ describe("learner profile progress", () => {
     expect(secondId).not.toBe(ownerId);
     const secondBefore = useProfiles.getState().profiles.find((item) => item.id === secondId)!.battleProgress;
 
-    const answer = useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", "apply", ownerId);
+    const answer = useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", ownerId, "apply");
     expect(answer?.objectiveCount).toBe(1);
     useProfiles.getState().setBattleQuestionTimer("owned-question", 123456, ownerId);
     useProfiles.setState((state) => ({
@@ -175,7 +175,7 @@ describe("learner profile progress", () => {
     useProfiles.setState({ profiles: [{ ...baseProfile, campaignProgress: { ...initialCampaignProgress, completedQuestIds: CH1_QUEST_IDS } }], activeProfileId: baseProfile.id });
     useProfiles.getState().startBoss("ch1-bridge-guardian");
     const deadline = Date.now() + 12_000;
-    useProfiles.getState().setBattleQuestionTimer("question-1", deadline);
+    useProfiles.getState().setBattleQuestionTimer("question-1", deadline, baseProfile.id);
     expect(useProfiles.getState().profiles[0]?.battleProgress).toMatchObject({
       activeBossId: "ch1-bridge-guardian",
       battleQuestionId: "question-1",
