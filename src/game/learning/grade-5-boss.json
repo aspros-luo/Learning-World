@@ -9996,19 +9996,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch6-guardian-basic-ma5-u10-kp01",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n18的正因数一共有多少个？请有序列举后再计数。\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：18的正因数一共有多少个？请有序列举后再计数。",
+      "contextText": "【数字门锁·熟悉应用】维修队收到18块相同的石板，要把它们排成完整矩形，每行数量相同，不能留空。",
+      "prompt": "可以选择多少种不同的行数？请按从少到多列出。",
       "answer": {
         "kind": "number",
         "accepted": [
           6
         ]
       },
-      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
-      "explanation": "18的正因数去重后共有6个。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "行数必须是总块数的正因数；可以从1开始成对寻找。",
+      "explanation": "18的正因数有1、2、3、6、9、18，因此共有6种行数。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp01"
+      "templateId": "ch6-boss-basic-ma5-u10-kp01",
+      "applicationEvidence": "在熟悉的矩形阵列情境中列出因数对，并把每个正因数对应为一种行数。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp01",
@@ -10120,20 +10121,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch6-guardian-basic-ma5-u10-kp03",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n246各数位上的数字和是12。它能被3整除吗？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：246各数位上的数字和是12。它能被3整除吗？",
+      "contextText": "【数字门锁·熟悉应用】设备编号246必须能被3整除才能启动。检修员记录它的各位数字之和为12。",
+      "prompt": "检修员应批准编号246启动吗？",
       "choices": [
         {
           "id": "a",
-          "label": "能，因为数位和能被3整除"
+          "label": "批准：数位和12能被3整除"
         },
         {
           "id": "b",
-          "label": "只看百位数字就能判断"
+          "label": "只看个位数字就能判断"
         },
         {
           "id": "c",
-          "label": "只看个位数字就能判断"
+          "label": "只看百位数字就能判断"
         }
       ],
       "answer": {
@@ -10142,11 +10143,12 @@
           "a"
         ]
       },
-      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
-      "explanation": "246的数位和为12，能被3整除，因此原数能被3整除。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "先求各位数字之和，再判断这个和是否为3的倍数。",
+      "explanation": "2+4+6=12，12能被3整除，因此编号246能被3整除。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp03"
+      "templateId": "ch6-boss-basic-ma5-u10-kp03",
+      "applicationEvidence": "在设备编号审核中使用数位和判断整除性，并据此作出放行决定。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp03",
@@ -10189,33 +10191,34 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch6-guardian-basic-ma5-u10-kp04",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n33除了1和它本身以外还有其他正因数吗？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：33除了1和它本身以外还有其他正因数吗？",
+      "contextText": "【数字门锁·熟悉应用】仓库有33枚相同徽章。管理员发现可以把它们平均分成3组，每组11枚，不多不少。",
+      "prompt": "编号33能否作为“只有两个正因数”的质数门锁编号？",
       "choices": [
         {
           "id": "a",
-          "label": "合数，除了1和它本身还有其他正因数"
+          "label": "可以，因为它是奇数"
         },
         {
           "id": "b",
-          "label": "质数，因为它是奇数"
+          "label": "不可以，因为能分成3组，每组11枚"
         },
         {
           "id": "c",
-          "label": "合数，因为它是偶数"
+          "label": "可以，因为它只有1和自身两个因数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
-      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
-      "explanation": "33还有其他因数，是合数。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "如果能平均分成3组，说明3也是它的正因数。",
+      "explanation": "33=3×11，除了1和33还有其他正因数，因此33是合数，不能作为质数编号。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp04"
+      "templateId": "ch6-boss-basic-ma5-u10-kp04",
+      "applicationEvidence": "用等量分组的实际证据判断是否存在1和自身以外的因数，从而区分质数与合数。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp04",
@@ -10258,8 +10261,8 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch6-guardian-basic-ma5-u10-kp05",
-      "contextText": "【旧档案谷档案守门人试炼】\n【数字门锁】\n一个奇数加一个偶数，结果一定是什么数？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：一个奇数加一个偶数，结果一定是什么数？",
+      "contextText": "【物资登记·熟悉应用】第一队登记了9枚红色徽章，第二队登记了6枚蓝色徽章。",
+      "prompt": "两队把徽章合并登记后，总数一定是奇数还是偶数？",
       "choices": [
         {
           "id": "a",
@@ -10267,11 +10270,11 @@
         },
         {
           "id": "b",
-          "label": "有时奇数、有时偶数，无法判断"
+          "label": "偶数"
         },
         {
           "id": "c",
-          "label": "偶数"
+          "label": "无法判断"
         }
       ],
       "answer": {
@@ -10280,11 +10283,12 @@
           "a"
         ]
       },
-      "hint": "用几个奇数和偶数举例，观察个位变化。",
-      "explanation": "奇数加偶数仍是奇数。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "先判断两组数量各自是奇数还是偶数，再判断总数的奇偶性。",
+      "explanation": "9+6=15，所以合并后的总数是奇数。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp05"
+      "templateId": "ch6-boss-basic-ma5-u10-kp05",
+      "applicationEvidence": "将奇偶数加法规则应用于两组实际物品数量，并识别奇偶组合规律。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp05",
@@ -10654,20 +10658,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch7-guardian-basic-ma5-u11-kp01",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n一个长方体有多少个面、多少条棱、多少个顶点？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：一个长方体有多少个面、多少条棱、多少个顶点？",
+      "contextText": "【地下立体工坊·熟悉应用】工匠要给一个长方体模型的每个面贴标签、每条棱装护条、每个顶点装护帽。",
+      "prompt": "采购清单应准备多少张面标签、多少条护条和多少个护帽？",
       "choices": [
         {
           "id": "a",
-          "label": "8个面、12条棱、6个顶点"
+          "label": "8张标签、12条护条、6个护帽"
         },
         {
           "id": "b",
-          "label": "6个面、12条棱、8个顶点"
+          "label": "6张标签、12条护条、8个护帽"
         },
         {
           "id": "c",
-          "label": "6个面、8条棱、12个顶点"
+          "label": "6张标签、8条护条、12个护帽"
         }
       ],
       "answer": {
@@ -10676,11 +10680,12 @@
           "b"
         ]
       },
-      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
-      "explanation": "长方体和正方体都有6个面、12条棱和8个顶点。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "想象一个长方体盒子：面是平整的表面，棱是面与面相交的边，顶点是棱相交的位置。",
+      "explanation": "长方体有6个面、12条棱和8个顶点，因此需要6张标签、12条护条和8个护帽。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-ma5-u11-kp01"
+      "templateId": "ch7-boss-basic-ma5-u11-kp01",
+      "applicationEvidence": "把长方体结构特征对应到实际制作需求，区分面、棱和顶点的数量。"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp01",
@@ -10887,19 +10892,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch7-guardian-basic-ma5-u11-kp05",
-      "contextText": "【地下工坊核心试炼】\n【地下立体工坊】\n3立方分米等于多少立方厘米？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：3立方分米等于多少立方厘米？",
+      "contextText": "【地下立体工坊·熟悉应用】测量员记录一个储物容器的容积为3立方分米，设备登记表统一使用立方厘米。",
+      "prompt": "登记表应填写多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
           3000
         ]
       },
-      "hint": "1立方分米=1000立方厘米。",
-      "explanation": "3×1000=3000立方厘米。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "1立方分米等于1000立方厘米。",
+      "explanation": "3×1000=3000立方厘米。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-ma5-u11-kp05"
+      "templateId": "ch7-boss-basic-ma5-u11-kp05",
+      "applicationEvidence": "在熟悉的容积登记任务中应用立方分米与立方厘米的进率。"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp05",
@@ -11244,20 +11250,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "ch7-guardian-basic-ma5-u12-kp03",
-      "contextText": "【地下工坊核心试炼】\n【资源分配账册】\n分数3/5属于哪一类？\n这是一份独立评估记录，请根据当前材料作答。",
-      "prompt": "守卫者要求你应用本章方法：分数3/5属于哪一类？",
+      "contextText": "【资源分配账册·熟悉应用】一条练习路线被平均分成5段，队员已经走完其中3段。",
+      "prompt": "已走完的路线占全程的3/5，它属于真分数还是假分数？",
       "choices": [
         {
           "id": "a",
-          "label": "真分数，小于1"
+          "label": "真分数，表示不足一个整体"
         },
         {
           "id": "b",
-          "label": "分子和分母相等才是真分数"
+          "label": "假分数，表示超过或等于一个整体"
         },
         {
           "id": "c",
-          "label": "一定小于1"
+          "label": "整数"
         }
       ],
       "answer": {
@@ -11266,11 +11272,12 @@
           "a"
         ]
       },
-      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
-      "explanation": "3/5是真分数并且小于1。\n本题属于章节应用评估，请说明关键步骤或引用材料依据。",
+      "hint": "已完成部分少于全部时，分子小于分母。",
+      "explanation": "3<5，3/5是真分数，表示已经走过的路线不足全程。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-ma5-u12-kp03"
+      "templateId": "ch7-boss-basic-ma5-u12-kp03",
+      "applicationEvidence": "把实际完成的部分与整体比较，利用分子和分母的大小关系判断分数类型。"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp03",
@@ -12600,18 +12607,19 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u10-kp01",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n18的正因数一共有多少个？请有序列举后再计数。\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：18的正因数一共有多少个？请有序列举后再计数。",
+      "contextText": "【数字门锁·熟悉应用】维修队收到18块相同的石板，要把它们排成完整矩形，每行数量相同，不能留空。",
+      "prompt": "可以选择多少种不同的行数？请按从少到多列出。",
       "answer": {
         "kind": "number",
         "accepted": [
           6
         ]
       },
-      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
-      "explanation": "18的正因数去重后共有6个。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "行数必须是总块数的正因数；可以从1开始成对寻找。",
+      "explanation": "18的正因数有1、2、3、6、9、18，因此共有6种行数。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "在熟悉的矩形阵列情境中列出因数对，并把每个正因数对应为一种行数。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u10-kp01",
@@ -12720,32 +12728,33 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u10-kp03",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n246各数位上的数字和是12。它能被3整除吗？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：246各数位上的数字和是12。它能被3整除吗？",
+      "contextText": "【数字门锁·熟悉应用】设备编号246必须能被3整除才能启动。检修员记录它的各位数字之和为12。",
+      "prompt": "检修员应批准编号246启动吗？",
       "choices": [
         {
           "id": "a",
-          "label": "只看百位数字就能判断"
+          "label": "批准：数位和12能被3整除"
         },
         {
           "id": "b",
-          "label": "能，因为数位和能被3整除"
+          "label": "只看个位数字就能判断"
         },
         {
           "id": "c",
-          "label": "只看个位数字就能判断"
+          "label": "只看百位数字就能判断"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
-      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
-      "explanation": "246的数位和为12，能被3整除，因此原数能被3整除。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "先求各位数字之和，再判断这个和是否为3的倍数。",
+      "explanation": "2+4+6=12，12能被3整除，因此编号246能被3整除。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "在设备编号审核中使用数位和判断整除性，并据此作出放行决定。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u10-kp03",
@@ -12787,32 +12796,33 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u10-kp04",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n33除了1和它本身以外还有其他正因数吗？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：33除了1和它本身以外还有其他正因数吗？",
+      "contextText": "【数字门锁·熟悉应用】仓库有33枚相同徽章。管理员发现可以把它们平均分成3组，每组11枚，不多不少。",
+      "prompt": "编号33能否作为“只有两个正因数”的质数门锁编号？",
       "choices": [
         {
           "id": "a",
-          "label": "合数，因为它是偶数"
+          "label": "可以，因为它是奇数"
         },
         {
           "id": "b",
-          "label": "质数，因为它是奇数"
+          "label": "不可以，因为能分成3组，每组11枚"
         },
         {
           "id": "c",
-          "label": "合数，除了1和它本身还有其他正因数"
+          "label": "可以，因为它只有1和自身两个因数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
-      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
-      "explanation": "33还有其他因数，是合数。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "如果能平均分成3组，说明3也是它的正因数。",
+      "explanation": "33=3×11，除了1和33还有其他正因数，因此33是合数，不能作为质数编号。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "用等量分组的实际证据判断是否存在1和自身以外的因数，从而区分质数与合数。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u10-kp04",
@@ -12854,20 +12864,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u10-kp05",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【数字门锁】\n一个奇数加一个偶数，结果一定是什么数？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：一个奇数加一个偶数，结果一定是什么数？",
+      "contextText": "【物资登记·熟悉应用】第一队登记了9枚红色徽章，第二队登记了13枚蓝色徽章。",
+      "prompt": "两队把徽章合并登记后，总数一定是奇数还是偶数？",
       "choices": [
         {
           "id": "a",
-          "label": "偶数"
-        },
-        {
-          "id": "b",
           "label": "奇数"
         },
         {
+          "id": "b",
+          "label": "偶数"
+        },
+        {
           "id": "c",
-          "label": "有时奇数、有时偶数，无法判断"
+          "label": "无法判断"
         }
       ],
       "answer": {
@@ -12876,10 +12886,11 @@
           "b"
         ]
       },
-      "hint": "用几个奇数和偶数举例，观察个位变化。",
-      "explanation": "奇数加偶数仍是奇数。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "先判断两组数量各自是奇数还是偶数，再判断总数的奇偶性。",
+      "explanation": "9+13=22，所以合并后的总数是偶数。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "将奇偶数加法规则应用于两组实际物品数量，并识别奇偶组合规律。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u10-kp05",
@@ -13240,32 +13251,33 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u11-kp01",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n一个长方体有多少个面、多少条棱、多少个顶点？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：一个长方体有多少个面、多少条棱、多少个顶点？",
+      "contextText": "【地下立体工坊·熟悉应用】工匠要给一个长方体模型的每个面贴标签、每条棱装护条、每个顶点装护帽。",
+      "prompt": "采购清单应准备多少张面标签、多少条护条和多少个护帽？",
       "choices": [
         {
           "id": "a",
-          "label": "6个面、8条棱、12个顶点"
+          "label": "8张标签、12条护条、6个护帽"
         },
         {
           "id": "b",
-          "label": "8个面、12条棱、6个顶点"
+          "label": "6张标签、12条护条、8个护帽"
         },
         {
           "id": "c",
-          "label": "6个面、12条棱、8个顶点"
+          "label": "6张标签、8条护条、12个护帽"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
-      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
-      "explanation": "长方体和正方体都有6个面、12条棱和8个顶点。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "想象一个长方体盒子：面是平整的表面，棱是面与面相交的边，顶点是棱相交的位置。",
+      "explanation": "长方体有6个面、12条棱和8个顶点，因此需要6张标签、12条护条和8个护帽。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "把长方体结构特征对应到实际制作需求，区分面、棱和顶点的数量。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u11-kp01",
@@ -13465,18 +13477,19 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u11-kp05",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【地下立体工坊】\n3立方分米等于多少立方厘米？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：3立方分米等于多少立方厘米？",
+      "contextText": "【地下立体工坊·熟悉应用】测量员记录一个储物容器的容积为3立方分米，设备登记表统一使用立方厘米。",
+      "prompt": "登记表应填写多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
           3000
         ]
       },
-      "hint": "1立方分米=1000立方厘米。",
-      "explanation": "3×1000=3000立方厘米。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "1立方分米等于1000立方厘米。",
+      "explanation": "3×1000=3000立方厘米。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "在熟悉的容积登记任务中应用立方分米与立方厘米的进率。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u11-kp05",
@@ -13810,20 +13823,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "year-guardian-basic-ma5-u12-kp03",
-      "contextText": "【星辰知识守护者·全年综合试炼】\n【资源分配账册】\n分数3/5属于哪一类？\n这份评估材料与主线训练不同，请独立完成。",
-      "prompt": "全年综合挑战：分数3/5属于哪一类？",
+      "contextText": "【资源分配账册·熟悉应用】一条练习路线被平均分成5段，队员已经走完其中3段。",
+      "prompt": "已走完的路线占全程的3/5，它属于真分数还是假分数？",
       "choices": [
         {
           "id": "a",
-          "label": "真分数，小于1"
+          "label": "真分数，表示不足一个整体"
         },
         {
           "id": "b",
-          "label": "一定小于1"
+          "label": "假分数，表示超过或等于一个整体"
         },
         {
           "id": "c",
-          "label": "分子和分母相等才是真分数"
+          "label": "整数"
         }
       ],
       "answer": {
@@ -13832,10 +13845,11 @@
           "a"
         ]
       },
-      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
-      "explanation": "3/5是真分数并且小于1。\n本题用于检查你能否把这一能力迁移到全年综合情境。",
+      "hint": "已完成部分少于全部时，分子小于分母。",
+      "explanation": "3<5，3/5是真分数，表示已经走过的路线不足全程。",
       "assessmentDifficulty": "basic",
-      "assessmentPoolId": "grade5-final-boss"
+      "assessmentPoolId": "grade5-final-boss",
+      "applicationEvidence": "把实际完成的部分与整体比较，利用分子和分母的大小关系判断分数类型。"
     },
     {
       "id": "grade5-final-boss-advanced-ma5-u12-kp03",
@@ -23255,8 +23269,8 @@
       "subject": "math",
       "phase": "apply",
       "context": "archive-sentinel-basic-v2-ma5-u10-kp01",
-      "contextText": "门锁需要输入一个数的正因数个数。这个数是24。",
-      "prompt": "24一共有多少个正因数？",
+      "contextText": "【数字门锁·熟悉应用】维修队收到24块相同的石板，要把它们排成完整矩形，每行数量相同，不能留空。",
+      "prompt": "可以选择多少种不同的行数？请按从少到多列出。",
       "answer": {
         "kind": "number",
         "accepted": [
@@ -23264,11 +23278,12 @@
         ],
         "tolerance": 0.01
       },
-      "hint": "从1开始成对找出相乘等于这个数的两个因数，平方数的中间因数只数一次。",
-      "explanation": "24的正因数有1、2、3、4、6、8、12、24，共8个。",
+      "hint": "行数必须是总块数的正因数；可以从1开始成对寻找。",
+      "explanation": "24的正因数有1、2、3、4、6、8、12、24，因此共有8种行数。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp01"
+      "templateId": "ch6-boss-basic-ma5-u10-kp01",
+      "applicationEvidence": "在熟悉的矩形阵列情境中列出因数对，并把每个正因数对应为一种行数。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp01-v2",
@@ -23380,20 +23395,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "archive-sentinel-basic-v2-ma5-u10-kp03",
-      "contextText": "数码锁编号417的各位数字之和为4+1+7=12。",
-      "prompt": "417能被3整除吗？",
+      "contextText": "【数字门锁·熟悉应用】设备编号417必须能被3整除才能启动。检修员记录它的各位数字之和为12。",
+      "prompt": "检修员应批准编号417启动吗？",
       "choices": [
         {
           "id": "a",
-          "label": "能，因为各位数字之和12能被3整除"
+          "label": "批准：数位和12能被3整除"
         },
         {
           "id": "b",
-          "label": "不能，因为个位是7"
+          "label": "只看个位数字就能判断"
         },
         {
           "id": "c",
-          "label": "不能，因为百位是4"
+          "label": "只看百位数字就能判断"
         }
       ],
       "answer": {
@@ -23402,11 +23417,12 @@
           "a"
         ]
       },
-      "hint": "把各数位数字相加，再判断这个和能否被3整除。",
-      "explanation": "判断一个整数能否被3整除，可以看各位数字之和；12能被3整除，所以417能被3整除。",
+      "hint": "先求各位数字之和，再判断这个和是否为3的倍数。",
+      "explanation": "4+1+7=12，12能被3整除，因此编号417能被3整除。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp03"
+      "templateId": "ch6-boss-basic-ma5-u10-kp03",
+      "applicationEvidence": "在设备编号审核中使用数位和判断整除性，并据此作出放行决定。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp03-v2",
@@ -23449,33 +23465,34 @@
       "subject": "math",
       "phase": "apply",
       "context": "archive-sentinel-basic-v2-ma5-u10-kp04",
-      "contextText": "数字51除了1和51本身，还可以被3整除。",
-      "prompt": "51属于质数还是合数？",
+      "contextText": "【数字门锁·熟悉应用】仓库有51枚相同徽章。管理员发现可以把它们平均分成3组，每组17枚，不多不少。",
+      "prompt": "编号51能否作为“只有两个正因数”的质数门锁编号？",
       "choices": [
         {
           "id": "a",
-          "label": "质数，因为它是奇数"
+          "label": "可以，因为它是奇数"
         },
         {
           "id": "b",
-          "label": "质数，因为它大于50"
+          "label": "不可以，因为能分成3组，每组17枚"
         },
         {
           "id": "c",
-          "label": "合数，因为它还有3和17等其他因数"
+          "label": "可以，因为它只有1和自身两个因数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "c"
+          "b"
         ]
       },
-      "hint": "检查它能否被2、3、5等数整除，再确认是否存在其他因数。",
-      "explanation": "51=3×17，除了1和51还有其他正因数，因此是合数。",
+      "hint": "如果能平均分成3组，说明3也是它的正因数。",
+      "explanation": "51=3×17，除了1和51还有其他正因数，因此51是合数，不能作为质数编号。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp04"
+      "templateId": "ch6-boss-basic-ma5-u10-kp04",
+      "applicationEvidence": "用等量分组的实际证据判断是否存在1和自身以外的因数，从而区分质数与合数。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp04-v2",
@@ -23518,8 +23535,8 @@
       "subject": "math",
       "phase": "apply",
       "context": "archive-sentinel-basic-v2-ma5-u10-kp05",
-      "contextText": "研究员把两个奇数相加，例如9+13。",
-      "prompt": "两个奇数相加，结果一定是什么数？",
+      "contextText": "【物资登记·熟悉应用】第一队登记了9枚红色徽章，第二队登记了13枚蓝色徽章。",
+      "prompt": "两队把徽章合并登记后，总数一定是奇数还是偶数？",
       "choices": [
         {
           "id": "a",
@@ -23531,7 +23548,7 @@
         },
         {
           "id": "c",
-          "label": "无法确定"
+          "label": "无法判断"
         }
       ],
       "answer": {
@@ -23540,11 +23557,12 @@
           "b"
         ]
       },
-      "hint": "用几个奇数和偶数举例，观察个位变化。",
-      "explanation": "奇数可写成2a+1和2b+1，相加得到2(a+b+1)，一定是偶数。",
+      "hint": "先判断两组数量各自是奇数还是偶数，再判断总数的奇偶性。",
+      "explanation": "9+13=22，所以合并后的总数是偶数。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch6-boss",
-      "templateId": "ch6-boss-basic-ma5-u10-kp05"
+      "templateId": "ch6-boss-basic-ma5-u10-kp05",
+      "applicationEvidence": "将奇偶数加法规则应用于两组实际物品数量，并识别奇偶组合规律。"
     },
     {
       "id": "ch6-boss-advanced-ma5-u10-kp05-v2",
@@ -23914,20 +23932,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "workshop-core-basic-v2-ma5-u11-kp01",
-      "contextText": "一个长方体模型有六个面，工匠需要统计所有棱和顶点。",
-      "prompt": "长方体有多少条棱和多少个顶点？",
+      "contextText": "【地下立体工坊·熟悉应用】工匠要给一个长方体模型的每个面贴标签、每条棱装护条、每个顶点装护帽。",
+      "prompt": "采购清单应准备多少张面标签、多少条护条和多少个护帽？",
       "choices": [
         {
           "id": "a",
-          "label": "8条棱、12个顶点"
+          "label": "8张标签、12条护条、6个护帽"
         },
         {
           "id": "b",
-          "label": "12条棱、8个顶点"
+          "label": "6张标签、12条护条、8个护帽"
         },
         {
           "id": "c",
-          "label": "6条棱、8个顶点"
+          "label": "6张标签、8条护条、12个护帽"
         }
       ],
       "answer": {
@@ -23936,11 +23954,12 @@
           "b"
         ]
       },
-      "hint": "沿着长方体的面、棱和角分别数一遍，注意不要重复。",
-      "explanation": "长方体有6个面、12条棱和8个顶点。",
+      "hint": "想象一个长方体盒子：面是平整的表面，棱是面与面相交的边，顶点是棱相交的位置。",
+      "explanation": "长方体有6个面、12条棱和8个顶点，因此需要6张标签、12条护条和8个护帽。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-ma5-u11-kp01"
+      "templateId": "ch7-boss-basic-ma5-u11-kp01",
+      "applicationEvidence": "把长方体结构特征对应到实际制作需求，区分面、棱和顶点的数量。"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp01-v2",
@@ -24150,20 +24169,20 @@
       "subject": "math",
       "phase": "apply",
       "context": "workshop-core-basic-v2-ma5-u11-kp05",
-      "contextText": "一个容器的容积是2.4立方分米，换算成立方厘米。",
-      "prompt": "2.4立方分米等于多少立方厘米？",
+      "contextText": "【地下立体工坊·熟悉应用】测量员记录一个储物容器的容积为2.4立方分米，设备登记表统一使用立方厘米。",
+      "prompt": "登记表应填写多少立方厘米？",
       "answer": {
         "kind": "number",
         "accepted": [
           2400
-        ],
-        "tolerance": 0.01
+        ]
       },
-      "hint": "1立方分米=1000立方厘米。",
-      "explanation": "1立方分米=1000立方厘米，2.4×1000=2400（立方厘米）。",
+      "hint": "1立方分米等于1000立方厘米。",
+      "explanation": "2.4×1000=2400立方厘米。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-ma5-u11-kp05"
+      "templateId": "ch7-boss-basic-ma5-u11-kp05",
+      "applicationEvidence": "在熟悉的容积登记任务中应用立方分米与立方厘米的进率。"
     },
     {
       "id": "ch7-boss-advanced-ma5-u11-kp05-v2",
@@ -24511,33 +24530,34 @@
       "subject": "math",
       "phase": "apply",
       "context": "workshop-core-basic-v2-ma5-u12-kp03",
-      "contextText": "分数7/9的分子小于分母。",
-      "prompt": "7/9属于哪一类分数？",
+      "contextText": "【资源分配账册·熟悉应用】一条练习路线被平均分成9段，队员已经走完其中7段。",
+      "prompt": "已走完的路线占全程的7/9，它属于真分数还是假分数？",
       "choices": [
         {
           "id": "a",
-          "label": "假分数，因为分子小于分母"
+          "label": "真分数，表示不足一个整体"
         },
         {
           "id": "b",
-          "label": "真分数，因为分子小于分母"
+          "label": "假分数，表示超过或等于一个整体"
         },
         {
           "id": "c",
-          "label": "整数，因为分母是9"
+          "label": "整数"
         }
       ],
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
-      "hint": "分子小于分母是真分数；分子大于或等于分母是假分数。",
-      "explanation": "7/9的分子小于分母，是真分数，真分数小于1。",
+      "hint": "已完成部分少于全部时，分子小于分母。",
+      "explanation": "7<9，7/9是真分数，表示已经走过的路线不足全程。",
       "assessmentDifficulty": "basic",
       "assessmentPoolId": "ch7-boss",
-      "templateId": "ch7-boss-basic-ma5-u12-kp03"
+      "templateId": "ch7-boss-basic-ma5-u12-kp03",
+      "applicationEvidence": "把实际完成的部分与整体比较，利用分子和分母的大小关系判断分数类型。"
     },
     {
       "id": "ch7-boss-advanced-ma5-u12-kp03-v2",
