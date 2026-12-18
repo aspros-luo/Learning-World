@@ -529,6 +529,9 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().submitBossAssessment({ ...exercise, objectiveId: "en5-reading" }, "12")).toBe(false);
     expect(useProfiles.getState().submitBossAssessment({ ...exercise, phase: "transfer" }, "12")).toBe(false);
     expect(useProfiles.getState().submitBossAssessment({ ...exercise, assessmentDifficulty: "advanced" }, "12")).toBe(false);
+    const ordinaryLessonExercise = { ...exercise };
+    delete ordinaryLessonExercise.assessmentDifficulty;
+    expect(useProfiles.getState().submitBossAssessment(ordinaryLessonExercise, "12")).toBe(false);
     expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
   });
 
