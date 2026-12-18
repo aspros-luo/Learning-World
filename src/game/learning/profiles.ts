@@ -283,9 +283,8 @@ export const useProfiles = create<ProfileState>()(
             || (quest.sourceLanguageObjectiveIds ?? []).includes(exercise.objectiveId),
           );
         if (!objectiveOwner || objectiveOwner.subject !== exercise.subject) return false;
-        if (exercise.assessmentDifficulty && exercise.assessmentDifficulty !== boss.difficulty) return false;
-        if (boss.assessmentPoolId && exercise.assessmentDifficulty
-          && !exercise.id.startsWith(`${boss.assessmentPoolId}-`)) return false;
+        if (exercise.assessmentDifficulty !== boss.difficulty) return false;
+        if (boss.assessmentPoolId && !exercise.id.startsWith(`${boss.assessmentPoolId}-`)) return false;
         if (exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
         return createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined).correct;
       },
