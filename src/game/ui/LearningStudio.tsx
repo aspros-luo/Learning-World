@@ -317,6 +317,7 @@ export function LearningStudio() {
   const profiles = useProfiles((s) => s.profiles);
   const activeId = useProfiles((s) => s.activeProfileId);
   const submit = useProfiles((s) => s.submit);
+  const submitBossAssessment = useProfiles((s) => s.submitBossAssessment);
   const saveDraft = useLearningDrafts((s) => s.saveDraft);
   const clearDraft = useLearningDrafts((s) => s.clearDraft);
   const recordCorrectBattleAnswer = useProfiles((s) => s.recordCorrectBattleAnswer);
@@ -378,7 +379,7 @@ export function LearningStudio() {
       setSelected(firstExercise?.id ?? "");
     } else if (activeBossId) {
       const nextBossExercise = nextBossAssessmentExercise;
-      if (nextBossExercise && canAttemptExercise(nextBossExercise, record)) {
+      if (nextBossExercise) {
         setSubject(nextBossExercise.subject);
         setSelected(nextBossExercise.id);
       }
@@ -400,7 +401,7 @@ export function LearningStudio() {
         : learningObjectiveIds.includes(exercise.objectiveId)) &&
       (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(exercise.objectiveId)) &&
       (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase) &&
-      canAttemptExercise(exercise, record),
+      (activeBossId ? true : canAttemptExercise(exercise, record)),
     );
   }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record]);
   const sourceExercises = activeBoss ? activeBossExercises : exercises;
@@ -511,7 +512,9 @@ export function LearningStudio() {
   const handleSubmit = () => {
     if (!exercise || !answer.trim()) return;
     const isOpenResponse = !!exercise.responseRubric;
-    const correct = submit(exercise, answer, activeQuest?.id);
+    const correct = activeBossId
+      ? submitBossAssessment(exercise, answer)
+      : submit(exercise, answer, activeQuest?.id);
     setFeedback(correct ? "correct" : "wrong");
     if (correct && activeId) clearDraft(activeId, exercise.id);
     setBattleFeedback(null);
