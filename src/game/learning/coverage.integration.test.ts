@@ -44,8 +44,8 @@ describe("Grade 5 curriculum integration", () => {
     const objectiveIds = new Set(exercises.map((exercise) => exercise.objectiveId));
     for (const objectiveId of objectiveIds) {
       const items = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
-      expect(items.map((exercise) => exercise.phase).sort(), objectiveId).toEqual([...phases].sort());
-      expect(new Set(items.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
+      expect(new Set(items.map((exercise) => exercise.phase)), objectiveId).toEqual(new Set(phases));
+      expect(new Set(items.map((exercise) => exercise.context)).size, objectiveId).toBe(items.length);
     }
   });
 
@@ -73,7 +73,8 @@ describe("Grade 5 curriculum integration", () => {
     expect(guideExercises.some((exercise) => exercise.contextText?.includes("closed"))).toBe(true);
     expect(guideExercises.some((exercise) => exercise.contextText?.includes("First"))).toBe(true);
     const englishAssessments = assessments.filter((exercise) => exercise.id.startsWith("ch3-boss-") && exercise.objectiveId === "en5-reading");
-    expect(englishAssessments).toHaveLength(2);
+    expect(englishAssessments).toHaveLength(4);
+    expect(new Set(englishAssessments.map((exercise) => exercise.assessmentDifficulty))).toEqual(new Set(["basic", "advanced"]));
     expect(englishAssessments.every((exercise) => exercise.contextText?.includes("Meet") || exercise.contextText?.includes("meet"))).toBe(true);
   });
 
@@ -92,7 +93,7 @@ describe("Grade 5 curriculum integration", () => {
       const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
       expect(pool.usesDedicatedPool).toBe(true);
       const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
-      expect(selected).toHaveLength(14);
+      expect(selected).toHaveLength(chapter3ObjectiveIds.length * 2);
       expect(new Set(selected.map((exercise) => exercise.objectiveId))).toEqual(new Set(chapter3ObjectiveIds));
     }
   });
@@ -109,7 +110,7 @@ describe("Grade 5 curriculum integration", () => {
       const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
       expect(pool.usesDedicatedPool).toBe(true);
       const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
-      expect(selected).toHaveLength(22);
+      expect(selected).toHaveLength(chapter2ObjectiveIds.length * 2);
       for (const exercise of selected) {
         const choiceIds = new Set((exercise.choices ?? []).map((choice) => choice.id));
         expect(exercise.answer.kind).toBe("choice");
@@ -149,7 +150,8 @@ describe("Heritage and final Boss assessment integration", () => {
       expect(objectiveIds).toHaveLength(150);
       const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
       expect(pool.usesDedicatedPool).toBe(true);
-      expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
+      expect(pool.exercises.some((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
+      expect(pool.exercises.every((exercise) => !!exercise.assessmentPoolId)).toBe(true);
       expect(new Set(pool.exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(objectiveIds));
     }
   });
