@@ -118,12 +118,10 @@ describe("Boss assessment selection", () => {
           expect(normalizePrompt(exercise.prompt)).not.toBe(normalizePrompt(basic.prompt));
         }
         const answer = exercise.answer;
-        if (answer.kind === "choice") {
-          expect(exercise.choices?.length).toBeGreaterThanOrEqual(3);
-          expect(exercise.choices?.some((choice) => answer.accepted.includes(choice.id))).toBe(true);
-        } else {
-          expect(answer.accepted.length).toBeGreaterThan(0);
-        }
+        expect(answer.kind).toBe("choice");
+        if (answer.kind !== "choice") continue;
+        expect(exercise.choices?.length).toBeGreaterThanOrEqual(3);
+        expect(exercise.choices?.some((choice) => answer.accepted.includes(choice.id))).toBe(true);
       }
     }
     expect(flaggedObjectives).toHaveLength(36);
