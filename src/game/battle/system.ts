@@ -1,5 +1,5 @@
 import { getCampaignQuestsForChapter, getQuestSourceObjectiveIds } from "../content/campaigns/runtime";
-import type { LearningPhase, Subject } from "../learning/types";
+import type { AssessmentDifficulty, LearningPhase, Subject } from "../learning/types";
 
 export type BossTier = "chapter" | "final";
 export type BossDifficulty = "basic" | "advanced";
