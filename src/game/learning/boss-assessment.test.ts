@@ -80,7 +80,7 @@ describe("Boss assessment selection", () => {
     const pool = resolveBossAssessmentPool(config, chapter3Objectives, courseExercises, assessmentExercises);
     expect(chapter3Objectives).toHaveLength(14);
     expect(pool.usesDedicatedPool).toBe(true);
-    expect(pool.exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-basic-"))).toHaveLength(14);
+    expect(pool.exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-basic-"))).toHaveLength(28);
     const first = getNextBossAssessmentExercise(config, chapter3Objectives, [], courseExercises, assessmentExercises);
     expect(first?.id).toBe("ch3-boss-basic-zh5-u5-kp01");
     const second = getNextBossAssessmentExercise(config, chapter3Objectives, ["zh5-u5-kp01"], courseExercises, assessmentExercises);
@@ -113,7 +113,7 @@ describe("Second-semester Boss assessment selection", () => {
       const boss = BOSS_CATALOG.find(item => item.chapterId === chapterId && item.difficulty === "basic" && item.tier === "chapter")!;
       const pool = resolveBossAssessmentPool(boss, ids, courseExercises, assessmentExercises);
       expect(pool.usesDedicatedPool).toBe(true);
-      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length);
+      expect(pool.exercises.filter(e => e.assessmentDifficulty === "basic" && e.phase === "apply")).toHaveLength(ids.length * 2);
     }
     const finalBoss = BOSS_CATALOG.find(item => item.id === "grade5-final-guardian")!;
     expect(finalBoss.chapterId).toBe("ch8");
