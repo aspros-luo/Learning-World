@@ -16,7 +16,7 @@ afterEach(() => {
     activeProfileId: "learner-default",
   });
   useGame.setState({
-    stage: "none", xp: 0, coins: 0, rewardClaimed: false, wrongAttempts: 0, crossedBridge: false, started: false, dialog: null,
+    stage: "none", xp: 0, coins: 0, rewardClaimed: false, wrongAttempts: 0, crossedBridge: false, claimedBossRewardKeys: [], started: false, dialog: null,
     learningOpen: false, poetAcademyOpen: false, mathOpen: false,
     paused: false, help: false, celebrate: false, pos: { x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot },
   });
@@ -55,6 +55,35 @@ describe("village campaign flow", () => {
     expect(migrated.rewardClaimed).toBe(false);
     expect(migrated.wrongAttempts).toBe(0);
     expect(migrated.pos).toEqual({ x: SPAWN.x, z: SPAWN.z, rot: SPAWN.rot });
+  });
+
+  it("normalizes persisted Boss reward claim keys", () => {
+    const migrated = migrateGameSave({
+      xp: 10,
+      coins: 5,
+      claimedBossRewardKeys: [
+        "learner-one:ch1-bridge-guardian",
+        "learner-one:ch1-bridge-guardian",
+        "invalid-key",
+        12,
+      ],
+    }, 4);
+    expect(migrated.claimedBossRewardKeys).toEqual(["learner-one:ch1-bridge-guardian"]);
+  });
+
+  it("credits shared device currency once per learner and Boss", () => {
+    useGame.getState().claimBossReward("learner-one", "ch1-bridge-guardian", 80, 35);
+    expect(useGame.getState()).toMatchObject({
+      xp: 80,
+      coins: 35,
+      claimedBossRewardKeys: ["learner-one:ch1-bridge-guardian"],
+    });
+
+    useGame.getState().claimBossReward("learner-one", "ch1-bridge-guardian", 80, 35);
+    expect(useGame.getState()).toMatchObject({ xp: 80, coins: 35 });
+
+    useGame.getState().claimBossReward("learner-two", "ch1-bridge-guardian", 80, 35);
+    expect(useGame.getState()).toMatchObject({ xp: 160, coins: 70 });
   });
 
   it("does not overwrite a learner's newer tutorial state during legacy migration", () => {
