@@ -523,6 +523,25 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().profiles[0]?.battleProgress.bossAttemptCount).toBe(2);
   });
 
+  it("preserves the legacy global retry index for an interrupted Boss save", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: { ...initialCampaignProgress, crossedBridge: true, completedQuestIds: CH1_QUEST_IDS },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: 72,
+          bossAttemptCount: 3,
+          bossAttemptCounts: undefined,
+          completedObjectiveIds: ["ma5-u2-kp01"],
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]!.battleProgress.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(3);
+  });
+
   it("keeps active Boss encounters independent while switching between learners", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
