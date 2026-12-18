@@ -78,6 +78,33 @@ describe("Boss assessment selection", () => {
     expect(advanced).toMatchObject({ phase: "transfer", assessmentDifficulty: "advanced" });
   });
 
+  it("requires basic Boss variants to apply taught knowledge in familiar practical contexts", () => {
+    const applicationObjectives: [string, string][] = [
+      ["ch6-boss", "ma5-u10-kp01"], ["ch6-boss", "ma5-u10-kp03"],
+      ["ch6-boss", "ma5-u10-kp04"], ["ch6-boss", "ma5-u10-kp05"],
+      ["ch7-boss", "ma5-u11-kp01"], ["ch7-boss", "ma5-u11-kp05"],
+      ["ch7-boss", "ma5-u12-kp03"],
+      ["grade5-final-boss", "ma5-u10-kp01"], ["grade5-final-boss", "ma5-u10-kp03"],
+      ["grade5-final-boss", "ma5-u10-kp04"], ["grade5-final-boss", "ma5-u10-kp05"],
+      ["grade5-final-boss", "ma5-u11-kp01"], ["grade5-final-boss", "ma5-u11-kp05"],
+      ["grade5-final-boss", "ma5-u12-kp03"],
+    ];
+    for (const [poolId, objectiveId] of applicationObjectives) {
+      const variants = assessmentExercises.filter((item) =>
+        item.assessmentPoolId === poolId && item.objectiveId === objectiveId
+        && item.assessmentDifficulty === "basic" && item.phase === "apply",
+      );
+      expect(variants.length, poolId + "/" + objectiveId).toBeGreaterThan(0);
+      for (const exercise of variants) {
+        expect(exercise.applicationEvidence?.length).toBeGreaterThan(20);
+        expect(exercise.contextText?.length).toBeGreaterThan(35);
+        expect(exercise.hint.length).toBeGreaterThan(0);
+        expect(exercise.explanation.length).toBeGreaterThan(0);
+      }
+    }
+    expect(applicationObjectives).toHaveLength(14);
+  });
+
   it("requires explicit transfer evidence and contextual tasks for all 36 flagged advanced objectives", () => {
     const flaggedObjectives: [string, string][] = [
       ["ch6-boss", "ma5-u10-kp01"], ["ch6-boss", "ma5-u10-kp02"],
