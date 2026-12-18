@@ -58,8 +58,13 @@ const savedDefaults = (): Saved => ({
   wrongAttempts: 0,
 });
 
+function safeSavedCount(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : 0;
+}
+
 export function migrateGameSave(persistedState: unknown, version: number): Saved {
-  const saved = (persistedState ?? {}) as Partial<Saved>;
+  const saved = persistedState && typeof persistedState === "object" ? persistedState as Partial<Saved> : {};
+  const defaults = savedDefaults();
   const profileState = useProfiles.getState();
   const activeProfile = profileState.profiles.find((profile) => profile.id === profileState.activeProfileId);
   const hasLegacyTutorialState = !!persistedState && typeof persistedState === "object"
@@ -70,13 +75,24 @@ export function migrateGameSave(persistedState: unknown, version: number): Saved
     profileState.setTutorialProgress({
       ...initialLearnerTutorialProgress,
       stage: activeProfile.campaignProgress.crossedBridge ? "solved" : saved.stage ?? fallback.stage,
-      crossedBridge: !!saved.crossedBridge || activeProfile.campaignProgress.crossedBridge,
-      wrongAttempts: saved.wrongAttempts ?? fallback.wrongAttempts,
+      crossedBridge: saved.crossedBridge === true || activeProfile.campaignProgress.crossedBridge,
+      wrongAttempts: safeSavedCount(saved.wrongAttempts ?? fallback.wrongAttempts),
     });
   }
+  const savedPosition = saved.pos && typeof saved.pos === "object" ? saved.pos : defaults.pos;
+  const validStages = ["none", "accepted", "clue", "solved"];
   return {
-    ...savedDefaults(),
-    ...saved,
+    stage: validStages.includes(saved.stage as string) ? saved.stage! : defaults.stage,
+    xp: safeSavedCount(saved.xp),
+    coins: safeSavedCount(saved.coins),
+    rewardClaimed: saved.rewardClaimed === true,
+    crossedBridge: saved.crossedBridge === true,
+    pos: {
+      x: typeof savedPosition.x === "number" && Number.isFinite(savedPosition.x) ? savedPosition.x : defaults.pos.x,
+      z: typeof savedPosition.z === "number" && Number.isFinite(savedPosition.z) ? savedPosition.z : defaults.pos.z,
+      rot: typeof savedPosition.rot === "number" && Number.isFinite(savedPosition.rot) ? savedPosition.rot : defaults.pos.rot,
+    },
+    wrongAttempts: safeSavedCount(saved.wrongAttempts),
   };
 }
 
@@ -239,6 +255,11 @@ export const useGame = create<GameState>()(
       name: SAVE_KEY,
       version: 3,
       migrate: migrateGameSave,
+      // Revalidate current-version saves as well as legacy migrations.
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...migrateGameSave(persistedState, 3),
+      }),
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
         crossedBridge: s.crossedBridge, pos: s.pos, wrongAttempts: s.wrongAttempts,
