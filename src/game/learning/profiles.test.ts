@@ -116,12 +116,14 @@ describe("learner profile progress", () => {
       }],
       activeProfileId: baseProfile.id,
     });
-    useProfiles.getState().startBoss("ch1-bridge-guardian", baseProfile.id);
     const ownerId = baseProfile.id;
     useProfiles.getState().addProfile("第二位学习者");
     const secondId = useProfiles.getState().activeProfileId;
     expect(secondId).not.toBe(ownerId);
     const secondBefore = useProfiles.getState().profiles.find((item) => item.id === secondId)!.battleProgress;
+    useProfiles.getState().startBoss("ch1-bridge-guardian", ownerId);
+    expect(useProfiles.getState().profiles.find((item) => item.id === ownerId)?.battleProgress.activeBossId).toBe("ch1-bridge-guardian");
+    expect(useProfiles.getState().profiles.find((item) => item.id === secondId)?.battleProgress).toEqual(secondBefore);
 
     const answer = useProfiles.getState().recordCorrectBattleAnswer("ma5-u2-kp01", "math", ownerId, "apply");
     expect(answer?.objectiveCount).toBe(1);
