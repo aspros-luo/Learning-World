@@ -207,6 +207,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const battleConflictsWithCampaign = !!activeBoss && (
         activeBoss.chapterId !== recoveredCampaignProgress.activeChapterId
         || !!recoveredCampaignProgress.activeQuestId
+        || !activeBoss.requiredQuestIds.every((questId) => recoveredCampaignProgress.completedQuestIds.includes(questId))
         || recoveredCampaignProgress.bossClearedChapterIds.includes(activeBoss.chapterId)
       );
       const recoveredBattleProgress = battleConflictsWithCampaign
