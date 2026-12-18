@@ -619,4 +619,30 @@ describe("learner profile progress", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(true);
   });
 
+
+  it("normalizes per-Boss retry counters and seeds legacy active encounters safely", () => {
+    const restored = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: 42,
+      bossAttemptCount: 5,
+      bossAttemptCounts: {
+        "ch1-bridge-guardian": 2,
+        "unknown-boss": 9,
+        "ch2-forest-warden": -4,
+      },
+    });
+    expect(restored.bossAttemptCount).toBe(5);
+    expect(restored.bossAttemptCounts).toEqual({
+      "ch1-bridge-guardian": 2,
+      "ch2-forest-warden": 0,
+    });
+
+    const legacy = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian",
+      bossHealth: 42,
+    });
+    expect(legacy.bossAttemptCount).toBe(0);
+    expect(legacy.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(1);
+  });
+
 });
