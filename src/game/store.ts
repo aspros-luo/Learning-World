@@ -277,7 +277,7 @@ export const useGame = create<GameState>()(
       migrate: migrateGameSave,
       merge: (persistedState, currentState) => ({
         ...currentState,
-        ...migrateGameSave(persistedState, 4),
+        ...migrateGameSave(persistedState, 5),
       }),
       partialize: (s): Saved => ({
         stage: s.stage, xp: s.xp, coins: s.coins, rewardClaimed: s.rewardClaimed,
