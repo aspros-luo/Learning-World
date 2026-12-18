@@ -255,7 +255,7 @@ describe("village campaign flow", () => {
     expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBe("ch4-echo-keeper");
     expect(useGame.getState().learningOpen).toBe(true);
 
-    useProfiles.getState().abandonBoss();
+    useProfiles.getState().abandonBoss(useProfiles.getState().activeProfileId);
     const ch5QuestIds = getCampaignQuestsForChapter("ch5").map((quest) => quest.id);
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
@@ -311,7 +311,7 @@ describe("second-semester chapter transitions", () => {
 
 describe("full-year final guardian", () => {
   it("stays locked until every chapter commission is complete and appears in the chapter eight arena", () => {
-    useProfiles.getState().abandonBoss();
+    useProfiles.getState().abandonBoss(useProfiles.getState().activeProfileId);
     const chapterIds = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"];
     const allQuestIds = chapterIds.flatMap(id => getCampaignQuestsForChapter(id).map(q => q.id));
     const arena = SECOND_SEMESTER_BOSS_ARENAS.ch8;
