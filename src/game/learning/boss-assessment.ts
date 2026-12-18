@@ -25,11 +25,13 @@ export function resolveBossAssessmentPool(
   courseExercises: Exercise[],
   assessmentExercises: Exercise[],
 ): BossAssessmentPool {
-  const dedicatedCandidates = boss.assessmentPoolId
-    ? assessmentExercises.filter((exercise) => exercise.id.startsWith(`${boss.assessmentPoolId}-`))
-    : boss.chapterId
-      ? assessmentExercises.filter((exercise) => exercise.id.startsWith(`${boss.chapterId}-boss-`))
-      : assessmentExercises;
+  const poolId = boss.assessmentPoolId ?? (boss.chapterId ? `${boss.chapterId}-boss` : undefined);
+  const dedicatedCandidates = poolId
+    ? assessmentExercises.filter((exercise) =>
+      exercise.assessmentPoolId === poolId
+      || (!exercise.assessmentPoolId && exercise.id.startsWith(`${poolId}-`)),
+    )
+    : assessmentExercises;
   const hasCompleteDedicatedPool = objectiveIds.length > 0 && objectiveIds.every((objectiveId) =>
     dedicatedCandidates.some((exercise) =>
       exercise.objectiveId === objectiveId
