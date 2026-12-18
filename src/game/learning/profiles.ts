@@ -172,22 +172,30 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       seenProfileNames.add(uniqueName.toLocaleLowerCase());
       const legacyProgress = profile.campaignProgress && typeof profile.campaignProgress === "object"
         ? profile.campaignProgress : initialCampaignProgress;
-      const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds) ? legacyProgress.collectedClueIds : [];
-      const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds) ? legacyProgress.completedQuestIds : [];
-      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
+      const chapterOrder = getCampaignChapterIds();
+      const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds)
+        ? legacyProgress.collectedClueIds.filter((id): id is string => typeof id === "string") : [];
+      const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds)
+        ? legacyProgress.completedQuestIds.filter((id): id is string => typeof id === "string") : [];
+      const activeQuestId = typeof legacyProgress.activeQuestId === "string" ? legacyProgress.activeQuestId : null;
+      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!activeQuestId;
       const savedBattleProgress = profile.battleProgress && typeof profile.battleProgress === "object"
         ? profile.battleProgress : initialBattleProgress;
-      const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
-      const chapterOrder = getCampaignChapterIds();
-      const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
-      const bossClearedChapterIds = new Set<string>(legacyProgress.bossClearedChapterIds ?? []);
+      const requestedChapterId = legacyProgress.activeChapterId;
+      const activeChapterId = typeof requestedChapterId === "string" && chapterOrder.includes(requestedChapterId)
+        ? requestedChapterId : "ch1";
+      const activeIndex = chapterOrder.indexOf(activeChapterId);
+      const bossClearedChapterIds = new Set<string>(
+        (Array.isArray(legacyProgress.bossClearedChapterIds) ? legacyProgress.bossClearedChapterIds : [])
+          .filter((id): id is string => typeof id === "string" && chapterOrder.includes(id)),
+      );
       // Preserve chapter handoffs already earned by legacy saves.
       for (const chapterId of chapterOrder.slice(0, activeIndex)) bossClearedChapterIds.add(chapterId);
       for (const bossId of (Array.isArray(savedBattleProgress.defeatedBossIds) ? savedBattleProgress.defeatedBossIds : [])) {
         const chapterId = getBoss(bossId)?.chapterId;
         if (chapterId) bossClearedChapterIds.add(chapterId);
       }
-      if (legacyProgress.finalTrialCompleted) bossClearedChapterIds.add("ch5");
+      if (legacyProgress.finalTrialCompleted === true) bossClearedChapterIds.add("ch5");
       const migratedCompletedQuestIds = [...completedQuestIds];
       // If an old save has already entered a later chapter, preserve that handoff
       // by marking all reworked quests in earlier chapters as completed.
@@ -199,12 +207,13 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const campaignProgress = {
         ...initialCampaignProgress,
         ...legacyProgress,
-        crossedBridge: legacyProgress.crossedBridge ?? hasCampaignProgress,
-        lighthouseBriefed: legacyProgress.lighthouseBriefed ?? hasCampaignProgress,
+        crossedBridge: typeof legacyProgress.crossedBridge === "boolean" ? legacyProgress.crossedBridge : hasCampaignProgress,
+        lighthouseBriefed: typeof legacyProgress.lighthouseBriefed === "boolean" ? legacyProgress.lighthouseBriefed : hasCampaignProgress,
         completedQuestIds: migratedCompletedQuestIds,
         collectedClueIds,
         activeChapterId,
-        finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
+        activeQuestId,
+        finalTrialCompleted: legacyProgress.finalTrialCompleted === true,
         bossClearedChapterIds: [...bossClearedChapterIds],
       };
       const safeCampaignProgress = isChapterUnlocked(campaignProgress, campaignProgress.activeChapterId)
@@ -215,10 +224,14 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         ? { ...safeCampaignProgress, activeQuestId: null }
         : safeCampaignProgress;
       const battleProgress = normalizeBattleProgress(savedBattleProgress, normalizedProgress);
-      const record = profile.record ?? emptyLearningRecord;
+      const record = profile.record && typeof profile.record === "object" ? profile.record : emptyLearningRecord;
+      const savedObjectives = record.objectives && typeof record.objectives === "object" && !Array.isArray(record.objectives)
+        ? record.objectives : {};
       const normalizedRecord: LearningRecord = {
+        ...emptyLearningRecord,
         ...record,
-        objectives: Object.fromEntries(Object.entries(record.objectives ?? {}).map(([objectiveId, progress]) => [objectiveId, {
+        attempts: Array.isArray(record.attempts) ? record.attempts : [],
+        objectives: Object.fromEntries(Object.entries(savedObjectives).map(([objectiveId, progress]) => [objectiveId, {
           ...progress,
           verifiedPhases: progress.verifiedPhases ?? progress.successfulPhases ?? [],
           selfAssessmentAttempts: progress.selfAssessmentAttempts ?? 0,
