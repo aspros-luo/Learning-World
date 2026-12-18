@@ -50,7 +50,7 @@ interface ProfileState {
   setTutorialWrongAttempts: (wrongAttempts: number) => void;
   resetAllCampaignProgress: () => void;
   resetActiveProgress: () => void;
-  startBoss: (bossId: string) => void;
+  startBoss: (bossId: string, profileId: string) => void;
   abandonBoss: (profileId: string) => void;
   setBattleQuestionTimer: (questionId: string | null, deadlineAt: number | null, profileId: string) => void;
   recordCorrectBattleAnswer: (objectiveId: string, subject: Subject, profileId: string, phase?: LearningPhase) => BattleFeedback | null;
@@ -372,8 +372,8 @@ export const useProfiles = create<ProfileState>()(
           ? { ...profile, record: emptyLearningRecord }
           : profile),
       })),
-      startBoss: (bossId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+      startBoss: (bossId, profileId) => set((state) => ({
+        profiles: state.profiles.map((profile) => profile.id === profileId
           ? profile.campaignProgress.activeQuestId || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
             ? profile
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
