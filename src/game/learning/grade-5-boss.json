@@ -10017,11 +10017,11 @@
       "phase": "transfer",
       "context": "ch6-guardian-advanced-ma5-u10-kp01",
       "contextText": "【古籍修复室·排版校验】修复员要把20张相同大小的符文卡排成完整矩形，每行和每列都必须放满。",
-      "prompt": "可以选择多少种不同的行数来完成矩形排版？请把所有可能的行数有序列出后计数。",
+      "prompt": "哪份排版审核记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          6
+          "a"
         ]
       },
       "hint": "行数必须是20的正因数；1行和20行是不同的行数记录。",
@@ -10029,7 +10029,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-advanced-ma5-u10-kp01",
-      "transferEvidence": "把阵列行列数转化为20的因数，并区分行数与旋转等价的排法。"
+      "transferEvidence": "把阵列行列数转化为20的因数，并区分行数与旋转等价的排法。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6种：行数分别为1、2、4、5、10、20，它们都是20的正因数"
+        },
+        {
+          "id": "b",
+          "label": "3种：只数1×20、2×10、4×5三个因数对"
+        },
+        {
+          "id": "c",
+          "label": "10种：只考虑偶数行数"
+        }
+      ]
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp02",
@@ -10729,11 +10743,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp02",
       "contextText": "【纸艺工坊·包装核算】工坊要给一个长6厘米、宽2厘米、高1厘米的封闭长方体礼盒贴满六个外表面，接缝不计。",
-      "prompt": "至少需要多少平方厘米的包装纸才能覆盖礼盒全部外表面？",
+      "prompt": "哪份包装预算计算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          40
+          "a"
         ]
       },
       "hint": "列出长×宽、长×高、宽×高三种面积，再考虑每种都有相对的另一面。",
@@ -10741,7 +10755,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp02",
-      "transferEvidence": "从包装需求识别六个面，并整合三种不同面的面积后乘2。"
+      "transferEvidence": "从包装需求识别六个面，并整合三种不同面的面积后乘2。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "40平方厘米：三种不同面的面积相加后乘2"
+        },
+        {
+          "id": "b",
+          "label": "20平方厘米：只计算三种不同面的各一个"
+        },
+        {
+          "id": "c",
+          "label": "12立方厘米：把长、宽、高相乘"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp03",
@@ -10770,11 +10798,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp03",
       "contextText": "【机器人仓库·货架填充】仓库要用棱长1厘米的小正方体模块填满长3格、宽3格、高2格的货架，不能留空也不能重叠。",
-      "prompt": "需要准备多少个立方体模块才能恰好填满货架？",
+      "prompt": "哪份货架填充计划正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          18
+          "a"
         ]
       },
       "hint": "先求一层有多少个模块，再乘货架层数。",
@@ -10782,7 +10810,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp03",
-      "transferEvidence": "把空间填充转化为每层数量乘层数，而非把表面积误当体积。"
+      "transferEvidence": "把空间填充转化为每层数量乘层数，而非把表面积误当体积。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "18个：每层3×3个，共2层"
+        },
+        {
+          "id": "b",
+          "label": "9个：只计算一层"
+        },
+        {
+          "id": "c",
+          "label": "36个：把两层的模块数量重复计算一次"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp04",
@@ -10811,11 +10853,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp04",
       "contextText": "【营地水站·容量换算】储水箱内部长6分米、宽2分米、高2分米。水站按1立方分米等于1升登记储水量。",
-      "prompt": "水箱装满时，登记表应填写多少升？",
+      "prompt": "哪份容量验收记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          24
+          "a"
         ]
       },
       "hint": "先求箱内体积，再利用1立方分米等于1升换算。",
@@ -10823,7 +10865,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp04",
-      "transferEvidence": "识别长方体容积模型，并把立方分米与升的关系用于容量表达。"
+      "transferEvidence": "识别长方体容积模型，并把立方分米与升的关系用于容量表达。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "24升：6×2×2=24立方分米，且1立方分米=1升"
+        },
+        {
+          "id": "b",
+          "label": "10升：把长、宽、高相加"
+        },
+        {
+          "id": "c",
+          "label": "240升：把24立方分米换算时扩大了10倍"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp05",
@@ -10852,11 +10908,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp05",
       "contextText": "【实验室·刻度校准】校准器显示一个容器体积为1.5立方分米，但仪器说明要求统一用立方厘米记录。",
-      "prompt": "应在校准记录中填写多少立方厘米？",
+      "prompt": "哪份单位换算记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          1500
+          "a"
         ]
       },
       "hint": "1分米=10厘米，但立方单位进率是10×10×10。",
@@ -10864,7 +10920,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp05",
-      "transferEvidence": "意识到体积单位按长度单位的三次方变化，正确使用立方单位进率。"
+      "transferEvidence": "意识到体积单位按长度单位的三次方变化，正确使用立方单位进率。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1500立方厘米：1.5×1000"
+        },
+        {
+          "id": "b",
+          "label": "150立方厘米：1.5×100"
+        },
+        {
+          "id": "c",
+          "label": "15立方厘米：1.5×10"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp06",
@@ -10961,11 +11031,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp07",
       "contextText": "【矿物鉴定室·排水实验】量筒原有250毫升水。将一块完全浸没且不吸水的矿石放入后，刻度升到310毫升。",
-      "prompt": "矿石的体积是多少立方厘米？请根据实验前后的读数判断。",
+      "prompt": "哪份矿石体积测量记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          60
+          "a"
         ]
       },
       "hint": "物体排开的水量等于物体体积；1毫升=1立方厘米。",
@@ -10973,7 +11043,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp07",
-      "transferEvidence": "选择排水法而非直接测量不规则物体边长，并利用毫升与立方厘米的等值关系。"
+      "transferEvidence": "选择排水法而非直接测量不规则物体边长，并利用毫升与立方厘米的等值关系。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "60立方厘米：310−250=60毫升，且1毫升=1立方厘米"
+        },
+        {
+          "id": "b",
+          "label": "310立方厘米：直接把浸入后的读数当作矿石体积"
+        },
+        {
+          "id": "c",
+          "label": "250立方厘米：把实验前的水量当作矿石体积"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp08",
@@ -11002,11 +11086,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u11-kp08",
       "contextText": "【建筑模型室·立方体装箱】模型师要用棱长1厘米的小立方体，拼成棱长4厘米的实心大立方体，内部也必须填满。",
-      "prompt": "总共需要多少个小立方体？",
+      "prompt": "哪份立方晶格复制计划正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          64
+          "a"
         ]
       },
       "hint": "每一条棱都能排4个；三个方向都要相乘。",
@@ -11014,7 +11098,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp08",
-      "transferEvidence": "把立方体的三维等长结构识别为三个方向相同数量的乘积。"
+      "transferEvidence": "把立方体的三维等长结构识别为三个方向相同数量的乘积。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "64个：三个方向各排4个，4×4×4"
+        },
+        {
+          "id": "b",
+          "label": "16个：只计算一个表面上的4×4个"
+        },
+        {
+          "id": "c",
+          "label": "12个：只计算立方体的棱数"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp01",
@@ -11043,11 +11141,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp01",
       "contextText": "【救援物资站·按比例分配】仓库有28枚能量徽章，必须按计划把总数的3/4交给前线小队，剩余部分留作备用。",
-      "prompt": "前线小队应领取多少枚徽章？",
+      "prompt": "哪份前线配额计算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          21
+          "a"
         ]
       },
       "hint": "先把28平均分成4份，再取其中3份。",
@@ -11055,7 +11153,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp01",
-      "transferEvidence": "从总量的几分之几识别分数乘数量模型，并正确先平均分再取份数。"
+      "transferEvidence": "从总量的几分之几识别分数乘数量模型，并正确先平均分再取份数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "21枚：28÷4×3，先平均分成4份再取3份"
+        },
+        {
+          "id": "b",
+          "label": "7枚：只计算28÷4的一份"
+        },
+        {
+          "id": "c",
+          "label": "84枚：把28直接乘以3"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp02",
@@ -11222,11 +11334,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp04",
       "contextText": "【信号旗编码·等值改写】信号旗有效区域占整面旗的4/7。设计师要把分母改写成35，以便与其他图案统一比较。",
-      "prompt": "保持图案所占比例不变时，分子应改成多少？",
+      "prompt": "哪份等值编码改写正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          20
+          "a"
         ]
       },
       "hint": "7变成35扩大了5倍，分子也必须扩大5倍。",
@@ -11234,7 +11346,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp04",
-      "transferEvidence": "识别等值分数要求分子分母同时乘相同倍数，而不是只改变分母。"
+      "transferEvidence": "识别等值分数要求分子分母同时乘相同倍数，而不是只改变分母。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "20：分母扩大5倍，分子也扩大5倍"
+        },
+        {
+          "id": "b",
+          "label": "4：只改变分母，分子保持不变"
+        },
+        {
+          "id": "c",
+          "label": "35：把新分母直接作为分子"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp05",
@@ -11263,11 +11389,11 @@
       "phase": "transfer",
       "context": "ch7-guardian-advanced-ma5-u12-kp05",
       "contextText": "【地砖铺设·最大规格】工坊有16块红砖和24块蓝砖，要把两种砖分别分成数量相同且尽可能大的若干组，每组只放一种颜色，每组数量必须相同。",
-      "prompt": "每组最多放多少块砖？",
+      "prompt": "哪份分箱方案满足数量相同且每箱尽可能多？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          8
+          "a"
         ]
       },
       "hint": "组内数量必须同时整除16和24，并且尽可能大。",
@@ -11275,7 +11401,21 @@
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp05",
-      "transferEvidence": "从等量分组约束识别最大公因数，而不是寻找最小公倍数。"
+      "transferEvidence": "从等量分组约束识别最大公因数，而不是寻找最小公倍数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每箱8个：8同时整除16和24，且是最大的共同因数"
+        },
+        {
+          "id": "b",
+          "label": "每箱4个：虽然能整除两种数量，但不是最大值"
+        },
+        {
+          "id": "c",
+          "label": "每箱40个：把16和24相加"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp06",
@@ -12480,18 +12620,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u10-kp01",
       "contextText": "【终章·遗迹阵列复原】遗迹发现20枚相同能量晶片。工程师要列出所有能把晶片排成完整矩形的行列方案，旋转后的行列互换也分别记录。",
-      "prompt": "所有可能的行数一共有多少种？",
+      "prompt": "哪份排版审核记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          6
+          "a"
         ]
       },
       "hint": "行数必须是20的正因数；题目要求分别记录行数。",
       "explanation": "20的正因数为1、2、4、5、10、20，共6种行数。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "将实际阵列方案抽象为因数，并区分行数与旋转等价的排法。"
+      "transferEvidence": "将实际阵列方案抽象为因数，并区分行数与旋转等价的排法。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6种：行数分别为1、2、4、5、10、20，它们都是20的正因数"
+        },
+        {
+          "id": "b",
+          "label": "3种：只数1×20、2×10、4×5三个因数对"
+        },
+        {
+          "id": "c",
+          "label": "10种：只考虑偶数行数"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u10-kp02",
@@ -13172,18 +13326,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp02",
       "contextText": "【终章·防水封装预算】封闭长方体设备箱尺寸为长6厘米、宽2厘米、高1厘米。封装材料要覆盖六个外表面，不能漏面。",
-      "prompt": "设备箱全部外表面需要多少平方厘米的防护材料？",
+      "prompt": "哪份包装预算计算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          40
+          "a"
         ]
       },
       "hint": "三种不同面的面积各有两个，最后把三组面积相加。",
       "explanation": "2×(6×2+6×1+2×1)=40平方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "识别封闭立体的六个面，并用相对面成对计算表面积。"
+      "transferEvidence": "识别封闭立体的六个面，并用相对面成对计算表面积。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "40平方厘米：三种不同面的面积相加后乘2"
+        },
+        {
+          "id": "b",
+          "label": "20平方厘米：只计算三种不同面的各一个"
+        },
+        {
+          "id": "c",
+          "label": "12立方厘米：把长、宽、高相乘"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp03",
@@ -13211,18 +13379,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp03",
       "contextText": "【终章·空间载荷规划】运输舱要用棱长1厘米的标准立方体填满长3格、宽3格、高2格的货舱，不能留空。",
-      "prompt": "需要准备多少个标准立方体模块？",
+      "prompt": "哪份货架填充计划正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          18
+          "a"
         ]
       },
       "hint": "每层3×3个，再乘2层。",
       "explanation": "3×3×2=18个模块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "把三维空间分层，结合每层阵列数量与层数求总体积。"
+      "transferEvidence": "把三维空间分层，结合每层阵列数量与层数求总体积。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "18个：每层3×3个，共2层"
+        },
+        {
+          "id": "b",
+          "label": "9个：只计算一层"
+        },
+        {
+          "id": "c",
+          "label": "36个：把两层的模块数量重复计算一次"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp04",
@@ -13250,18 +13432,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp04",
       "contextText": "【终章·储水量验收】营地水箱内部尺寸为6分米、2分米、2分米。验收单要求以升填写最大储水量。",
-      "prompt": "水箱装满时应记录多少升？",
+      "prompt": "哪份容量验收记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          24
+          "a"
         ]
       },
       "hint": "先计算立方分米，再使用1立方分米=1升。",
       "explanation": "6×2×2=24立方分米，等于24升。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "把长方体容积计算与立方分米到升的单位对应关系组合应用。"
+      "transferEvidence": "把长方体容积计算与立方分米到升的单位对应关系组合应用。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "24升：6×2×2=24立方分米，且1立方分米=1升"
+        },
+        {
+          "id": "b",
+          "label": "10升：把长、宽、高相加"
+        },
+        {
+          "id": "c",
+          "label": "240升：把24立方分米换算时扩大了10倍"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp05",
@@ -13289,18 +13485,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp05",
       "contextText": "【终章·仪器单位统一】测量仪给出1.5立方分米的读数，实验记录系统只接受立方厘米。",
-      "prompt": "应输入多少立方厘米？请注意立方单位的换算进率。",
+      "prompt": "哪份单位换算记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          1500
+          "a"
         ]
       },
       "hint": "1分米是10厘米，所以1立方分米要乘10×10×10。",
       "explanation": "1立方分米=1000立方厘米，1.5立方分米=1500立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "区分长度进率与体积进率，应用立方单位的1000倍换算。"
+      "transferEvidence": "区分长度进率与体积进率，应用立方单位的1000倍换算。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1500立方厘米：1.5×1000"
+        },
+        {
+          "id": "b",
+          "label": "150立方厘米：1.5×100"
+        },
+        {
+          "id": "c",
+          "label": "15立方厘米：1.5×10"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp06",
@@ -13394,18 +13604,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp07",
       "contextText": "【终章·不规则遗物测量】一个形状不规则的遗物完全浸没在量筒中，水面从250毫升上升到310毫升。遗物没有吸水，也没有溶解。",
-      "prompt": "应如何利用读数求遗物体积？结果是多少立方厘米？",
+      "prompt": "哪份矿石体积测量记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          60
+          "a"
         ]
       },
       "hint": "用浸入后的读数减去原读数；1毫升等于1立方厘米。",
       "explanation": "310−250=60毫升，即60立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "选择排水法处理不规则物体，并结合体积差与单位等值关系。"
+      "transferEvidence": "选择排水法处理不规则物体，并结合体积差与单位等值关系。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "60立方厘米：310−250=60毫升，且1毫升=1立方厘米"
+        },
+        {
+          "id": "b",
+          "label": "310立方厘米：直接把浸入后的读数当作矿石体积"
+        },
+        {
+          "id": "c",
+          "label": "250立方厘米：把实验前的水量当作矿石体积"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u11-kp08",
@@ -13433,18 +13657,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u11-kp08",
       "contextText": "【终章·立方晶格复制】复制机要用棱长1厘米的小立方体，拼成棱长4厘米的实心立方晶体。每条棱都要排满，内部不能空缺。",
-      "prompt": "复制机需要输出多少个小立方体？",
+      "prompt": "哪份立方晶格复制计划正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          64
+          "a"
         ]
       },
       "hint": "每个方向各排4个，不能只算一个面上的数量。",
       "explanation": "4×4×4=64个小立方体。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "将立方体边长转化为三个相同方向的单位层数，求三维总数。"
+      "transferEvidence": "将立方体边长转化为三个相同方向的单位层数，求三维总数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "64个：三个方向各排4个，4×4×4"
+        },
+        {
+          "id": "b",
+          "label": "16个：只计算一个表面上的4×4个"
+        },
+        {
+          "id": "c",
+          "label": "12个：只计算立方体的棱数"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp01",
@@ -13472,18 +13710,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp01",
       "contextText": "【终章·救援物资配额】救援队收到28枚信标，指挥官要求把总数的3/4发给前线，其余留作备用。",
-      "prompt": "前线应得到多少枚信标？",
+      "prompt": "哪份前线配额计算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          21
+          "a"
         ]
       },
       "hint": "28先平均分成4份，再取3份。",
       "explanation": "28÷4×3=21枚。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "从配额语言识别分数乘整体数量，并确定先平均分后取份数。"
+      "transferEvidence": "从配额语言识别分数乘整体数量，并确定先平均分后取份数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "21枚：28÷4×3，先平均分成4份再取3份"
+        },
+        {
+          "id": "b",
+          "label": "7枚：只计算28÷4的一份"
+        },
+        {
+          "id": "c",
+          "label": "84枚：把28直接乘以3"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp02",
@@ -13645,18 +13897,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp04",
       "contextText": "【终章·等值信号编码】一段信号图案占整张图的4/7。系统要求把分母改写为35，但图案实际占比不能改变。",
-      "prompt": "等值改写后，分子应该是多少？",
+      "prompt": "哪份等值编码改写正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          20
+          "a"
         ]
       },
       "hint": "分母扩大了5倍，分子也必须扩大5倍。",
       "explanation": "35÷7=5，4×5=20，因此为20/35。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "在保持比例不变的约束下同时扩大分子与分母。"
+      "transferEvidence": "在保持比例不变的约束下同时扩大分子与分母。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "20：分母扩大5倍，分子也扩大5倍"
+        },
+        {
+          "id": "b",
+          "label": "4：只改变分母，分子保持不变"
+        },
+        {
+          "id": "c",
+          "label": "35：把新分母直接作为分子"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp05",
@@ -13684,18 +13950,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u12-kp05",
       "contextText": "【终章·应急物资分箱】有16个红色组件和24个蓝色组件。要把红、蓝组件分别装箱，每箱数量相同且尽可能多，不能混色也不能剩余。",
-      "prompt": "每箱最多装多少个组件？",
+      "prompt": "哪份分箱方案满足数量相同且每箱尽可能多？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          8
+          "a"
         ]
       },
       "hint": "箱内数量必须同时是16和24的因数，并且取最大的。",
       "explanation": "16和24的最大公因数是8，因此每箱最多8个组件。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "根据两种数量都能被箱内数量整除的约束，选择最大公因数。"
+      "transferEvidence": "根据两种数量都能被箱内数量整除的约束，选择最大公因数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每箱8个：8同时整除16和24，且是最大的共同因数"
+        },
+        {
+          "id": "b",
+          "label": "每箱4个：虽然能整除两种数量，但不是最大值"
+        },
+        {
+          "id": "c",
+          "label": "每箱40个：把16和24相加"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u12-kp06",
@@ -16183,18 +16463,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u14-kp05",
       "contextText": "【终章·通讯网络扩容】通讯系统从1名先知者开始，每一轮每位已知者都能通知1名从未收到消息的新成员。总人数为32人，包含最初的先知者。",
-      "prompt": "如果每轮都能完成通知，至少需要多少轮才能让32人全部知道？",
+      "prompt": "哪份通讯扩容推算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          5
+          "a"
         ]
       },
       "hint": "人数依次最多为1、2、4、8、16、32；从1到32经历几次翻倍？",
       "explanation": "1→2→4→8→16→32，共经历5轮，因此至少需要5轮。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "建立逐轮倍增模型，并根据总人数判断达到目标所需轮数。"
+      "transferEvidence": "建立逐轮倍增模型，并根据总人数判断达到目标所需轮数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5轮：1、2、4、8、16、32，共翻倍5次"
+        },
+        {
+          "id": "b",
+          "label": "6轮：把最初的1人也算成一轮通知"
+        },
+        {
+          "id": "c",
+          "label": "4轮：因为32÷2=16"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u15-kp01",
@@ -16609,18 +16903,32 @@
       "phase": "transfer",
       "context": "year-guardian-advanced-ma5-u16-kp03",
       "contextText": "【终章·三路称量定位】81枚外观相同的晶石中恰有1枚偏重。天平每次可以把候选晶石尽量平均分成三组，通过比较重量确定偏重晶石所在的一组。",
-      "prompt": "在每次称量都能把候选范围缩小到三分之一的前提下，最少需要几次称量才能保证找出偏重晶石？",
+      "prompt": "哪份三路称量计划能保证找到偏重晶石？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          4
+          "a"
         ]
       },
       "hint": "每次后候选数约变为原来的三分之一；求最小次数n，使3的n次方不小于81。",
       "explanation": "3×3×3×3=81，因此经过4次三等分称量，最多只剩1枚候选晶石。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "grade5-final-boss",
-      "transferEvidence": "将重复三等分过程建模为三次幂增长，并反推达到81所需的轮数。"
+      "transferEvidence": "将重复三等分过程建模为三次幂增长，并反推达到81所需的轮数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4次：每次缩小到三分之一，3×3×3×3=81"
+        },
+        {
+          "id": "b",
+          "label": "3次：三次只能区分最多27枚候选晶石"
+        },
+        {
+          "id": "c",
+          "label": "5次：把81误认为需要五次三等分"
+        }
+      ]
     },
     {
       "id": "grade5-final-boss-basic-ma5-u16-kp04",
@@ -22969,20 +23277,33 @@
       "phase": "transfer",
       "context": "archive-sentinel-advanced-v2-ma5-u10-kp01",
       "contextText": "【古籍修复室·排版校验】修复员要把20张相同大小的符文卡排成完整矩形，每行和每列都必须放满。",
-      "prompt": "可以选择多少种不同的行数来完成矩形排版？请把所有可能的行数有序列出后计数。",
+      "prompt": "哪份排版审核记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          6
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "行数必须是20的正因数；1行和20行是不同的行数记录。",
       "explanation": "20的正因数为1、2、4、5、10、20，共6种行数。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch6-boss",
       "templateId": "ch6-boss-advanced-ma5-u10-kp01",
-      "transferEvidence": "把阵列行列数转化为20的因数，并区分行数与旋转等价的排法。"
+      "transferEvidence": "把阵列行列数转化为20的因数，并区分行数与旋转等价的排法。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "6种：行数分别为1、2、4、5、10、20，它们都是20的正因数"
+        },
+        {
+          "id": "b",
+          "label": "3种：只数1×20、2×10、4×5三个因数对"
+        },
+        {
+          "id": "c",
+          "label": "10种：只考虑偶数行数"
+        }
+      ]
     },
     {
       "id": "ch6-boss-basic-ma5-u10-kp02-v2",
@@ -23683,20 +24004,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp02",
       "contextText": "【纸艺工坊·包装核算】工坊要给一个长6厘米、宽2厘米、高1厘米的封闭长方体礼盒贴满六个外表面，接缝不计。",
-      "prompt": "至少需要多少平方厘米的包装纸才能覆盖礼盒全部外表面？",
+      "prompt": "哪份包装预算计算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          52
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "列出长×宽、长×高、宽×高三种面积，再考虑每种都有相对的另一面。",
       "explanation": "2×(6×2+6×1+2×1)=40平方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp02",
-      "transferEvidence": "从包装需求识别六个面，并整合三种不同面的面积后乘2。"
+      "transferEvidence": "从包装需求识别六个面，并整合三种不同面的面积后乘2。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "40平方厘米：三种不同面的面积相加后乘2"
+        },
+        {
+          "id": "b",
+          "label": "20平方厘米：只计算三种不同面的各一个"
+        },
+        {
+          "id": "c",
+          "label": "12立方厘米：把长、宽、高相乘"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp03-v2",
@@ -23726,20 +24060,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp03",
       "contextText": "【机器人仓库·货架填充】仓库要用棱长1厘米的小正方体模块填满长3格、宽3格、高2格的货架，不能留空也不能重叠。",
-      "prompt": "需要准备多少个立方体模块才能恰好填满货架？",
+      "prompt": "哪份货架填充计划正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          32
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "先求一层有多少个模块，再乘货架层数。",
       "explanation": "每层3×3=9个，共2层，9×2=18个模块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp03",
-      "transferEvidence": "把空间填充转化为每层数量乘层数，而非把表面积误当体积。"
+      "transferEvidence": "把空间填充转化为每层数量乘层数，而非把表面积误当体积。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "18个：每层3×3个，共2层"
+        },
+        {
+          "id": "b",
+          "label": "9个：只计算一层"
+        },
+        {
+          "id": "c",
+          "label": "36个：把两层的模块数量重复计算一次"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp04-v2",
@@ -23769,20 +24116,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp04",
       "contextText": "【营地水站·容量换算】储水箱内部长6分米、宽2分米、高2分米。水站按1立方分米等于1升登记储水量。",
-      "prompt": "水箱装满时，登记表应填写多少升？",
+      "prompt": "哪份容量验收记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          30
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "先求箱内体积，再利用1立方分米等于1升换算。",
       "explanation": "6×2×2=24立方分米，等于24升。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp04",
-      "transferEvidence": "识别长方体容积模型，并把立方分米与升的关系用于容量表达。"
+      "transferEvidence": "识别长方体容积模型，并把立方分米与升的关系用于容量表达。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "24升：6×2×2=24立方分米，且1立方分米=1升"
+        },
+        {
+          "id": "b",
+          "label": "10升：把长、宽、高相加"
+        },
+        {
+          "id": "c",
+          "label": "240升：把24立方分米换算时扩大了10倍"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp05-v2",
@@ -23812,20 +24172,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp05",
       "contextText": "【实验室·刻度校准】校准器显示一个容器体积为1.5立方分米，但仪器说明要求统一用立方厘米记录。",
-      "prompt": "应在校准记录中填写多少立方厘米？",
+      "prompt": "哪份单位换算记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          750
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "1分米=10厘米，但立方单位进率是10×10×10。",
       "explanation": "1立方分米=1000立方厘米，1.5×1000=1500立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp05",
-      "transferEvidence": "意识到体积单位按长度单位的三次方变化，正确使用立方单位进率。"
+      "transferEvidence": "意识到体积单位按长度单位的三次方变化，正确使用立方单位进率。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "1500立方厘米：1.5×1000"
+        },
+        {
+          "id": "b",
+          "label": "150立方厘米：1.5×100"
+        },
+        {
+          "id": "c",
+          "label": "15立方厘米：1.5×10"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp06-v2",
@@ -23923,20 +24296,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp07",
       "contextText": "【矿物鉴定室·排水实验】量筒原有250毫升水。将一块完全浸没且不吸水的矿石放入后，刻度升到310毫升。",
-      "prompt": "矿石的体积是多少立方厘米？请根据实验前后的读数判断。",
+      "prompt": "哪份矿石体积测量记录正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          60
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "物体排开的水量等于物体体积；1毫升=1立方厘米。",
       "explanation": "310−250=60毫升，即60立方厘米。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp07",
-      "transferEvidence": "选择排水法而非直接测量不规则物体边长，并利用毫升与立方厘米的等值关系。"
+      "transferEvidence": "选择排水法而非直接测量不规则物体边长，并利用毫升与立方厘米的等值关系。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "60立方厘米：310−250=60毫升，且1毫升=1立方厘米"
+        },
+        {
+          "id": "b",
+          "label": "310立方厘米：直接把浸入后的读数当作矿石体积"
+        },
+        {
+          "id": "c",
+          "label": "250立方厘米：把实验前的水量当作矿石体积"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u11-kp08-v2",
@@ -23966,20 +24352,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u11-kp08",
       "contextText": "【建筑模型室·立方体装箱】模型师要用棱长1厘米的小立方体，拼成棱长4厘米的实心大立方体，内部也必须填满。",
-      "prompt": "总共需要多少个小立方体？",
+      "prompt": "哪份立方晶格复制计划正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          216
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "每一条棱都能排4个；三个方向都要相乘。",
       "explanation": "4×4×4=64个小立方体。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u11-kp08",
-      "transferEvidence": "把立方体的三维等长结构识别为三个方向相同数量的乘积。"
+      "transferEvidence": "把立方体的三维等长结构识别为三个方向相同数量的乘积。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "64个：三个方向各排4个，4×4×4"
+        },
+        {
+          "id": "b",
+          "label": "16个：只计算一个表面上的4×4个"
+        },
+        {
+          "id": "c",
+          "label": "12个：只计算立方体的棱数"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp01-v2",
@@ -24009,20 +24408,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp01",
       "contextText": "【救援物资站·按比例分配】仓库有28枚能量徽章，必须按计划把总数的3/4交给前线小队，剩余部分留作备用。",
-      "prompt": "前线小队应领取多少枚徽章？",
+      "prompt": "哪份前线配额计算正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          30
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "先把28平均分成4份，再取其中3份。",
       "explanation": "28÷4×3=21枚。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp01",
-      "transferEvidence": "从总量的几分之几识别分数乘数量模型，并正确先平均分再取份数。"
+      "transferEvidence": "从总量的几分之几识别分数乘数量模型，并正确先平均分再取份数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "21枚：28÷4×3，先平均分成4份再取3份"
+        },
+        {
+          "id": "b",
+          "label": "7枚：只计算28÷4的一份"
+        },
+        {
+          "id": "c",
+          "label": "84枚：把28直接乘以3"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp02-v2",
@@ -24190,20 +24602,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp04",
       "contextText": "【信号旗编码·等值改写】信号旗有效区域占整面旗的4/7。设计师要把分母改写成35，以便与其他图案统一比较。",
-      "prompt": "保持图案所占比例不变时，分子应改成多少？",
+      "prompt": "哪份等值编码改写正确？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          25
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "7变成35扩大了5倍，分子也必须扩大5倍。",
       "explanation": "35÷7=5，4×5=20，所以等值分数为20/35。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp04",
-      "transferEvidence": "识别等值分数要求分子分母同时乘相同倍数，而不是只改变分母。"
+      "transferEvidence": "识别等值分数要求分子分母同时乘相同倍数，而不是只改变分母。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "20：分母扩大5倍，分子也扩大5倍"
+        },
+        {
+          "id": "b",
+          "label": "4：只改变分母，分子保持不变"
+        },
+        {
+          "id": "c",
+          "label": "35：把新分母直接作为分子"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp05-v2",
@@ -24233,20 +24658,33 @@
       "phase": "transfer",
       "context": "workshop-core-advanced-v2-ma5-u12-kp05",
       "contextText": "【地砖铺设·最大规格】工坊有16块红砖和24块蓝砖，要把两种砖分别分成数量相同且尽可能大的若干组，每组只放一种颜色，每组数量必须相同。",
-      "prompt": "每组最多放多少块砖？",
+      "prompt": "哪份分箱方案满足数量相同且每箱尽可能多？",
       "answer": {
-        "kind": "number",
+        "kind": "choice",
         "accepted": [
-          14
-        ],
-        "tolerance": 0.01
+          "a"
+        ]
       },
       "hint": "组内数量必须同时整除16和24，并且尽可能大。",
       "explanation": "16和24的最大公因数是8，因此每组最多8块。",
       "assessmentDifficulty": "advanced",
       "assessmentPoolId": "ch7-boss",
       "templateId": "ch7-boss-advanced-ma5-u12-kp05",
-      "transferEvidence": "从等量分组约束识别最大公因数，而不是寻找最小公倍数。"
+      "transferEvidence": "从等量分组约束识别最大公因数，而不是寻找最小公倍数。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "每箱8个：8同时整除16和24，且是最大的共同因数"
+        },
+        {
+          "id": "b",
+          "label": "每箱4个：虽然能整除两种数量，但不是最大值"
+        },
+        {
+          "id": "c",
+          "label": "每箱40个：把16和24相加"
+        }
+      ]
     },
     {
       "id": "ch7-boss-basic-ma5-u12-kp06-v2",
