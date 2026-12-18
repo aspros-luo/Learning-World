@@ -78,6 +78,32 @@ describe("Boss assessment selection", () => {
     expect(advanced).toMatchObject({ phase: "transfer", assessmentDifficulty: "advanced" });
   });
 
+  it("uses contextual strategy-selection tasks for advanced Chapter 7 transfer objectives", () => {
+    for (const objectiveId of ["ma5-u12-kp07", "ma5-u12-kp08", "ma5-u12-kp09"]) {
+      const advancedVariants = assessmentExercises.filter((exercise) =>
+        exercise.assessmentPoolId === "ch7-boss"
+        && exercise.objectiveId === objectiveId
+        && exercise.assessmentDifficulty === "advanced"
+        && exercise.phase === "transfer",
+      );
+      expect(advancedVariants.length).toBeGreaterThanOrEqual(2);
+      for (const exercise of advancedVariants) {
+        expect(exercise.contextText?.length).toBeGreaterThan(40);
+        expect(exercise.choices).toHaveLength(3);
+        expect(exercise.answer.kind).toBe("choice");
+        expect(exercise.prompt).not.toContain("改变了条件，请独立迁移方法");
+      }
+    }
+    const finalVariants = assessmentExercises.filter((exercise) =>
+      exercise.assessmentPoolId === "grade5-final-boss"
+      && ["ma5-u12-kp07", "ma5-u12-kp08", "ma5-u12-kp09"].includes(exercise.objectiveId)
+      && exercise.assessmentDifficulty === "advanced"
+      && exercise.phase === "transfer",
+    );
+    expect(finalVariants).toHaveLength(3);
+    expect(finalVariants.every((exercise) => exercise.choices?.length === 3)).toBe(true);
+  });
+
   it("uses the dedicated forest guardian pool for every Chapter 2 objective", () => {
     const order = ["zh5-u2-kp01", "ma5-u4-kp01", "en5-instruction-comprehension", "zh5-u2-kp02", "ma5-u4-kp02", "en5-sentence-building"];
     const config = { chapterId: "ch2", difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: order, requiredSubjects: ["chinese", "math", "english"] as const };
