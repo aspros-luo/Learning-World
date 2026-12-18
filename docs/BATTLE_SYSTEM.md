@@ -48,6 +48,7 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 - Profile-level battle actions accept the encounter owner's profile ID; delayed timers and UI callbacks pass the captured learner ID instead of resolving whichever learner is currently selected.
 - The profile store applies battle and chapter progression through one shared settlement helper, so both victory paths commit the same learner-scoped state transition.
 - Regression tests cover answer-vs-skill reward parity, duplicate reward prevention, profile switching during an encounter, and restoration of two learners' independent active encounters.
+- Accounting boundary: Boss `earnedXp`/`earnedCoins` are cumulative counters inside each learner's `BattleProgress`. The top-bar XP/coins remain in the device-level `useGame` save and are not changed by Boss rewards. Merging those balances would require moving the game wallet into learner profiles; this audit deliberately does not silently change that ownership model.
 
 ### Difficulty validity
 
