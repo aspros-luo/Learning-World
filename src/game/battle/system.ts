@@ -88,7 +88,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     tier: "chapter", difficulty: "advanced", scenarioTitle: "风暴救援行动", scenarioDescription: "暴雨守卫守住了旧桥下刚显现的第一枚信号铭片，也封住了通往山谷的出口。救援行动需要你交替完成三类任务：记录并判断现场信息，读懂商队的英文求援讯息，核算木料与补给并选择简便算法。每一步都与同一场救援有关，语文、英语和数学缺一不可。击败守卫后，村长才能安全取回铭片。",
     assessmentObjectiveOrder: ["ma5-u2-kp01", "zh5-u1-kp01", "en5-vocabulary-in-context", "ma5-u2-kp05", "zh5-u1-kp03", "en5-dialogue", "ma5-u2-kp02", "zh5-u1-kp05", "ma5-u2-kp03", "zh5-u1-kp02", "ma5-u2-kp04", "zh5-u1-kp04"],
     requiredQuestIds: ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-english-first-contact", "ch1-village-charter", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-story", "ch1-festival-plan", "ch1-chinese-reconstruction-report", "ch1-math-festival-audit"],
-    maxHealth: 180, rewardXp: 160, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
+    maxHealth: 180, rewardXp: 160, rewardCoins: 75, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 8, requiredPhase: "transfer"
   },
   {
     id: "ch2-forest-warden", chapterId: "ch2", title: "迷雾树灵", subtitle: "知识森林章节课堂 · 基础挑战",
@@ -108,7 +108,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     scenarioDescription: "远古形态不会重复基础挑战的原题。你需要在新的档案、石阵和救援情境中独立迁移已学知识，解释人物选择、推演图形运动和数量关系，比较随机事件，并准确理解英文路线指令。",
     assessmentObjectiveOrder: ["zh5-u2-kp01", "ma5-u4-kp01", "en5-instruction-comprehension", "zh5-u2-kp02", "ma5-u4-kp02", "en5-sentence-building", "zh5-u2-kp03", "ma5-u4-kp03", "zh5-u2-kp04", "ma5-u4-kp04", "zh5-u2-kp05", "ma5-u5-kp01", "zh5-u3-kp01", "ma5-u5-kp02", "zh5-u3-kp02", "ma5-u5-kp03", "zh5-u3-kp03", "ma5-u7-kp01", "zh5-u3-kp04", "ma5-u7-kp02", "ma5-u7-kp03", "ma5-u7-kp04"],
     requiredQuestIds: ["ch2-archive-search", "ch2-trail-investigation", "ch2-folk-story", "ch2-story-memory", "ch2-forest-symmetry", "ch2-signal-pattern-design", "ch2-seed-supply-model", "ch2-chance-trial", "ch2-english-visitor-message"],
-    maxHealth: 170, rewardXp: 155, rewardCoins: 65, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
+    maxHealth: 170, rewardXp: 155, rewardCoins: 65, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 11, requiredPhase: "transfer"
   },
   {
     id: "ch3-city-colossus", chapterId: "ch3", title: "齿轮巨像", subtitle: "智慧之城章节课堂 · 基础挑战",
@@ -126,7 +126,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     scenarioTitle: "中继站核心校准 · 独立迁移",
     scenarioDescription: "核心形态不会重复基础挑战的题面。你将在全新的城市设施、家庭沟通和访问计划中独立选择说明方法、推导面积、比较情感表达并读取英文信息。",
     assessmentObjectiveOrder: ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"], requiredQuestIds: ["ch3-exhibit-features", "ch3-square-survey", "ch3-city-guide", "ch3-accurate-explanations", "ch3-public-plaza-map", "ch3-family-letters", "ch3-community-forum"],
-    maxHealth: 180, rewardXp: 160, rewardCoins: 70, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 12, requiredPhase: "transfer"
+    maxHealth: 180, rewardXp: 160, rewardCoins: 70, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 7, requiredPhase: "transfer"
   },
   {
     id: "ch4-echo-keeper", chapterId: "ch4", title: "回响守护者", subtitle: "诗与文明章节课堂 · 基础挑战",
@@ -142,7 +142,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     scenarioTitle: "文明记忆独立迁移",
     scenarioDescription: "共鸣形态会给出不同于主线的新资料。你需要独立判断诗文证据、还原建筑结构、解释数学策略，并帮助访客理解遗迹指令。",
     tier: "chapter", difficulty: "advanced", requiredQuestIds: ["ch4-poem-archive", "ch4-ruins-view", "ch4-history-record", "ch4-visitor-guide", "ch4-future-vision", "ch4-seasonal-landscape", "ch4-knowledge-network", "ch4-dynamic-landscape", "ch4-tiling-garden", "ch4-reading-habits", "ch4-book-recommendation"],
-    maxHealth: 210, rewardXp: 180, rewardCoins: 80, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 18, requiredPhase: "transfer"
+    maxHealth: 210, rewardXp: 180, rewardCoins: 80, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 11, requiredPhase: "transfer"
   },
   {
     "id": "ch5-signal-sentinel",
@@ -219,7 +219,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
       "math",
       "english"
     ],
-    "minimumUniqueObjectives": 6,
+    "minimumUniqueObjectives": 5,
     "assessmentChapterIds": [
       "ch5"
     ]
@@ -437,7 +437,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
     scenarioTitle: "星辰网络独立迁移校验",
     scenarioDescription: "终极形态将全年知识放进陌生情境，要求独立迁移而非重复背题。你需要覆盖足够多的不同知识目标，并综合运用语文、数学和英语完成最后校准。",
     tier: "final", difficulty: "advanced", requiredQuestIds: ["ch1-math-number-tools","ch1-chinese-observation","ch1-english-first-contact","ch1-village-charter","ch1-english-caravan-reply","ch1-market-reconstruction","ch1-festival-story","ch1-festival-plan","ch1-chinese-reconstruction-report","ch1-math-festival-audit","ch2-archive-search","ch2-trail-investigation","ch2-folk-story","ch2-story-memory","ch2-forest-symmetry","ch2-signal-pattern-design","ch2-seed-supply-model","ch2-chance-trial","ch2-english-visitor-message","ch3-exhibit-features","ch3-accurate-explanations","ch3-family-letters","ch3-square-survey","ch3-public-plaza-map","ch3-community-forum","ch3-city-guide","ch4-poem-archive","ch4-history-record","ch4-future-vision","ch4-seasonal-landscape","ch4-dynamic-landscape","ch4-reading-habits","ch4-book-recommendation","ch4-ruins-view","ch4-knowledge-network","ch4-tiling-garden","ch4-visitor-guide","ch5-expedition-report","ch5-decimal-division","ch5-quotient-patterns","ch5-calculator-discovery","ch5-expedition-presentation","ch6-childhood-memories","ch6-classic-archive","ch6-stone-observatory","ch6-number-gate","ch7-character-laboratory","ch7-volume-workshop","ch7-fraction-ledger","ch8-frontier-letters","ch8-portrait-gallery","ch8-strategy-crossing","ch8-heritage-expedition","ch8-language-theatre","ch8-rotation-engine","ch8-fraction-energy","ch8-signal-statistics","ch8-faulty-crystal"],
-    maxHealth: 360, rewardXp: 400, rewardCoins: 220, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 120,
+    maxHealth: 360, rewardXp: 400, rewardCoins: 220, requiredSubjects: ["chinese", "math", "english"], minimumUniqueObjectives: 75,
     requiredPhase: "transfer",
     assessmentChapterIds: ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"],
   },
@@ -551,8 +551,9 @@ export function getBossQuestionTimeLimit(
   difficulty: AssessmentDifficulty,
   answerKind: "choice" | "number" | "text",
 ): number {
-  const base = answerKind === "text" ? 90 : answerKind === "number" ? 30 : 20;
-  return difficulty === "advanced" ? Math.max(15, base - 5) : base;
+  // Keep time pressure identical so the advanced tier measures transfer, not speed.
+  void difficulty;
+  return answerKind === "text" ? 90 : answerKind === "number" ? 30 : 20;
 }
 
 /** Wrong answers and timeouts trigger a Boss counterattack; a knowledge shield absorbs one hit. */
