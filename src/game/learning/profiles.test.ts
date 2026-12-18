@@ -520,6 +520,9 @@ describe("learner profile progress", () => {
     };
     const before = useProfiles.getState().profiles[0]!.record;
 
+    useProfiles.getState().abandonBoss();
+    expect(useProfiles.getState().submitBossAssessment(exercise, "12")).toBe(false);
+    useProfiles.getState().startBoss("ch1-bridge-guardian");
     expect(useProfiles.getState().submitBossAssessment(exercise, "12")).toBe(true);
     expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
     expect(useProfiles.getState().profiles[0]!.battleProgress.completedObjectiveIds).toEqual([]);
@@ -532,6 +535,27 @@ describe("learner profile progress", () => {
     const ordinaryLessonExercise = { ...exercise };
     delete ordinaryLessonExercise.assessmentDifficulty;
     expect(useProfiles.getState().submitBossAssessment(ordinaryLessonExercise, "12")).toBe(false);
+
+    const openResponse: Exercise = {
+      id: "ch1-boss-basic-zh5-u1-kp01",
+      objectiveId: "zh5-u1-kp01",
+      subject: "chinese",
+      phase: "apply",
+      context: "boss-observation-report",
+      prompt: "说明你如何根据观察记录判断现场情况。",
+      responseRubric: {
+        intro: "检查观点、具体依据和表达条理。",
+        minimumCharacters: 40,
+        criteria: [{ id: "evidence", label: "提供具体观察依据" }],
+        exemplar: "先记录现场变化，再说明判断依据。",
+      },
+      answer: { kind: "text", accepted: [] },
+      hint: "结合具体观察。",
+      explanation: "开放表达由学习者对照标准自检。",
+      assessmentDifficulty: "basic",
+    };
+    const response = "我认为应该先检查桥墩的裂缝位置，再记录水位变化。因为这些细节能帮助维修人员判断危险程度，并制定安全的维修顺序，也要把观察结果告诉维修人员。";
+    expect(useProfiles.getState().submitBossAssessment(openResponse, response)).toBe(true);
     expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
   });
 
