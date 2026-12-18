@@ -94,6 +94,7 @@ function normalizeBattleProgress(value: unknown, campaignProgress: CampaignProgr
   const rawHealth = saved.bossHealth;
   const encounterIsRestorable = !!activeBoss
     && activeBoss.chapterId === campaignProgress.activeChapterId
+    && !campaignProgress.activeQuestId
     && !defeatedBossIds.includes(activeBoss.id)
     && activeBoss.requiredQuestIds.every((questId) => campaignProgress.completedQuestIds.includes(questId))
     && typeof rawHealth === "number" && Number.isFinite(rawHealth) && rawHealth > 0;
@@ -402,6 +403,11 @@ export const useProfiles = create<ProfileState>()(
       name: "learning-world-profiles-v1",
       version: 8,
       migrate: (persistedState, _version) => migrateProfileState(persistedState),
+      // Validate same-version saves too; migrations alone run only when the version changes.
+      merge: (persistedState, currentState) => ({
+        ...currentState,
+        ...migrateProfileState(persistedState),
+      }),
       partialize: (state) => ({
         profiles: state.profiles,
         activeProfileId: state.activeProfileId,
