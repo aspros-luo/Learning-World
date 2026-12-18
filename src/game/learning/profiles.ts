@@ -40,6 +40,7 @@ interface ProfileState {
   activateCampaignChapter: (chapterId: string) => void;
   selectProfile: (id: string) => void;
   submit: (exercise: Exercise, answer: string, questId?: string) => boolean;
+  submitBossAssessment: (exercise: Exercise, answer: string) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
   completeFinalTrial: () => void;
@@ -264,14 +265,38 @@ export const useProfiles = create<ProfileState>()(
         }));
         return attempt.correct;
       },
+      /**
+       * Boss assessments are summative evidence for the encounter only.
+       * They must not mutate ordinary learning phases, mastery, or review schedules.
+       */
+      submitBossAssessment: (exercise, answer) => {
+        const profile = get().profiles.find((item) => item.id === get().activeProfileId);
+        const boss = getBoss(profile?.battleProgress.activeBossId);
+        if (!profile || !boss || !answer.trim()) return false;
+        if (exercise.phase !== boss.requiredPhase || !boss.requiredSubjects.includes(exercise.subject)) return false;
+        const objectiveIds = getBossObjectiveIds(boss.id);
+        if (!objectiveIds.includes(exercise.objectiveId)) return false;
+        const objectiveOwner = (boss.assessmentChapterIds ?? [boss.chapterId])
+          .flatMap(getCampaignQuestsForChapter)
+          .find((quest) =>
+            (quest.sourceKnowledgePointIds ?? []).includes(exercise.objectiveId)
+            || (quest.sourceLanguageObjectiveIds ?? []).includes(exercise.objectiveId),
+          );
+        if (!objectiveOwner || objectiveOwner.subject !== exercise.subject) return false;
+        if (exercise.assessmentDifficulty && exercise.assessmentDifficulty !== boss.difficulty) return false;
+        if (boss.assessmentPoolId && exercise.assessmentDifficulty
+          && !exercise.id.startsWith(`${boss.assessmentPoolId}-`)) return false;
+        if (exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
+        return createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined).correct;
+      },
       activateCampaignChapter: (chapterId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId && !profile.battleProgress.activeBossId
           ? { ...profile, campaignProgress: activateChapter(profile.campaignProgress, chapterId) }
           : profile),
       })),
       startCampaignQuest: (questId) => set((state) => ({
         profiles: state.profiles.map((profile) => {
-          if (profile.id !== state.activeProfileId || !isQuestAvailable(profile.campaignProgress, questId)) return profile;
+          if (profile.id !== state.activeProfileId || profile.battleProgress.activeBossId || !isQuestAvailable(profile.campaignProgress, questId)) return profile;
           const quest = getCampaignQuest(questId);
           if (!quest) return profile;
           const started = startQuest(profile.campaignProgress, questId);
@@ -291,6 +316,7 @@ export const useProfiles = create<ProfileState>()(
       }),
       completeFinalTrial: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          && profile.battleProgress.defeatedBossIds.some((bossId) => getBoss(bossId)?.tier === "final")
           ? { ...profile, campaignProgress: markFinalTrialComplete(profile.campaignProgress) }
           : profile),
       })),
@@ -344,7 +370,10 @@ export const useProfiles = create<ProfileState>()(
       })),
       startBoss: (bossId) => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-          ? profile.campaignProgress.activeQuestId || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
+          ? profile.campaignProgress.activeQuestId
+            || profile.campaignProgress.bossClearedChapterIds.includes(profile.campaignProgress.activeChapterId)
+            || profile.battleProgress.activeBossId
+            || getBoss(bossId)?.chapterId !== profile.campaignProgress.activeChapterId
             ? profile
             : { ...profile, battleProgress: beginBoss(profile.battleProgress, bossId, profile.campaignProgress.completedQuestIds) }
           : profile),
