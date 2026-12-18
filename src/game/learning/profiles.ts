@@ -93,6 +93,8 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const saved = value && typeof value === "object" ? value as Partial<BattleProgress> : {};
   const defeatedBossIds = [...new Set((Array.isArray(saved.defeatedBossIds) ? saved.defeatedBossIds : [])
     .filter((id): id is string => typeof id === "string" && !!getBoss(id)))];
+  const claimedRewardBossIds = [...new Set((Array.isArray(saved.claimedRewardBossIds) ? saved.claimedRewardBossIds : [])
+    .filter((id): id is string => typeof id === "string" && defeatedBossIds.includes(id)))];
   const requestedBoss = typeof saved.activeBossId === "string" ? getBoss(saved.activeBossId) : undefined;
   const activeBoss = requestedBoss && !defeatedBossIds.includes(requestedBoss.id) ? requestedBoss : undefined;
   const finiteInt = (input: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
@@ -122,6 +124,7 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
     energy: finiteInt(saved.energy, 0, 100),
     shieldCharges: finiteInt(saved.shieldCharges, 0, 3),
     defeatedBossIds,
+    claimedRewardBossIds,
     completedObjectiveIds,
     coveredSubjects,
     totalCorrectHits: finiteInt(saved.totalCorrectHits, 0),
