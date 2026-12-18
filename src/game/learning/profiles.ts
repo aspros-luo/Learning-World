@@ -231,11 +231,13 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         ...emptyLearningRecord,
         ...record,
         attempts: Array.isArray(record.attempts) ? record.attempts : [],
-        objectives: Object.fromEntries(Object.entries(savedObjectives).map(([objectiveId, progress]) => [objectiveId, {
-          ...progress,
-          verifiedPhases: progress.verifiedPhases ?? progress.successfulPhases ?? [],
-          selfAssessmentAttempts: progress.selfAssessmentAttempts ?? 0,
-        }])),
+        objectives: Object.fromEntries(Object.entries(savedObjectives)
+          .filter(([, progress]) => !!progress && typeof progress === "object")
+          .map(([objectiveId, progress]) => [objectiveId, {
+            ...progress,
+            verifiedPhases: Array.isArray(progress.verifiedPhases) ? progress.verifiedPhases : Array.isArray(progress.successfulPhases) ? progress.successfulPhases : [],
+            selfAssessmentAttempts: safeCounter(progress.selfAssessmentAttempts),
+          }])),
       };
       return {
         ...profile,
