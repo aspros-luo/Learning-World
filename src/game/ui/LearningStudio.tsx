@@ -566,6 +566,7 @@ export function LearningStudio() {
       : submit(exercise, answer, activeQuest?.id);
     setFeedback(correct ? "correct" : "wrong");
     if (correct) playGameSfx("correct");
+    else if (!activeBossId) playGameSfx("wrong");
     if (correct && activeId) clearDraft(activeId, exercise.id);
     setBattleFeedback(null);
     if (activeBossId) {
