@@ -3,7 +3,7 @@ import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import starterPack from "./grade-5-starter.json";
 import curriculum from "../content/curriculum/grade-5.json";
-import type { AssessmentDifficulty, Exercise, LearningPhase } from "./types";
+import type { Exercise } from "./types";
 import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
 import { resolveBossAssessmentPool } from "./boss-assessment";
 import { getMinimumResponseCharacters } from "./response-validation";
