@@ -15,6 +15,17 @@ const chapter3 = campaign.chapters.find((chapter) => chapter.id === "ch3")!;
 const chapter2ObjectiveIds = [...new Set(chapter2.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 const chapter3ObjectiveIds = [...new Set(chapter3.quests.flatMap((quest) => quest.activityObjectiveIds ?? []))];
 
+function expectTwoRetryVariants(items: Exercise[], objectiveIds: string[]) {
+  expect(items).toHaveLength(objectiveIds.length * 2);
+  for (const objectiveId of objectiveIds) {
+    const variants = items.filter((exercise) => exercise.objectiveId === objectiveId);
+    expect(variants).toHaveLength(2);
+    expect(new Set(variants.map((exercise) => exercise.context)).size).toBe(2);
+    expect(new Set(variants.map((exercise) => exercise.contextText)).size).toBe(2);
+    expect(new Set(variants.map((exercise) => exercise.prompt)).size).toBe(2);
+  }
+}
+
 describe("Grade 5 curriculum integration", () => {
   it("keeps all 150 curriculum objectives connected to campaign, exercises and handbook cards", () => {
     const curriculumIds = curriculum.subjects.flatMap((subject) => [
@@ -89,10 +100,10 @@ describe("Grade 5 curriculum integration", () => {
       expect(new Set(objectiveIds)).toEqual(new Set(chapter3ObjectiveIds));
       expect(boss.assessmentObjectiveOrder).toHaveLength(14);
       expect(new Set(boss.assessmentObjectiveOrder ?? [])).toEqual(new Set(chapter3ObjectiveIds));
-      const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
-      expect(pool.usesDedicatedPool).toBe(true);
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, assessments);
+      expect(pool.exercises.every((exercise) => exercise.id.startsWith("ch3-boss-"))).toBe(true);
       const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
-      expect(selected).toHaveLength(14);
+      expectTwoRetryVariants(selected, chapter3ObjectiveIds);
       expect(new Set(selected.map((exercise) => exercise.objectiveId))).toEqual(new Set(chapter3ObjectiveIds));
     }
   });
@@ -106,10 +117,10 @@ describe("Grade 5 curriculum integration", () => {
       expect(new Set(objectiveIds)).toEqual(new Set(chapter2ObjectiveIds));
       expect(boss.assessmentObjectiveOrder).toHaveLength(22);
       expect(new Set(boss.assessmentObjectiveOrder ?? [])).toEqual(new Set(chapter2ObjectiveIds));
-      const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
-      expect(pool.usesDedicatedPool).toBe(true);
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, assessments);
+      expect(pool.exercises.every((exercise) => exercise.id.startsWith("ch2-boss-"))).toBe(true);
       const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
-      expect(selected).toHaveLength(22);
+      expectTwoRetryVariants(selected, chapter2ObjectiveIds);
       for (const exercise of selected) {
         const choiceIds = new Set((exercise.choices ?? []).map((choice) => choice.id));
         expect(exercise.answer.kind).toBe("choice");
@@ -129,16 +140,10 @@ describe("Heritage and final Boss assessment integration", () => {
     expect(objectiveIds).toHaveLength(22);
     for (const bossId of ["ch4-echo-keeper", "ch4-echo-keeper-advanced"]) {
       const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
-      const pool = resolveBossAssessmentPool(boss, getBossObjectiveIds(bossId), exercises, assessments);
-      expect(pool.usesDedicatedPool).toBe(true);
+      const pool = resolveBossAssessmentPool(boss, getBossObjectiveIds(bossId), assessments);
       expect(pool.exercises.every((exercise) => exercise.id.startsWith("ch4-boss-"))).toBe(true);
-      for (const objectiveId of objectiveIds) {
-        expect(pool.exercises.some((exercise) =>
-          exercise.objectiveId === objectiveId
-          && exercise.assessmentDifficulty === boss.difficulty
-          && exercise.phase === boss.requiredPhase,
-        )).toBe(true);
-      }
+      const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
+      expectTwoRetryVariants(selected, objectiveIds);
     }
   });
 
@@ -147,10 +152,12 @@ describe("Heritage and final Boss assessment integration", () => {
       const boss = BOSS_CATALOG.find((item) => item.id === bossId)!;
       const objectiveIds = getBossObjectiveIds(bossId);
       expect(objectiveIds).toHaveLength(150);
-      const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises, assessments);
-      expect(pool.usesDedicatedPool).toBe(true);
+      const pool = resolveBossAssessmentPool(boss, objectiveIds, assessments);
+      expect(pool.exercises).toHaveLength(600);
       expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
       expect(new Set(pool.exercises.map((exercise) => exercise.objectiveId))).toEqual(new Set(objectiveIds));
+      const selected = pool.exercises.filter((exercise) => exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase);
+      expectTwoRetryVariants(selected, objectiveIds);
     }
   });
 });
