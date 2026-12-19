@@ -1,7 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
-import { PoetAcademy } from "./PoetAcademy";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
@@ -11,6 +10,7 @@ import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSk
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
 
 const LearningStudio = lazy(() => import("./LearningStudio").then((module) => ({ default: module.LearningStudio })));
+const PoetAcademy = lazy(() => import("./PoetAcademy").then((module) => ({ default: module.PoetAcademy })));
 
 class LearningStudioLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
@@ -56,6 +56,9 @@ export function Hud() {
   useEffect(() => {
     setAudioScene(activeBossId ? "boss" : "world");
   }, [activeBossId]);
+  useEffect(() => {
+    if (activeChapterId !== "ch4") useGame.getState().setPoetAcademyOpen(false);
+  }, [activeChapterId]);
   const [touch, setTouch] = useState(false);
   useEffect(() => {
     setTouch(window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
@@ -67,7 +70,7 @@ export function Hud() {
   return (
     <>
       <TopBar />
-      <PoetAcademy />
+      {activeChapterId === "ch4" && <Suspense fallback={null}><PoetAcademy /></Suspense>}
       <button className="poet-entry learning-entry" onClick={() => setLearningOpen(true)}>📚 学习手册</button>
       {learningStudioLoaded && (
         <LearningStudioLoadBoundary>
