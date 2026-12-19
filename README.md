@@ -36,6 +36,7 @@
 ## 核心机制
 
 - Local-first：家庭模式无需账号、后端或数据库。
+- 背景音乐与答题、战斗音效由 Web Audio API 本地合成；音乐/音效可独立开关和调节音量，不下载外部音频文件。
 - 多学习者本地档案；学习证据、剧情进度与 Boss 状态按学习者隔离。
 - 游戏世界、学习引擎、课程内容和 Campaign Runtime 分层。
 - 学习闭环：理解 → 情境应用 → 独立迁移 → 延迟复习。
@@ -51,7 +52,7 @@
 ```bash
 git clone https://github.com/aspros-luo/Learning-World.git
 cd Learning-World
-git switch feature/learning-world-foundation
+git switch fix/learning-world-acceptance
 npm ci
 npm run dev
 ```
