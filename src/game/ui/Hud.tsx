@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
@@ -23,6 +23,29 @@ const BOSS_ARENA_GUIDANCE: Record<string, string> = {
   ch7: "先走到地下工坊核心场地，再开始挑战。",
   ch8: "先走到星辰中枢场地，再开始挑战。",
 };
+
+class LearningStudioLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  override render() {
+    if (this.state.failed) {
+      return (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-background/90 p-4" role="alert">
+          <div className="panel max-w-sm text-center">
+            <p className="font-bold">学习内容暂时无法加载</p>
+            <p className="mt-2 text-sm text-muted-foreground">你的学习进度仍保存在本地。请刷新页面后重试。</p>
+            <button className="btn-primary mt-4" onClick={() => window.location.reload()}>刷新页面</button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿站联络员", carpenter: "木匠", scribe: "村庄记录员", merchant: "集市商贩", "forest-archivist": "森林档案员", "forest-naturalist": "自然观察员", "forest-scout": "森林向导", "forest-pattern-stone": "森林规律之石", "city-scribe": "城市记录官", "city-engineer": "城市工程师", "city-ambassador": "国际交流使者", "city-blueprint-board": "城市规划图", "heritage-poet": "诗文讲习师", "heritage-surveyor": "遗迹测绘员", "heritage-guide": "文明遗迹向导", "heritage-inscription": "文明遗迹碑文", "bridge-workbench": "修桥工坊", "records-station": "档案台", "caravan-post": "商队信箱", "market-stall": "集市摊位", "festival-board": "庆典公告板", "trial-archivist": "星辰档案员", "trial-engineer": "资源调度工程师", "trial-envoy": "远征交流使者", "star-guardian": "星辰守护者" } as const;
 
@@ -49,9 +72,11 @@ export function Hud() {
       <PoetAcademy />
       <button className="poet-entry learning-entry" onClick={() => setLearningOpen(true)}>📚 学习手册</button>
       {learningStudioLoaded && (
-        <Suspense fallback={<div className="fixed inset-0 z-50 grid place-items-center bg-background/80" role="status"><div className="panel">正在加载学习内容……</div></div>}>
-          <LearningStudio />
-        </Suspense>
+        <LearningStudioLoadBoundary>
+          <Suspense fallback={<div className="fixed inset-0 z-50 grid place-items-center bg-background/80" role="status"><div className="panel">正在加载学习内容……</div></div>}>
+            <LearningStudio />
+          </Suspense>
+        </LearningStudioLoadBoundary>
       )}
       <QuestTracker />
       <BattlePanel />
