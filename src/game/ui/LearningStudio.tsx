@@ -6,7 +6,7 @@ import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, KnowledgeCard, LearningPhase, Subject } from "../learning/types";
 import { canAttemptExercise, emptyLearningRecord, getExercisesForQuest, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
-import { getMinimumResponseCharacters, hasSubstantiveResponse } from "../learning/response-validation";
+import { getMinimumResponseCharacters, hasSubstantiveResponse, hasValidSelfReview } from "../learning/response-validation";
 import { getLearningDraftKey, useLearningDrafts } from "../learning/drafts";
 import { calculateCityArea } from "../learning/city-geometry";
 import { getSolidViewHeights, getSolidViewOccupancy, getSolidViewStacks } from "../learning/solid-view";
@@ -293,6 +293,8 @@ export function LearningStudio() {
   const [selected, setSelected] = useState(exercises[0]?.id ?? "");
   const [answer, setAnswer] = useState("");
   const [rubricChecks, setRubricChecks] = useState<string[]>([]);
+  const [rubricEvidence, setRubricEvidence] = useState<Record<string, string>>({});
+  const [selfReviewError, setSelfReviewError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [battleFeedback, setBattleFeedback] = useState<string | null>(null);
   const [showHint, setShowHint] = useState(false);
@@ -516,6 +518,8 @@ export function LearningStudio() {
     const draft = exercise ? useLearningDrafts.getState().drafts[getLearningDraftKey(activeId, exercise.id)] : undefined;
     setAnswer(draft?.answer ?? "");
     setRubricChecks(draft?.rubricChecks ?? []);
+    setRubricEvidence(draft?.rubricEvidence ?? {});
+    setSelfReviewError(null);
     setFeedback(null);
     setShowHint(false);
     setKnowledgeCardOpen(isMainlineFirstTeaching);
@@ -536,6 +540,8 @@ export function LearningStudio() {
   const resetAnswer = () => {
     setAnswer("");
     setRubricChecks([]);
+    setRubricEvidence({});
+    setSelfReviewError(null);
     setFeedback(null);
     setBattleFeedback(null);
     setShowHint(false);
@@ -565,9 +571,15 @@ export function LearningStudio() {
   const handleSubmit = () => {
     if (!exercise || !answer.trim()) return;
     const isOpenResponse = !!exercise.responseRubric;
+    const selfReview = { checkedCriterionIds: rubricChecks, evidenceByCriterion: rubricEvidence };
+    if (isOpenResponse && !hasValidSelfReview(exercise, answer, selfReview)) {
+      setSelfReviewError("至少选择两项表达标准，并分别从回答中摘录两段不同的原文（每段不少于4个字符）。");
+      return;
+    }
+    setSelfReviewError(null);
     const correct = activeBossId
-      ? submitBossAssessment(exercise, answer)
-      : submit(exercise, answer, activeQuest?.id);
+      ? submitBossAssessment(exercise, answer, selfReview)
+      : submit(exercise, answer, activeQuest?.id, selfReview);
     setFeedback(correct ? "correct" : "wrong");
     if (correct) playGameSfx("correct");
     else if (!activeBossId) playGameSfx("wrong");
@@ -614,9 +626,18 @@ export function LearningStudio() {
     }
   };
 
-  const persistDraft = (nextAnswer: string, nextChecks = rubricChecks) => {
+  const persistDraft = (
+    nextAnswer: string,
+    nextChecks = rubricChecks,
+    nextEvidence = rubricEvidence,
+  ) => {
     if (!activeId || !exercise?.responseRubric) return;
-    saveDraft(activeId, exercise.id, { answer: nextAnswer, rubricChecks: nextChecks, updatedAt: Date.now() });
+    saveDraft(activeId, exercise.id, {
+      answer: nextAnswer,
+      rubricChecks: nextChecks,
+      rubricEvidence: nextEvidence,
+      updatedAt: Date.now(),
+    });
   };
 
   const close = () => {
@@ -871,7 +892,8 @@ export function LearningStudio() {
                       <label className="block text-sm font-semibold" htmlFor="learning-response">写下你的回答（至少 {getMinimumResponseCharacters(exercise)} 个字符）</label>
                       <textarea id="learning-response" className="learning-answer min-h-32 w-full resize-y" rows={4} value={answer} onChange={(event) => {
                         setAnswer(event.target.value);
-                        persistDraft(event.target.value);
+                        persistDraft(event.target.value, rubricChecks, rubricEvidence);
+                        setSelfReviewError(null);
                         setFeedback(null);
                         setBattleFeedback(null);
                       }} placeholder="根据题目要求完成表达；写清主要内容、依据或过程……" />
@@ -879,8 +901,8 @@ export function LearningStudio() {
                         <p className="mt-2 text-xs text-amber-700">请用自己的话补充不同的词句和具体内容，不要重复字符凑字数。</p>
                       )}
                       <div className="rounded-xl border border-border p-3">
-                        <p className="text-sm font-bold">🧭 对照表达清单自我检查（可选，不替代实际表达）</p>
-                        <p className="mt-1 text-xs text-muted-foreground">{exercise.responseRubric.intro}</p>
+                        <p className="text-sm font-bold">🧭 对照表达标准自我检查（至少选择两项并提供原文依据）</p>
+                        <p className="mt-1 text-xs text-muted-foreground">{exercise.responseRubric.intro} 系统只核对引用是否来自你的回答，不进行语义自动评分。</p>
                         <div className="mt-2 space-y-2">
                           {exercise.responseRubric.criteria.map((criterion) => (
                             <label key={criterion.id} className="flex items-start gap-2 text-sm">
@@ -889,13 +911,29 @@ export function LearningStudio() {
                                   ? [...rubricChecks, criterion.id]
                                   : rubricChecks.filter((id) => id !== criterion.id);
                                 setRubricChecks(next);
-                                persistDraft(answer, next);
+                                persistDraft(answer, next, rubricEvidence);
+                                setSelfReviewError(null);
                                 setFeedback(null);
                               }} />
-                              <span>{criterion.label}</span>
+                              <span className="font-medium">{criterion.label}</span>
+                              {rubricChecks.includes(criterion.id) && (
+                                <input
+                                  className="mt-1 w-full rounded-lg border border-border bg-background p-2 text-sm"
+                                  aria-label={`为标准“${criterion.label}”摘录原文依据`}
+                                  value={rubricEvidence[criterion.id] ?? ""}
+                                  onChange={(event) => {
+                                    const next = { ...rubricEvidence, [criterion.id]: event.target.value };
+                                    setRubricEvidence(next);
+                                    persistDraft(answer, rubricChecks, next);
+                                    setSelfReviewError(null);
+                                  }}
+                                  placeholder="从你的回答中摘录至少4个连续字符"
+                                />
+                              )}
                             </label>
                           ))}
                         </div>
+                        {selfReviewError && <p className="text-sm text-amber-700" role="alert">{selfReviewError}</p>}
                       </div>
                       {feedback === "correct" && (
                         <div className="rounded-xl bg-muted p-3 text-sm">
