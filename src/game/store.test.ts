@@ -203,6 +203,29 @@ describe("village campaign flow", () => {
     expect(useGame.getState().learningOpen).toBe(true);
   });
 
+  it("blocks alternate Boss starts after the current chapter is already cleared", () => {
+    const previousQuestIds = ["ch1", "ch2"].flatMap((chapterId) =>
+      getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+    );
+    const cityQuestIds = getCampaignQuestsForChapter("ch3").map((quest) => quest.id);
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        campaignProgress: {
+          ...profile.campaignProgress,
+          activeChapterId: "ch3",
+          completedQuestIds: [...previousQuestIds, ...cityQuestIds],
+          bossClearedChapterIds: ["ch1", "ch2", "ch3"],
+        },
+        battleProgress: { ...profile.battleProgress, defeatedBossIds: ["ch3-city-colossus"] },
+      })),
+    }));
+    useGame.setState({ pos: { x: CITY_COLOSSUS_ARENA.x, z: CITY_COLOSSUS_ARENA.z, rot: 0 }, learningOpen: false });
+    useGame.getState().startCampaignBoss("ch3-city-colossus-advanced");
+    expect(useProfiles.getState().profiles[0]?.battleProgress.activeBossId).toBeNull();
+    expect(useGame.getState().learningOpen).toBe(false);
+  });
+
   it("collects later chapter clues without a lighthouse briefing prerequisite", () => {
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => ({
