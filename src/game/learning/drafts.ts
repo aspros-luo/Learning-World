@@ -4,6 +4,7 @@ import { persist } from "zustand/middleware";
 export interface LearningDraft {
   answer: string;
   rubricChecks: string[];
+  rubricEvidence: Record<string, string>;
   updatedAt: number;
 }
 
@@ -23,6 +24,9 @@ export function normalizeLearningDrafts(value: unknown): Record<string, Learning
     return [[key, {
       answer: draft.answer,
       rubricChecks: [...new Set(draft.rubricChecks)],
+      rubricEvidence: draft.rubricEvidence && typeof draft.rubricEvidence === "object" && !Array.isArray(draft.rubricEvidence)
+        ? Object.fromEntries(Object.entries(draft.rubricEvidence).filter((entry): entry is [string, string] => typeof entry[1] === "string"))
+        : {},
       updatedAt: Number.isFinite(draft.updatedAt) ? draft.updatedAt! : 0,
     }]];
   }));
