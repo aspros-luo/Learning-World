@@ -167,6 +167,21 @@ const PHASE_PREREQUISITES: Record<LearningPhase, LearningPhase[]> = {
   review: ["understand", "apply", "transfer"],
 };
 
+export function getExercisesForQuest(
+  exercises: Exercise[],
+  questId: string,
+  objectiveId: string,
+  phase: LearningPhase,
+): Exercise[] {
+  const matching = exercises.filter((exercise) =>
+    exercise.objectiveId === objectiveId && exercise.phase === phase,
+  );
+  const questSpecific = matching.filter((exercise) => exercise.campaignQuestId === questId);
+  return questSpecific.length > 0
+    ? questSpecific
+    : matching.filter((exercise) => exercise.campaignQuestId === undefined);
+}
+
 /** A learner can revisit completed phases, but cannot skip the learning sequence. */
 export function canAttemptExercise(
   exercise: Exercise,
@@ -190,7 +205,7 @@ export function nextExercise(
   record: LearningRecord,
   subject?: Subject,
 ): Exercise | undefined {
-  const candidates = exercises.filter((exercise) => !subject || exercise.subject === subject);
+  const candidates = exercises.filter((exercise) => !exercise.campaignQuestId && (!subject || exercise.subject === subject));
 
   const unfinishedPhase = candidates.find((exercise) => {
     if (exercise.phase === "review") return false;
