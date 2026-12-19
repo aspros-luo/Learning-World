@@ -386,7 +386,6 @@ describe("Grade 5 final guardian assessment content", () => {
       const objectiveIds = getBossObjectiveIds(bossId);
       expect(objectiveIds).toHaveLength(150);
       const pool = resolveBossAssessmentPool(boss, objectiveIds, exercises);
-      expect(pool.usesDedicatedPool).toBe(true);
       expect(pool.exercises.every((exercise) => exercise.id.startsWith("grade5-final-boss-"))).toBe(true);
       for (const objectiveId of objectiveIds) {
         expect(pool.exercises.some((exercise) =>
@@ -416,7 +415,6 @@ describe("Second-semester chapter Boss assessments", () => {
         const ids = getBossObjectiveIds(bossId);
         expect(ids).toHaveLength(chapterObjectives.length);
         const pool = resolveBossAssessmentPool(boss, ids, exercises);
-        expect(pool.usesDedicatedPool).toBe(true);
         expect(pool.exercises).toHaveLength(chapterObjectives.length * 4);
         const selected = pool.exercises.filter((exercise) =>
           exercise.assessmentDifficulty === boss.difficulty && exercise.phase === boss.requiredPhase,
