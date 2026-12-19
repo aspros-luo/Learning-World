@@ -9,7 +9,6 @@ export interface BossAssessmentConfig {
 
 export interface BossAssessmentPool {
   exercises: Exercise[];
-  usesDedicatedPool: boolean;
   missingObjectiveIds: string[];
 }
 
@@ -20,7 +19,6 @@ export interface BossAssessmentPool {
 export function resolveBossAssessmentPool(
   boss: BossAssessmentConfig,
   objectiveIds: string[],
-  _courseExercises: Exercise[],
   assessmentExercises: Exercise[],
 ): BossAssessmentPool {
   const dedicatedCandidates = boss.assessmentPoolId
@@ -36,7 +34,6 @@ export function resolveBossAssessmentPool(
   const complete = objectiveIds.length > 0 && missingObjectiveIds.length === 0;
   return {
     exercises: complete ? dedicatedCandidates : [],
-    usesDedicatedPool: true,
     missingObjectiveIds,
   };
 }
@@ -45,11 +42,10 @@ export function getNextBossAssessmentExercise(
   boss: BossAssessmentConfig,
   objectiveIds: string[],
   completedObjectiveIds: string[],
-  courseExercises: Exercise[],
   assessmentExercises: Exercise[],
   variantIndex = 0,
 ): Exercise | undefined {
-  const pool = resolveBossAssessmentPool(boss, objectiveIds, courseExercises, assessmentExercises);
+  const pool = resolveBossAssessmentPool(boss, objectiveIds, assessmentExercises);
   if (pool.missingObjectiveIds.length > 0) return undefined;
   const orderedObjectiveIds = (boss.assessmentObjectiveOrder ?? objectiveIds)
     .filter((objectiveId) => objectiveIds.includes(objectiveId));
