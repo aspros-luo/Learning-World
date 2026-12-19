@@ -455,7 +455,7 @@ export function LearningStudio() {
   const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
     learningObjectiveIds.includes(exercise.objectiveId) &&
-    (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
+    (!activeBoss || (exercise.assessmentDifficulty === activeBoss.difficulty && exercise.objectiveId === activeBossNextObjectiveId)) &&
     (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase),
   );
   const handbookCards = useMemo(() => knowledgeCards.filter((card) =>
