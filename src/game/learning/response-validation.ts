@@ -34,3 +34,29 @@ export function hasSubstantiveResponse(exercise: Exercise, answer: string): bool
   const longestRun = /(.)\1{5,}/u.test(value);
   return !longestRun;
 }
+
+export interface ResponseSelfReview {
+  checkedCriterionIds: string[];
+  evidenceByCriterion: Record<string, string>;
+}
+
+/**
+ * A reflection checkbox is not enough: the learner must quote two distinct
+ * snippets that actually occur in their answer. This remains structural
+ * validation, not semantic grading.
+ */
+export function hasValidSelfReview(
+  exercise: Exercise,
+  answer: string,
+  selfReview?: ResponseSelfReview,
+): boolean {
+  if (!exercise.responseRubric) return true;
+  if (!selfReview || !Array.isArray(selfReview.checkedCriterionIds)) return false;
+  const allowed = new Set(exercise.responseRubric.criteria.map((criterion) => criterion.id));
+  const checked = [...new Set(selfReview.checkedCriterionIds.filter((id) => allowed.has(id)))];
+  if (checked.length < 2) return false;
+  const evidence = checked
+    .map((id) => selfReview.evidenceByCriterion?.[id]?.trim() ?? "")
+    .filter((quote) => [...quote].length >= 4 && answer.includes(quote));
+  return new Set(evidence).size >= 2;
+}
