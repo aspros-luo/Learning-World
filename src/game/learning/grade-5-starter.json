@@ -18577,7 +18577,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "a"
         ]
       },
       "hint": "A helpful reply answers the visitor’s request and gives a clear direction.",
@@ -18925,7 +18925,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "b"
+          "c"
         ]
       },
       "hint": "把12.6乘8，再和105比较。",
@@ -18989,7 +18989,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "用每米重量乘以绳子的总长度。",
@@ -19021,7 +19021,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "c"
         ]
       },
       "hint": "Follow the directions in the order they are given.",
