@@ -12,7 +12,7 @@ import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigati
 const LearningStudio = lazy(() => import("./LearningStudio").then((module) => ({ default: module.LearningStudio })));
 const PoetAcademy = lazy(() => import("./PoetAcademy").then((module) => ({ default: module.PoetAcademy })));
 
-class LearningStudioLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+class OptionalContentLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
 
   static getDerivedStateFromError() {
@@ -70,14 +70,14 @@ export function Hud() {
   return (
     <>
       <TopBar />
-      {activeChapterId === "ch4" && <LearningStudioLoadBoundary><Suspense fallback={null}><PoetAcademy /></Suspense></LearningStudioLoadBoundary>}
+      {activeChapterId === "ch4" && <OptionalContentLoadBoundary><Suspense fallback={null}><PoetAcademy /></Suspense></OptionalContentLoadBoundary>}
       <button className="poet-entry learning-entry" onClick={() => setLearningOpen(true)}>📚 学习手册</button>
       {learningStudioLoaded && (
-        <LearningStudioLoadBoundary>
+        <OptionalContentLoadBoundary>
           <Suspense fallback={<div className="fixed inset-0 z-50 grid place-items-center bg-background/80" role="status"><div className="panel">正在加载学习内容……</div></div>}>
             <LearningStudio />
           </Suspense>
-        </LearningStudioLoadBoundary>
+        </OptionalContentLoadBoundary>
       )}
       <QuestTracker />
       <BattlePanel />
