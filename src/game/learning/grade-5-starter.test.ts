@@ -6,6 +6,8 @@ import type { Exercise, LearningPhase } from "./types";
 import { getMinimumResponseCharacters } from "./response-validation";
 
 const exercises = pack.exercises as Exercise[];
+const baseExercises = exercises.filter((exercise) => !exercise.campaignQuestId);
+const questSpecificExercises = exercises.filter((exercise) => !!exercise.campaignQuestId);
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
 
 describe("Grade 5 starter-pack integrity", () => {
@@ -16,13 +18,15 @@ describe("Grade 5 starter-pack integrity", () => {
         .flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
     );
     const byObjective = new Map<string, Exercise[]>();
-    for (const exercise of exercises) {
+    for (const exercise of baseExercises) {
       const group = byObjective.get(exercise.objectiveId) ?? [];
       group.push(exercise);
       byObjective.set(exercise.objectiveId, group);
     }
 
-    expect(exercises).toHaveLength(600);
+    expect(exercises).toHaveLength(615);
+    expect(baseExercises).toHaveLength(600);
+    expect(questSpecificExercises).toHaveLength(15);
     expect(byObjective.size).toBe(150);
 
     for (const [objectiveId, group] of byObjective) {
@@ -31,6 +35,24 @@ describe("Grade 5 starter-pack integrity", () => {
       expect(new Set(group.map((exercise) => exercise.context)).size, objectiveId).toBe(4);
       expect(new Set(group.map((exercise) => exercise.contextText)).size, objectiveId)
         .toBe(delayedRecallObjectives.has(objectiveId) ? 3 : 4);
+    }
+  });
+
+  it("uses unique quest-scoped transfer tasks for every repeated mainline objective", () => {
+    const quests = campaign.chapters.flatMap((chapter) => chapter.quests);
+    const uniqueIds = new Set(exercises.map((exercise) => exercise.id));
+    expect(uniqueIds.size).toBe(exercises.length);
+    for (const exercise of questSpecificExercises) {
+      const quest = quests.find((item) => item.id === exercise.campaignQuestId);
+      expect(quest, exercise.id).toBeDefined();
+      expect(quest?.requiredActivityPhases, exercise.id).toEqual(["transfer"]);
+      expect(quest?.activityObjectiveIds, exercise.id).toContain(exercise.objectiveId);
+      expect(exercise.phase, exercise.id).toBe("transfer");
+      const original = baseExercises.find((item) => item.objectiveId === exercise.objectiveId && item.phase === "transfer");
+      expect(original, exercise.id).toBeDefined();
+      expect(exercise.context, exercise.id).not.toBe(original?.context);
+      expect(exercise.contextText, exercise.id).not.toBe(original?.contextText);
+      expect(exercise.prompt, exercise.id).not.toBe(original?.prompt);
     }
   });
 
@@ -49,7 +71,7 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("uses distinct question wording across phases for each objective", () => {
     const byObjective = new Map<string, Exercise[]>();
-    for (const exercise of exercises) {
+    for (const exercise of baseExercises) {
       const group = byObjective.get(exercise.objectiveId) ?? [];
       group.push(exercise);
       byObjective.set(exercise.objectiveId, group);
@@ -61,7 +83,7 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("requires a real response and a complete task-specific reflection rubric for every open task", () => {
     const open = exercises.filter((exercise) => exercise.responseRubric);
-    expect(open).toHaveLength(148);
+    expect(open).toHaveLength(154);
     for (const exercise of open) {
       const rubric = exercise.responseRubric!;
       expect(exercise.answer.kind, exercise.id).toBe("text");
@@ -170,7 +192,7 @@ describe("Grade 5 starter-pack integrity", () => {
 
   it("gives English learners task-specific hints instead of one generic hint", () => {
     const english = exercises.filter((exercise) => exercise.subject === "english");
-    expect(english).toHaveLength(24);
+    expect(english).toHaveLength(28);
     expect(english.every((exercise) => exercise.hint.trim().length > 0)).toBe(true);
     expect(english.some((exercise) =>
       exercise.hint === "先看懂情境，再找关键词和句子中的关系。"
@@ -184,7 +206,7 @@ describe("second-semester lesson quality", () => {
     const ids = lowerUnits.filter(item => item.subject === "chinese").flatMap(item => item.unit.knowledgePoints.map(point => point.id));
     expect(ids).toHaveLength(34);
     for (const objectiveId of ids) {
-      const items = exercises.filter(exercise => exercise.objectiveId === objectiveId);
+      const items = baseExercises.filter(exercise => exercise.objectiveId === objectiveId);
       expect(items).toHaveLength(4);
       expect(items.every(exercise => typeof exercise.contextText === "string" && exercise.contextText.includes("【") && exercise.contextText.length > 35)).toBe(true);
       expect(items.every(exercise => exercise.answer.kind === "text" && exercise.responseRubric?.criteria.some(item => item.id === "evidence"))).toBe(true);
@@ -249,7 +271,7 @@ describe("second-semester lesson quality", () => {
     const ids = lowerUnits.filter(item => item.subject === "math").flatMap(item => item.unit.knowledgePoints.map(point => point.id));
     expect(ids).toHaveLength(42);
     for (const objectiveId of ids) {
-      const items = exercises.filter(exercise => exercise.objectiveId === objectiveId);
+      const items = baseExercises.filter(exercise => exercise.objectiveId === objectiveId);
       expect(items).toHaveLength(4);
       expect(items.every(exercise => typeof exercise.contextText === "string" && exercise.contextText.includes("【") && exercise.prompt.length > 20)).toBe(true);
       expect(items.every(exercise => exercise.answer.kind === "number" || (exercise.answer.kind === "choice" && exercise.choices?.length === 3))).toBe(true);
