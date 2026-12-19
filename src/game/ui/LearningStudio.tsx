@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { playGameSfx } from "../audio/engine";
 import pack from "../learning/grade-5-starter.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
@@ -564,11 +565,16 @@ export function LearningStudio() {
       ? submitBossAssessment(exercise, answer)
       : submit(exercise, answer, activeQuest?.id);
     setFeedback(correct ? "correct" : "wrong");
+    if (correct) playGameSfx("correct");
     if (correct && activeId) clearDraft(activeId, exercise.id);
     setBattleFeedback(null);
     if (activeBossId) {
       if (correct) {
         const hit = recordCorrectBattleAnswer(exercise.objectiveId, exercise.subject, exercise.phase);
+        if (hit && !hit.alreadyCounted) {
+          playGameSfx("bossHit");
+          if (hit.defeated) playGameSfx("victory");
+        }
         if (hit?.alreadyCounted) setBattleFeedback("这个知识目标已经计入本场挑战，换一个目标继续进攻！");
         else if (hit?.defeated) setBattleFeedback(
           isOpenResponse
@@ -587,6 +593,7 @@ export function LearningStudio() {
       } else {
         const shieldWasActive = (useProfiles.getState().profiles.find((item) => item.id === activeId)?.battleProgress.shieldCharges ?? 0) > 0;
         recordIncorrectBattleAnswer();
+        playGameSfx(shieldWasActive ? "shield" : "wrong");
         setBattleFeedback(shieldWasActive
           ? "🛡️ 知识护盾抵消了失误，连击保持！再试一次。"
           : "这次没有命中，连击暂时中断。生命和能量不会扣除，再想一想！");
