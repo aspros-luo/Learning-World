@@ -478,7 +478,7 @@ export function getBoss(id: string | null | undefined): BossDefinition | undefin
 
 export function getAvailableBosses(progress: Pick<BattleProgress, "defeatedBossIds">, completedQuestIds: string[]): BossDefinition[] {
   return BOSS_CATALOG.filter((boss) =>
-    !progress.defeatedBossIds.includes(boss.id)
+    !progress.defeatedBossIds.some((defeatedId) => getBoss(defeatedId)?.chapterId === boss.chapterId)
     && boss.requiredQuestIds.every((questId) => completedQuestIds.includes(questId)),
   );
 }
@@ -494,7 +494,9 @@ export function getBossObjectiveIds(bossId: string | null | undefined): string[]
 
 export function startBoss(progress: BattleProgress, bossId: string, completedQuestIds: string[]): BattleProgress {
   const boss = getBoss(bossId);
-  if (!boss || progress.activeBossId || progress.defeatedBossIds.includes(bossId)
+  const chapterAlreadyCleared = !!boss
+    && progress.defeatedBossIds.some((defeatedId) => getBoss(defeatedId)?.chapterId === boss.chapterId);
+  if (!boss || progress.activeBossId || chapterAlreadyCleared
     || !boss.requiredQuestIds.every((questId) => completedQuestIds.includes(questId))) return progress;
   const previousBossAttempts = progress.bossAttemptCounts?.[bossId] ?? 0;
   const nextBossAttempts = (Number.isFinite(previousBossAttempts) ? Math.max(0, Math.floor(previousBossAttempts)) : 0) + 1;
