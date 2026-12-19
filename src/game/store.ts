@@ -256,8 +256,9 @@ export const useGame = create<GameState>()(
         else if (s.dialog) set({ dialog: null });
         else if (s.help) set({ help: false });
         else if (s.started) {
-          const activeBossId = useProfiles.getState().profiles
-            .find((profile) => profile.id === useProfiles.getState().activeProfileId)?.battleProgress.activeBossId;
+          const profileState = useProfiles.getState();
+          const activeBossId = profileState.profiles
+            .find((profile) => profile.id === profileState.activeProfileId)?.battleProgress.activeBossId;
           if (activeBossId) {
             if (s.paused) set({ paused: false });
             return;
@@ -266,8 +267,9 @@ export const useGame = create<GameState>()(
         }
       },
       setPaused: (paused) => {
-        const activeBossId = useProfiles.getState().profiles
-          .find((profile) => profile.id === useProfiles.getState().activeProfileId)?.battleProgress.activeBossId;
+        const profileState = useProfiles.getState();
+        const activeBossId = profileState.profiles
+          .find((profile) => profile.id === profileState.activeProfileId)?.battleProgress.activeBossId;
         if (paused && activeBossId) return;
         set({ paused });
       },
