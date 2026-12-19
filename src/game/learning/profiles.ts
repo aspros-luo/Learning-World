@@ -160,14 +160,21 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       seenProfileNames.add(uniqueName.toLocaleLowerCase());
       const legacyProgress = profile.campaignProgress && typeof profile.campaignProgress === "object"
         ? profile.campaignProgress : initialCampaignProgress;
-      const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds) ? legacyProgress.collectedClueIds : [];
-      const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds) ? legacyProgress.completedQuestIds : [];
+      const collectedClueIds = Array.isArray(legacyProgress.collectedClueIds)
+        ? [...new Set(legacyProgress.collectedClueIds.filter((id): id is string => typeof id === "string"))]
+        : [];
+      const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds)
+        ? [...new Set(legacyProgress.completedQuestIds.filter((id): id is string => typeof id === "string"))]
+        : [];
       const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
       const battleProgress = normalizeBattleProgress(profile.battleProgress);
-      const activeChapterId = legacyProgress.activeChapterId ?? "ch1";
       const chapterOrder = getCampaignChapterIds();
+      const activeChapterId = typeof legacyProgress.activeChapterId === "string" ? legacyProgress.activeChapterId : "ch1";
       const activeIndex = Math.max(0, chapterOrder.indexOf(activeChapterId));
-      const bossClearedChapterIds = new Set<string>(legacyProgress.bossClearedChapterIds ?? []);
+      const savedClearedChapterIds = Array.isArray(legacyProgress.bossClearedChapterIds)
+        ? legacyProgress.bossClearedChapterIds.filter((id): id is string => typeof id === "string" && chapterOrder.includes(id))
+        : [];
+      const bossClearedChapterIds = new Set<string>(savedClearedChapterIds);
       // Preserve chapter handoffs already earned by legacy saves.
       for (const chapterId of chapterOrder.slice(0, activeIndex)) bossClearedChapterIds.add(chapterId);
       for (const bossId of battleProgress.defeatedBossIds) {
