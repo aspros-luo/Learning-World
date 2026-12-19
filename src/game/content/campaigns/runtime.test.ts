@@ -12,6 +12,7 @@ import curriculum from "../curriculum/grade-5.json";
 import campaignData from "./grade-5-main.json";
 
 const exercises = starterPack.exercises as unknown as Exercise[];
+const baseExercises = exercises.filter((exercise) => !exercise.campaignQuestId);
 const ready = (objectiveId: string): ObjectiveProgress => ({
   objectiveId, subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
   successfulPhases: ["understand", "apply"], distinctContexts: ["first"], intervalDays: 1,
@@ -55,7 +56,7 @@ describe("campaign runtime", () => {
     const objectiveIds = new Set(getCampaignQuestsForChapter("ch1").flatMap(getQuestObjectiveIds));
     expect(objectiveIds.size).toBe(12);
     for (const objectiveId of objectiveIds) {
-      const storyExercises = exercises.filter((exercise) =>
+      const storyExercises = baseExercises.filter((exercise) =>
         exercise.objectiveId === objectiveId && exercise.phase !== "review",
       );
       expect(storyExercises, objectiveId).toHaveLength(3);
@@ -125,7 +126,7 @@ describe("campaign runtime", () => {
       const sourceIds = [...(quest.sourceKnowledgePointIds ?? []), ...(quest.sourceLanguageObjectiveIds ?? [])];
       expect(quest.activityObjectiveIds?.every((id) => sourceIds.includes(id))).toBe(true);
       for (const objectiveId of sourceIds) {
-        const items = exercises.filter((exercise) => exercise.objectiveId === objectiveId);
+        const items = baseExercises.filter((exercise) => exercise.objectiveId === objectiveId);
         expect(items.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
         expect(new Set(items.map((exercise) => exercise.context)).size).toBe(4);
       }
@@ -403,7 +404,7 @@ describe("campaign runtime", () => {
     for (const id of sourceIds) expect(activityIds.has(id), `mainline teaching missing: ${id}`).toBe(true);
     for (const id of sourceIds) {
       expect(curriculumIds.has(id), id).toBe(true);
-      const items = exercises.filter((exercise) => exercise.objectiveId === id);
+      const items = baseExercises.filter((exercise) => exercise.objectiveId === id);
       expect(items.map((exercise) => exercise.phase).sort()).toEqual(["apply", "review", "transfer", "understand"]);
       expect(new Set(items.map((exercise) => exercise.context)).size).toBe(4);
     }
