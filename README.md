@@ -70,6 +70,8 @@ npm run build
 
 `curriculum:check` 同时运行课程来源映射检查、全年目标到主线/练习/知识卡的集成检查，以及 Boss 题池与评估覆盖检查。它不替代完整测试和真实试玩。
 
+集中本地验收步骤见 [`docs/LOCAL_ACCEPTANCE.md`](docs/LOCAL_ACCEPTANCE.md)。
+
 ## 当前验收边界
 
 尚未完成的事项包括：
