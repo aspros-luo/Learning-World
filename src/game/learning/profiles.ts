@@ -233,7 +233,8 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const completedQuestIds = Array.isArray(legacyProgress.completedQuestIds)
         ? [...new Set(legacyProgress.completedQuestIds.filter((id): id is string => typeof id === "string"))]
         : [];
-      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!legacyProgress.activeQuestId;
+      const activeQuestId = typeof legacyProgress.activeQuestId === "string" ? legacyProgress.activeQuestId : null;
+      const hasCampaignProgress = collectedClueIds.length > 0 || completedQuestIds.length > 0 || !!activeQuestId;
       const battleProgress = normalizeBattleProgress(profile.battleProgress);
       const chapterOrder = getCampaignChapterIds();
       const activeChapterId = typeof legacyProgress.activeChapterId === "string" ? legacyProgress.activeChapterId : "ch1";
@@ -248,7 +249,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         const chapterId = getBoss(bossId)?.chapterId;
         if (chapterId) bossClearedChapterIds.add(chapterId);
       }
-      if (legacyProgress.finalTrialCompleted) bossClearedChapterIds.add("ch5");
+      if (legacyProgress.finalTrialCompleted === true) bossClearedChapterIds.add("ch5");
       const migratedCompletedQuestIds = [...completedQuestIds];
       // If an old save has already entered a later chapter, preserve that handoff
       // by marking all reworked quests in earlier chapters as completed.
@@ -260,12 +261,13 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const campaignProgress = {
         ...initialCampaignProgress,
         ...legacyProgress,
-        crossedBridge: legacyProgress.crossedBridge ?? hasCampaignProgress,
-        lighthouseBriefed: legacyProgress.lighthouseBriefed ?? hasCampaignProgress,
+        crossedBridge: typeof legacyProgress.crossedBridge === "boolean" ? legacyProgress.crossedBridge : hasCampaignProgress,
+        lighthouseBriefed: typeof legacyProgress.lighthouseBriefed === "boolean" ? legacyProgress.lighthouseBriefed : hasCampaignProgress,
         completedQuestIds: migratedCompletedQuestIds,
         collectedClueIds,
         activeChapterId,
-        finalTrialCompleted: legacyProgress.finalTrialCompleted ?? false,
+        finalTrialCompleted: typeof legacyProgress.finalTrialCompleted === "boolean" ? legacyProgress.finalTrialCompleted : false,
+        activeQuestId,
         bossClearedChapterIds: [...bossClearedChapterIds],
         questEvidence: normalizeQuestEvidence(legacyProgress.questEvidence),
       };
