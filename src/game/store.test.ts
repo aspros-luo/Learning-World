@@ -240,6 +240,24 @@ describe("village campaign flow", () => {
     expect(useProfiles.getState().profiles[0]?.campaignProgress.collectedClueIds).toContain("forest-pattern-observation");
   });
 
+  it("prevents Escape and programmatic pause from freezing an active Boss", () => {
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => ({
+        ...profile,
+        battleProgress: { ...profile.battleProgress, activeBossId: "ch1-bridge-guardian", bossHealth: 90 },
+      })),
+    }));
+    useGame.setState({ started: true, learningOpen: true, paused: false });
+    useGame.getState().closeTop();
+    expect(useGame.getState().learningOpen).toBe(false);
+    expect(useGame.getState().paused).toBe(false);
+
+    useGame.getState().setPaused(true);
+    expect(useGame.getState().paused).toBe(false);
+    useGame.getState().closeTop();
+    expect(useGame.getState().paused).toBe(false);
+  });
+
   it("closes the learning studio before toggling pause", () => {
     useGame.setState({ learningOpen: true });
     useGame.getState().closeTop();
