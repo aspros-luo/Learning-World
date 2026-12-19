@@ -5,6 +5,8 @@ import { PoetAcademy } from "./PoetAcademy";
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
+import { applyAudioSettings, playGameSfx, setAudioScene, unlockGameAudio } from "../audio/engine";
+import { useAudioSettings } from "../audio/settings";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
 
@@ -51,6 +53,9 @@ export function Hud() {
   const learningOpen = useGame((s) => s.learningOpen);
   const setLearningOpen = useGame((s) => s.setLearningOpen);
   const [learningStudioLoaded, setLearningStudioLoaded] = useState(false);
+  useEffect(() => {
+    setAudioScene(activeBossId ? "boss" : "world");
+  }, [activeBossId]);
   const [touch, setTouch] = useState(false);
   useEffect(() => {
     setTouch(window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
@@ -164,7 +169,7 @@ function StartScreen() {
           <li>电脑：WASD / 方向键走路，按住鼠标拖动转视角，E 键对话</li>
           <li>平板：左下角摇杆走路，滑动屏幕转视角，点「对话」按钮</li>
         </ul>
-        <button className="btn-primary mt-6 text-2xl" onClick={start}>
+        <button className="btn-primary mt-6 text-2xl" onClick={() => { void unlockGameAudio().then(() => playGameSfx("click")); start(); }}>
           {stage === "none" ? "进入奇幻大陆" : "进入奇幻大陆（继续冒险）"}
         </button>
       </div>
@@ -177,12 +182,31 @@ function TopBar() {
   const coins = useGame((s) => s.coins);
   const setHelp = useGame((s) => s.setHelp);
   const setPaused = useGame((s) => s.setPaused);
+  const bossBattleActive = useProfiles((state) => !!state.profiles.find((item) => item.id === state.activeProfileId)?.battleProgress.activeBossId);
+  const musicEnabled = useAudioSettings((state) => state.musicEnabled);
+  const sfxEnabled = useAudioSettings((state) => state.sfxEnabled);
+  const setMusicEnabled = useAudioSettings((state) => state.setMusicEnabled);
+  const setSfxEnabled = useAudioSettings((state) => state.setSfxEnabled);
+  const toggleMusic = () => {
+    playGameSfx("click");
+    setMusicEnabled(!musicEnabled);
+    void unlockGameAudio();
+    applyAudioSettings();
+  };
+  const toggleSfx = () => {
+    playGameSfx("click");
+    setSfxEnabled(!sfxEnabled);
+    void unlockGameAudio();
+    applyAudioSettings();
+  };
   return (
-    <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+    <div className="absolute right-3 top-3 z-10 flex max-w-[calc(100vw-1.5rem)] flex-wrap items-center justify-end gap-2">
       <div className="chip" aria-label="经验值">⭐ <span data-testid="xp">{xp}</span> XP</div>
       <div className="chip" aria-label="金币">🪙 <span data-testid="coins">{coins}</span></div>
-      <button className="icon-btn" aria-label="操作说明" onClick={() => setHelp(true)}>?</button>
-      <button className="icon-btn" aria-label="暂停与设置" onClick={() => setPaused(true)}>Ⅱ</button>
+      <button className="icon-btn" aria-label={musicEnabled ? "关闭背景音乐" : "开启背景音乐"} title={musicEnabled ? "背景音乐：开" : "背景音乐：关"} aria-pressed={musicEnabled} onClick={toggleMusic}>♪</button>
+      <button className="icon-btn" aria-label={sfxEnabled ? "关闭音效" : "开启音效"} title={sfxEnabled ? "音效：开" : "音效：关"} aria-pressed={sfxEnabled} onClick={toggleSfx}>♫</button>
+      <button className="icon-btn" aria-label="操作说明" onClick={() => { playGameSfx("click"); setHelp(true); }}>?</button>
+      <button className="icon-btn" aria-label={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} title={bossBattleActive ? "Boss 战斗中不能暂停" : "暂停与设置"} disabled={bossBattleActive} onClick={() => setPaused(true)}>Ⅱ</button>
     </div>
   );
 }
@@ -261,7 +285,10 @@ function BattlePanel() {
                 key={id}
                 className="btn-secondary px-1 py-2 text-xs"
                 disabled={progress.energy < skill.cost || (progress.bossHealth <= skill.damage && !coverageReady)}
-                onClick={() => useSkill(id)}
+                onClick={() => {
+                  const result = useSkill(id);
+                  if (result.used) playGameSfx(id === "knowledgeShield" ? "shield" : "bossHit");
+                }}
                 title={`${skill.title}：${skill.description}；消耗 ${skill.cost} 能量`}
               >
                 {skill.title}<br />{skill.cost} 能量
@@ -516,6 +543,10 @@ function PauseMenu() {
   const setPaused = useGame((s) => s.setPaused);
   const setHelp = useGame((s) => s.setHelp);
   const reset = useGame((s) => s.resetSave);
+  const musicVolume = useAudioSettings((state) => state.musicVolume);
+  const sfxVolume = useAudioSettings((state) => state.sfxVolume);
+  const setMusicVolume = useAudioSettings((state) => state.setMusicVolume);
+  const setSfxVolume = useAudioSettings((state) => state.setSfxVolume);
   const [confirm, setConfirm] = useState(false);
   useEffect(() => { if (!open) setConfirm(false); }, [open]);
   if (!open) return null;
@@ -526,6 +557,15 @@ function PauseMenu() {
         <p className="mt-1 text-sm text-muted-foreground">进度会自动保存在这台设备上</p>
         <div className="mt-5 flex flex-col gap-3">
           <LearnerProfilesPanel />
+          <section className="rounded-xl bg-muted/70 p-3 text-left">
+            <h3 className="font-bold">声音设置</h3>
+            <label className="mt-2 block text-sm" htmlFor="music-volume">背景音乐音量 · {Math.round(musicVolume * 100)}%</label>
+            <input id="music-volume" className="mt-1 w-full" type="range" min="0" max="1" step="0.05" value={musicVolume}
+              onChange={(event) => { setMusicVolume(Number(event.target.value)); applyAudioSettings(); }} />
+            <label className="mt-3 block text-sm" htmlFor="sfx-volume">游戏音效音量 · {Math.round(sfxVolume * 100)}%</label>
+            <input id="sfx-volume" className="mt-1 w-full" type="range" min="0" max="1" step="0.05" value={sfxVolume}
+              onChange={(event) => { setSfxVolume(Number(event.target.value)); applyAudioSettings(); }} />
+          </section>
           <button className="btn-primary" onClick={() => setPaused(false)}>继续游戏</button>
           <button className="btn-secondary" onClick={() => { setPaused(false); setHelp(true); }}>操作说明</button>
           {confirm ? (
