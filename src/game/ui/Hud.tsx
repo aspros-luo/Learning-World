@@ -505,7 +505,7 @@ function MathModal() {
         <div className="mt-3 flex items-center justify-center gap-2 text-3xl" aria-hidden>
           {Array.from({ length: 4 }, (_, i) => <span key={i}>🪵</span>)}<span className="text-lg text-muted-foreground">…？</span>
         </div>
-        <form className="mt-4 flex items-center gap-3" onSubmit={(e) => { e.preventDefault(); submit(value); }}>
+        <form className="mt-4 flex items-center gap-3" onSubmit={(e) => { e.preventDefault(); submit(value); playGameSfx(useGame.getState().feedback?.correct ? "correct" : "wrong"); }}>
           <label htmlFor="answer" className="text-lg font-bold">需要</label>
           <input
             id="answer" ref={ref} inputMode="numeric" autoComplete="off" value={value}
@@ -526,6 +526,7 @@ function MathModal() {
 function Celebrate() {
   const open = useGame((s) => s.celebrate);
   const close = useGame((s) => s.closeCelebrate);
+  useEffect(() => { if (open) playGameSfx("victory"); }, [open]);
   if (!open) return null;
   return (
     <div className="modal-backdrop" role="dialog" aria-label="任务完成">
