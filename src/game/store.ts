@@ -255,9 +255,22 @@ export const useGame = create<GameState>()(
         else if (s.poetAcademyOpen) set({ poetAcademyOpen: false });
         else if (s.dialog) set({ dialog: null });
         else if (s.help) set({ help: false });
-        else if (s.started) set({ paused: !s.paused });
+        else if (s.started) {
+          const activeBossId = useProfiles.getState().profiles
+            .find((profile) => profile.id === useProfiles.getState().activeProfileId)?.battleProgress.activeBossId;
+          if (activeBossId) {
+            if (s.paused) set({ paused: false });
+            return;
+          }
+          set({ paused: !s.paused });
+        }
       },
-      setPaused: (paused) => set({ paused }),
+      setPaused: (paused) => {
+        const activeBossId = useProfiles.getState().profiles
+          .find((profile) => profile.id === useProfiles.getState().activeProfileId)?.battleProgress.activeBossId;
+        if (paused && activeBossId) return;
+        set({ paused });
+      },
       setHelp: (help) => set({ help }),
       closeCelebrate: () => set({ celebrate: false }),
       markCrossed: () => {
