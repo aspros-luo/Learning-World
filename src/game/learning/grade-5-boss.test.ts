@@ -186,7 +186,7 @@ describe("Chapter 1 Boss assessment content", () => {
     }
   });
 
-  it("provides one application variant and one independent-transfer variant for every Chapter 1 objective", () => {
+  it("provides two retryable application and transfer variants for every Chapter 1 objective", () => {
     const chapter1Exercises = exercises.filter((exercise) => exercise.id.startsWith("ch1-boss-"));
     for (const objectiveId of objectives) {
       expectTwoRetryVariantsPerDifficulty(chapter1Exercises, objectiveId);
