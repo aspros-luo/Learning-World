@@ -599,7 +599,6 @@ export function LearningStudio() {
 
   return (
     <>
-      <button className="poet-entry learning-entry" onClick={() => { setOpen(true); setLearningOpen(true); }}>📚 学习手册</button>
       {open && (
         <div className="modal-backdrop learning-backdrop" role="dialog" aria-modal="true" aria-label="学习手册">
           <article className="panel learning-panel">
