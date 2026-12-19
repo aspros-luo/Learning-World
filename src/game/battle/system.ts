@@ -14,7 +14,7 @@ export interface BossDefinition {
   /** Interleaves the three subjects in one coherent mission. */
   assessmentObjectiveOrder?: string[];
   /** Exact assessment-only question family for this challenge. */
-  assessmentPoolId?: string;
+  assessmentPoolId: string;
   tier: BossTier;
   difficulty: BossDifficulty;
   /** Basic uses application; advanced requires independent transfer. */
