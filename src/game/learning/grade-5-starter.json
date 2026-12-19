@@ -18615,7 +18615,7 @@
       "campaignQuestId": "ch1-chinese-reconstruction-report",
       "responseRubric": {
         "intro": "检查记录是否具体、客观，并能帮助别人复核现场。",
-        "minimumCharacters": 40,
+        "minimumCharacters": 45,
         "criteria": [
           {
             "id": "location",
