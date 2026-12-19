@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {createAttempt,emptyLearningRecord,evaluateAnswer,isReviewDue,nextExercise,canAttemptExercise,recordAttempt} from "./engine";
+import {createAttempt,emptyLearningRecord,evaluateAnswer,isReviewDue,nextExercise,canAttemptExercise,recordAttempt,getExercisesForQuest} from "./engine";
 import type {Exercise} from "./types";
 const exercise=(phase:Exercise["phase"],context:string):Exercise=>({id:`e-${phase}-${context}`,objectiveId:"ma-decimal-multiply",subject:"math",phase,context,prompt:"2.4 × 3 = ?",answer:{kind:"number",accepted:[7.2]},hint:"把2.4看作24个十分之一。",explanation:"24个十分之一乘3是72个十分之一，即7.2。"});
 describe("learning engine",()=>{
@@ -18,6 +18,16 @@ it("recommends an unlocked phase even when content is not ordered by phase",()=>
  const transfer=exercise("transfer","workshop");
  let r=recordAttempt(emptyLearningRecord,createAttempt(understand,"7.2",1000));
  expect(nextExercise([transfer,apply,understand],r,"math")?.phase).toBe("apply");
+});
+it("prefers quest-specific transfer variants and excludes them from handbook review",()=>{
+ const generic=exercise("transfer","generic-context");
+ const questSpecific={...exercise("transfer","quest-context"),campaignQuestId:"ch1-report"};
+ expect(getExercisesForQuest([generic,questSpecific],"ch1-report","ma-decimal-multiply","transfer")).toEqual([questSpecific]);
+ expect(getExercisesForQuest([generic,questSpecific],"ch2-report","ma-decimal-multiply","transfer")).toEqual([generic]);
+ let record=emptyLearningRecord;
+ record=recordAttempt(record,createAttempt(exercise("understand","first"),"7.2",1000));
+ record=recordAttempt(record,createAttempt(exercise("apply","second"),"7.2",2000));
+ expect(nextExercise([questSpecific],record,"math")).toBeUndefined();
 });
 it("unlocks learning phases in order and only unlocks review when due",()=>{
  const understand=exercise("understand","garden");
