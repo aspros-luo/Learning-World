@@ -287,7 +287,12 @@ function BattlePanel() {
                 disabled={progress.energy < skill.cost || (progress.bossHealth <= skill.damage && !coverageReady)}
                 onClick={() => {
                   const result = useSkill(id);
-                  if (result.used) playGameSfx(id === "knowledgeShield" ? "shield" : "bossHit");
+                  if (!result.used) return;
+                  playGameSfx(id === "knowledgeShield" ? "shield" : "bossHit");
+                  const latest = useProfiles.getState().profiles.find((item) => item.id === profile.id);
+                  if (activeBoss && latest && !latest.battleProgress.activeBossId && latest.battleProgress.defeatedBossIds.includes(activeBoss.id)) {
+                    playGameSfx("victory");
+                  }
                 }}
                 title={`${skill.title}：${skill.description}；消耗 ${skill.cost} 能量`}
               >
