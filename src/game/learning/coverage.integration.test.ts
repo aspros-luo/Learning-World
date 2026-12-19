@@ -37,6 +37,18 @@ describe("Grade 5 curriculum integration", () => {
         if (repeatedObjectives.length > 0) {
           expect(firstTeachingObjectives, quest.id).toHaveLength(0);
           expect(quest.requiredActivityPhases, quest.id).toEqual(["transfer"]);
+          for (const objectiveId of repeatedObjectives) {
+            const variant = exercises.find((exercise) =>
+              exercise.campaignQuestId === quest.id && exercise.objectiveId === objectiveId && exercise.phase === "transfer",
+            );
+            const original = exercises.find((exercise) =>
+              !exercise.campaignQuestId && exercise.objectiveId === objectiveId && exercise.phase === "transfer",
+            );
+            expect(variant, `${quest.id}:${objectiveId}`).toBeDefined();
+            expect(variant?.context, `${quest.id}:${objectiveId}`).not.toBe(original?.context);
+            expect(variant?.contextText, `${quest.id}:${objectiveId}`).not.toBe(original?.contextText);
+            expect(variant?.prompt, `${quest.id}:${objectiveId}`).not.toBe(original?.prompt);
+          }
         } else {
           expect(quest.requiredActivityPhases, quest.id).toEqual(["understand", "apply", "transfer"]);
         }
