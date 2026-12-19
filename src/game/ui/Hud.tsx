@@ -1,13 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
-import { LearningStudio } from "./LearningStudio";
+const LearningStudio = lazy(() => import("./LearningStudio").then((module) => ({ default: module.LearningStudio })));
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
 import { BATTLE_SKILLS, getAvailableBosses, getBoss, getBossPhase, type BattleSkillId } from "../battle/system";
 import { getQuestWaypoint, isWithinChapterBossArenaReach } from "../sim/navigation";
+
+class LearningStudioLoadBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  override render() {
+    if (this.state.failed) {
+      return (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-background/90 p-4" role="alert">
+          <div className="panel max-w-sm text-center">
+            <p className="font-bold">学习内容暂时无法加载</p>
+            <p className="mt-2 text-sm text-muted-foreground">学习记录仍保存在本地。请刷新页面后重试。</p>
+            <button className="btn-primary mt-4" onClick={() => window.location.reload()}>刷新页面</button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 const BOSS_ARENA_GUIDANCE: Record<string, string> = {
   ch1: "先走到旧桥旁的风暴祭坛，再开始挑战。",
@@ -24,16 +47,29 @@ const NPC_NAME = { chief: "村长", librarian: "图书管理员", keeper: "驿�
 
 export function Hud() {
   const started = useGame((s) => s.started);
+  const learningOpen = useGame((s) => s.learningOpen);
+  const setLearningOpen = useGame((s) => s.setLearningOpen);
+  const [learningStudioLoaded, setLearningStudioLoaded] = useState(false);
   const [touch, setTouch] = useState(false);
   useEffect(() => {
     setTouch(window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
   }, []);
+  useEffect(() => {
+    if (learningOpen) setLearningStudioLoaded(true);
+  }, [learningOpen]);
   if (!started) return <StartScreen />;
   return (
     <>
       <TopBar />
       <PoetAcademy />
-      <LearningStudio />
+      <button className="poet-entry learning-entry" onClick={() => setLearningOpen(true)}>📚 学习手册</button>
+      {learningStudioLoaded && (
+        <LearningStudioLoadBoundary>
+          <Suspense fallback={<div className="fixed inset-0 z-50 grid place-items-center bg-background/80" role="status"><div className="panel">正在加载学习内容……</div></div>}>
+            <LearningStudio />
+          </Suspense>
+        </LearningStudioLoadBoundary>
+      )}
       <QuestTracker />
       <BattlePanel />
       <InteractControl touch={touch} />
