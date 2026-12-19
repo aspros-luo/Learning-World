@@ -38,6 +38,15 @@ describe("chapter Boss assessment", () => {
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS.slice(0, -1))).toEqual(initialBattleProgress);
   });
 
+  it("does not expose or start the alternate difficulty after a chapter Boss is defeated", () => {
+    const clearedProgress = {
+      ...initialBattleProgress,
+      defeatedBossIds: ["ch1-bridge-guardian"],
+    };
+    expect(getAvailableBosses(clearedProgress, CH1_QUESTS)).toEqual([]);
+    expect(startBoss(clearedProgress, "ch1-storm-guardian-advanced", CH1_QUESTS)).toBe(clearedProgress);
+  });
+
   it("unlocks the City Colossus only after all seven city commissions", () => {
     const cityQuestIds = getCampaignQuestsForChapter("ch3").map((quest) => quest.id);
     expect(cityQuestIds).toHaveLength(7);
