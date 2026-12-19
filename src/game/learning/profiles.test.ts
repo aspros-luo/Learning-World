@@ -208,7 +208,7 @@ describe("learner profile progress", () => {
     expect(migrated.profiles[0]?.record.objectives["objective-1"]?.selfAssessmentAttempts).toBe(0);
   });
 
-  it("does not accept a short self-reviewed story response even when every rubric box is checked", () => {
+  it("requires substantive text and evidence-backed self-review for story responses", () => {
     const makeExercise = (phase: "understand" | "apply", rubric = false): Exercise => ({
       id: `writing-${phase}`, objectiveId: "ma5-u2-kp01", subject: "math" as const, phase,
       context: `writing-${phase}`, prompt: "写下你的故事。",
