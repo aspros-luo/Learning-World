@@ -1,13 +1,13 @@
-import { useMemo, useRef } from "react";
+import { lazy, Suspense, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
-import { ForestWorld } from "./ForestWorld";
-import { CityWorld } from "./CityWorld";
-import { HeritageWorld } from "./HeritageWorld";
-import { TrialWorld } from "./TrialWorld";
-import { SecondSemesterWorld } from "./SecondSemesterWorld";
+const ForestWorld = lazy(() => import("./ForestWorld").then((module) => ({ default: module.ForestWorld })));
+const CityWorld = lazy(() => import("./CityWorld").then((module) => ({ default: module.CityWorld })));
+const HeritageWorld = lazy(() => import("./HeritageWorld").then((module) => ({ default: module.HeritageWorld })));
+const TrialWorld = lazy(() => import("./TrialWorld").then((module) => ({ default: module.TrialWorld })));
+const SecondSemesterWorld = lazy(() => import("./SecondSemesterWorld").then((module) => ({ default: module.SecondSemesterWorld })));
 import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { BRIDGE, CARAVAN_ARRIVAL, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
@@ -717,17 +717,28 @@ function QuestWaypoint() {
   );
 }
 
+function ChapterSceneLoading() {
+  return (
+    <group position={[0, 1.1, 0]}>
+      <mesh>
+        <icosahedronGeometry args={[0.55, 1]} />
+        <meshStandardMaterial color="#83bde0" emissive="#3b82a8" emissiveIntensity={0.35} />
+      </mesh>
+      <mesh rotation-x={Math.PI / 2}>
+        <torusGeometry args={[0.9, 0.035, 8, 32]} />
+        <meshBasicMaterial color="#f4d58a" />
+      </mesh>
+    </group>
+  );
+}
+
 export function World() {
   const activeChapterId = useProfiles((state) =>
     state.profiles.find((profile) => profile.id === state.activeProfileId)?.campaignProgress.activeChapterId ?? "ch1",
   );
-  if (activeChapterId === "ch2") return <ForestWorld />;
-  if (activeChapterId === "ch3") return <CityWorld />;
-  if (activeChapterId === "ch4") return <HeritageWorld />;
-  if (activeChapterId === "ch5") return <TrialWorld />;
-  if (activeChapterId === "ch6" || activeChapterId === "ch7" || activeChapterId === "ch8") return <SecondSemesterWorld chapterId={activeChapterId} />;
-  return (
-    <group>
+  if (activeChapterId === "ch1") {
+    return (
+      <group>
       <Ground />
       <QuestWaypoint />
       <Paths />
@@ -751,5 +762,17 @@ export function World() {
       <Npc id="scribe" />
       <Npc id="merchant" />
     </group>
+    );
+  }
+  return (
+    <Suspense fallback={<ChapterSceneLoading />}>
+      {activeChapterId === "ch2" ? <ForestWorld />
+        : activeChapterId === "ch3" ? <CityWorld />
+          : activeChapterId === "ch4" ? <HeritageWorld />
+            : activeChapterId === "ch5" ? <TrialWorld />
+              : activeChapterId === "ch6" || activeChapterId === "ch7" || activeChapterId === "ch8"
+                ? <SecondSemesterWorld chapterId={activeChapterId} />
+                : <ChapterSceneLoading />}
+    </Suspense>
   );
 }
