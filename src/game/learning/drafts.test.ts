@@ -9,11 +9,11 @@ afterEach(() => {
 describe("learning drafts", () => {
   it("drops malformed draft records while preserving valid interrupted work", () => {
     expect(normalizeLearningDrafts({
-      "learner-a::exercise-1": { answer: "未提交的回答", rubricChecks: ["a", "a"], updatedAt: 10 },
+      "learner-a::exercise-1": { answer: "未提交的回答", rubricChecks: ["a", "a"], rubricEvidence: { a: "回答原文" }, updatedAt: 10 },
       "learner-a::exercise-2": { answer: 12, rubricChecks: [], updatedAt: 11 },
       "broken": null,
     })).toEqual({
-      "learner-a::exercise-1": { answer: "未提交的回答", rubricChecks: ["a"], updatedAt: 10 },
+      "learner-a::exercise-1": { answer: "未提交的回答", rubricChecks: ["a"], rubricEvidence: { a: "回答原文" }, updatedAt: 10 },
     });
   });
 
