@@ -214,18 +214,22 @@ describe("learner profile progress", () => {
       context: `writing-${phase}`, prompt: "写下你的故事。",
       answer: rubric ? { kind: "text" as const, accepted: [] } : { kind: "number" as const, accepted: [1] },
       ...(rubric ? { responseRubric: { intro: "自检", minimumCharacters: 30,
-        criteria: [{ id: "order", label: "顺序清楚" }], exemplar: "示例" } } : {}),
+        criteria: [{ id: "order", label: "顺序清楚" }, { id: "detail", label: "细节具体" }], exemplar: "示例" } } : {}),
       hint: "想一想。", explanation: "解释。",
     });
     expect(useProfiles.getState().submit(makeExercise("understand"), "1")).toBe(true);
     const before = useProfiles.getState().profiles[0]!.record.attempts.length;
-    expect(useProfiles.getState().submit(makeExercise("apply", true), "勇士救鸟。")).toBe(false);
-    expect(useProfiles.getState().submit(makeExercise("apply", true), "啊".repeat(80))).toBe(false);
+    const selfReview = {
+      checkedCriterionIds: ["order", "detail"],
+      evidenceByCriterion: { order: "先观察树枝是否牢固", detail: "轻轻托住鸟巢" },
+    };
+    expect(useProfiles.getState().submit(makeExercise("apply", true), "勇士救鸟。", undefined, selfReview)).toBe(false);
+    expect(useProfiles.getState().submit(makeExercise("apply", true), "啊".repeat(80), undefined, selfReview)).toBe(false);
     expect(useProfiles.getState().profiles[0]!.record.attempts).toHaveLength(before);
 
     const retelling = "勇士听见小鸟在树上呼救，便爬上树轻轻托住鸟巢，把它放回稳固的树枝上。他先观察树枝是否牢固，再慢慢把鸟巢放好。小鸟安稳下来，勇士确认它安全后才离开。这样既帮助了小鸟，也避免再次伤害它。";
     expect(retelling.length).toBeGreaterThanOrEqual(60);
-    expect(useProfiles.getState().submit(makeExercise("apply", true), retelling)).toBe(true);
+    expect(useProfiles.getState().submit(makeExercise("apply", true), retelling, undefined, selfReview)).toBe(true);
     const progress = useProfiles.getState().profiles[0]!.record.objectives["ma5-u2-kp01"]!;
     expect(progress.selfAssessmentAttempts).toBe(1);
     expect(progress.successfulPhases).toContain("apply");
@@ -572,7 +576,7 @@ describe("learner profile progress", () => {
       responseRubric: {
         intro: "检查观点、具体依据和表达条理。",
         minimumCharacters: 40,
-        criteria: [{ id: "evidence", label: "提供具体观察依据" }],
+        criteria: [{ id: "evidence", label: "提供具体观察依据" }, { id: "reason", label: "解释判断理由" }],
         exemplar: "先记录现场变化，再说明判断依据。",
       },
       answer: { kind: "text", accepted: [] },
@@ -581,7 +585,10 @@ describe("learner profile progress", () => {
       assessmentDifficulty: "basic",
     };
     const response = "我认为应该先检查桥墩的裂缝位置，再记录水位变化。因为这些细节能帮助维修人员判断危险程度，并制定安全的维修顺序，也要把观察结果告诉维修人员。";
-    expect(useProfiles.getState().submitBossAssessment(openResponse, response)).toBe(true);
+    expect(useProfiles.getState().submitBossAssessment(openResponse, response, {
+      checkedCriterionIds: ["evidence", "reason"],
+      evidenceByCriterion: { evidence: "裂缝位置", reason: "判断危险程度" },
+    })).toBe(true);
     expect(useProfiles.getState().profiles[0]!.record).toEqual(before);
   });
 
