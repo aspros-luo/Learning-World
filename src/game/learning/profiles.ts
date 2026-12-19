@@ -344,7 +344,7 @@ export const useProfiles = create<ProfileState>()(
         if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
         if (exercise.responseRubric && (!hasSubstantiveResponse(exercise, answer) || !hasValidSelfReview(exercise, answer, selfReview))) return false;
         if (questId && profile.campaignProgress.activeQuestId !== questId) return false;
-        const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined);
+        const attempt = createAttempt(exercise, answer, Date.now(), selfReview);
         set((current) => ({
           profiles: current.profiles.map((item) => {
             if (item.id !== profile.id) return item;
