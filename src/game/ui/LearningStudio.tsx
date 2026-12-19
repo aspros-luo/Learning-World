@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import pack from "../learning/grade-5-starter.json";
-import bossPack from "../learning/grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../learning/boss-assessment";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, KnowledgeCard, LearningPhase, Subject } from "../learning/types";
@@ -19,7 +18,6 @@ import { getQuestWaypoint } from "../sim/navigation";
 import { BATTLE_SKILLS, getBoss, getBossObjectiveIds, getBossPhase, type BattleSkillId } from "../battle/system";
 
 const exercises = pack.exercises as unknown as Exercise[];
-const bossExercises = bossPack.exercises as unknown as Exercise[];
 const knowledgeCards = knowledgePack.cards as KnowledgeCard[];
 const subjectNames: Record<Subject, string> = { chinese: "语文", math: "数学", english: "英语" };
 const phaseNames: Record<LearningPhase, string> = { understand: "理解", apply: "情境应用", transfer: "独立迁移", review: "延迟复习" };
@@ -300,6 +298,8 @@ export function LearningStudio() {
   const [knowledgeCardOpen, setKnowledgeCardOpen] = useState(false);
   const [selectedHandbookObjectiveId, setSelectedHandbookObjectiveId] = useState<string | null>(null);
   const [completedQuestTitle, setCompletedQuestTitle] = useState<string | null>(null);
+  const [bossExercises, setBossExercises] = useState<Exercise[]>([]);
+  const [bossPackStatus, setBossPackStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
 
   const learningRequested = useGame((s) => s.learningOpen);
   const setLearningOpen = useGame((s) => s.setLearningOpen);
@@ -364,6 +364,29 @@ export function LearningStudio() {
   const activeQuestPhases: LearningPhase[] = activeQuest?.requiredActivityPhases ?? ["understand", "apply"];
   const activeObjectiveIds = activeQuest ? getQuestObjectiveIds(activeQuest) : [];
   const activeBossId = profile?.battleProgress.activeBossId ?? null;
+  useEffect(() => {
+    if (!activeBossId) {
+      setBossExercises([]);
+      setBossPackStatus("idle");
+      return;
+    }
+    let cancelled = false;
+    setBossPackStatus("loading");
+    import("../learning/grade-5-boss.json")
+      .then((module) => {
+        if (cancelled) return;
+        setBossExercises(module.default.exercises as unknown as Exercise[]);
+        setBossPackStatus("ready");
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setBossExercises([]);
+        setBossPackStatus("error");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeBossId]);
   const battleActive = !!activeBossId;
   const activeBoss = getBoss(activeBossId);
   const battleProgress = profile?.battleProgress;
@@ -373,13 +396,13 @@ export function LearningStudio() {
     && activeBoss.requiredSubjects.every((item) => battleProgress.coveredSubjects.includes(item));
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   // Every chapter Boss resolves its own assessment pool when available; course exercises are only a deliberate fallback.
-  const activeBossPool = activeBoss
+  const activeBossPool = activeBoss && bossPackStatus === "ready"
     ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, exercises, bossExercises)
     : null;
   const hasDedicatedBossPool = activeBossPool?.usesDedicatedPool ?? false;
   const missingBossAssessmentObjectives = activeBossPool?.missingObjectiveIds ?? [];
   const activeBossExercises = activeBossPool?.exercises ?? [];
-  const nextBossAssessmentExercise = activeBoss
+  const nextBossAssessmentExercise = activeBoss && bossPackStatus === "ready"
     ? getNextBossAssessmentExercise(
       activeBoss,
       activeBossObjectiveIds,
@@ -412,7 +435,7 @@ export function LearningStudio() {
       const next = nextExercise(exercises.filter((item) => item.subject === subject && learningObjectiveIds.includes(item.objectiveId)), record, subject);
       if (next) setSelected(next.id);
     }
-  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|")]);
+  }, [activeQuest?.id, activeBossId, activeId, learningObjectiveIds.join("|"), profile?.battleProgress.completedObjectiveIds.join("|"), bossPackStatus, nextBossAssessmentExercise?.id]);
 
   const available = useMemo(() => {
     const record = profile?.record ?? emptyLearningRecord;
@@ -428,7 +451,7 @@ export function LearningStudio() {
       (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase) &&
       (activeBossId ? true : canAttemptExercise(exercise, record)),
     );
-  }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record]);
+  }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record, activeBossExercises, hasDedicatedBossPool, profile?.battleProgress.completedObjectiveIds.join("|")]);
   const sourceExercises = activeBoss ? activeBossExercises : exercises;
   const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
@@ -684,7 +707,17 @@ export function LearningStudio() {
               </p>
             )}
 
-            {!completedQuestTitle && activeBoss && missingBossAssessmentObjectives.length > 0 && (
+            {!completedQuestTitle && activeBoss && bossPackStatus !== "ready" && bossPackStatus !== "error" && (
+              <p className="mt-3 rounded-xl border border-primary/30 bg-muted p-3 text-sm" role="status">
+                正在加载本场 Boss 的专用评估题库，请稍候……
+              </p>
+            )}
+            {!completedQuestTitle && activeBoss && bossPackStatus === "error" && (
+              <p className="mt-3 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm" role="alert">
+                Boss 专用评估题库暂时无法加载。不会改用普通练习题，请刷新页面后重试。
+              </p>
+            )}
+            {!completedQuestTitle && activeBoss && bossPackStatus === "ready" && missingBossAssessmentObjectives.length > 0 && (
               <p className="mt-3 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm" role="alert">
                 Boss 专属评估题库缺少 {missingBossAssessmentObjectives.length} 个知识目标。本场挑战已暂停，不会用普通练习题替代；修复对应题库后再继续。
               </p>
@@ -723,7 +756,7 @@ export function LearningStudio() {
                     </button>
                   );
                 })}
-                {(activeQuest || activeBossId) && available.length === 0 && (
+                {(activeQuest || (activeBossId && (bossPackStatus === "ready" || bossPackStatus === "error"))) && available.length === 0 && (
                   <p className="p-3 text-sm text-muted-foreground">
                     {subjectExercises.length === 0
                       ? "当前主线目标暂时没有可用练习，请检查课程配置。"
