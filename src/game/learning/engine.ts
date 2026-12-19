@@ -7,6 +7,7 @@ import type {
   ObjectiveProgress,
   Subject,
 } from "./types";
+import { hasSubstantiveResponse, hasValidSelfReview, type ResponseSelfReview } from "./response-validation";
 
 export const emptyLearningRecord: LearningRecord = {
   schemaVersion: 1,
@@ -34,18 +35,27 @@ export function evaluateAnswer(spec: AnswerSpec, raw: string): boolean {
   return spec.accepted.some((accepted) => normalize(accepted) === normalize(value));
 }
 
-export function createAttempt(exercise: Exercise, raw: string, at = Date.now(), correctOverride?: boolean): LearningAttempt {
+export function createAttempt(
+  exercise: Exercise,
+  raw: string,
+  at = Date.now(),
+  selfReview?: ResponseSelfReview,
+): LearningAttempt {
+  const isSelfReview = !!exercise.responseRubric;
+  const correct = isSelfReview
+    ? hasSubstantiveResponse(exercise, raw) && hasValidSelfReview(exercise, raw, selfReview)
+    : evaluateAnswer(exercise.answer, raw);
   return {
     id: `${exercise.id}:${at}:${Math.random().toString(36).slice(2, 8)}`,
     exerciseId: exercise.id,
     objectiveId: exercise.objectiveId,
     subject: exercise.subject,
     phase: exercise.phase,
-    correct: correctOverride ?? evaluateAnswer(exercise.answer, raw),
+    correct,
     answer: raw,
     attemptedAt: at,
     contextKey: exercise.context,
-    assessmentMode: exercise.responseRubric ? "self-review" : "objective",
+    assessmentMode: isSelfReview ? "self-review" : "objective",
   };
 }
 
