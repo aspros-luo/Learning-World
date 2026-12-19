@@ -1424,8 +1424,6 @@
             "en5-sentence-building"
           ],
           "requiredActivityPhases": [
-            "understand",
-            "apply",
             "transfer"
           ],
           "masteryGate": true,
@@ -1469,8 +1467,6 @@
             "zh5-u8-kp04"
           ],
           "requiredActivityPhases": [
-            "understand",
-            "apply",
             "transfer"
           ],
           "masteryGate": true,
