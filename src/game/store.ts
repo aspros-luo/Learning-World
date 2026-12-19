@@ -147,7 +147,7 @@ export const useGame = create<GameState>()(
       startCampaignBoss: (bossId) => {
         const profileState = useProfiles.getState();
         const profile = profileState.profiles.find((item) => item.id === profileState.activeProfileId);
-        if (!profile || profile.campaignProgress.activeQuestId) return;
+        if (!profile || profile.campaignProgress.activeQuestId || isChapterComplete(profile.campaignProgress, profile.campaignProgress.activeChapterId)) return;
         if (!isWithinChapterBossArenaReach(get().pos, profile.campaignProgress.activeChapterId)) return;
         profileState.startBoss(bossId);
         const updated = useProfiles.getState().profiles.find((item) => item.id === profileState.activeProfileId);
