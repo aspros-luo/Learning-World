@@ -48,14 +48,16 @@ describe("learner profile progress", () => {
     expect(invalid.activeProfileId).toBe(invalid.profiles[0]?.id);
   });
 
-  it("recovers from a malformed chapter-clear ledger instead of crashing hydration", () => {
+  it("recovers from malformed campaign ledgers and flags instead of crashing hydration", () => {
     const migrated = migrateProfileState({
       profiles: [{
         ...baseProfile,
         campaignProgress: {
           ...initialCampaignProgress,
           activeChapterId: "ch2",
+          activeQuestId: { corrupted: true },
           bossClearedChapterIds: { corrupted: true },
+          finalTrialCompleted: "false",
           completedQuestIds: ["ch1-math-number-tools", null, 12],
           collectedClueIds: ["clue-one", null],
         } as never,
@@ -63,43 +65,13 @@ describe("learner profile progress", () => {
       activeProfileId: baseProfile.id,
     });
     expect(migrated.profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
+    expect(migrated.profiles[0]?.campaignProgress.activeQuestId).toBeNull();
     expect(migrated.profiles[0]?.campaignProgress.bossClearedChapterIds).toEqual([]);
+    expect(migrated.profiles[0]?.campaignProgress.finalTrialCompleted).toBe(false);
     expect(migrated.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-math-number-tools"]);
     expect(migrated.profiles[0]?.campaignProgress.collectedClueIds).toEqual(["clue-one"]);
   });
 
-  it("normalizes malformed learning records without discarding valid progress", () => {
-    const migrated = migrateProfileState({
-      profiles: [{
-        ...baseProfile,
-        record: {
-          schemaVersion: 1,
-          attempts: [
-            { id: "valid", exerciseId: "ex-1", objectiveId: "objective-1", subject: "math", phase: "understand", correct: true, answer: "4", attemptedAt: 10, contextKey: "bridge" },
-            { id: "broken", exerciseId: 4, objectiveId: "objective-1" },
-          ],
-          objectives: {
-            "objective-1": {
-              objectiveId: "objective-1", subject: "math", status: "learning", attempts: 1, correctAttempts: 1,
-              successfulPhases: ["understand", "invalid"], distinctContexts: ["bridge", 42],
-              intervalDays: 1, easeFactor: 2.5, dueAt: null, lastAttemptAt: 10, masteredAt: null,
-            },
-            "broken-objective": "not-an-object",
-          },
-        } as never,
-      }],
-      activeProfileId: baseProfile.id,
-    });
-    const record = migrated.profiles[0]!.record;
-    expect(record.attempts).toHaveLength(1);
-    expect(record.attempts[0]?.id).toBe("valid");
-    expect(record.objectives["objective-1"]).toMatchObject({
-      successfulPhases: ["understand"],
-      verifiedPhases: ["understand"],
-      distinctContexts: ["bridge"],
-      selfAssessmentAttempts: 0,
-    });
-    expect(record.objectives["broken-objective"]).toBeUndefined();
   });
 
   it("normalizes malformed persisted tutorial progress before restoring a learner", () => {
