@@ -18,6 +18,7 @@ export interface Exercise {
  context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
  assessmentDifficulty?:AssessmentDifficulty;
  responseRubric?: ResponseRubric;
+ campaignQuestId?: string;
  answer:AnswerSpec; hint:string; explanation:string;
 }
 export interface LearningAttempt {
