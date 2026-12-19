@@ -57,8 +57,8 @@ describe("Boss assessment selection", () => {
   });
 
   it("advances through the declared interleaved objective order for each difficulty", () => {
-    const basic = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: interleavedOrder };
-    const advanced = { difficulty: "advanced" as const, requiredPhase: "transfer" as const, assessmentObjectiveOrder: interleavedOrder };
+    const basic = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch1-boss", assessmentObjectiveOrder: interleavedOrder };
+    const advanced = { difficulty: "advanced" as const, requiredPhase: "transfer" as const, assessmentPoolId: "ch1-boss", assessmentObjectiveOrder: interleavedOrder };
     const firstBasic = getNextBossAssessmentExercise(basic, chapter1Objectives, [], assessmentExercises);
     const firstAdvanced = getNextBossAssessmentExercise(advanced, chapter1Objectives, [], assessmentExercises);
     expect(firstBasic?.id).toBe("ch1-boss-basic-ma5-u2-kp01");
@@ -70,7 +70,7 @@ describe("Boss assessment selection", () => {
 
   it("uses the dedicated city colossus pool and interleaves all three subjects", () => {
     const order = ["zh5-u5-kp01", "ma5-u6-kp01", "en5-reading", "zh5-u5-kp02", "ma5-u6-kp02", "zh5-u6-kp01", "ma5-u6-kp03", "zh5-u5-kp03", "zh5-u6-kp02", "ma5-u6-kp04", "zh5-u5-kp04", "zh5-u6-kp03", "ma5-u6-kp05", "zh5-u6-kp04"];
-    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: order };
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch3-boss", assessmentObjectiveOrder: order };
     const pool = resolveBossAssessmentPool(config, chapter3Objectives, assessmentExercises);
     expect(chapter3Objectives).toHaveLength(14);
     expect(pool.exercises.filter((exercise) => exercise.id.startsWith("ch3-boss-basic-"))).toHaveLength(28);
@@ -85,7 +85,7 @@ describe("Boss assessment selection", () => {
 
   it("uses the dedicated forest guardian pool for every Chapter 2 objective", () => {
     const order = ["zh5-u2-kp01", "ma5-u4-kp01", "en5-instruction-comprehension", "zh5-u2-kp02", "ma5-u4-kp02", "en5-sentence-building"];
-    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: order };
+    const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentPoolId: "ch2-boss", assessmentObjectiveOrder: order };
     const pool = resolveBossAssessmentPool(config, chapter2Objectives, assessmentExercises);
     const first = getNextBossAssessmentExercise(config, chapter2Objectives, [], assessmentExercises);
     expect(first?.id).toBe("ch2-boss-basic-zh5-u2-kp01");
