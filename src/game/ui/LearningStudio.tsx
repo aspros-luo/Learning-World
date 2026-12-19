@@ -905,20 +905,22 @@ export function LearningStudio() {
                         <p className="mt-1 text-xs text-muted-foreground">{exercise.responseRubric.intro} 系统只核对引用是否来自你的回答，不进行语义自动评分。</p>
                         <div className="mt-2 space-y-2">
                           {exercise.responseRubric.criteria.map((criterion) => (
-                            <label key={criterion.id} className="flex items-start gap-2 text-sm">
-                              <input type="checkbox" checked={rubricChecks.includes(criterion.id)} onChange={(event) => {
-                                const next = event.target.checked
-                                  ? [...rubricChecks, criterion.id]
-                                  : rubricChecks.filter((id) => id !== criterion.id);
-                                setRubricChecks(next);
-                                persistDraft(answer, next, rubricEvidence);
-                                setSelfReviewError(null);
-                                setFeedback(null);
-                              }} />
-                              <span className="font-medium">{criterion.label}</span>
+                            <div key={criterion.id} className="space-y-1">
+                              <label className="flex items-start gap-2 text-sm">
+                                <input type="checkbox" checked={rubricChecks.includes(criterion.id)} onChange={(event) => {
+                                  const next = event.target.checked
+                                    ? [...rubricChecks, criterion.id]
+                                    : rubricChecks.filter((id) => id !== criterion.id);
+                                  setRubricChecks(next);
+                                  persistDraft(answer, next, rubricEvidence);
+                                  setSelfReviewError(null);
+                                  setFeedback(null);
+                                }} />
+                                <span className="font-medium">{criterion.label}</span>
+                              </label>
                               {rubricChecks.includes(criterion.id) && (
                                 <input
-                                  className="mt-1 w-full rounded-lg border border-border bg-background p-2 text-sm"
+                                  className="ml-6 w-[calc(100%-1.5rem)] rounded-lg border border-border bg-background p-2 text-sm"
                                   aria-label={`为标准“${criterion.label}”摘录原文依据`}
                                   value={rubricEvidence[criterion.id] ?? ""}
                                   onChange={(event) => {
@@ -930,7 +932,7 @@ export function LearningStudio() {
                                   placeholder="从你的回答中摘录至少4个连续字符"
                                 />
                               )}
-                            </label>
+                            </div>
                           ))}
                         </div>
                         {selfReviewError && <p className="text-sm text-amber-700" role="alert">{selfReviewError}</p>}
