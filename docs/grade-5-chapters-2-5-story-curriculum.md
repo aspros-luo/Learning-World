@@ -4,7 +4,7 @@
 > **历史设计稿说明（2026-12-16 更新）**：本文形成于五章/74目标阶段，保留第二至第五章早期的剧情与教学设计思路，不能作为当前运行时任务数量、课程映射或最终章定义。当前项目已扩展为八章/150目标，58项委托；第五章现为“信号试炼：网络中继站”，全年最终章是第八章。当前权威数据请以 `src/game/content/campaigns/grade-5-main.json` 和 `src/game/content/curriculum/grade-5.json` 为准。若本文中的任务描述、章节职责、Boss范围或课程目标与运行时数据冲突，以运行时数据为准，并将差异作为历史设计记录理解。
 
 > 状态：剧情与课程整合设计稿（draft）
-> 适用分支：`feature/learning-world-foundation`
+> 适用分支：`feature/learning-world-gameplay-upgrade`
 > 原则：不改变现有章节 ID、任务 ID、知识点 ID 和学习引擎契约；用户可调整任务顺序。本文件用于指导后续任务内容、NPC 对话、空间事件与 Boss 关卡实现。
 >
 > 教材依据：以 `src/game/content/curriculum/grade-5.json` 当前映射为准。语文、数学来源仍为 provisional/partial，必须在取得用户教材版权页和目录后逐项核验。英语按能力目标设计，不绑定教材目录。此稿不把暂定映射描述为已验证教材事实。
