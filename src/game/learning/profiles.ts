@@ -3,7 +3,7 @@ import { abandonBoss as abandonActiveBoss, getBoss, getBossObjectiveIds, initial
 import { persist } from "zustand/middleware";
 import type { QuestStage } from "../sim/quest";
 import { canAttemptExercise, createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
-import type { Exercise, LearningPhase, LearningRecord, Subject } from "./types";
+import type { Exercise, LearningAttempt, LearningPhase, LearningRecord, ObjectiveProgress, Subject } from "./types";
 import { hasSubstantiveResponse } from "./response-validation";
 import {
   activateChapter, getCampaignChapterIds, collectCampaignClue as addCampaignClue, completeFinalTrial as markFinalTrialComplete, completeQuest, getCampaignQuest, getCampaignQuestsForChapter,
@@ -137,6 +137,73 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   };
 }
 
+const validSubjects: Subject[] = ["chinese", "math", "english"];
+const validPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
+const validMasteryStatuses: ObjectiveProgress["status"][] = ["new", "learning", "review", "mastered"];
+
+function normalizeLearningRecord(value: unknown): LearningRecord {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return emptyLearningRecord;
+  const raw = value as Partial<LearningRecord>;
+  const attempts = Array.isArray(raw.attempts)
+    ? raw.attempts.filter((attempt): attempt is LearningAttempt => {
+      if (!attempt || typeof attempt !== "object") return false;
+      const item = attempt as Partial<LearningAttempt>;
+      return typeof item.id === "string"
+        && typeof item.exerciseId === "string"
+        && typeof item.objectiveId === "string"
+        && validSubjects.includes(item.subject as Subject)
+        && validPhases.includes(item.phase as LearningPhase)
+        && typeof item.correct === "boolean"
+        && typeof item.answer === "string"
+        && Number.isFinite(item.attemptedAt)
+        && typeof item.contextKey === "string"
+        && (item.assessmentMode === undefined || item.assessmentMode === "objective" || item.assessmentMode === "self-review");
+    })
+    : [];
+  const rawObjectives = raw.objectives && typeof raw.objectives === "object" && !Array.isArray(raw.objectives)
+    ? raw.objectives as Record<string, unknown>
+    : {};
+  const objectives = Object.fromEntries(Object.entries(rawObjectives).flatMap(([objectiveId, value]) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return [];
+    const saved = value as Partial<ObjectiveProgress>;
+    const attemptSubject = attempts.find((attempt) => attempt.objectiveId === objectiveId)?.subject;
+    const subject = validSubjects.includes(saved.subject as Subject) ? saved.subject as Subject : attemptSubject;
+    if (!subject) return [];
+    const successfulPhases = Array.isArray(saved.successfulPhases)
+      ? [...new Set(saved.successfulPhases.filter((phase): phase is LearningPhase => validPhases.includes(phase as LearningPhase)))]
+      : [];
+    const verifiedPhases = Array.isArray(saved.verifiedPhases)
+      ? [...new Set(saved.verifiedPhases.filter((phase): phase is LearningPhase => validPhases.includes(phase as LearningPhase)))]
+      : successfulPhases;
+    const distinctContexts = Array.isArray(saved.distinctContexts)
+      ? [...new Set(saved.distinctContexts.filter((context): context is string => typeof context === "string"))]
+      : [];
+    const attemptsCount = Number.isFinite(saved.attempts) ? Math.max(0, Math.floor(saved.attempts!)) : 0;
+    const correctAttempts = Number.isFinite(saved.correctAttempts)
+      ? Math.min(attemptsCount, Math.max(0, Math.floor(saved.correctAttempts!)))
+      : 0;
+    const finiteNullable = (candidate: unknown): number | null =>
+      candidate === null ? null : Number.isFinite(candidate) ? candidate as number : null;
+    return [[objectiveId, {
+      objectiveId: typeof saved.objectiveId === "string" ? saved.objectiveId : objectiveId,
+      subject,
+      status: validMasteryStatuses.includes(saved.status as ObjectiveProgress["status"]) ? saved.status! : "new",
+      attempts: attemptsCount,
+      correctAttempts,
+      successfulPhases,
+      distinctContexts,
+      verifiedPhases,
+      selfAssessmentAttempts: Number.isFinite(saved.selfAssessmentAttempts) ? Math.max(0, Math.floor(saved.selfAssessmentAttempts!)) : 0,
+      intervalDays: Number.isFinite(saved.intervalDays) ? Math.max(0, saved.intervalDays!) : 0,
+      easeFactor: Number.isFinite(saved.easeFactor) && saved.easeFactor! > 0 ? saved.easeFactor! : 2.5,
+      dueAt: finiteNullable(saved.dueAt),
+      lastAttemptAt: finiteNullable(saved.lastAttemptAt),
+      masteredAt: finiteNullable(saved.masteredAt),
+    } satisfies ObjectiveProgress]];
+  }));
+  return { schemaVersion: 1, attempts, objectives };
+}
+
 /** Adds campaign progress to legacy learner profiles without touching learning evidence. */
 export function migrateProfileState(persistedState: unknown): PersistedProfiles {
   const saved = (persistedState ?? {}) as Partial<PersistedProfiles>;
@@ -224,15 +291,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
       const recoveredBattleProgress = battleConflictsWithCampaign
         ? abandonActiveBoss(battleProgress)
         : battleProgress;
-      const record = profile.record ?? emptyLearningRecord;
-      const normalizedRecord: LearningRecord = {
-        ...record,
-        objectives: Object.fromEntries(Object.entries(record.objectives ?? {}).map(([objectiveId, progress]) => [objectiveId, {
-          ...progress,
-          verifiedPhases: progress.verifiedPhases ?? progress.successfulPhases ?? [],
-          selfAssessmentAttempts: progress.selfAssessmentAttempts ?? 0,
-        }])),
-      };
+      const normalizedRecord = normalizeLearningRecord(profile.record);
       const { tutorialProgress: savedTutorialProgress, ...profileWithoutTutorialProgress } = profile;
       const tutorialProgress = savedTutorialProgress && typeof savedTutorialProgress === "object"
         ? normalizeTutorialProgress(savedTutorialProgress, campaignProgress.crossedBridge)
