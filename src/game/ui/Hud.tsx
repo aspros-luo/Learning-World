@@ -70,7 +70,7 @@ export function Hud() {
   return (
     <>
       <TopBar />
-      {activeChapterId === "ch4" && <Suspense fallback={null}><PoetAcademy /></Suspense>}
+      {activeChapterId === "ch4" && <LearningStudioLoadBoundary><Suspense fallback={null}><PoetAcademy /></Suspense></LearningStudioLoadBoundary>}
       <button className="poet-entry learning-entry" onClick={() => setLearningOpen(true)}>📚 学习手册</button>
       {learningStudioLoaded && (
         <LearningStudioLoadBoundary>
