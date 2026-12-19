@@ -39,8 +39,8 @@ interface ProfileState {
   addProfile: (name: string) => void;
   activateCampaignChapter: (chapterId: string) => void;
   selectProfile: (id: string) => void;
-  submit: (exercise: Exercise, answer: string, questId?: string) => boolean;
-  submitBossAssessment: (exercise: Exercise, answer: string) => boolean;
+  submit: (exercise: Exercise, answer: string, questId?: string, selfReview?: ResponseSelfReview) => boolean;
+  submitBossAssessment: (exercise: Exercise, answer: string, selfReview?: ResponseSelfReview) => boolean;
   startCampaignQuest: (questId: string) => void;
   completeCampaignQuest: (questId: string) => void;
   completeFinalTrial: () => void;
@@ -338,11 +338,11 @@ export const useProfiles = create<ProfileState>()(
       selectProfile: (id) => set((state) =>
         state.profiles.some((profile) => profile.id === id) ? { activeProfileId: id } : {},
       ),
-      submit: (exercise, answer, questId) => {
+      submit: (exercise, answer, questId, selfReview) => {
         const state = get();
         const profile = state.profiles.find((item) => item.id === state.activeProfileId);
         if (!profile || !canAttemptExercise(exercise, profile.record)) return false;
-        if (exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
+        if (exercise.responseRubric && (!hasSubstantiveResponse(exercise, answer) || !hasValidSelfReview(exercise, answer, selfReview))) return false;
         if (questId && profile.campaignProgress.activeQuestId !== questId) return false;
         const attempt = createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined);
         set((current) => ({
@@ -361,7 +361,7 @@ export const useProfiles = create<ProfileState>()(
        * Boss assessments are summative evidence for the encounter only.
        * They must not mutate ordinary learning phases, mastery, or review schedules.
        */
-      submitBossAssessment: (exercise, answer) => {
+      submitBossAssessment: (exercise, answer, selfReview) => {
         const profile = get().profiles.find((item) => item.id === get().activeProfileId);
         const boss = getBoss(profile?.battleProgress.activeBossId);
         if (!profile || !boss || !answer.trim()) return false;
@@ -377,7 +377,7 @@ export const useProfiles = create<ProfileState>()(
         if (!objectiveOwner || objectiveOwner.subject !== exercise.subject) return false;
         if (exercise.assessmentDifficulty !== boss.difficulty) return false;
         if (boss.assessmentPoolId && !exercise.id.startsWith(`${boss.assessmentPoolId}-`)) return false;
-        if (exercise.responseRubric && !hasSubstantiveResponse(exercise, answer)) return false;
+        if (exercise.responseRubric && (!hasSubstantiveResponse(exercise, answer) || !hasValidSelfReview(exercise, answer, selfReview))) return false;
         return createAttempt(exercise, answer, Date.now(), exercise.responseRubric ? true : undefined).correct;
       },
       activateCampaignChapter: (chapterId) => set((state) => ({
