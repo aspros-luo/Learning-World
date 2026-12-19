@@ -3,16 +3,17 @@ import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { useGame } from "../store";
-const ForestWorld = lazy(() => import("./ForestWorld").then((module) => ({ default: module.ForestWorld })));
-const CityWorld = lazy(() => import("./CityWorld").then((module) => ({ default: module.CityWorld })));
-const HeritageWorld = lazy(() => import("./HeritageWorld").then((module) => ({ default: module.HeritageWorld })));
-const TrialWorld = lazy(() => import("./TrialWorld").then((module) => ({ default: module.TrialWorld })));
-const SecondSemesterWorld = lazy(() => import("./SecondSemesterWorld").then((module) => ({ default: module.SecondSemesterWorld })));
 import { useProfiles } from "../learning/profiles";
 import { getCampaignQuestsForChapter, getNextCampaignQuest, initialCampaignProgress } from "../content/campaigns/runtime";
 import { BRIDGE, CARAVAN_ARRIVAL, FLOWERS, HOUSES, LANDMARK, MARKET_STALLS, NPCS, RECORDS_STATION, ROCKS, STORM_ALTAR, STORM_ALTAR_ROUTE, STREAM, TREES, WELL, WORKSHOP, type House } from "../sim/world";
 import { getQuestWaypoint } from "../sim/navigation";
 import type { CharacterId } from "../sim/quest";
+
+const ForestWorld = lazy(() => import("./ForestWorld").then((module) => ({ default: module.ForestWorld })));
+const CityWorld = lazy(() => import("./CityWorld").then((module) => ({ default: module.CityWorld })));
+const HeritageWorld = lazy(() => import("./HeritageWorld").then((module) => ({ default: module.HeritageWorld })));
+const TrialWorld = lazy(() => import("./TrialWorld").then((module) => ({ default: module.TrialWorld })));
+const SecondSemesterWorld = lazy(() => import("./SecondSemesterWorld").then((module) => ({ default: module.SecondSemesterWorld })));
 
 function makeGrassTexture() {
   const c = document.createElement("canvas");
@@ -739,29 +740,29 @@ export function World() {
   if (activeChapterId === "ch1") {
     return (
       <group>
-      <Ground />
-      <QuestWaypoint />
-      <Paths />
-      <Stream />
-      <Bridge />
-      {HOUSES.map((h, i) => <HouseMesh key={i} h={h} />)}
-      <Trees />
-      <Rocks />
-      <Flowers />
-      <Well />
-      <VillageWorkshop />
-      <VillageRecordsStation />
-      <Landmark />
-      <VillageMarket />
-      <VillageStoryMilestones />
-      <StormAltar />
-      <Npc id="chief" />
-      <Npc id="librarian" />
-      <Npc id="keeper" />
-      <Npc id="carpenter" />
-      <Npc id="scribe" />
-      <Npc id="merchant" />
-    </group>
+        <Ground />
+        <QuestWaypoint />
+        <Paths />
+        <Stream />
+        <Bridge />
+        {HOUSES.map((h, i) => <HouseMesh key={i} h={h} />)}
+        <Trees />
+        <Rocks />
+        <Flowers />
+        <Well />
+        <VillageWorkshop />
+        <VillageRecordsStation />
+        <Landmark />
+        <VillageMarket />
+        <VillageStoryMilestones />
+        <StormAltar />
+        <Npc id="chief" />
+        <Npc id="librarian" />
+        <Npc id="keeper" />
+        <Npc id="carpenter" />
+        <Npc id="scribe" />
+        <Npc id="merchant" />
+      </group>
     );
   }
   return (
