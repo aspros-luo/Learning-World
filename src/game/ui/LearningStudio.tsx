@@ -442,7 +442,7 @@ export function LearningStudio() {
     const sourceExercises = activeBoss ? activeBossExercises : exercises;
     return sourceExercises.filter((exercise) =>
       exercise.subject === subject &&
-      (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
+      (!activeBoss || (exercise.assessmentDifficulty === activeBoss.difficulty && exercise.objectiveId === activeBossNextObjectiveId)) &&
       (activeQuest
         ? !!pendingStep && exercise.objectiveId === pendingStep.objectiveId && exercise.phase === pendingStep.phase
         : learningObjectiveIds.includes(exercise.objectiveId)) &&
