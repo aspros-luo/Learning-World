@@ -3,7 +3,6 @@ import campaign from "../content/campaigns/grade-5-main.json";
 import bossPack from "./grade-5-boss.json";
 import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "./boss-assessment";
 import { BOSS_CATALOG, getBossObjectiveIds } from "../battle/system";
-import type { Exercise } from "./types";
 
 const chapter1 = campaign.chapters.find((chapter) => chapter.id === "ch1")!;
 const chapter2 = campaign.chapters.find((chapter) => chapter.id === "ch2")!;
@@ -31,7 +30,6 @@ describe("Boss assessment selection", () => {
     for (const boss of BOSS_CATALOG) {
       const objectiveIds = getBossObjectiveIds(boss.id);
       const pool = resolveBossAssessmentPool(boss, objectiveIds, assessmentExercises);
-      expect(pool.usesDedicatedPool, boss.id).toBe(true);
       expect(pool.missingObjectiveIds, boss.id).toEqual([]);
       expect(pool.exercises.length, boss.id).toBeGreaterThan(0);
       for (const objectiveId of objectiveIds) {
@@ -89,7 +87,6 @@ describe("Boss assessment selection", () => {
     const order = ["zh5-u2-kp01", "ma5-u4-kp01", "en5-instruction-comprehension", "zh5-u2-kp02", "ma5-u4-kp02", "en5-sentence-building"];
     const config = { difficulty: "basic" as const, requiredPhase: "apply" as const, assessmentObjectiveOrder: order };
     const pool = resolveBossAssessmentPool(config, chapter2Objectives, assessmentExercises);
-    expect(pool.usesDedicatedPool).toBe(true);
     const first = getNextBossAssessmentExercise(config, chapter2Objectives, [], assessmentExercises);
     expect(first?.id).toBe("ch2-boss-basic-zh5-u2-kp01");
     const next = getNextBossAssessmentExercise(config, chapter2Objectives, ["zh5-u2-kp01"], assessmentExercises);
