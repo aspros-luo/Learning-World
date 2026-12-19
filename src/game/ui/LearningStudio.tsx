@@ -398,9 +398,8 @@ export function LearningStudio() {
   const activeBossObjectiveIds = activeBossId ? getBossObjectiveIds(activeBossId) : [];
   // Boss assessments must resolve from their dedicated pool; missing items fail closed.
   const activeBossPool = activeBoss && bossPackStatus === "ready"
-    ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, exercises, bossExercises)
+    ? resolveBossAssessmentPool(activeBoss, activeBossObjectiveIds, bossExercises)
     : null;
-  const hasDedicatedBossPool = activeBossPool?.usesDedicatedPool ?? false;
   const missingBossAssessmentObjectives = activeBossPool?.missingObjectiveIds ?? [];
   const activeBossExercises = activeBossPool?.exercises ?? [];
   const nextBossAssessmentExercise = activeBoss && bossPackStatus === "ready"
@@ -408,7 +407,6 @@ export function LearningStudio() {
       activeBoss,
       activeBossObjectiveIds,
       profile?.battleProgress.completedObjectiveIds ?? [],
-      exercises,
       bossExercises,
       Math.max(0, (profile?.battleProgress.bossAttemptCounts?.[activeBoss.id] ?? 1) - 1),
     )
@@ -452,7 +450,7 @@ export function LearningStudio() {
       (!activeBoss?.requiredPhase || exercise.phase === activeBoss.requiredPhase) &&
       (activeBossId ? true : canAttemptExercise(exercise, record)),
     );
-  }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record, activeBossExercises, hasDedicatedBossPool, profile?.battleProgress.completedObjectiveIds.join("|")]);
+  }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record, activeBossExercises, profile?.battleProgress.completedObjectiveIds.join("|")]);
   const sourceExercises = activeBoss ? activeBossExercises : exercises;
   const subjectExercises = sourceExercises.filter((exercise) =>
     exercise.subject === subject &&
@@ -548,7 +546,7 @@ export function LearningStudio() {
       : nextExercise(
           (activeBoss ? activeBossExercises : exercises).filter((item) => item.subject === nextSubject
             && learningObjectiveIds.includes(item.objectiveId)
-            && (!activeBoss || !hasDedicatedBossPool || item.assessmentDifficulty === activeBoss.difficulty)
+            && (!activeBoss || item.assessmentDifficulty === activeBoss.difficulty)
             && (!activeBoss?.requiredPhase || item.phase === activeBoss.requiredPhase)
             && (!activeBossId || !profile?.battleProgress.completedObjectiveIds.includes(item.objectiveId))),
           currentRecord,
