@@ -27,6 +27,19 @@ function expectTwoRetryVariants(items: Exercise[], objectiveIds: string[]) {
 }
 
 describe("Grade 5 curriculum integration", () => {
+  it("reuses previously taught objectives only as transfer challenges", () => {
+    const seen = new Set<string>();
+    for (const chapter of campaign.chapters) {
+      for (const quest of chapter.quests) {
+        const repeatedObjectives = (quest.activityObjectiveIds ?? []).filter((id) => seen.has(id));
+        if (repeatedObjectives.length > 0) {
+          expect(quest.requiredActivityPhases, quest.id).toEqual(["transfer"]);
+        }
+        for (const id of quest.activityObjectiveIds ?? []) seen.add(id);
+      }
+    }
+  });
+
   it("keeps all 150 curriculum objectives connected to campaign, exercises and handbook cards", () => {
     const curriculumIds = curriculum.subjects.flatMap((subject) => [
       ...subject.units.flatMap((unit) => unit.knowledgePoints.map((point) => point.id)),
