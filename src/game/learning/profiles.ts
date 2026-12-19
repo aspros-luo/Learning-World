@@ -185,7 +185,7 @@ function normalizeLearningRecord(value: unknown): LearningRecord {
     const finiteNullable = (candidate: unknown): number | null =>
       candidate === null ? null : Number.isFinite(candidate) ? candidate as number : null;
     return [[objectiveId, {
-      objectiveId: typeof saved.objectiveId === "string" ? saved.objectiveId : objectiveId,
+      objectiveId,
       subject,
       status: validMasteryStatuses.includes(saved.status as ObjectiveProgress["status"]) ? saved.status! : "new",
       attempts: attemptsCount,
@@ -199,7 +199,7 @@ function normalizeLearningRecord(value: unknown): LearningRecord {
       dueAt: finiteNullable(saved.dueAt),
       lastAttemptAt: finiteNullable(saved.lastAttemptAt),
       masteredAt: finiteNullable(saved.masteredAt),
-    } satisfies ObjectiveProgress]];
+    } satisfies ObjectiveProgress] as const];
   }));
   return { schemaVersion: 1, attempts, objectives };
 }
