@@ -30,6 +30,8 @@ describe("Boss assessment selection", () => {
     for (const boss of BOSS_CATALOG) {
       const objectiveIds = getBossObjectiveIds(boss.id);
       const pool = resolveBossAssessmentPool(boss, objectiveIds, assessmentExercises);
+      expect(boss.assessmentPoolId, boss.id).toBeTruthy();
+      expect(pool.exercises.every((exercise) => exercise.id.startsWith(`${boss.assessmentPoolId}-`)), boss.id).toBe(true);
       expect(pool.missingObjectiveIds, boss.id).toEqual([]);
       expect(pool.exercises.length, boss.id).toBeGreaterThan(0);
       for (const objectiveId of objectiveIds) {
