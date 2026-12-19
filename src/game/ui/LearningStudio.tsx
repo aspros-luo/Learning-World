@@ -606,6 +606,7 @@ export function LearningStudio() {
     if (latestProfile && isQuestActivityComplete(activeQuest, latestProfile.campaignProgress.questEvidence)) {
       setCompletedQuestTitle(activeQuest.title);
       completeCampaignQuest(activeQuest.id);
+      playGameSfx("victory");
     }
   };
 
