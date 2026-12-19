@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useGame } from "../store";
 import { input } from "../input";
 import { PoetAcademy } from "./PoetAcademy";
-import { LearningStudio } from "./LearningStudio";
+const LearningStudio = lazy(() => import("./LearningStudio").then((module) => ({ default: module.LearningStudio })));
 import { MATH_QUESTION, REWARD_COINS, REWARD_XP, getDialog, objectiveText } from "../sim/quest";
 import { getCampaignChapterTitle, getCampaignQuest, getCampaignQuestsForChapter, getNextCampaignChapterId, getNextCampaignQuest, initialCampaignProgress, isChapterComplete } from "../content/campaigns/runtime";
 import { useProfiles } from "../learning/profiles";
@@ -30,18 +30,29 @@ export function Hud() {
   const started = useGame((s) => s.started);
   const activeBossId = useProfiles((state) => state.profiles.find((item) => item.id === state.activeProfileId)?.battleProgress.activeBossId ?? null);
   const [touch, setTouch] = useState(false);
+  const learningOpen = useGame((state) => state.learningOpen);
+  const setLearningOpen = useGame((state) => state.setLearningOpen);
+  const [learningStudioLoaded, setLearningStudioLoaded] = useState(false);
   useEffect(() => {
     setAudioScene(activeBossId ? "boss" : "world");
   }, [activeBossId]);
   useEffect(() => {
     setTouch(window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
   }, []);
+  useEffect(() => {
+    if (learningOpen) setLearningStudioLoaded(true);
+  }, [learningOpen]);
   if (!started) return <StartScreen />;
   return (
     <>
       <TopBar />
       <PoetAcademy />
-      <LearningStudio />
+      <button className="poet-entry learning-entry" onClick={() => setLearningOpen(true)}>📚 学习手册</button>
+      {learningStudioLoaded && (
+        <Suspense fallback={<div className="fixed inset-0 z-50 grid place-items-center bg-background/80" role="status"><div className="panel">正在加载学习内容……</div></div>}>
+          <LearningStudio />
+        </Suspense>
+      )}
       <QuestTracker />
       <BattlePanel />
       <InteractControl touch={touch} />
