@@ -31,11 +31,16 @@ describe("Grade 5 curriculum integration", () => {
     const seen = new Set<string>();
     for (const chapter of campaign.chapters) {
       for (const quest of chapter.quests) {
-        const repeatedObjectives = (quest.activityObjectiveIds ?? []).filter((id) => seen.has(id));
+        const objectiveIds = quest.activityObjectiveIds ?? [];
+        const repeatedObjectives = objectiveIds.filter((id) => seen.has(id));
+        const firstTeachingObjectives = objectiveIds.filter((id) => !seen.has(id));
         if (repeatedObjectives.length > 0) {
+          expect(firstTeachingObjectives, quest.id).toHaveLength(0);
           expect(quest.requiredActivityPhases, quest.id).toEqual(["transfer"]);
+        } else {
+          expect(quest.requiredActivityPhases, quest.id).toEqual(["understand", "apply", "transfer"]);
         }
-        for (const id of quest.activityObjectiveIds ?? []) seen.add(id);
+        for (const id of objectiveIds) seen.add(id);
       }
     }
   });
