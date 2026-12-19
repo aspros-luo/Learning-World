@@ -51,12 +51,21 @@ export function hasValidSelfReview(
   selfReview?: ResponseSelfReview,
 ): boolean {
   if (!exercise.responseRubric) return true;
-  if (!selfReview || !Array.isArray(selfReview.checkedCriterionIds)) return false;
+  if (typeof answer !== "string" || !selfReview || typeof selfReview !== "object"
+    || !Array.isArray(selfReview.checkedCriterionIds)) return false;
   const allowed = new Set(exercise.responseRubric.criteria.map((criterion) => criterion.id));
-  const checked = [...new Set(selfReview.checkedCriterionIds.filter((id) => allowed.has(id)))];
+  const checked = [...new Set(selfReview.checkedCriterionIds.filter((id): id is string =>
+    typeof id === "string" && allowed.has(id),
+  ))];
   if (checked.length < 2) return false;
+  const evidenceSource = selfReview.evidenceByCriterion && typeof selfReview.evidenceByCriterion === "object"
+    ? selfReview.evidenceByCriterion
+    : {};
   const evidence = checked
-    .map((id) => selfReview.evidenceByCriterion?.[id]?.trim() ?? "")
+    .map((id) => {
+      const rawQuote = evidenceSource[id];
+      return typeof rawQuote === "string" ? rawQuote.trim() : "";
+    })
     .filter((quote) => [...quote].length >= 4 && answer.includes(quote));
   return new Set(evidence).size >= 2;
 }
