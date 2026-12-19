@@ -48,6 +48,26 @@ describe("learner profile progress", () => {
     expect(invalid.activeProfileId).toBe(invalid.profiles[0]?.id);
   });
 
+  it("recovers from a malformed chapter-clear ledger instead of crashing hydration", () => {
+    const migrated = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch2",
+          bossClearedChapterIds: { corrupted: true },
+          completedQuestIds: ["ch1-math-number-tools", null, 12],
+          collectedClueIds: ["clue-one", null],
+        } as never,
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(migrated.profiles[0]?.campaignProgress.activeChapterId).toBe("ch1");
+    expect(migrated.profiles[0]?.campaignProgress.bossClearedChapterIds).toEqual([]);
+    expect(migrated.profiles[0]?.campaignProgress.completedQuestIds).toEqual(["ch1-math-number-tools"]);
+    expect(migrated.profiles[0]?.campaignProgress.collectedClueIds).toEqual(["clue-one"]);
+  });
+
   it("normalizes malformed persisted tutorial progress before restoring a learner", () => {
     const migrated = migrateProfileState({
       profiles: [{
