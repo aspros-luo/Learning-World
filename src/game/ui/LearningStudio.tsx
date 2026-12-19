@@ -547,7 +547,8 @@ export function LearningStudio() {
     const currentRecord = profile?.record ?? emptyLearningRecord;
     const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, campaignProgress.questEvidence) : null;
     const nextAvailableExercise = activeQuest && pendingStep
-      ? exercises.find((item) => item.objectiveId === pendingStep.objectiveId && item.phase === pendingStep.phase && canAttemptExercise(item, currentRecord))
+      ? getExercisesForQuest(exercises, activeQuest.id, pendingStep.objectiveId, pendingStep.phase)
+        .find((item) => canAttemptExercise(item, currentRecord))
       : nextExercise(
           (activeBoss ? activeBossExercises : exercises).filter((item) => item.subject === nextSubject
             && learningObjectiveIds.includes(item.objectiveId)
