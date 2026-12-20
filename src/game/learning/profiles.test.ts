@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { getProfileWorldProgress, initialLearnerTutorialProgress, migrateProfileState, normalizeBattleProgress, useProfiles } from "./profiles";
 import { getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
-import { getBoss, initialBattleProgress } from "../battle/system";
+import { BOSS_CATALOG, getBoss, initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
 
 const CH1_QUEST_IDS = ["ch1-math-number-tools", "ch1-chinese-observation", "ch1-village-charter", "ch1-festival-story", "ch1-chinese-reconstruction-report", "ch1-english-first-contact", "ch1-english-caravan-reply", "ch1-market-reconstruction", "ch1-festival-plan", "ch1-math-festival-audit"];
