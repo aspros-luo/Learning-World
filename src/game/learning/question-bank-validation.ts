@@ -32,8 +32,9 @@ export function validateQuestionBank(bank: Exercise[]): QuestionBankIssue[] {
 
     if (!exercise.id.trim() || !exercise.objectiveId.trim() || !exercise.context.trim()
       || !exercise.prompt.trim() || !exercise.hint.trim() || !exercise.explanation.trim()
-      || (exercise.templateId !== undefined && !exercise.templateId.trim())) {
-      addIssue(exercise, "empty-required-field", "Question identity, objective, context, prompt, hint, explanation and optional template ID must be non-empty.");
+      || (exercise.templateId !== undefined && !exercise.templateId.trim())
+      || (exercise.campaignQuestId !== undefined && !exercise.campaignQuestId.trim())) {
+      addIssue(exercise, "empty-required-field", "Question identity, objective, context, prompt, hint, explanation and optional template and quest IDs must be non-empty.");
     }
 
     if (exercise.answer.kind === "choice") {
