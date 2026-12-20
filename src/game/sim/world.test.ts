@@ -40,6 +40,24 @@ describe("Morninglight Village interactables", () => {
     expect(afterArrival).toEqual({ x: 20, z: CARAVAN_ARRIVAL.z });
   });
 
+  it("lets a player escape when a dynamic obstacle appears around their current position", () => {
+    const insideCart = { x: CARAVAN_ARRIVAL.x, z: CARAVAN_ARRIVAL.z };
+    const firstStep = resolveMove(
+      insideCart.x, insideCart.z,
+      insideCart.x + 0.25, insideCart.z,
+      true, getVillageObstacles(true), false,
+    );
+    expect(firstStep.x).toBeGreaterThan(insideCart.x);
+    expect(firstStep.z).toBe(insideCart.z);
+
+    const secondStep = resolveMove(
+      firstStep.x, firstStep.z,
+      firstStep.x + 0.25, firstStep.z,
+      true, getVillageObstacles(true), false,
+    );
+    expect(secondStep.x).toBeGreaterThan(firstStep.x);
+  });
+
   it("reserves a collision-safe place for the chapter Boss", () => {
     expect(OBSTACLES).toContainEqual({ x: STORM_ALTAR.x, z: STORM_ALTAR.z, r: STORM_ALTAR.r });
     expect(Math.abs(STORM_ALTAR.x)).toBeLessThan(30);
