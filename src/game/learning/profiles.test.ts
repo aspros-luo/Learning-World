@@ -108,6 +108,28 @@ describe("learner profile progress", () => {
     });
   });
 
+  it("clears a restored Boss encounter that conflicts with the learner's active chapter", () => {
+    const restored = migrateProfileState({
+      profiles: [{
+        ...baseProfile,
+        campaignProgress: {
+          ...initialCampaignProgress,
+          activeChapterId: "ch2",
+          completedQuestIds: getCampaignQuestsForChapter("ch1").map((quest) => quest.id),
+          bossClearedChapterIds: ["ch1"],
+        },
+        battleProgress: {
+          ...initialBattleProgress,
+          activeBossId: "ch1-bridge-guardian",
+          bossHealth: 40,
+        },
+      }],
+      activeProfileId: baseProfile.id,
+    });
+    expect(restored.profiles[0]?.battleProgress.activeBossId).toBeNull();
+    expect(restored.profiles[0]?.battleProgress.lastOutcome).toBe("retreat");
+  });
+
   it("routes delayed battle commands to the learner who owns the encounter after switching profiles", () => {
     useProfiles.setState({
       profiles: [{
