@@ -8,7 +8,7 @@ import { getNextBossAssessmentExercise, resolveBossAssessmentPool } from "../lea
 import { createQuestionBankHistory, selectQuestionVariant } from "../learning/question-bank";
 import knowledgePack from "../learning/grade-5-knowledge-cards.json";
 import type { Exercise, KnowledgeCard, LearningPhase, Subject } from "../learning/types";
-import { canAttemptExercise, emptyLearningRecord, nextExercise } from "../learning/engine";
+import { canAttemptExercise, emptyLearningRecord, getExercisesForQuest, nextExercise } from "../learning/engine";
 import { useProfiles } from "../learning/profiles";
 import { getMinimumResponseCharacters, hasSubstantiveResponse } from "../learning/response-validation";
 import { getLearningDraftKey, useLearningDrafts } from "../learning/drafts";
@@ -388,8 +388,8 @@ export function LearningStudio() {
       const pendingStep = getPendingQuestStep(activeQuest, campaignProgress.questEvidence);
       const firstExercise = pendingStep
         ? selectQuestionVariant(
-          exercises.filter((item) => item.objectiveId === pendingStep.objectiveId
-            && item.phase === pendingStep.phase && canAttemptExercise(item, record)),
+          getExercisesForQuest(exercises, activeQuest.id, pendingStep.objectiveId, pendingStep.phase)
+          .filter((item) => canAttemptExercise(item, record)),
           {
             objectiveId: pendingStep.objectiveId,
             phase: pendingStep.phase,
@@ -415,7 +415,10 @@ export function LearningStudio() {
     const record = profile?.record ?? emptyLearningRecord;
     const pendingStep = activeQuest ? getPendingQuestStep(activeQuest, campaignProgress.questEvidence) : null;
     const sourceExercises = activeBoss ? activeBossExercises : exercises;
-    return sourceExercises.filter((exercise) =>
+    const questExercises = activeQuest && pendingStep
+      ? getExercisesForQuest(exercises, activeQuest.id, pendingStep.objectiveId, pendingStep.phase)
+      : sourceExercises;
+    return questExercises.filter((exercise) =>
       exercise.subject === subject &&
       (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
       (activeQuest
@@ -427,7 +430,11 @@ export function LearningStudio() {
     );
   }, [subject, activeQuest?.id, activeBossId, activeBossNextObjectiveId, learningObjectiveIds.join("|"), profile?.record]);
   const sourceExercises = activeBoss ? activeBossExercises : exercises;
-  const subjectExercises = sourceExercises.filter((exercise) =>
+  const pendingQuestStep = activeQuest ? getPendingQuestStep(activeQuest, campaignProgress.questEvidence) : null;
+  const subjectExercisesSource = activeQuest && pendingQuestStep
+    ? getExercisesForQuest(exercises, activeQuest.id, pendingQuestStep.objectiveId, pendingQuestStep.phase)
+    : sourceExercises;
+  const subjectExercises = subjectExercisesSource.filter((exercise) =>
     exercise.subject === subject &&
     learningObjectiveIds.includes(exercise.objectiveId) &&
     (!activeBoss || ((!hasDedicatedBossPool || exercise.assessmentDifficulty === activeBoss.difficulty) && exercise.objectiveId === activeBossNextObjectiveId)) &&
@@ -449,11 +456,8 @@ export function LearningStudio() {
       const pendingStep = getPendingQuestStep(activeQuest, campaignProgress.questEvidence);
       if (pendingStep) {
         const first = selectQuestionVariant(
-          exercises.filter((item) =>
-            item.objectiveId === pendingStep.objectiveId
-            && item.phase === pendingStep.phase
-            && canAttemptExercise(item, record),
-          ),
+          getExercisesForQuest(exercises, activeQuest.id, pendingStep.objectiveId, pendingStep.phase)
+            .filter((item) => canAttemptExercise(item, record)),
           {
             objectiveId: pendingStep.objectiveId,
             phase: pendingStep.phase,
