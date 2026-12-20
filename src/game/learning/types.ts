@@ -17,6 +17,7 @@ export interface Exercise {
  id:string; templateId?:string; objectiveId:string; subject:Subject; phase:LearningPhase;
  context:string; contextText?:string; prompt:string; choices?:{id:string;label:string}[];
  assessmentDifficulty?:AssessmentDifficulty; assessmentPoolId?:string; transferEvidence?:string; applicationEvidence?:string;
+ campaignQuestId?:string;
  responseRubric?: ResponseRubric;
  answer:AnswerSpec; hint:string; explanation:string;
 }
