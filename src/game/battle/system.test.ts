@@ -57,6 +57,14 @@ describe("chapter Boss assessment", () => {
     expect(retriedFirstBoss.bossAttemptCounts?.["ch2-forest-warden"]).toBe(1);
   });
 
+  it("hides both difficulties once either Boss in a chapter has been defeated", () => {
+    const cleared = {
+      ...initialBattleProgress,
+      defeatedBossIds: ["ch1-bridge-guardian"],
+    };
+    expect(getAvailableBosses(cleared, CH1_QUESTS)).toEqual([]);
+  });
+
   it("does not allow the alternate difficulty after a chapter Boss has been defeated", () => {
     const cleared = {
       ...initialBattleProgress,
