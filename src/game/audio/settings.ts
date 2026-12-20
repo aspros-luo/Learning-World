@@ -37,5 +37,15 @@ export const useAudioSettings = create<AudioSettingsState>()(persist(
     partialize: ({ musicEnabled, sfxEnabled, musicVolume, sfxVolume }) => ({
       musicEnabled, sfxEnabled, musicVolume, sfxVolume,
     }),
+    merge: (persistedState, currentState) => {
+      const saved = persistedState as Partial<AudioSettings> | undefined;
+      return {
+        ...currentState,
+        musicEnabled: typeof saved?.musicEnabled === "boolean" ? saved.musicEnabled : defaults.musicEnabled,
+        sfxEnabled: typeof saved?.sfxEnabled === "boolean" ? saved.sfxEnabled : defaults.sfxEnabled,
+        musicVolume: clampVolume(saved?.musicVolume ?? defaults.musicVolume),
+        sfxVolume: clampVolume(saved?.sfxVolume ?? defaults.sfxVolume),
+      };
+    },
   },
 ));
