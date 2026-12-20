@@ -41,6 +41,30 @@ describe("chapter Boss assessment", () => {
     expect(second.battleRunCount).toBeGreaterThan(first.battleRunCount);
   });
 
+  it("keeps retry variant counters isolated between different Bosses", () => {
+    const firstBoss = startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS);
+    const afterFirstRetreat = abandonBoss(firstBoss);
+    const ch2Quests = getCampaignQuestsForChapter("ch2").map((quest) => quest.id);
+    const secondBoss = startBoss(afterFirstRetreat, "ch2-forest-warden", ch2Quests);
+    expect(secondBoss.battleRunCount).toBe(2);
+    expect(secondBoss.bossAttemptCounts).toEqual({
+      "ch1-bridge-guardian": 1,
+      "ch2-forest-warden": 1,
+    });
+    const afterSecondRetreat = abandonBoss(secondBoss);
+    const retriedFirstBoss = startBoss(afterSecondRetreat, "ch1-bridge-guardian", CH1_QUESTS);
+    expect(retriedFirstBoss.bossAttemptCounts?.["ch1-bridge-guardian"]).toBe(2);
+    expect(retriedFirstBoss.bossAttemptCounts?.["ch2-forest-warden"]).toBe(1);
+  });
+
+  it("does not allow the alternate difficulty after a chapter Boss has been defeated", () => {
+    const cleared = {
+      ...initialBattleProgress,
+      defeatedBossIds: ["ch1-bridge-guardian"],
+    };
+    expect(startBoss(cleared, "ch1-storm-guardian-advanced", CH1_QUESTS)).toEqual(cleared);
+  });
+
   it("offers freely selectable basic and advanced difficulties", () => {
     expect(startBoss(initialBattleProgress, "ch1-bridge-guardian", CH1_QUESTS))
       .toMatchObject({ activeBossId: "ch1-bridge-guardian", bossHealth: 110 });
