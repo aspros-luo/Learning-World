@@ -37,6 +37,8 @@ export interface BattleProgress {
   activeBossId: string | null;
   /** Monotonic encounter number used to vary authored question selection between retries. */
   battleRunCount: number;
+  /** Per-Boss retry counts keep variant rotation isolated across encounters. */
+  bossAttemptCounts?: Record<string, number>;
   lastBossId: string | null;
   lastOutcome: BattleOutcome | null;
   playerHealth: number;
@@ -446,6 +448,7 @@ export const BOSS_CATALOG: BossDefinition[] = [
 export const initialBattleProgress: BattleProgress = {
   activeBossId: null,
   battleRunCount: 0,
+  bossAttemptCounts: {},
   lastBossId: null,
   lastOutcome: null,
   playerHealth: PLAYER_MAX_HEALTH,
@@ -501,12 +504,17 @@ export function getBossObjectiveIds(bossId: string | null | undefined): string[]
 
 export function startBoss(progress: BattleProgress, bossId: string, completedQuestIds: string[]): BattleProgress {
   const boss = getBoss(bossId);
-  if (!boss || progress.activeBossId || progress.defeatedBossIds.includes(bossId)
+  const chapterAlreadyCleared = !!boss
+    && progress.defeatedBossIds.some((defeatedId) => getBoss(defeatedId)?.chapterId === boss.chapterId);
+  if (!boss || progress.activeBossId || chapterAlreadyCleared
     || !boss.requiredQuestIds.every((questId) => completedQuestIds.includes(questId))) return progress;
+  const previousAttempts = progress.bossAttemptCounts?.[bossId] ?? 0;
+  const nextAttempts = (Number.isFinite(previousAttempts) ? Math.max(0, Math.floor(previousAttempts)) : 0) + 1;
   return {
     ...progress,
     activeBossId: boss.id,
     battleRunCount: progress.battleRunCount + 1,
+    bossAttemptCounts: { ...(progress.bossAttemptCounts ?? {}), [bossId]: nextAttempts },
     lastBossId: null,
     lastOutcome: null,
     playerHealth: PLAYER_MAX_HEALTH,
