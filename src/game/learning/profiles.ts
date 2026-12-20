@@ -112,6 +112,15 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   const activeBoss = requestedBoss && !defeatedBossIds.includes(requestedBoss.id) ? requestedBoss : undefined;
   const finiteInt = (input: unknown, fallback: number, max = Number.MAX_SAFE_INTEGER) =>
     Number.isFinite(input) ? Math.min(max, Math.max(0, Math.floor(input as number))) : fallback;
+  const bossAttemptCounts = Object.fromEntries(
+    Object.entries(saved.bossAttemptCounts && typeof saved.bossAttemptCounts === "object" ? saved.bossAttemptCounts : {})
+      .filter(([bossId, count]) => !!getBoss(bossId) && Number.isFinite(count))
+      .map(([bossId, count]) => [bossId, finiteInt(count, 0)] as const),
+  );
+  // Legacy saves only had a profile-wide run count; preserve the active encounter's rotation.
+  if (activeBoss && !bossAttemptCounts[activeBoss.id]) {
+    bossAttemptCounts[activeBoss.id] = Math.max(1, finiteInt(saved.battleRunCount, 1));
+  }
   const savedPlayerHealth = finiteInt(saved.playerHealth, PLAYER_MAX_HEALTH, PLAYER_MAX_HEALTH);
   const playerDefeated = !!activeBoss && savedPlayerHealth === 0;
   const normalizedActiveBoss = playerDefeated ? undefined : activeBoss;
@@ -131,6 +140,7 @@ export function normalizeBattleProgress(value: unknown): BattleProgress {
   return {
     activeBossId: normalizedActiveBoss?.id ?? null,
     battleRunCount: finiteInt(saved.battleRunCount, 0),
+    bossAttemptCounts,
     lastBossId,
     lastOutcome,
     playerHealth: lastOutcome === "defeat" ? 0 : normalizedActiveBoss ? Math.max(1, savedPlayerHealth) : savedPlayerHealth,
@@ -222,6 +232,16 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         && isQuestActivityComplete(activeQuest, normalizedProgress.questEvidence)
         ? completeQuest(normalizedProgress, activeQuest.id)
         : normalizedProgress;
+      const activeBoss = getBoss(battleProgress.activeBossId);
+      const battleConflictsWithCampaign = !!activeBoss && (
+        activeBoss.chapterId !== recoveredCampaignProgress.activeChapterId
+        || !!recoveredCampaignProgress.activeQuestId
+        || !activeBoss.requiredQuestIds.every((questId) => recoveredCampaignProgress.completedQuestIds.includes(questId))
+        || (recoveredCampaignProgress.bossClearedChapterIds ?? []).includes(activeBoss.chapterId)
+      );
+      const recoveredBattleProgress = battleConflictsWithCampaign
+        ? abandonActiveBoss(battleProgress)
+        : battleProgress;
       const record = profile.record ?? emptyLearningRecord;
       const normalizedRecord: LearningRecord = {
         ...record,
@@ -241,7 +261,7 @@ export function migrateProfileState(persistedState: unknown): PersistedProfiles 
         createdAt: Number.isFinite(profile.createdAt) ? profile.createdAt : 0,
         record: normalizedRecord,
         campaignProgress: recoveredCampaignProgress,
-        battleProgress,
+        battleProgress: recoveredBattleProgress,
         ...(tutorialProgress ? { tutorialProgress } : {}),
       };
     });
@@ -295,13 +315,13 @@ export const useProfiles = create<ProfileState>()(
         return attempt.correct;
       },
       activateCampaignChapter: (chapterId) => set((state) => ({
-        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+        profiles: state.profiles.map((profile) => profile.id === state.activeProfileId && !profile.battleProgress.activeBossId
           ? { ...profile, campaignProgress: activateChapter(profile.campaignProgress, chapterId) }
           : profile),
       })),
       startCampaignQuest: (questId) => set((state) => ({
         profiles: state.profiles.map((profile) => {
-          if (profile.id !== state.activeProfileId || !isQuestAvailable(profile.campaignProgress, questId)) return profile;
+          if (profile.id !== state.activeProfileId || profile.battleProgress.activeBossId || !isQuestAvailable(profile.campaignProgress, questId)) return profile;
           const quest = getCampaignQuest(questId);
           if (!quest) return profile;
           const started = startQuest(profile.campaignProgress, questId);
@@ -313,7 +333,8 @@ export const useProfiles = create<ProfileState>()(
         if (!quest) return state;
         return {
           profiles: state.profiles.map((profile) => {
-            if (profile.id !== state.activeProfileId
+            if (profile.id !== state.activeProfileId || profile.battleProgress.activeBossId
+              || profile.campaignProgress.activeQuestId !== questId
               || !isQuestActivityComplete(quest, profile.campaignProgress.questEvidence)) return profile;
             return { ...profile, campaignProgress: completeQuest(profile.campaignProgress, questId) };
           }),
@@ -321,6 +342,8 @@ export const useProfiles = create<ProfileState>()(
       }),
       completeFinalTrial: () => set((state) => ({
         profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+          && !profile.battleProgress.activeBossId
+          && profile.battleProgress.defeatedBossIds.some((bossId) => getBoss(bossId)?.tier === "final")
           ? { ...profile, campaignProgress: markFinalTrialComplete(profile.campaignProgress) }
           : profile),
       })),
