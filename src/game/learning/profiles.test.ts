@@ -249,6 +249,21 @@ describe("learner profile progress", () => {
     expect(state.activeProfileId).toBe(state.profiles[1]?.id);
   });
 
+  it("does not mark the final trial complete without defeating a final Boss", () => {
+    useProfiles.getState().completeFinalTrial();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(false);
+
+    const finalBoss = BOSS_CATALOG.find((boss) => boss.tier === "final");
+    expect(finalBoss).toBeDefined();
+    useProfiles.setState((state) => ({
+      profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
+        ? { ...profile, battleProgress: { ...profile.battleProgress, defeatedBossIds: [finalBoss!.id] } }
+        : profile),
+    }));
+    useProfiles.getState().completeFinalTrial();
+    expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(true);
+  });
+
   it("does not create empty or duplicate learner names", () => {
     useProfiles.getState().addProfile("   ");
     useProfiles.getState().addProfile("小小探险家");
