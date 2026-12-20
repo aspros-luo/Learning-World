@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createAttempt, emptyLearningRecord, recordAttempt } from "./engine";
 import { getProfileWorldProgress, initialLearnerTutorialProgress, migrateProfileState, normalizeBattleProgress, useProfiles } from "./profiles";
-import { getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
+import { getCampaignChapterIds, getCampaignQuestsForChapter, getQuestObjectiveIds, initialCampaignProgress, isFirstChapterComplete } from "../content/campaigns/runtime";
 import { BOSS_CATALOG, getBoss, initialBattleProgress } from "../battle/system";
 import type { Exercise } from "./types";
 
@@ -253,11 +253,19 @@ describe("learner profile progress", () => {
     useProfiles.getState().completeFinalTrial();
     expect(useProfiles.getState().profiles[0]?.campaignProgress.finalTrialCompleted).toBe(false);
 
-    const finalBoss = BOSS_CATALOG.find((boss) => boss.tier === "final");
+    const finalChapterId = getCampaignChapterIds().at(-1)!;
+    const finalBoss = BOSS_CATALOG.find((boss) => boss.tier === "final" && boss.chapterId === finalChapterId);
     expect(finalBoss).toBeDefined();
+    const allQuestIds = getCampaignChapterIds().flatMap((chapterId) =>
+      getCampaignQuestsForChapter(chapterId).map((quest) => quest.id),
+    );
     useProfiles.setState((state) => ({
       profiles: state.profiles.map((profile) => profile.id === state.activeProfileId
-        ? { ...profile, battleProgress: { ...profile.battleProgress, defeatedBossIds: [finalBoss!.id] } }
+        ? {
+          ...profile,
+          campaignProgress: { ...initialCampaignProgress, activeChapterId: finalChapterId, completedQuestIds: allQuestIds },
+          battleProgress: { ...profile.battleProgress, defeatedBossIds: [finalBoss!.id] },
+        }
         : profile),
     }));
     useProfiles.getState().completeFinalTrial();
