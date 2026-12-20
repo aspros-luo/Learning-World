@@ -487,8 +487,13 @@ export function getBoss(id: string | null | undefined): BossDefinition | undefin
 }
 
 export function getAvailableBosses(progress: Pick<BattleProgress, "defeatedBossIds">, completedQuestIds: string[]): BossDefinition[] {
+  const clearedChapters = new Set(progress.defeatedBossIds.flatMap((bossId) => {
+    const chapterId = getBoss(bossId)?.chapterId;
+    return chapterId ? [chapterId] : [];
+  }));
   return BOSS_CATALOG.filter((boss) =>
-    !progress.defeatedBossIds.includes(boss.id)
+    !clearedChapters.has(boss.chapterId)
+    && !progress.defeatedBossIds.includes(boss.id)
     && boss.requiredQuestIds.every((questId) => completedQuestIds.includes(questId)),
   );
 }
