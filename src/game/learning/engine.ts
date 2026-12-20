@@ -186,6 +186,22 @@ export function canAttemptExercise(
   return exercise.phase !== "review" || isReviewDue(progress, now);
 }
 
+/** Prefer a quest-authored variant for repeated objectives; otherwise use the shared base exercise. */
+export function getExercisesForQuest(
+  exercises: Exercise[],
+  questId: string,
+  objectiveId: string,
+  phase: LearningPhase,
+): Exercise[] {
+  const matching = exercises.filter((exercise) =>
+    exercise.objectiveId === objectiveId && exercise.phase === phase,
+  );
+  const questSpecific = matching.filter((exercise) => exercise.campaignQuestId === questId);
+  return questSpecific.length > 0
+    ? questSpecific
+    : matching.filter((exercise) => exercise.campaignQuestId === undefined);
+}
+
 export function nextExercise(
   exercises: Exercise[],
   record: LearningRecord,
