@@ -187,10 +187,21 @@ describe("learner profile progress", () => {
       activeBossId: "ch2-forest-warden", bossHealth: 72,
       battleQuestionId: "question-two", battleQuestionDeadlineAt: 222222,
     });
+    const chapterOneQuestIds = getCampaignQuestsForChapter("ch1").map((quest) => quest.id);
+    const chapterTwoQuestIds = getCampaignQuestsForChapter("ch2").map((quest) => quest.id);
+    const learnerOneCampaign = {
+      ...initialCampaignProgress,
+      completedQuestIds: chapterOneQuestIds,
+    };
+    const learnerTwoCampaign = {
+      ...initialCampaignProgress,
+      activeChapterId: "ch2",
+      completedQuestIds: [...chapterOneQuestIds, ...chapterTwoQuestIds],
+    };
     const restored = migrateProfileState({
       profiles: [
-        { ...baseProfile, id: "learner-one", battleProgress: learnerOneBattle },
-        { ...baseProfile, id: "learner-two", name: "第二位学习者", battleProgress: learnerTwoBattle },
+        { ...baseProfile, id: "learner-one", campaignProgress: learnerOneCampaign, battleProgress: learnerOneBattle },
+        { ...baseProfile, id: "learner-two", name: "第二位学习者", campaignProgress: learnerTwoCampaign, battleProgress: learnerTwoBattle },
       ],
       activeProfileId: "learner-two",
     });
