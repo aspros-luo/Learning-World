@@ -38,6 +38,16 @@ describe("quest-scoped mainline exercise selection", () => {
           selected.some((exercise) => exercise.campaignQuestId === laterUse.questId),
           `${laterUse.questId}:${objectiveId} must have its own authored transfer exercise`,
         ).toBe(true);
+        const sharedVariants = exercises.filter((exercise) =>
+          exercise.campaignQuestId === undefined
+          && exercise.objectiveId === objectiveId
+          && exercise.phase === "transfer",
+        );
+        for (const exercise of selected.filter((item) => item.campaignQuestId === laterUse.questId)) {
+          expect(sharedVariants.some((shared) =>
+            shared.prompt === exercise.prompt || shared.contextText === exercise.contextText,
+          ), `${laterUse.questId}:${objectiveId} must not reuse the first-teaching prompt or context`).toBe(false);
+        }
       }
     }
   });
