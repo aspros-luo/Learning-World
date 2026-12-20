@@ -19163,6 +19163,599 @@
       "hint": "结合读者兴趣和书的具体内容说明理由。",
       "explanation": "具体实验内容与读者兴趣相匹配，能说明推荐理由，而不是只评价外观。",
       "templateId": "ch4-zh5-u8-kp04-transfer"
+    },
+    {
+      "id": "ch1-english-caravan-reply-en5-vocabulary-in-context-transfer",
+      "objectiveId": "en5-vocabulary-in-context",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch1-caravan-route-update-v2",
+      "contextText": "The caravan note says: “The bridge is safe, but the north road is closed.”",
+      "prompt": "Which part of the route should the team avoid?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "the bridge"
+        },
+        {
+          "id": "b",
+          "label": "the north road"
+        },
+        {
+          "id": "c",
+          "label": "the supply tent"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "closed means not open or not available for travel.",
+      "explanation": "The note says the bridge is safe, while the north road is closed. The team should avoid the north road.",
+      "campaignQuestId": "ch1-english-caravan-reply"
+    },
+    {
+      "id": "ch1-english-caravan-reply-en5-dialogue-transfer",
+      "objectiveId": "en5-dialogue",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch1-caravan-helpful-reply-v2",
+      "contextText": "A visitor asks: “Could you help me find the market?”",
+      "prompt": "Which reply is helpful and polite?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "I am ten years old."
+        },
+        {
+          "id": "b",
+          "label": "Yes. Go straight and turn left at the fountain."
+        },
+        {
+          "id": "c",
+          "label": "The market is delicious."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "A helpful reply answers the visitor’s request and gives a clear direction.",
+      "explanation": "“Yes. Go straight and turn left at the fountain.” politely offers help and gives useful directions.",
+      "campaignQuestId": "ch1-english-caravan-reply"
+    },
+    {
+      "id": "ch1-chinese-reconstruction-report-zh5-u1-kp01-transfer",
+      "objectiveId": "zh5-u1-kp01",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-reconstruction-site-observation-v2",
+      "contextText": "重建仓库前，队员发现西墙下有一道新水痕，门边三块木板翘起，屋顶东角还在滴水。",
+      "prompt": "请写出两条可核对的观察记录，帮助工匠判断仓库需要先修哪里。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "这里风景很好"
+        },
+        {
+          "id": "b",
+          "label": "前面有一条路"
+        },
+        {
+          "id": "c",
+          "label": "石桥北侧的路标向右倾斜，旁边有一棵分成两枝的老柳树"
+        }
+      ],
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "只写亲眼能看到或测量到的现象，补上位置、数量或方向。",
+      "explanation": "准确的观察记录包含具体位置、数量和可核对的现象，不把猜测当成事实。",
+      "campaignQuestId": "ch1-chinese-reconstruction-report",
+      "responseRubric": {
+        "intro": "检查记录是否具体、客观，并能帮助别人复核现场。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "location",
+            "label": "位置与参照物明确"
+          },
+          {
+            "id": "evidence",
+            "label": "现象描述具体可核对"
+          },
+          {
+            "id": "objectivity",
+            "label": "区分观察与个人猜测"
+          },
+          {
+            "id": "clarity",
+            "label": "两条记录表达清楚"
+          }
+        ],
+        "exemplar": "仓库西墙下方有一条约半米长的水痕；东侧屋檐持续滴水，门边有三块木板向上翘起。"
+      }
+    },
+    {
+      "id": "ch1-chinese-reconstruction-report-zh5-u1-kp02-transfer",
+      "objectiveId": "zh5-u1-kp02",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-reconstruction-volunteer-story-v2",
+      "contextText": "报告要记录志愿者李奶奶在暴雨后把干燥木料送到工棚，又带邻居一起加固窗框的经历。",
+      "prompt": "写一段话，把李奶奶的动作和你从这件事中感受到的情感联系起来。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "写灯笼的样子，再讲它照亮修桥夜晚的经历和自己的感受"
+        },
+        {
+          "id": "b",
+          "label": "只写灯笼有多重"
+        },
+        {
+          "id": "c",
+          "label": "只写灯笼的颜色和价格"
+        }
+      ],
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "选取具体动作，按事情发展顺序组织，再说明这些行动让你感受到什么。",
+      "explanation": "写人物故事时，用具体行动表现品质，再用有依据的感受回应人物行为。",
+      "campaignQuestId": "ch1-chinese-reconstruction-report",
+      "responseRubric": {
+        "intro": "评价故事是否用具体行动表现人物，并写出有依据的感受。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "actions",
+            "label": "选取两个具体动作"
+          },
+          {
+            "id": "sequence",
+            "label": "按事情发展顺序组织"
+          },
+          {
+            "id": "character",
+            "label": "动作细节体现人物品质"
+          },
+          {
+            "id": "feeling",
+            "label": "写出有依据的真实感受"
+          }
+        ],
+        "exemplar": "暴雨刚停，李奶奶就把干燥木料送到工棚，随后又和邻居一起加固窗框。她没有只顾自家整理，而是先帮助大家恢复住处，让我感受到她热心又有责任心。"
+      }
+    },
+    {
+      "id": "ch1-chinese-reconstruction-report-zh5-u1-kp03-transfer",
+      "objectiveId": "zh5-u1-kp03",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-reconstruction-teamwork-comparison-v2",
+      "contextText": "修复仓库时，木匠先检查承重梁，学徒按长度分类木料，两人最后一起校正门框。",
+      "prompt": "用对比或关联的方式写出两人的分工特点，以及合作带来的结果。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "反复说他们都很努力"
+        },
+        {
+          "id": "b",
+          "label": "选取代表性动作，比较两队如何应对不同问题"
+        },
+        {
+          "id": "c",
+          "label": "只写队员衣服的颜色"
+        }
+      ],
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "分别写出两人的代表行动，再说明这些行动怎样衔接。",
+      "explanation": "比较人物分工时，要写出各自具体做了什么，并指出合作产生的结果。",
+      "campaignQuestId": "ch1-chinese-reconstruction-report",
+      "responseRubric": {
+        "intro": "检查表达是否呈现不同分工，并说明合作的实际作用。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "roles",
+            "label": "分别写出两人的代表行动"
+          },
+          {
+            "id": "contrast",
+            "label": "突出分工差异或联系"
+          },
+          {
+            "id": "result",
+            "label": "说明合作解决的问题"
+          },
+          {
+            "id": "coherence",
+            "label": "句子连贯有条理"
+          }
+        ],
+        "exemplar": "木匠先检查承重梁，确认结构安全；学徒再按长度分类木料，方便取用。两人最后一起校正门框，既提高了效率，也让仓库恢复得更牢固。"
+      }
+    },
+    {
+      "id": "ch1-chinese-reconstruction-report-zh5-u1-kp04-transfer",
+      "objectiveId": "zh5-u1-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-reconstruction-report-evidence-v2",
+      "contextText": "报告中心句：村民分工合作，让受损的仓库重新投入使用。材料包括修梁记录、庆典菜单和山峰高度表。",
+      "prompt": "写出最能支持报告中心的一项材料，并解释它与中心之间的联系。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "村民轮流修桥、为受损房屋送木料、一起清理集市的具体记录"
+        },
+        {
+          "id": "b",
+          "label": "村庄附近山峰的名称和高度"
+        },
+        {
+          "id": "c",
+          "label": "每个摊位卖出的商品颜色"
+        }
+      ],
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "选择与仓库修复直接相关的事实，说明它怎样证明分工合作有效。",
+      "explanation": "材料必须与中心观点相关，并通过具体事实解释支持关系。",
+      "campaignQuestId": "ch1-chinese-reconstruction-report",
+      "responseRubric": {
+        "intro": "评价材料选择、事实引用和观点解释是否形成完整证据链。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "relevance",
+            "label": "选用与中心直接相关材料"
+          },
+          {
+            "id": "fact",
+            "label": "引用材料中的具体事实"
+          },
+          {
+            "id": "reasoning",
+            "label": "解释事实如何支持中心"
+          },
+          {
+            "id": "focus",
+            "label": "表达清楚且不偏离主题"
+          }
+        ],
+        "exemplar": "我会选修梁记录。记录写明木匠检查承重梁、学徒按长度整理木料，最后两人共同完成加固。这些事实说明村民分工合作确实帮助仓库恢复使用。"
+      }
+    },
+    {
+      "id": "ch1-chinese-reconstruction-report-zh5-u1-kp05-transfer",
+      "objectiveId": "zh5-u1-kp05",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch1-reconstruction-task-agreement-v2",
+      "contextText": "仓库重建小组要完成屋顶修补、家具搬运和地面清理，需要明确先后顺序、负责人和完成时间。",
+      "prompt": "写一份简短分工约定，让每个人清楚自己负责什么、何时完成。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "让一个人完成所有工作"
+        },
+        {
+          "id": "b",
+          "label": "明确共同目标，再商量任务顺序、负责人和完成时间"
+        },
+        {
+          "id": "c",
+          "label": "每个人只做自己喜欢的事"
+        }
+      ],
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "写清共同目标、任务负责人、执行顺序和完成时间。",
+      "explanation": "可执行的约定需要具体分工与时间安排，避免只写“大家一起努力”。",
+      "campaignQuestId": "ch1-chinese-reconstruction-report",
+      "responseRubric": {
+        "intro": "检查约定是否具体到人、任务和时间，能否直接执行。",
+        "minimumCharacters": 45,
+        "criteria": [
+          {
+            "id": "goal",
+            "label": "共同目标明确"
+          },
+          {
+            "id": "roles",
+            "label": "任务分工具体"
+          },
+          {
+            "id": "schedule",
+            "label": "顺序或时间安排清楚"
+          },
+          {
+            "id": "actionable",
+            "label": "约定语言简洁可执行"
+          }
+        ],
+        "exemplar": "本周五前完成仓库整理。木匠负责周三前修好屋顶，学徒周四上午搬回家具，清洁组周四下午清理地面；记录员在周五检查并登记结果。"
+      }
+    },
+    {
+      "id": "ch1-math-festival-audit-ma5-u2-kp01-transfer",
+      "objectiveId": "ma5-u2-kp01",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-sign-border-v2",
+      "contextText": "每张节庆导览牌需要0.6米边框条，村庄准备制作8张相同的导览牌。",
+      "prompt": "制作这些导览牌一共需要多少米边框条？",
+      "answer": {
+        "kind": "number",
+        "accepted": [
+          4.8
+        ],
+        "tolerance": 0.01
+      },
+      "hint": "用每张需要的长度乘以导览牌数量。",
+      "explanation": "0.6×8=4.8，制作8张导览牌一共需要4.8米边框条。",
+      "campaignQuestId": "ch1-math-festival-audit"
+    },
+    {
+      "id": "ch1-math-festival-audit-ma5-u2-kp02-transfer",
+      "objectiveId": "ma5-u2-kp02",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-cover-area-v2",
+      "contextText": "材料区要铺一块长4.2米、宽1.5米的长方形遮雨布。",
+      "prompt": "这块遮雨布的面积是多少平方米？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "5.7平方米"
+        },
+        {
+          "id": "b",
+          "label": "6.3平方米"
+        },
+        {
+          "id": "c",
+          "label": "63平方米"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "长方形面积等于长乘宽，注意小数点的位置。",
+      "explanation": "4.2×1.5=6.3，遮雨布的面积是6.3平方米。",
+      "campaignQuestId": "ch1-math-festival-audit"
+    },
+    {
+      "id": "ch1-math-festival-audit-ma5-u2-kp03-transfer",
+      "objectiveId": "ma5-u2-kp03",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-nail-budget-v2",
+      "contextText": "每盒修复钉售价12.6元，工坊需要购买8盒，预算是105元。",
+      "prompt": "先估算再计算：105元预算够不够？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "不够，实际需要108元"
+        },
+        {
+          "id": "b",
+          "label": "够，实际需要100.8元"
+        },
+        {
+          "id": "c",
+          "label": "刚好，实际需要105元"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "把12.6乘8，再和105比较。",
+      "explanation": "12.6×8=100.8元，100.8小于105，所以预算够用。",
+      "campaignQuestId": "ch1-math-festival-audit"
+    },
+    {
+      "id": "ch1-math-festival-audit-ma5-u2-kp04-transfer",
+      "objectiveId": "ma5-u2-kp04",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-ribbon-distribution-v2",
+      "contextText": "4个工棚都要安装两段彩带，每个工棚分别需要2.4米和1.6米。",
+      "prompt": "用分配律简便计算彩带总长度，哪个算式正确？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "4×(2.4+1.6)"
+        },
+        {
+          "id": "b",
+          "label": "4×2.4+1.6"
+        },
+        {
+          "id": "c",
+          "label": "4+2.4×1.6"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "a"
+        ]
+      },
+      "hint": "先把每个工棚需要的两段长度相加，再乘工棚数量。",
+      "explanation": "每个工棚需要2.4+1.6米，4个工棚可写成4×(2.4+1.6)，结果是16米。",
+      "campaignQuestId": "ch1-math-festival-audit"
+    },
+    {
+      "id": "ch1-math-festival-audit-ma5-u2-kp05-transfer",
+      "objectiveId": "ma5-u2-kp05",
+      "subject": "math",
+      "phase": "transfer",
+      "context": "ch1-festival-rope-weight-v2",
+      "contextText": "每米安全绳重0.75千克，工坊领用了3.2米这样的安全绳。",
+      "prompt": "这些安全绳一共重多少千克？",
+      "choices": [
+        {
+          "id": "a",
+          "label": "2.4千克"
+        },
+        {
+          "id": "b",
+          "label": "3.95千克"
+        },
+        {
+          "id": "c",
+          "label": "24千克"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "用每米重量乘以绳子的总长度。",
+      "explanation": "0.75×3.2=2.4，安全绳一共重2.4千克。",
+      "campaignQuestId": "ch1-math-festival-audit"
+    },
+    {
+      "id": "ch4-visitor-guide-en5-instruction-comprehension-transfer",
+      "objectiveId": "en5-instruction-comprehension",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch4-visitor-ruins-directions-v2",
+      "contextText": "At the ruins, the guide says: “Walk past the fountain. Turn left at the stone gate. The library is beside the old tower.”",
+      "prompt": "Which route should the visitors take?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Pass the fountain, turn left at the stone gate, then look beside the old tower."
+        },
+        {
+          "id": "b",
+          "label": "Turn right at the fountain and stop at the gate."
+        },
+        {
+          "id": "c",
+          "label": "Walk away from the old tower."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "c"
+        ]
+      },
+      "hint": "Follow the directions in the order they are given.",
+      "explanation": "The visitors should pass the fountain, turn left at the stone gate, and find the library beside the old tower.",
+      "campaignQuestId": "ch4-visitor-guide"
+    },
+    {
+      "id": "ch4-visitor-guide-en5-sentence-building-transfer",
+      "objectiveId": "en5-sentence-building",
+      "subject": "english",
+      "phase": "transfer",
+      "context": "ch4-visitor-polite-map-request-v2",
+      "contextText": "You want to ask a guide politely to show you the map.",
+      "prompt": "Which sentence is polite and complete?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Show me map now."
+        },
+        {
+          "id": "b",
+          "label": "Could you show me the map, please?"
+        },
+        {
+          "id": "c",
+          "label": "I map want."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "accepted": [
+          "b"
+        ]
+      },
+      "hint": "A polite request can begin with “Could you…?” and end with “please”.",
+      "explanation": "“Could you show me the map, please?” is a complete and polite request.",
+      "campaignQuestId": "ch4-visitor-guide"
+    },
+    {
+      "id": "ch5-expedition-report-zh5-u8-kp04-transfer",
+      "objectiveId": "zh5-u8-kp04",
+      "subject": "chinese",
+      "phase": "transfer",
+      "context": "ch5-expedition-bridge-reference-v2",
+      "contextText": "新一批探险者要研究古桥结构。资料架上有《古桥拱形与承重》《节日家常菜谱》和《海岸动物图鉴》。",
+      "prompt": "请为探险者写一条资料推荐，说明推荐哪本书，以及它能帮助他们解决什么问题。",
+      "choices": [
+        {
+          "id": "a",
+          "label": "作者衣服"
+        },
+        {
+          "id": "b",
+          "label": "书中的观察实验和自然现象"
+        },
+        {
+          "id": "c",
+          "label": "无关电影"
+        }
+      ],
+      "answer": {
+        "kind": "text",
+        "accepted": []
+      },
+      "hint": "把读者需要、资料内容和推荐理由连起来，避免只写“这本书很好”。",
+      "explanation": "有依据的推荐要指出资料中的具体内容，并说明它怎样满足读者的学习目标。",
+      "campaignQuestId": "ch5-expedition-report",
+      "responseRubric": {
+        "intro": "评价推荐是否面向明确读者，并用资料内容支撑理由。",
+        "minimumCharacters": 50,
+        "criteria": [
+          {
+            "id": "audience",
+            "label": "明确推荐对象和资料名称"
+          },
+          {
+            "id": "content",
+            "label": "指出资料中具体相关内容"
+          },
+          {
+            "id": "purpose",
+            "label": "解释资料如何满足探险需求"
+          },
+          {
+            "id": "evidence",
+            "label": "理由连贯且有事实依据"
+          }
+        ],
+        "exemplar": "我推荐《古桥拱形与承重》。书中有拱形桥结构图和承重说明，能帮助探险者理解古桥为什么稳固，也方便他们在现场辨认桥梁部件。"
+      }
     }
   ]
 }
