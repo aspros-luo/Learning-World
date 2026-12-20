@@ -202,6 +202,15 @@ describe("Grade 5 starter-pack integrity", () => {
   });
 });
 
+describe("quest-scoped English direction answers", () => {
+  it("accepts the helpful market directions reply rather than the unrelated age statement", () => {
+    const exercise = allExercises.find((item) => item.id === "ch1-english-caravan-reply-en5-dialogue-transfer");
+    expect(exercise?.answer).toEqual({ kind: "choice", accepted: ["b"] });
+    expect(exercise?.choices?.find((choice) => choice.id === "b")?.label)
+      .toBe("Yes. Go straight and turn left at the fountain.");
+  });
+});
+
 describe("second-semester lesson quality", () => {
   const lowerUnits = curriculum.subjects.flatMap(subject => subject.units.filter(unit => unit.volume === "second").map(unit => ({ subject: subject.id, unit })));
   it("provides original source material and open evidence rubrics for every second-semester Chinese objective", () => {
