@@ -6,12 +6,14 @@ import type { Exercise, LearningPhase } from "./types";
 import { getMinimumResponseCharacters } from "./response-validation";
 import { validateQuestionBank } from "./question-bank-validation";
 
-const exercises = pack.exercises as Exercise[];
+const allExercises = pack.exercises as Exercise[];
+// The original 621-item curriculum baseline is tested independently from quest-scoped transfer additions.
+const exercises = allExercises.filter((exercise) => exercise.campaignQuestId === undefined);
 const requiredPhases: LearningPhase[] = ["understand", "apply", "transfer", "review"];
 
 describe("Grade 5 starter-pack integrity", () => {
   it("validates all packaged exercises and preserves alternative variants for reused objectives", () => {
-    expect(validateQuestionBank(exercises)).toEqual([]);
+    expect(validateQuestionBank(allExercises)).toEqual([]);
     const reused: Array<{ objectiveId: string; phase: LearningPhase }> = [
       ...[
         "ma5-u2-kp01", "ma5-u2-kp05", "zh5-u1-kp01", "zh5-u1-kp03",
