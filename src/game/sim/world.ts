@@ -268,6 +268,33 @@ function blocked(x: number, z: number, repaired: boolean, obstacles: Circle[], w
 
 /** Moves from (px,pz) toward (nx,nz), sliding along whichever axis stays free. */
 export function resolveMove(px: number, pz: number, nx: number, nz: number, repaired: boolean, obstacles: Circle[] = OBSTACLES, waterEnabled = true) {
+  // Dynamic world changes can introduce an obstacle around a player who is
+  // already standing there (for example, the returning caravan's cart).
+  // In that case, allow movement only when it reduces every existing overlap
+  // and does not enter water or cross the world boundary.
+  const currentPenetrations = obstacles.map((obstacle) =>
+    Math.max(0, obstacle.r + PLAYER_RADIUS - Math.hypot(px - obstacle.x, pz - obstacle.z)),
+  );
+  if (currentPenetrations.some((depth) => depth > 0)) {
+    const canEscapeTo = (x: number, z: number) => {
+      if (Math.abs(x) > BOUNDS - PLAYER_RADIUS || Math.abs(z) > BOUNDS - PLAYER_RADIUS) return false;
+      if (waterEnabled && inWater(x, z, repaired)) return false;
+      let madeProgress = false;
+      for (let index = 0; index < obstacles.length; index += 1) {
+        const obstacle = obstacles[index]!;
+        const nextDepth = Math.max(0, obstacle.r + PLAYER_RADIUS - Math.hypot(x - obstacle.x, z - obstacle.z));
+        const currentDepth = currentPenetrations[index] ?? 0;
+        if (nextDepth > currentDepth + 1e-6) return false;
+        if (nextDepth < currentDepth - 1e-6) madeProgress = true;
+      }
+      return madeProgress;
+    };
+    if (canEscapeTo(nx, nz)) return { x: nx, z: nz };
+    if (canEscapeTo(nx, pz)) return { x: nx, z: pz };
+    if (canEscapeTo(px, nz)) return { x: px, z: nz };
+    return { x: px, z: pz };
+  }
+
   if (!blocked(nx, nz, repaired, obstacles, waterEnabled)) return { x: nx, z: nz };
   if (!blocked(nx, pz, repaired, obstacles, waterEnabled)) return { x: nx, z: pz };
   if (!blocked(px, nz, repaired, obstacles, waterEnabled)) return { x: px, z: nz };
