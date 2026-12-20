@@ -19221,7 +19221,7 @@
       "answer": {
         "kind": "choice",
         "accepted": [
-          "a"
+          "b"
         ]
       },
       "hint": "A helpful reply answers the visitor’s request and gives a clear direction.",
