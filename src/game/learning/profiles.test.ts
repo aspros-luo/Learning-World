@@ -65,6 +65,16 @@ describe("learner profile progress", () => {
     });
   });
 
+  it("migrates the legacy global encounter count into the active Boss retry counter", () => {
+    const restored = normalizeBattleProgress({
+      activeBossId: "ch1-bridge-guardian",
+      battleRunCount: 4,
+      bossHealth: 55,
+    });
+    expect(restored.battleRunCount).toBe(4);
+    expect(restored.bossAttemptCounts).toEqual({ "ch1-bridge-guardian": 4 });
+  });
+
   it("restores a partial Boss encounter and clamps malformed battle fields", () => {
     const restored = normalizeBattleProgress({
       activeBossId: "ch1-bridge-guardian",
