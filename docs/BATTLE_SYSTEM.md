@@ -38,7 +38,7 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 - 不同章节的学科覆盖要求按 Boss 配置决定。ch1-ch5要求语文、数学、英语；ch6和ch7的目标范围是语文与数学，不应强制要求没有对应目标的英语题。
 - `getBossObjectiveIds` 根据 Boss 的 `assessmentChapterIds` 和 Campaign 的课程来源 ID 推导评估范围，不在战斗代码里复制知识点列表。
 - `minimumUniqueObjectives` 是通关所需的不同目标数量门槛，不等于题库总目标数。基础/进阶两种难度分别要求不同覆盖量，但都必须满足配置的学科覆盖。
-- Boss目标顺序按学习者ID与本场挑战次数生成稳定随机序列，并按学科分组交错；不同学习者或重开挑战会得到不同目标子集，同时尽早覆盖必需学科。
+- Boss题目顺序按学习者ID与该Boss自己的挑战次数生成稳定随机序列，并按学科分组交错；同一学习者挑战不同Boss时，重试计数互不污染，重开同一Boss则轮换题目变式。
 
 ## 2026-12-18 reliability and assessment audit
 
@@ -68,6 +68,14 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 4. The advanced item must assess the same target knowledge as its basic counterpart; it may change the reasoning demand, not silently introduce untaught prerequisite content.
 5. Every open-response transfer item must show its self-assessment rubric and must not be represented as automatically machine-scored.
 6. The 36 rewritten variants carry `transferEvidence` metadata describing the reasoning move being assessed. This is an authoring/review aid, not a substitute for observing the learner's reasoning; answer-only auto-scoring cannot prove the full transfer process.
+## Audio feedback and retry rotation
+
+- `src/game/audio/engine.ts` uses Web Audio synthesis to generate original exploration/Boss background loops and short sound effects locally; it does not request remote audio files.
+- Music and SFX have independent enable switches and volume controls. Preferences persist separately from learner learning records and are clamped during hydration so malformed local settings cannot produce invalid volume values.
+- The scene follows the active learner's Boss state: world exploration music plays outside battle and the Boss loop takes over during an encounter. Audio initialization is triggered by the user's start interaction so autoplay restrictions do not block the game.
+- Question selection excludes previously seen exercise IDs and recently seen template families whenever alternatives exist. Template-family recency is bounded; exact question exposure remains recorded for the learner.
+- Retry selection uses a per-Boss counter. A retry against a different Boss starts from that Boss's own variant sequence rather than inheriting another Boss's attempt count.
+
 ## Unlock and battle invariants
 
 1. Boss必须完成其 `requiredQuestIds` 中的全部主线委托后才可挑战。
@@ -80,6 +88,9 @@ Boss 是每章主线的综合评估节点，不是独立刷怪玩法，也不是
 8. 玩家生命值为100，玩家生命归零时本场战斗失败；Boss生命归零时，仍须达到不同目标数量和必需学科覆盖，才算击败Boss，否则Boss生命值停在1，继续完成有效目标。
 9. 玩家可以主动撤退；撤退不算胜利、不发放本场胜利奖励，并清除本次战斗临时进度，但不删除学习证据、历史击败记录或此前已获得奖励。
 10. 第八章最终Boss基础/进阶版本必须都要求全年58项委托，且都覆盖150个目标；任何一版不得提前解锁。
+11. 任一难度的Boss胜利都会关闭该章节的另一个难度入口；不能通过直接调用领域状态操作重新开始已通关章节的备用难度。
+12. 活动Boss存档只有在Boss仍存在、属于当前学习者章节、所需委托均已完成、没有冲突中的活动委托且章节尚未通关时才恢复；不一致的战斗状态安全清理，保留有效学习记录与既有奖励。
+13. 每个Boss单独维护重试计数；旧存档只有全局挑战计数时，迁移时为正在进行的Boss补种计数，避免新Boss第一次挑战错误地跳到第二道变式。
 
 ## Implementation boundaries
 
