@@ -213,25 +213,32 @@ Some documents still report 600 or 621 ordinary exercises. Reconcile derived sta
 
 **Dependencies:** P0-A, P1-A, P0-B.
 
-## P2 — Performance and maintainability baseline
+## P2 — Performance, content infrastructure, and maintainability
 
-**Status:** Pending — historical build notes mentioned chunk-size warnings; current metrics were not remeasured.
+**Status:** Pending — historical build notes mentioned chunk-size warnings; current metrics and remaining experience gaps have not been revalidated locally.
 
 **Work**
-1. Record production entry and lazy-loaded chunk sizes.
-2. Measure first load and chapter transitions on target Mac/iPad.
-3. Profile long tasks, avoidable re-renders, expensive scene work, and unnecessary asset loading.
-4. Review unclear ownership, circular dependencies, duplicate state, and abstractions with unjustified cost.
-5. Review available Git history for repeated slow work, regressions, and rollbacks.
-6. Turn verified recurring defects into targeted tests or small validation tools.
+1. Record production entry and lazy-loaded chunk sizes; measure first-load and chapter transitions on target Mac/iPad.
+2. Profile long tasks, avoidable re-renders, expensive scene work, and unnecessary asset loading; optimize only where measurements justify it.
+3. Review unclear ownership, circular dependencies, duplicate state, and abstractions that no longer justify their cost.
+4. Review Git history for slow/repeated PR work, recurring regressions, and rollbacks; convert verified root causes into focused tests or small validation tools.
+5. Evaluate one consistent JSON Schema validation boundary with useful failure messages; avoid duplicated runtime validation scattered across modules.
+6. Design and verify learning-evidence export, backup, and restore as needed for family data safety; do not make cloud services a prerequisite.
+7. Review Chinese open-response rubric readability, length thresholds, and self-assessment boundaries with a Grade 5 learner.
+8. Improve Boss phase transitions, readable attack feedback, and victory presentation without moving learning rules into the battle UI.
+9. Expand Boss question variant rotation where repeat encounters still expose too few meaningful alternatives.
+10. Complete NPC interaction, item pickup, commission completion, and chapter-transition audio feedback; balance music/SFX on real devices.
 
 **Acceptance**
-- Measurements include environment details.
-- Optimizations have before/after evidence and regression checks.
-- No arbitrary warning-threshold increase or speculative framework.
+- Performance measurements include environment details and before/after evidence for each optimization.
+- Content schema validation has one clear owner and useful failure messages.
+- Backup/export behavior respects learner/device ownership boundaries.
+- Rubrics are understandable and do not imply automatic semantic scoring.
+- Boss/audio presentation preserves state-machine, assessment, and accessibility invariants.
+- No arbitrary warning-threshold increase or speculative framework is introduced.
 - Architecture remains understandable to a new engineer.
 
-**Dependencies:** P0-A and stable local build.
+**Dependencies:** P0-A and stable local build; device-dependent visual/audio work follows P1-E.
 
 ## P3 — Future expansion (not current release blockers)
 
