@@ -46,7 +46,7 @@ The current recent-template window is 20 attempts. Exact question exposure is re
 
 ## Current rollout
 
-- Regular learning pack: 621 questions across 150 Grade 5 objectives.
+- Regular learning pack: 636 question records across 150 Grade 5 objectives. The required four-phase baseline is 600 objective-phase combinations (150 × 4); the remaining 36 records are additional variants. Current phase counts: understand 153, apply 153, transfer 180, review 150.
 - Boss assessment pack: 760 questions.
 - Fifteen objectives are reused by more than one mainline quest. Twenty-one alternate questions now cover those repeated objective/phase combinations so the later quest can present a different context.
 - Chapter 1 Boss has 48 questions; Chapter 2 has 88; Chapter 3 has 56. These packs contain multiple authored contexts per objective and difficulty, not just reordered choices.
